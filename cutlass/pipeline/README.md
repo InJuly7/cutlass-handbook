@@ -104,3 +104,9 @@
   - `consumer_try_wait` 尝试等待当前读槽, 把令牌传给 consumer_wait 以保证最终可读.
   - 提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接.
   - 先修 [producer_commit.cu](producer_commit.cu)
+
+- [ ] [cutlass::Barrier · 用全局计数器交接已就绪的数据](global_barrier.cu)
+  - `cutlass::Barrier` 用设备全局内存中的标志在两个 CTA 之间发布和等待数据.
+  - 生产块写入 32 个元素后递增标志. 消费块等待标志到达再逐项读取. 每块只使用一个 warp.
+  - 发布与等待分别由两个 CTA 执行. 每个 CTA 只用一个 warp.
+  - 先修 无

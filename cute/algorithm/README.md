@@ -68,3 +68,8 @@
   - 从 QK 和前向 log-sum-exp 重算 P. 从输出和 dO 的内积求行校正项, 再得到 softmax 对 QK 的梯度.
   - 用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对.
   - 先修 [online_attention.cpp](online_attention.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)
+
+- [ ] [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](gemm_reduce_scatter.cpp)
+  - 把 K 分给两个逻辑 rank, 各用 gemm 产生完整的行列部分和.
+  - 用 local_tile 取每个目的 rank 的行块, 将两个部分和相加并加一次按列偏置, 与完整 GEMM 核对. 本例用单机主机缓冲模拟 rank.
+  - 先修 [gemm.cpp](gemm.cpp), [clear.cpp](clear.cpp), [local_tile.cpp](../tensor/local_tile.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)

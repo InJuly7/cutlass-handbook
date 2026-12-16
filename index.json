@@ -546,6 +546,27 @@
     ]
   },
   {
+    "id": "cute.layout.coalesce",
+    "learned": false,
+    "title": "coalesce · 合并可线性表达的相邻模式",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "coalesce": "简化布局层次, 保持按逻辑线性索引访问时的偏移."
+    },
+    "knowledge_points": [
+      "紧凑的 4×2 视图合成一轴. 第二轴带填充时保留两轴, 每个逻辑索引仍映射到原地址."
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.layout.rank",
+      "cute.layout.size",
+      "cute.layout.make_stride"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1447,6 +1468,27 @@
     ],
     "prerequisites": [
       "cute.algorithm.online_attention",
+      "cute.tensor.data",
+      "cute.layout.make_stride"
+    ]
+  },
+  {
+    "id": "cute.algorithm.gemm_reduce_scatter",
+    "learned": false,
+    "title": "组合 · 把 GEMM 的部分和送到拥有输出行的 rank",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "把 K 分给两个逻辑 rank, 各用 gemm 产生完整的行列部分和.",
+      "用 local_tile 取每个目的 rank 的行块, 将两个部分和相加并加一次按列偏置, 与完整 GEMM 核对. 本例用单机主机缓冲模拟 rank."
+    ],
+    "prerequisites": [
+      "cute.algorithm.gemm",
+      "cute.algorithm.clear",
+      "cute.tensor.local_tile",
       "cute.tensor.data",
       "cute.layout.make_stride"
     ]
@@ -4150,6 +4192,23 @@
     ]
   },
   {
+    "id": "cutlass.pipeline.global_barrier",
+    "learned": false,
+    "title": "cutlass::Barrier · 用全局计数器交接已就绪的数据",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::Barrier": "用设备全局内存中的标志在两个 CTA 之间发布和等待数据."
+    },
+    "knowledge_points": [
+      "生产块写入 32 个元素后递增标志. 消费块等待标志到达再逐项读取. 每块只使用一个 warp."
+    ],
+    "prerequisites": [],
+    "warp_reason": "发布与等待分别由两个 CTA 执行. 每个 CTA 只用一个 warp."
+  },
+  {
     "id": "cute.gmma.major",
     "learned": false,
     "title": "GMMA::Major · 选择输入连续方向",
@@ -4963,6 +5022,42 @@
     ],
     "prerequisites": [
       "cutlass.epilogue.round_style"
+    ]
+  },
+  {
+    "id": "cutlass.epilogue.sm90_tma_dispatch",
+    "learned": false,
+    "title": "Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90TmaWarpSpecialized": "以类型参数指定尾处理阶段数、片段宽度、共享存储复用及写回时机."
+    },
+    "knowledge_points": [
+      "把 D 从两级改为一级. 对比两种策略暴露的阶段数以及保持相同的片段宽度."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.row_broadcast",
+    "learned": false,
+    "title": "Sm90RowBroadcast · 沿 M 轴复用同一行参数",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90RowBroadcast": "每列读取 N 对应的参数, 可通过指针为空时的默认标量处理缺省输入."
+    },
+    "knowledge_points": [
+      "由默认 stride 构造参数视图. 核对跨行取同一元素、跨列取不同值, 以及默认为零时节点标记为零."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.col_broadcast",
+      "cutlass.epilogue.underlying",
+      "cute.tensor.make_tensor"
     ]
   },
   {
@@ -5913,6 +6008,169 @@
       "标签不保存运行时状态."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.group_problem_shape",
+    "learned": false,
+    "title": "GroupProblemShape · 传递每个专家各自的 GEMM 形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GroupProblemShape": "保存问题数、设备形状数组以及可选的主机镜像."
+    },
+    "knowledge_points": [
+      "设备读到两个不同的 MNK. 主机镜像存在时可访问不同的专家形状, 省略镜像时可用状态接口判断."
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.kernel_pingpong",
+    "learned": false,
+    "title": "KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecializedPingpong": "作为 Hopper CollectiveBuilder 的主循环调度标签, 让 kernel 采用 ping-pong 计算角色."
+    },
+    "knowledge_points": [
+      "指定标签后核对构建器实际采用的 Schedule. 运行覆盖四个输出 tile 的 GEMM 并逐项核对."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.adapter_call",
+      "cutlass.gemm.allocation",
+      "cutlass.gemm.epi_tma"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.kernel_ptr_array_cooperative",
+    "learned": false,
+    "title": "KernelPtrArrayTmaWarpSpecializedCooperative · 为异形问题选择指针数组主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelPtrArrayTmaWarpSpecializedCooperative": "指示 Hopper 主循环从指针数组和逐组 stride 取得 A/B, 使用协作的 warpgroup 调度."
+    },
+    "knowledge_points": [
+      "构建由指针布局标签驱动的 mainloop. 静态核对所选策略及 A/B 步长的指针表示."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.kernel_cooperative",
+      "cutlass.gemm.stage_auto"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.persistent_tiles",
+    "learned": false,
+    "title": "组合 · 跟踪持久化 GEMM 的 tile 分派",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_pingpong",
+      "cutlass.gemm.persistent_scheduler",
+      "cutlass.epilogue.underlying",
+      "cutlass.runtime.kernel_info"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.row_col_scaled_gemm",
+    "learned": false,
+    "title": "组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "尾处理用列向量按 M 缩放、行向量按 N 缩放, 复用同一列偏置.",
+      "从 INT8 的整数累加值出发, 用独立参考值核对每个输出. 两个缩放向量互不相同."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.adapter_call",
+      "cutlass.gemm.epi_tma_cooperative",
+      "cutlass.gemm.kernel_cooperative",
+      "cutlass.epilogue.row_broadcast",
+      "cutlass.epilogue.sm90_evt",
+      "cutlass.epilogue.plus",
+      "cutlass.epilogue.multiplies"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.adapter_grouped_call",
+    "learned": false,
+    "title": "组合 · 用指针数组一次运行两个不同形状的 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "模拟两个专家收到不同 token 数. 为每组传独立的 MNK、A/B/C/D 指针和 stride.",
+      "同一次算子启动后逐组核对输出, 确认结果写入对应的缓冲区."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.adapter_call",
+      "cutlass.gemm.group_problem_shape",
+      "cutlass.gemm.kernel_ptr_array_cooperative",
+      "cutlass.gemm.ptr_array_tma_warp_specialized_cooperative",
+      "cutlass.epilogue.fusion_linear_combination",
+      "cutlass.runtime.kernel_info"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.stage_count_fixed",
+    "learned": false,
+    "title": "StageCount · 固定主循环的流水线深度",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "StageCount": "由调用者指定 Hopper mainloop 的 stage 数, 由构建器生成对应的共享存储."
+    },
+    "knowledge_points": [
+      "分别构建 2 与 3 级的同一 mainloop. 验证策略读到指定级数, 并核对 3 级需要更多共享存储."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.kernel_cooperative"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.kernel_cooperative_fp8_fast_accum",
+    "learned": false,
+    "title": "KernelTmaWarpSpecializedCooperativeFP8FastAccum · 为 FP8 GEMM 选择 fast accumulation 调度",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecializedCooperativeFP8FastAccum": "选择 Hopper FP8 的协作 TMA 主循环. 该标签允许内核采用 fast accumulation 路径."
+    },
+    "knowledge_points": [
+      "核对主循环的实际调度类型. 用精确可表示的 E4M3 输入运行两个 K tile, 验证 FP16 写回值."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_pingpong",
+      "cutlass.gemm.kernel_cooperative",
+      "cutlass.gemm.epi_tma_cooperative",
+      "cute.arch.float_e4m3"
+    ]
   },
   {
     "id": "cute.cluster.cluster_launch_params",

@@ -264,3 +264,42 @@
   - `NoSmemWarpSpecialized` 供尾处理构建器选择不经共享内存缓存的尾处理.
   - 标签不保存运行时状态.
   - 先修 无
+
+- [ ] [GroupProblemShape · 传递每个专家各自的 GEMM 形状](group_problem_shape.cu)
+  - `GroupProblemShape` 保存问题数、设备形状数组以及可选的主机镜像.
+  - 设备读到两个不同的 MNK. 主机镜像存在时可访问不同的专家形状, 省略镜像时可用状态接口判断.
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [get.cpp](../../cute/layout/get.cpp)
+
+- [ ] [KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环](kernel_pingpong.cu)
+  - `KernelTmaWarpSpecializedPingpong` 作为 Hopper CollectiveBuilder 的主循环调度标签, 让 kernel 采用 ping-pong 计算角色.
+  - 指定标签后核对构建器实际采用的 Schedule. 运行覆盖四个输出 tile 的 GEMM 并逐项核对.
+  - 先修 [adapter_call.cu](adapter_call.cu), [allocation.cu](allocation.cu), [epi_tma.cu](epi_tma.cu)
+
+- [ ] [KernelPtrArrayTmaWarpSpecializedCooperative · 为异形问题选择指针数组主循环](kernel_ptr_array_cooperative.cu)
+  - `KernelPtrArrayTmaWarpSpecializedCooperative` 指示 Hopper 主循环从指针数组和逐组 stride 取得 A/B, 使用协作的 warpgroup 调度.
+  - 构建由指针布局标签驱动的 mainloop. 静态核对所选策略及 A/B 步长的指针表示.
+  - 先修 [collective_builder.cu](collective_builder.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [stage_auto.cu](stage_auto.cu)
+
+- [ ] [组合 · 跟踪持久化 GEMM 的 tile 分派](persistent_tiles.cu)
+  - 通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记.
+  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu)
+
+- [ ] [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](row_col_scaled_gemm.cu)
+  - 尾处理用列向量按 M 缩放、行向量按 N 缩放, 复用同一列偏置.
+  - 从 INT8 的整数累加值出发, 用独立参考值核对每个输出. 两个缩放向量互不相同.
+  - 先修 [adapter_call.cu](adapter_call.cu), [epi_tma_cooperative.cu](epi_tma_cooperative.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [row_broadcast.cu](../epilogue/row_broadcast.cu), [sm90_evt.cu](../epilogue/sm90_evt.cu), [plus.cpp](../epilogue/plus.cpp), [multiplies.cpp](../epilogue/multiplies.cpp)
+
+- [ ] [组合 · 用指针数组一次运行两个不同形状的 GEMM](adapter_grouped_call.cu)
+  - 模拟两个专家收到不同 token 数. 为每组传独立的 MNK、A/B/C/D 指针和 stride.
+  - 同一次算子启动后逐组核对输出, 确认结果写入对应的缓冲区.
+  - 先修 [adapter_call.cu](adapter_call.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [fusion_linear_combination.cu](../epilogue/fusion_linear_combination.cu), [kernel_info.cu](../runtime/kernel_info.cu)
+
+- [ ] [StageCount · 固定主循环的流水线深度](stage_count_fixed.cu)
+  - `StageCount` 由调用者指定 Hopper mainloop 的 stage 数, 由构建器生成对应的共享存储.
+  - 分别构建 2 与 3 级的同一 mainloop. 验证策略读到指定级数, 并核对 3 级需要更多共享存储.
+  - 先修 [collective_builder.cu](collective_builder.cu), [kernel_cooperative.cu](kernel_cooperative.cu)
+
+- [ ] [KernelTmaWarpSpecializedCooperativeFP8FastAccum · 为 FP8 GEMM 选择 fast accumulation 调度](kernel_cooperative_fp8_fast_accum.cu)
+  - `KernelTmaWarpSpecializedCooperativeFP8FastAccum` 选择 Hopper FP8 的协作 TMA 主循环. 该标签允许内核采用 fast accumulation 路径.
+  - 核对主循环的实际调度类型. 用精确可表示的 E4M3 输入运行两个 K tile, 验证 FP16 写回值.
+  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [epi_tma_cooperative.cu](epi_tma_cooperative.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
