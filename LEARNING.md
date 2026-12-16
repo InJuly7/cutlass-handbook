@@ -1,8 +1,8 @@
-# 学习进度 0/9
+# 学习进度 0/11
 
 ✅ 已学 · ⬜ 未学
 
-<details open><summary>cute · 0/6</summary>
+<details open><summary>cute · 0/8</summary>
 
 <details><summary>cute/layout · 0/2</summary>
 
@@ -28,6 +28,15 @@
 - ⬜ [沿 K 保留归约循环](cute/atom/k_tiles.cpp)
 - ⬜ [从 SM80 指令推导每个 lane 的输出](cute/atom/mma.cpp)
 - ⬜ [用 LDSM 的复制视图解释 A 片段](cute/atom/retile.cpp)
+
+</details>
+
+<details><summary>cute/algorithm · 0/2</summary>
+
+[主题说明](cute/algorithm/README.md)
+
+- ⬜ [每个线程复制两个元素](cute/algorithm/tiled_copy.cpp)
+- ⬜ [验证 CuTe 的 B(N,K) 和写回公式](cute/algorithm/sgemm.cpp)
 
 </details>
 
