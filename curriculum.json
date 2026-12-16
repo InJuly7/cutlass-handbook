@@ -15,5 +15,90 @@
     "demos": [
       "tail.cpp"
     ]
+  },
+  {
+    "path": "cute/atom",
+    "title": "把 GEMM 分到线程",
+    "summary": "cute-gemm 的 simple 版本直接划分矩阵, multi-stage 版本还要让搬运指令和 MMA 共用寄存器片段.",
+    "demos": [
+      "k_tiles.cpp",
+      "mma.cpp",
+      "retile.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/pipeline",
+    "title": "Hopper 的生产者与消费者",
+    "summary": "Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA 用完才能覆盖. 分开验证事务大小和槽位状态.",
+    "demos": [
+      "bytes.cpp",
+      "state.cu",
+      "evt.cu"
+    ]
+  },
+  {
+    "path": "cute/algorithm",
+    "title": "把 tile 搬进寄存器再计算",
+    "summary": "NVIDIA 教程先拆线程和值布局, 再用 gemm 完成归约, 最后把累加器写回输出. 这里用普通标量验证同一坐标约定.",
+    "demos": [
+      "tiled_copy.cpp",
+      "sgemm.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/gemm",
+    "title": "从设备算子到 CollectiveBuilder",
+    "summary": "对照官方例 00 和 49. 前者用指针和主维步长描述矩阵, 后者把主循环和尾处理组合成共享一个参数入口的算子.",
+    "demos": [
+      "basic.cu",
+      "builder.cu"
+    ]
+  },
+  {
+    "path": "cute/gmma",
+    "title": "DeepGEMM 的 SM90 FP8 路径",
+    "summary": "从 FP8MMASelector 跟到 wgmma. 先看指令要几个输出寄存器, 再看共享内存描述符如何记录输入位置. 不执行异步指令.",
+    "demos": [
+      "fp8.cpp",
+      "descriptor.cpp"
+    ]
+  },
+  {
+    "path": "cute/attention",
+    "title": "FlashAttention 的线程内数据",
+    "summary": "从 flash_fwd_kernel.h 到 utils.h. 先把分数片段解释成行列视图以便按行归约, 再把浮点片段转换成下一次乘法需要的输入类型.",
+    "demos": [
+      "rows.cpp",
+      "convert.cu",
+      "head_mask.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/scatter",
+    "title": "Flux 的 GEMM 与 ReduceScatter",
+    "summary": "Flux 在尾处理里广播偏置, 再调整输出 tile 的处理顺序以配合通信. 以下只复现单进程的地址和调度, 不启动跨卡通信.",
+    "demos": [
+      "bias.cpp",
+      "segment.cpp"
+    ]
+  },
+  {
+    "path": "cute/mla",
+    "title": "FlashInfer 的 MLA 解码",
+    "summary": "SM80 解码路径把 Q 和压缩 KV 按向量搬运. 算完注意力分数后, 同一块 KV 存储要换方向参与输出乘法.",
+    "demos": [
+      "vector.cpp",
+      "stages.cpp",
+      "phases.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/grouped",
+    "title": "TensorRT-LLM 的变长矩阵组",
+    "summary": "groupGemm.cu 把每组形状、指针和步长整理成数组, 一次提交多组矩阵乘. 先检查对齐要求, 再运行两个不同尺寸的任务.",
+    "demos": [
+      "strides.cpp",
+      "grouped.cu"
+    ]
   }
 ]

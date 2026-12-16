@@ -63,5 +63,510 @@
       "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L12-L43",
       "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L54-L70"
     ]
+  },
+  {
+    "id": "cute.atom.k_tiles",
+    "learned": false,
+    "title": "沿 K 保留归约循环",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "tags": [
+      "cute-gemm",
+      "k_tiles"
+    ],
+    "knowledge_points": [
+      "local_tile 固定 M 块并用 _ 保留 K 块",
+      "区分块内 k 和块编号, 检查两块交界"
+    ],
+    "prerequisites": [
+      "cute.layout.transpose"
+    ],
+    "references": [
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L15-L32"
+    ]
+  },
+  {
+    "id": "cute.atom.mma",
+    "learned": false,
+    "title": "从 SM80 指令推导每个 lane 的输出",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "tags": [
+      "cute-gemm",
+      "mma"
+    ],
+    "knowledge_points": [
+      "MMA_Traits 取得 M,N,K, make_tiled_mma 用一个 warp 覆盖 16x8",
+      "partition_C 和 partition_fragment_C 分别给出共享视图和私有存储"
+    ],
+    "prerequisites": [
+      "cute.atom.k_tiles"
+    ],
+    "references": [
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L244-L263",
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L25-L39"
+    ]
+  },
+  {
+    "id": "cute.atom.retile",
+    "learned": false,
+    "title": "用 LDSM 的复制视图解释 A 片段",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "tags": [
+      "cute-gemm",
+      "retile"
+    ],
+    "knowledge_points": [
+      "make_tiled_copy_A 从 MMA 反推加载分工",
+      "retile_D 只改变索引方式, 不发起共享内存加载"
+    ],
+    "prerequisites": [
+      "cute.atom.mma"
+    ],
+    "references": [
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L70-L88",
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L275-L282"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.bytes",
+    "learned": false,
+    "title": "TMA 一次到达应登记多少字节",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "host",
+    "tags": [
+      "cfx-article-src",
+      "bytes"
+    ],
+    "knowledge_points": [
+      "tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage",
+      "cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B"
+    ],
+    "prerequisites": [
+      "cute.layout.swizzle"
+    ],
+    "references": [
+      "https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L365-L377",
+      "https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L157-L162",
+      "https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L192-L202"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.state",
+    "learned": false,
+    "title": "环形缓冲的槽位和相位",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "tags": [
+      "cfx-article-src",
+      "state"
+    ],
+    "knowledge_points": [
+      "PipelineState 的 index 循环复用, phase 每圈翻转",
+      "读写游标独立递增, 改变游标本身不会等待 barrier"
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.bytes"
+    ],
+    "references": [
+      "https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L241-L271"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.evt",
+    "learned": false,
+    "title": "把线性组合写成嵌套 EVT",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "tags": [
+      "cfx-article-src",
+      "evt"
+    ],
+    "knowledge_points": [
+      "Sm90AccFetch 与标量广播组成乘法子树",
+      "Sm90SrcFetch 读取 C, 根节点按 beta,C,子树,操作参数的顺序初始化"
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.state"
+    ],
+    "references": [
+      "https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/evt/evt_gemm_cute.cu#L547-L578"
+    ]
+  },
+  {
+    "id": "cute.algorithm.tiled_copy",
+    "learned": false,
+    "title": "每个线程复制两个元素",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "cutlass",
+      "tiled_copy"
+    ],
+    "knowledge_points": [
+      "make_tiled_copy 分别描述线程网格和每线程的值布局",
+      "partition_S 与 partition_D 配对, make_fragment_like 分配临时片段"
+    ],
+    "prerequisites": [
+      "cute.copy.tail",
+      "cute.atom.retile"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L101-L120",
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L196-L210"
+    ]
+  },
+  {
+    "id": "cute.algorithm.sgemm",
+    "learned": false,
+    "title": "验证 CuTe 的 B(N,K) 和写回公式",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "cutlass",
+      "sgemm"
+    ],
+    "knowledge_points": [
+      "gemm 对 A 与 B 的第二维做内积, 累加到已清零的片段",
+      "axpby 计算 alpha * acc + beta * C, 用非零 beta 检查旧值"
+    ],
+    "prerequisites": [
+      "cute.atom.k_tiles",
+      "cute.algorithm.tiled_copy"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.basic",
+    "learned": false,
+    "title": "用 Gemm::Arguments 发起列主序 SGEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "tags": [
+      "cutlass",
+      "basic"
+    ],
+    "knowledge_points": [
+      "TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
+      "C 与 D 复用存储, 非零 beta 保留旧值贡献"
+    ],
+    "prerequisites": [
+      "cute.algorithm.sgemm"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/00_basic_gemm/basic_gemm.cu#L99-L137"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.builder",
+    "learned": false,
+    "title": "组装并执行 SM90 半精度 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "tags": [
+      "cutlass",
+      "builder"
+    ],
+    "knowledge_points": [
+      "CollectiveBuilder 先选 epilogue, StageCountAutoCarveout 扣除尾处理共享内存",
+      "GemmUniversalAdapter 连接参数检查、工作区、初始化和 run",
+      "make_cute_packed_stride 按 M-K-L、N-K-L 和 M-N-L 分别构建步长"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.basic",
+      "cutlass.pipeline.evt"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/49_hopper_gemm_with_collective_builder/49_collective_builder.cu#L307-L338",
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/49_hopper_gemm_with_collective_builder/49_collective_builder.cu#L412-L420",
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/49_hopper_gemm_with_collective_builder/49_collective_builder.cu#L437-L495"
+    ]
+  },
+  {
+    "id": "cute.gmma.fp8",
+    "learned": false,
+    "title": "从 N 推导每线程的 FP32 累加器",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "host",
+    "tags": [
+      "DeepGEMM",
+      "fp8"
+    ],
+    "knowledge_points": [
+      "MMA 的 CRegisters 是每线程的输出数组, 64*N 个元素分给 128 个线程",
+      "make_index_sequence 把数组下标展开成 fma 所需的独立引用"
+    ],
+    "prerequisites": [
+      "cute.atom.mma"
+    ],
+    "references": [
+      "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/mma/sm90.cuh#L13-L45",
+      "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/impls/sm90_fp8_gemm_1d1d.cuh#L297-L311"
+    ]
+  },
+  {
+    "id": "cute.gmma.descriptor",
+    "learned": false,
+    "title": "解读 K 连续的共享内存描述符",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "host",
+    "tags": [
+      "DeepGEMM",
+      "descriptor"
+    ],
+    "knowledge_points": [
+      "GmmaDescriptor 的起点和步长以 16 字节为单位",
+      "B128 布局下 8 行 FP8 数据共 1024 字节, 编码步长为 64"
+    ],
+    "prerequisites": [
+      "cute.gmma.fp8",
+      "cutlass.pipeline.bytes"
+    ],
+    "references": [
+      "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/mma/sm90.cuh#L194-L209",
+      "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/mma/sm90.cuh#L245-L259"
+    ]
+  },
+  {
+    "id": "cute.attention.rows",
+    "learned": false,
+    "title": "不搬数据地拆分 MMA 累加器",
+    "standard": "c++17",
+    "section": "cute/attention",
+    "kind": "host",
+    "tags": [
+      "flash-attention",
+      "rows"
+    ],
+    "knowledge_points": [
+      "logical_divide 把长度 4 的首维拆成两个 2",
+      "make_layout 分别组合行列, 注意原首维的低位给列"
+    ],
+    "prerequisites": [
+      "cute.atom.mma"
+    ],
+    "references": [
+      "https://github.com/Dao-AILab/flash-attention/blob/a05e38220c1c16196c5995aae4bb91fe2b7e3bbd/csrc/flash_attn/src/utils.h#L186-L194"
+    ]
+  },
+  {
+    "id": "cute.attention.convert",
+    "learned": false,
+    "title": "把连续片段从 FP32 转成 FP16",
+    "standard": "c++17",
+    "section": "cute/attention",
+    "kind": "cuda",
+    "tags": [
+      "flash-attention",
+      "convert"
+    ],
+    "knowledge_points": [
+      "NumericArrayConverter 成批转换 cutlass::Array",
+      "make_rmem_ptr 给转换后的数组加寄存器标签, 视图不能超过数组寿命"
+    ],
+    "prerequisites": [
+      "cute.attention.rows"
+    ],
+    "references": [
+      "https://github.com/Dao-AILab/flash-attention/blob/a05e38220c1c16196c5995aae4bb91fe2b7e3bbd/csrc/flash_attn/src/utils.h#L228-L236"
+    ]
+  },
+  {
+    "id": "cute.attention.head_mask",
+    "learned": false,
+    "title": "按 head dimension 屏蔽尾列",
+    "standard": "c++17",
+    "section": "cute/attention",
+    "kind": "host",
+    "tags": [
+      "flash-attention",
+      "head_mask"
+    ],
+    "knowledge_points": [
+      "为 Q 的坐标张量重复 partition_S",
+      "沿 K 生成谓词, 同一列在不同序列位置复用"
+    ],
+    "prerequisites": [
+      "cute.algorithm.tiled_copy"
+    ],
+    "references": [
+      "https://github.com/Dao-AILab/flash-attention/blob/a05e38220c1c16196c5995aae4bb91fe2b7e3bbd/csrc/flash_attn/src/flash_fwd_kernel.h#L224-L259"
+    ]
+  },
+  {
+    "id": "cutlass.scatter.bias",
+    "learned": false,
+    "title": "C 广播而 D 不广播",
+    "standard": "c++17",
+    "section": "cutlass/scatter",
+    "kind": "host",
+    "tags": [
+      "flux",
+      "bias"
+    ],
+    "knowledge_points": [
+      "make_cute_packed_stride 生成连续的 D(M,N,L) 步长",
+      "C 的 M 和 L 步长为零, 所有行共享长度为 N 的偏置"
+    ],
+    "prerequisites": [
+      "cute.layout.transpose",
+      "cutlass.gemm.builder"
+    ],
+    "references": [
+      "https://github.com/bytedance/flux/blob/19831ca2d820e3e782ed1d15d8b52d0898b78b26/src/gemm_rs/gemm_v3_reduce_scatter.hpp#L300-L341"
+    ]
+  },
+  {
+    "id": "cutlass.scatter.segment",
+    "learned": false,
+    "title": "按通信分段重排 CTA 的访问顺序",
+    "standard": "c++17",
+    "section": "cutlass/scatter",
+    "kind": "host",
+    "tags": [
+      "flux",
+      "segment"
+    ],
+    "knowledge_points": [
+      "GemmCoord 区分 tile 网格和实际矩阵形状",
+      "段内先沿 M 再沿 N 遍历, 交换两个等长段后验证覆盖性"
+    ],
+    "prerequisites": [
+      "cutlass.scatter.bias"
+    ],
+    "references": [
+      "https://github.com/bytedance/flux/blob/19831ca2d820e3e782ed1d15d8b52d0898b78b26/src/gemm_rs/tile_scheduler/threadblock_swizzle_pcie.hpp#L83-L111"
+    ]
+  },
+  {
+    "id": "cute.mla.vector",
+    "learned": false,
+    "title": "按 128 位重新划分 FP16 行",
+    "standard": "c++17",
+    "section": "cute/mla",
+    "kind": "host",
+    "tags": [
+      "flashinfer",
+      "vector"
+    ],
+    "knowledge_points": [
+      "recast 沿连续轴把 8 个 half 合成一个访问单位",
+      "local_partition 在新单位上分工, 不能继续用原元素数作边界"
+    ],
+    "prerequisites": [
+      "cute.copy.tail"
+    ],
+    "references": [
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L213-L234"
+    ]
+  },
+  {
+    "id": "cute.mla.stages",
+    "learned": false,
+    "title": "转置 KV 并保留流水线槽位",
+    "standard": "c++17",
+    "section": "cute/mla",
+    "kind": "host",
+    "tags": [
+      "flashinfer",
+      "stages"
+    ],
+    "knowledge_points": [
+      "composition 把 (通道,token,stage) 坐标映射回原存储",
+      "比较两个 stage 的全部偏移, 检查跨槽别名"
+    ],
+    "prerequisites": [
+      "cute.layout.transpose",
+      "cutlass.pipeline.bytes"
+    ],
+    "references": [
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L286-L300"
+    ]
+  },
+  {
+    "id": "cute.mla.phases",
+    "learned": false,
+    "title": "同一解码过程切换两种 MMA",
+    "standard": "c++17",
+    "section": "cute/mla",
+    "kind": "host",
+    "tags": [
+      "flashinfer",
+      "phases"
+    ],
+    "knowledge_points": [
+      "分数阶段用 K=16 的原子, 输出阶段改用 K=8",
+      "改变 warp 网格会改变覆盖的 M,N 范围及线程数"
+    ],
+    "prerequisites": [
+      "cute.atom.mma"
+    ],
+    "references": [
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L236-L250",
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L280-L294"
+    ]
+  },
+  {
+    "id": "cutlass.grouped.strides",
+    "learned": false,
+    "title": "检查每组的主维步长",
+    "standard": "c++17",
+    "section": "cutlass/grouped",
+    "kind": "host",
+    "tags": [
+      "TensorRT-LLM",
+      "strides"
+    ],
+    "knowledge_points": [
+      "RowMajor::packed 和 ColumnMajor::packed 从物理形状计算步长",
+      "半精度每次访问 8 个元素, 区分 K 和 N 各自的对齐限制"
+    ],
+    "prerequisites": [
+      "cutlass.scatter.segment"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L189-L205"
+    ]
+  },
+  {
+    "id": "cutlass.grouped.grouped",
+    "learned": false,
+    "title": "一次启动两个不同尺寸的 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/grouped",
+    "kind": "cuda",
+    "tags": [
+      "TensorRT-LLM",
+      "grouped"
+    ],
+    "knowledge_points": [
+      "DefaultGemmGrouped 指定 SM80 TensorOp 和设备端调度",
+      "sufficient 按组估算 CTA 数量, Arguments 绑定每组的设备指针和步长数组",
+      "initialize 后调用 run, 分组检查结果"
+    ],
+    "prerequisites": [
+      "cutlass.grouped.strides",
+      "cutlass.gemm.basic"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L146-L172",
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L187-L205",
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L223-L247"
+    ]
   }
 ]

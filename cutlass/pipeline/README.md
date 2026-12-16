@@ -1,0 +1,18 @@
+# Hopper 的生产者与消费者
+
+Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA 用完才能覆盖. 分开验证事务大小和槽位状态.
+
+- [ ] [TMA 一次到达应登记多少字节](bytes.cpp)
+  - tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage
+  - cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B
+  - 先修 [swizzle.cpp](../../cute/layout/swizzle.cpp) · [源码 1](https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L365-L377) [源码 2](https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L157-L162) [源码 3](https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L192-L202)
+
+- [ ] [环形缓冲的槽位和相位](state.cu)
+  - PipelineState 的 index 循环复用, phase 每圈翻转
+  - 读写游标独立递增, 改变游标本身不会等待 barrier
+  - 先修 [bytes.cpp](bytes.cpp) · [源码 1](https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/pipeline-gemm/sm90_gemm_multistage.cu#L241-L271)
+
+- [ ] [把线性组合写成嵌套 EVT](evt.cu)
+  - Sm90AccFetch 与标量广播组成乘法子树
+  - Sm90SrcFetch 读取 C, 根节点按 beta,C,子树,操作参数的顺序初始化
+  - 先修 [state.cu](state.cu) · [源码 1](https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/evt/evt_gemm_cute.cu#L547-L578)
