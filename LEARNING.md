@@ -1,8 +1,8 @@
-# 学习进度 0/15
+# 学习进度 0/18
 
 ✅ 已学 · ⬜ 未学
 
-<details open><summary>cute · 0/10</summary>
+<details open><summary>cute · 0/13</summary>
 
 <details><summary>cute/layout · 0/2</summary>
 
@@ -46,6 +46,16 @@
 
 - ⬜ [从 N 推导每线程的 FP32 累加器](cute/gmma/fp8.cpp)
 - ⬜ [解读 K 连续的共享内存描述符](cute/gmma/descriptor.cpp)
+
+</details>
+
+<details><summary>cute/attention · 0/3</summary>
+
+[主题说明](cute/attention/README.md)
+
+- ⬜ [不搬数据地拆分 MMA 累加器](cute/attention/rows.cpp)
+- ⬜ [把连续片段从 FP32 转成 FP16](cute/attention/convert.cu)
+- ⬜ [按 head dimension 屏蔽尾列](cute/attention/head_mask.cpp)
 
 </details>
 
