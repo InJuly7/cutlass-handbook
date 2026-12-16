@@ -39,7 +39,7 @@ def sync(root, action, targets=()):
             if (
                 key in seen
                 or meta["section"] != section["path"]
-                or key != rel[:-4].replace("/", ".")
+                or key != os.path.splitext(rel)[0].replace("/", ".")
                 or type(meta["learned"]) != bool
                 or not all(
                     meta[k]
@@ -93,7 +93,12 @@ def sync(root, action, targets=()):
                 "",
             ]
         files[page] = "\n".join(rows)
-    actual = {p for top in ("cute", "cutlass") for p in (root / top).rglob("*.cpp")}
+    actual = {
+        p
+        for top in ("cute", "cutlass")
+        for ext in ("*.cpp", "*.cu")
+        for p in (root / top).rglob(ext)
+    }
     if pending or actual != set(seen.values()):
         raise ValueError((pending, actual.symmetric_difference(seen.values())))
 
