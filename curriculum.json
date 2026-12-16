@@ -72,5 +72,14 @@
       "convert.cu",
       "head_mask.cpp"
     ]
+  },
+  {
+    "path": "cutlass/scatter",
+    "title": "Flux 的 GEMM 与 ReduceScatter",
+    "summary": "Flux 在尾处理里广播偏置, 再调整输出 tile 的处理顺序以配合通信. 以下只复现单进程的地址和调度, 不启动跨卡通信.",
+    "demos": [
+      "bias.cpp",
+      "segment.cpp"
+    ]
   }
 ]
