@@ -452,5 +452,73 @@
     "references": [
       "https://github.com/bytedance/flux/blob/19831ca2d820e3e782ed1d15d8b52d0898b78b26/src/gemm_rs/tile_scheduler/threadblock_swizzle_pcie.hpp#L83-L111"
     ]
+  },
+  {
+    "id": "cute.mla.vector",
+    "learned": false,
+    "title": "按 128 位重新划分 FP16 行",
+    "standard": "c++17",
+    "section": "cute/mla",
+    "kind": "host",
+    "tags": [
+      "flashinfer",
+      "vector"
+    ],
+    "knowledge_points": [
+      "recast 沿连续轴把 8 个 half 合成一个访问单位",
+      "local_partition 在新单位上分工, 不能继续用原元素数作边界"
+    ],
+    "prerequisites": [
+      "cute.copy.tail"
+    ],
+    "references": [
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L213-L234"
+    ]
+  },
+  {
+    "id": "cute.mla.stages",
+    "learned": false,
+    "title": "转置 KV 并保留流水线槽位",
+    "standard": "c++17",
+    "section": "cute/mla",
+    "kind": "host",
+    "tags": [
+      "flashinfer",
+      "stages"
+    ],
+    "knowledge_points": [
+      "composition 把 (通道,token,stage) 坐标映射回原存储",
+      "比较两个 stage 的全部偏移, 检查跨槽别名"
+    ],
+    "prerequisites": [
+      "cute.layout.transpose",
+      "cutlass.pipeline.bytes"
+    ],
+    "references": [
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L286-L300"
+    ]
+  },
+  {
+    "id": "cute.mla.phases",
+    "learned": false,
+    "title": "同一解码过程切换两种 MMA",
+    "standard": "c++17",
+    "section": "cute/mla",
+    "kind": "host",
+    "tags": [
+      "flashinfer",
+      "phases"
+    ],
+    "knowledge_points": [
+      "分数阶段用 K=16 的原子, 输出阶段改用 K=8",
+      "改变 warp 网格会改变覆盖的 M,N 范围及线程数"
+    ],
+    "prerequisites": [
+      "cute.atom.mma"
+    ],
+    "references": [
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L236-L250",
+      "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L280-L294"
+    ]
   }
 ]
