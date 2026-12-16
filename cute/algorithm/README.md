@@ -35,7 +35,8 @@
 - [ ] [make_tensor_like · 为带空位的视图创建紧凑副本](make_tensor_like.cpp)
   - `make_tensor_like` 按已有张量的形状和布局特征创建独立的紧凑存储
   - 原视图有 6 个元素但跨度为 7. 新张量有 6 个元素, 跨度也是 6. 复制后清空源不会影响目标.
-  - 先修 [copy.cpp](copy.cpp), [cosize.cpp](../layout/cosize.cpp)
+  - 显式指定目标元素类型可以改变存储类型. 分配后仍需 copy 才写入转换后的值.
+  - 先修 [copy.cpp](copy.cpp), [cosize.cpp](../layout/cosize.cpp), [value_type.cpp](../tensor/value_type.cpp)
 
 - [ ] [axpby · 缩放相加与条件写回](axpby.cpp)
   - `axpby` 对每个位置计算 alpha × x + beta × y, 结果写回 y
@@ -46,4 +47,5 @@
 - [ ] [gemm · 沿共同轴累加](gemm.cpp)
   - `gemm` 对二维输入 A(M,K) 与 B(N,K) 沿 K 计算内积并加到 C(M,N)
   - B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加.
+  - 四参数形式先用 K=1 演示独立的输出 D. 多次累加时把 D 同时作为输入和输出, 下一次才能接着旧结果加.
   - 先修 [fill.cpp](fill.cpp)

@@ -7,15 +7,22 @@
   - 把一个 int 从 src 复制到 dst, 源值不变.
   - 先修 [copy.cpp](../algorithm/copy.cpp)
 
+- [ ] [Copy_Traits · 查看一次复制的线程数和位布局](copy_traits.cpp)
+  - `Copy_Traits` 描述复制操作的参与线程、源位布局和目标位布局. 布局中的值按位计数.
+  - UniversalCopy<int> 由一个线程复制一个 int. 源和目标各有 32 位, 并非 32 个 int.
+  - 先修 [universal_copy.cpp](universal_copy.cpp), [size.cpp](../layout/size.cpp)
+
 - [ ] [Copy_Atom · 一次操作对应多少个值](copy_atom.cpp)
   - `Copy_Atom` 把一次复制操作和元素类型绑定
   - 同为 float 元素, 标量访问取一个值, 16 字节访问取四个值.
-  - 先修 [universal_copy.cpp](universal_copy.cpp), [aligned_array.cpp](../../cutlass/numeric/aligned_array.cpp)
+  - Copy_Atom 也可接收显式 Copy_Traits. 将 32 位访问解释为 half_t 时一次对应两个值.
+  - 先修 [universal_copy.cpp](universal_copy.cpp), [aligned_array.cpp](../../cutlass/numeric/aligned_array.cpp), [copy_traits.cpp](copy_traits.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
 
 - [ ] [make_tiled_copy · 把线程布局和值布局组合为复制计划](make_tiled_copy.cpp)
   - `make_tiled_copy` 组合复制原子、线程布局和值布局
   - 4 个线程各负责 2 个值. size(plan) 得到线程数 4, 不会发起搬运.
-  - 先修 [copy_atom.cpp](copy_atom.cpp), [size.cpp](../layout/size.cpp)
+  - 用二维线程布局 (8,4) 配合值布局 (1,8). 每个线程沿第二轴取 8 个连续 half, 总线程数仍为 32.
+  - 先修 [copy_atom.cpp](copy_atom.cpp), [size.cpp](../layout/size.cpp), [uint128.cpp](../tensor/uint128.cpp)
 
 - [ ] [get_slice · 选取编号对应的线程对象](get_slice.cpp)
   - `get_slice` 按编号选取线程对应的操作对象
@@ -87,17 +94,35 @@
 - [ ] [MMA_Atom · 读取乘加原子需要的线程数](mma_atom.cpp)
   - `MMA_Atom` 把单条乘加操作封装为基本单元
   - ThrID 布局覆盖 32 个线程.
+  - 也可以先实例化 MMA_Traits, 再传给 MMA_Atom. 这两种写法得到的线程数相同.
   - 先修 [mma_traits.cpp](mma_traits.cpp)
 
 - [ ] [make_tiled_mma · 从单个原子构造乘加计划](make_tiled_mma.cpp)
   - `make_tiled_mma` 将基本单元组织为线程协作的乘加布局
   - 默认布局占用一个 warp, 即 32 个线程.
-  - 先修 [mma_atom.cpp](mma_atom.cpp)
+  - 第二个参数指定原子的线程布局, 第三个参数描述各轴覆盖. 这里扩大 N 轴覆盖, 线程数仍为 32.
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [tile.cpp](../tensor/tile.cpp)
 
 - [ ] [tile_size · 读取三个轴的覆盖范围](tile_size.cpp)
   - `tile_size` 读取乘加布局在指定轴上覆盖的元素数
   - 一个 warp 覆盖 16×8 的输出和长度 16 的归约轴.
+  - 同样的 32 个线程, 显式设置 N 的覆盖为 16 后 tile_size<1> 从 8 变为 16.
   - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp)
+
+- [ ] [print · 查看乘加布局](print.cpp)
+  - `print` 输出对象的结构信息. 对 TiledMMA 可查看线程布局、覆盖描述和指令形状.
+  - 输出中的 ThrLayoutVMNK 包含 32 个线程, 指令形状为 16×8×16. 不执行乘加.
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp)
+
+- [ ] [partition_A · 定位线程的左输入](partition_a.cpp)
+  - `partition_A` 按乘加计划把 A(M,K) 映射为当前线程的输入视图. 附加的块编号轴仍保留在末尾.
+  - 每个线程在每个块中持有 8 个位置. 两个块内的同一位置沿 K 相差 16, 32 个线程合计覆盖所有坐标一次.
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [get_slice.cpp](get_slice.cpp), [local_tile.cpp](../tensor/local_tile.cpp)
+
+- [ ] [partition_B · 定位线程的右输入](partition_b.cpp)
+  - `partition_B` 按乘加计划把 B(N,K) 映射为当前线程的输入视图. 附加的块编号轴仍保留在末尾.
+  - 每个线程在每个块中持有 4 个位置. 两个块内的同一位置沿 K 相差 16, 32 个线程合计覆盖所有坐标一次.
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [get_slice.cpp](get_slice.cpp), [local_tile.cpp](../tensor/local_tile.cpp)
 
 - [ ] [partition_C · 线程持有的输出视图](partition_c.cpp)
   - `partition_C` 取得线程负责的输出视图
@@ -116,7 +141,13 @@
 - [ ] [partition_fragment_A · 左输入的私有片段](partition_fragment_a.cpp)
   - `partition_fragment_A` 为线程分配 A 的输入片段
   - 一个 warp 分摊 16×16 个半精度输入, 单线程有 8 个元素.
-  - 先修 [partition_c.cpp](partition_c.cpp)
+  - 用 partition_A 访问原值, 用 partition_fragment_A 暂存. 修改片段不会改变原视图.
+  - 先修 [partition_c.cpp](partition_c.cpp), [partition_a.cpp](partition_a.cpp), [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [partition_fragment_B · 右输入的私有片段](partition_fragment_b.cpp)
+  - `partition_fragment_B` 为当前线程按 B 的分工创建独立片段. 创建时不读取原矩阵的值.
+  - partition_B 返回原存储的视图, partition_fragment_B 提供 4 个独立元素. 复制后修改片段不会写回原矩阵.
+  - 先修 [partition_b.cpp](partition_b.cpp), [copy.cpp](../algorithm/copy.cpp)
 
 - [ ] [SM75_U32x4_LDSM_N · 共享内存加载的目标宽度](ldsm.cpp)
   - `SM75_U32x4_LDSM_N` 按非转置方式从共享内存加载矩阵片段的操作类型
@@ -128,7 +159,33 @@
   - 复制计划和乘加计划使用相同的 32 个线程.
   - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [ldsm.cpp](ldsm.cpp), [copy_atom.cpp](copy_atom.cpp)
 
+- [ ] [make_tiled_copy_B · 从 B 反推加载分工](make_tiled_copy_b.cpp)
+  - `make_tiled_copy_B` 按乘加右输入的线程和值布局建立复制计划. B 的第一个轴是 N.
+  - 单个 warp 的 8×16 右输入对应 32 个线程. 每线程的复制目标与 B 片段同为 4 个值.
+  - N 的覆盖扩至 16 时, 每线程有 8 个 half, 恰好匹配一次 SM75_U32x4_LDSM_N 的目标宽度. 这里只核对布局, 不执行加载.
+  - 先修 [partition_fragment_b.cpp](partition_fragment_b.cpp), [copy_atom.cpp](copy_atom.cpp), [partition_d.cpp](partition_d.cpp), [ldsm.cpp](ldsm.cpp), [tile_size.cpp](tile_size.cpp)
+
+- [ ] [make_tiled_copy_C · 从输出反推写回分工](make_tiled_copy_c.cpp)
+  - `make_tiled_copy_C` 按乘加输出的线程和值布局建立复制计划, 使复制目标与输出坐标一致.
+  - 一次 32 位访问覆盖两个 half. 每个线程有 4 个输出, 对应两次访问.
+  - 先修 [partition_fragment_c.cpp](partition_fragment_c.cpp), [copy_atom.cpp](copy_atom.cpp), [partition_d.cpp](partition_d.cpp)
+
 - [ ] [retile_D · 重排片段视图](retile_d.cpp)
   - `retile_D` 按复制目标的索引方式查看同一片段
   - 用目标视图写入第一个元素, 原片段随之变化. 两个视图都有 8 个元素.
-  - 先修 [partition_fragment_a.cpp](partition_fragment_a.cpp), [make_tiled_copy_a.cpp](make_tiled_copy_a.cpp)
+  - B 也能用 retile_D 获得复制目标. 源矩阵不变, 通过目标写入的数据只进入私有片段.
+  - 先修 [partition_fragment_a.cpp](partition_fragment_a.cpp), [make_tiled_copy_a.cpp](make_tiled_copy_a.cpp), [partition_fragment_b.cpp](partition_fragment_b.cpp), [make_tiled_copy_b.cpp](make_tiled_copy_b.cpp)
+
+- [ ] [retile_S · 用复制源的索引查看寄存器](retile_s.cpp)
+  - `retile_S` 把已有片段重解释为复制操作的源视图, 保留底层存储.
+  - 通过源视图清零后原片段也为零, 输出矩阵仍是原值. retile_S 没有写出数据.
+  - 先修 [make_tiled_copy_c.cpp](make_tiled_copy_c.cpp), [clear.cpp](../algorithm/clear.cpp)
+
+- [ ] [组合 · 合并源视图的两个重复轴](grouped_view.cpp)
+  - 一个线程有 4 个基本输出位置, 沿 M 和 N 各重复两次. 合并后可以按一个下标遍历四组, 每次只清除一组.
+  - 先修 [retile_s.cpp](retile_s.cpp), [group_modes.cpp](../tensor/group_modes.cpp), [underscore.cpp](../tensor/underscore.cpp)
+
+- [ ] [组合 · 区分乘加的输入片段和输出片段](mma_accumulate.cu)
+  - gemm(mma,D,A,B,C) 读取旧 C 并写入 D. 每个线程用 8 个 A 值、4 个 B 值和 4 个 C 值参与一个 warp 的乘加.
+  - 所有 A 值为 2, B 值为 3, C 初值为 5. K 为 16, 独立输出为 101. 再让输出和累加输入共用 D, 结果为 197, 原 C 仍为 5.
+  - 先修 [partition_fragment_a.cpp](partition_fragment_a.cpp), [partition_fragment_b.cpp](partition_fragment_b.cpp), [partition_fragment_c.cpp](partition_fragment_c.cpp), [gemm.cpp](../algorithm/gemm.cpp)

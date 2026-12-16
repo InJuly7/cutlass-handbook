@@ -6,7 +6,18 @@
   - `make_tensor` 用指针和布局创建借用原存储的视图, 用显式元素类型和静态形状可以创建自有存储
   - 指针加布局创建视图. 写 view(1,2) 会修改 data[5]. 显式给出类型可另建独立存储.
   - 同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素.
+  - 还可以直接传入指针、形状和步长. 行步长来自运行时整数, 列步长固定为 1.
   - 先修 [gen_row_major.cpp](../layout/gen_row_major.cpp), [gen_col_major.cpp](../layout/gen_col_major.cpp)
+
+- [ ] [Tensor · 由构造结果推导张量类型](tensor.cpp)
+  - `Tensor` 将存储引擎与布局组合为张量类型. 用已有视图初始化时可推导模板参数.
+  - 用 Tensor 接收 make_tensor 的结果. 拷贝这种指针视图仍指向同一数组.
+  - 先修 [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [value_type · 从张量类型取得元素类型](value_type.cpp)
+  - `value_type` 张量的嵌套类型, 用于在泛型代码中声明一个元素值.
+  - 指向 float 数组的视图以 float 作为元素值类型.
+  - 先修 [tensor.cpp](tensor.cpp)
 
 - [ ] [make_coord · 用一组下标定位元素](make_coord.cpp)
   - `make_coord` 把各轴索引组合成一个坐标
@@ -17,6 +28,11 @@
   - `_` 作为切片占位符时保留该轴, 其余轴按给定索引固定
   - 固定第 1 行后还剩 4 个元素, 修改切片会写回原张量.
   - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [data · 取得切片的存储起点](data.cpp)
+  - `data` 对指针视图返回当前起点的迭代器, 不复制数据, 也不包含原视图的步长信息.
+  - 切出第 1 行后起点前移 4 格. 以同一起点创建短视图, 写入仍落在原数组.
+  - 先修 [underscore.cpp](underscore.cpp), [gen_row_major.cpp](../layout/gen_row_major.cpp)
 
 - [ ] [make_identity_tensor · 用坐标追踪元素](make_identity_tensor.cpp)
   - `make_identity_tensor` 创建按坐标返回坐标本身的张量, 无需存放一张坐标表
@@ -38,10 +54,26 @@
   - (2,4) 描述一个 2 行 4 列的块. 这里只构造描述, 不切分数据.
   - 先修 [get.cpp](../layout/get.cpp)
 
+- [ ] [cute::Tile · 显式写出分块类型](tile.cpp)
+  - `cute::Tile` 将每个轴的分块描述保存为元组类型, 与 make_tile 的推导结果对应.
+  - 类型中的轴顺序为 16, 8, 16. 这里只描述分块, 没有划分张量.
+  - 先修 [make_tile.cpp](make_tile.cpp)
+
 - [ ] [local_tile · 按块坐标选取元素](local_tile.cpp)
   - `local_tile` 按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴
   - 对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).
-  - 先修 [tiled_divide.cpp](tiled_divide.cpp), [make_tile.cpp](make_tile.cpp)
+  - 两个块坐标都指定时, 结果仅保留块内的两个轴. 块号 (1,1) 的左上角是 (2,4).
+  - 先修 [tiled_divide.cpp](tiled_divide.cpp), [make_tile.cpp](make_tile.cpp), [rank.cpp](../layout/rank.cpp)
+
+- [ ] [group_modes · 把相邻轴合成一个可索引的轴](group_modes.cpp)
+  - `group_modes` 用半开区间 [B,E) 指定要合并的轴. 返回共享存储的分层视图, 不改变元素位置.
+  - group_modes<1,3> 把 (2,3,4) 变成 (2,(3,4)). 合并轴长度 12, 下标 j + 3*k 对应原来的 (j,k).
+  - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp), [rank.cpp](../layout/rank.cpp)
+
+- [ ] [print_tensor · 按逻辑坐标查看数值](print_tensor.cpp)
+  - `print_tensor` 按张量的逻辑轴输出元素. 第二个参数为 false 时省略类型和布局信息.
+  - 同一段连续内存按列主序解释, 首行应为 1,3,5, 次行为 2,4,6.
+  - 先修 [make_tensor.cpp](make_tensor.cpp)
 
 - [ ] [select · 提取指定的轴](select.cpp)
   - `select` 从元组按下标抽取指定轴
@@ -62,7 +94,7 @@
   - `recast` 用新的元素类型解释同一段存储, 相应调整连续轴长度和步长
   - recast 沿连续轴把 8 个 half 合成一个访问单位
   - local_partition 在新单位上分工, 不能继续用原元素数作边界
-  - 先修 [local_partition.cpp](local_partition.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [uint128.cpp](uint128.cpp)
+  - 先修 [local_partition.cpp](local_partition.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [uint128.cpp](uint128.cpp), [data.cpp](data.cpp)
 
 - [ ] [make_gmem_ptr · 全局内存指针标签](make_gmem_ptr.cpp)
   - `make_gmem_ptr` 标记全局内存指针

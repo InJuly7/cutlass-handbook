@@ -38,6 +38,15 @@
   - 先提交一个空组. wait<1> 允许剩一组, wait<0> 要求全部完成. 实际数据检查见组合实验.
   - 先修 [cp_async_fence.cu](cp_async_fence.cu)
 
+- [ ] [SM80_CP_ASYNC_CACHEGLOBAL · 一次异步复制 16 字节](cp_async_cacheglobal.cu)
+  - `SM80_CP_ASYNC_CACHEGLOBAL` 以 .cg 缓存策略从全局内存异步搬到共享内存. 该操作要求单次访问为 16 字节.
+  - 每个线程复制一个 int4, 提交并等待自己的组后读回. 验证四个分量, 不测缓存命中率.
+  - 先修 [cp_async_wait.cu](cp_async_wait.cu), [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [组合 · 从位布局推导一次异步搬运的元素数](cacheglobal_atom.cpp)
+  - 一个线程的一次 .cg 访问有 128 位. Copy_Atom 将它解释为 8 个 half, 一个 warp 共搬运 512 字节. 这里只验证类型和布局.
+  - 先修 [cp_async_cacheglobal.cu](cp_async_cacheglobal.cu), [copy_atom.cpp](../atom/copy_atom.cpp), [uint128.cpp](../tensor/uint128.cpp)
+
 - [ ] [组合 · 跨线程读取两组异步复制的结果](cp_async.cu)
   - 每个线程各提交两组. 等第一组后同步读取相邻线程的数据, 再排空第二组并逐项核对.
   - 先修 [cp_async_wait.cu](cp_async_wait.cu), [copy.cpp](../algorithm/copy.cpp)

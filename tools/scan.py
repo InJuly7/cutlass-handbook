@@ -23,7 +23,16 @@ def newer_only(path, text):
 
 marker = re.compile(r"\b(?:cute|cutlass)(?:::|/|\.|\b)")
 symbols = re.compile(
-    r"\b(?:cute::|cutlass::)?(?:make_\w+|partition_\w+|retile_\w+|local_tile|local_partition|gemm|copy_if|tiled_divide|composition|coalesce|axpby|cp_async_\w+|warpgroup_\w+|GemmUniversal\w*|CollectiveBuilder|Pipeline\w*|Sm90EVT|Swizzle|TiledMMA|Copy_Atom|MMA_Atom|Numeric\w*Converter|Array|AlignedArray|TensorRef|RowMajor|ColumnMajor|FastDivmod|half_t|bfloat16_t|float_\w+_t)\b|\b(?:cutlass|cute)(?:::\w+)+"
+    r"\b(?:cute::|cutlass::)?(?:"
+    r"make_\w+|partition_\w+|retile_\w+|local_tile|local_partition|group_modes|"
+    r"get_slice|get_thread_slice|tile_to_shape|tile_size|gemm|copy_if|tiled_divide|"
+    r"composition|coalesce|axpby|cp_async_\w+|warpgroup_\w+|GemmUniversal\w*|"
+    r"CollectiveBuilder|Pipeline\w*|Sm90EVT|Swizzle|TiledMMA|Copy_Atom|MMA_Atom|"
+    r"Copy_Traits|MMA_Traits|UniversalCopy|SM\d+_(?:CP_ASYNC|U\d+|\d+x)\w*|"
+    r"Numeric\w*Converter|Array|AlignedArray|TensorRef|RowMajor|ColumnMajor|"
+    r"FastDivmod|half_t|bfloat16_t|float_\w+_t|Tensor|Tile|Shape|Stride|Int|"
+    r"(?:size|cosize|get|copy|clear|print_tensor|print|min|max)(?=\s*[(<])"
+    r")\b|\b(?:cutlass|cute)(?:::\w+)+"
 )
 
 

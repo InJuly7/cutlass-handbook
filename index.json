@@ -16,6 +16,38 @@
     "prerequisites": []
   },
   {
+    "id": "cute.layout.min",
+    "learned": false,
+    "title": "min · 限制预览范围",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "min": "返回两个算术值中较小的值."
+    },
+    "knowledge_points": [
+      "上限设为 8, 长度 3 保留 3, 长度 12 截为 8."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.layout.max",
+    "learned": false,
+    "title": "max · 比较两段空间需求",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "max": "返回两个算术值中较大的值."
+    },
+    "knowledge_points": [
+      "两段数据分时复用同一块存储时要容纳较大者. 同时存活的两份数据仍需相加."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cute.layout.make_shape",
     "learned": false,
     "title": "make_shape · 按轴排列长度",
@@ -265,7 +297,8 @@
     },
     "knowledge_points": [
       "composition 先算布局再变换偏移",
-      "Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞"
+      "Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞",
+      "Swizzle<2,3,3> 保留低 3 位, 只交换每组 8 个连续元素所在的位置. 偏移 64 到 71 被映射到 72 到 79."
     ],
     "prerequisites": [
       "cute.layout.composition",
@@ -374,11 +407,48 @@
     },
     "knowledge_points": [
       "指针加布局创建视图. 写 view(1,2) 会修改 data[5]. 显式给出类型可另建独立存储.",
-      "同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素."
+      "同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素.",
+      "还可以直接传入指针、形状和步长. 行步长来自运行时整数, 列步长固定为 1."
     ],
     "prerequisites": [
       "cute.layout.gen_row_major",
       "cute.layout.gen_col_major"
+    ]
+  },
+  {
+    "id": "cute.tensor.tensor",
+    "learned": false,
+    "title": "Tensor · 由构造结果推导张量类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor": "将存储引擎与布局组合为张量类型. 用已有视图初始化时可推导模板参数."
+    },
+    "knowledge_points": [
+      "用 Tensor 接收 make_tensor 的结果. 拷贝这种指针视图仍指向同一数组."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.tensor.value_type",
+    "learned": false,
+    "title": "value_type · 从张量类型取得元素类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "value_type": "张量的嵌套类型, 用于在泛型代码中声明一个元素值."
+    },
+    "knowledge_points": [
+      "指向 float 数组的视图以 float 作为元素值类型."
+    ],
+    "prerequisites": [
+      "cute.tensor.tensor"
     ]
   },
   {
@@ -416,6 +486,25 @@
     "prerequisites": [
       "cute.tensor.make_tensor",
       "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.tensor.data",
+    "learned": false,
+    "title": "data · 取得切片的存储起点",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "data": "对指针视图返回当前起点的迭代器, 不复制数据, 也不包含原视图的步长信息."
+    },
+    "knowledge_points": [
+      "切出第 1 行后起点前移 4 格. 以同一起点创建短视图, 写入仍落在原数组."
+    ],
+    "prerequisites": [
+      "cute.tensor.underscore",
+      "cute.layout.gen_row_major"
     ]
   },
   {
@@ -494,6 +583,24 @@
     ]
   },
   {
+    "id": "cute.tensor.tile",
+    "learned": false,
+    "title": "cute::Tile · 显式写出分块类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::Tile": "将每个轴的分块描述保存为元组类型, 与 make_tile 的推导结果对应."
+    },
+    "knowledge_points": [
+      "类型中的轴顺序为 16, 8, 16. 这里只描述分块, 没有划分张量."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tile"
+    ]
+  },
+  {
     "id": "cute.tensor.local_tile",
     "learned": false,
     "title": "local_tile · 按块坐标选取元素",
@@ -505,11 +612,51 @@
       "local_tile": "按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴"
     },
     "knowledge_points": [
-      "对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4)."
+      "对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).",
+      "两个块坐标都指定时, 结果仅保留块内的两个轴. 块号 (1,1) 的左上角是 (2,4)."
     ],
     "prerequisites": [
       "cute.tensor.tiled_divide",
-      "cute.tensor.make_tile"
+      "cute.tensor.make_tile",
+      "cute.layout.rank"
+    ]
+  },
+  {
+    "id": "cute.tensor.group_modes",
+    "learned": false,
+    "title": "group_modes · 把相邻轴合成一个可索引的轴",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "group_modes": "用半开区间 [B,E) 指定要合并的轴. 返回共享存储的分层视图, 不改变元素位置."
+    },
+    "knowledge_points": [
+      "group_modes<1,3> 把 (2,3,4) 变成 (2,(3,4)). 合并轴长度 12, 下标 j + 3*k 对应原来的 (j,k)."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor",
+      "cute.layout.size",
+      "cute.layout.rank"
+    ]
+  },
+  {
+    "id": "cute.tensor.print_tensor",
+    "learned": false,
+    "title": "print_tensor · 按逻辑坐标查看数值",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "print_tensor": "按张量的逻辑轴输出元素. 第二个参数为 false 时省略类型和布局信息."
+    },
+    "knowledge_points": [
+      "同一段连续内存按列主序解释, 首行应为 1,3,5, 次行为 2,4,6."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor"
     ]
   },
   {
@@ -583,7 +730,8 @@
     "prerequisites": [
       "cute.tensor.local_partition",
       "cutlass.numeric.half_t",
-      "cute.tensor.uint128"
+      "cute.tensor.uint128",
+      "cute.tensor.data"
     ]
   },
   {
@@ -757,11 +905,13 @@
       "make_tensor_like": "按已有张量的形状和布局特征创建独立的紧凑存储"
     },
     "knowledge_points": [
-      "原视图有 6 个元素但跨度为 7. 新张量有 6 个元素, 跨度也是 6. 复制后清空源不会影响目标."
+      "原视图有 6 个元素但跨度为 7. 新张量有 6 个元素, 跨度也是 6. 复制后清空源不会影响目标.",
+      "显式指定目标元素类型可以改变存储类型. 分配后仍需 copy 才写入转换后的值."
     ],
     "prerequisites": [
       "cute.algorithm.copy",
-      "cute.layout.cosize"
+      "cute.layout.cosize",
+      "cute.tensor.value_type"
     ]
   },
   {
@@ -795,7 +945,8 @@
       "gemm": "对二维输入 A(M,K) 与 B(N,K) 沿 K 计算内积并加到 C(M,N)"
     },
     "knowledge_points": [
-      "B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加."
+      "B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加.",
+      "四参数形式先用 K=1 演示独立的输出 D. 多次累加时把 D 同时作为输入和输出, 下一次才能接着旧结果加."
     ],
     "prerequisites": [
       "cute.algorithm.fill"
@@ -820,6 +971,25 @@
     ]
   },
   {
+    "id": "cute.atom.copy_traits",
+    "learned": false,
+    "title": "Copy_Traits · 查看一次复制的线程数和位布局",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Copy_Traits": "描述复制操作的参与线程、源位布局和目标位布局. 布局中的值按位计数."
+    },
+    "knowledge_points": [
+      "UniversalCopy<int> 由一个线程复制一个 int. 源和目标各有 32 位, 并非 32 个 int."
+    ],
+    "prerequisites": [
+      "cute.atom.universal_copy",
+      "cute.layout.size"
+    ]
+  },
+  {
     "id": "cute.atom.copy_atom",
     "learned": false,
     "title": "Copy_Atom · 一次操作对应多少个值",
@@ -831,11 +1001,14 @@
       "Copy_Atom": "把一次复制操作和元素类型绑定"
     },
     "knowledge_points": [
-      "同为 float 元素, 标量访问取一个值, 16 字节访问取四个值."
+      "同为 float 元素, 标量访问取一个值, 16 字节访问取四个值.",
+      "Copy_Atom 也可接收显式 Copy_Traits. 将 32 位访问解释为 half_t 时一次对应两个值."
     ],
     "prerequisites": [
       "cute.atom.universal_copy",
-      "cutlass.numeric.aligned_array"
+      "cutlass.numeric.aligned_array",
+      "cute.atom.copy_traits",
+      "cutlass.numeric.half_t"
     ]
   },
   {
@@ -850,11 +1023,13 @@
       "make_tiled_copy": "组合复制原子、线程布局和值布局"
     },
     "knowledge_points": [
-      "4 个线程各负责 2 个值. size(plan) 得到线程数 4, 不会发起搬运."
+      "4 个线程各负责 2 个值. size(plan) 得到线程数 4, 不会发起搬运.",
+      "用二维线程布局 (8,4) 配合值布局 (1,8). 每个线程沿第二轴取 8 个连续 half, 总线程数仍为 32."
     ],
     "prerequisites": [
       "cute.atom.copy_atom",
-      "cute.layout.size"
+      "cute.layout.size",
+      "cute.tensor.uint128"
     ]
   },
   {
@@ -1122,7 +1297,8 @@
       "MMA_Atom": "把单条乘加操作封装为基本单元"
     },
     "knowledge_points": [
-      "ThrID 布局覆盖 32 个线程."
+      "ThrID 布局覆盖 32 个线程.",
+      "也可以先实例化 MMA_Traits, 再传给 MMA_Atom. 这两种写法得到的线程数相同."
     ],
     "prerequisites": [
       "cute.atom.mma_traits"
@@ -1140,10 +1316,12 @@
       "make_tiled_mma": "将基本单元组织为线程协作的乘加布局"
     },
     "knowledge_points": [
-      "默认布局占用一个 warp, 即 32 个线程."
+      "默认布局占用一个 warp, 即 32 个线程.",
+      "第二个参数指定原子的线程布局, 第三个参数描述各轴覆盖. 这里扩大 N 轴覆盖, 线程数仍为 32."
     ],
     "prerequisites": [
-      "cute.atom.mma_atom"
+      "cute.atom.mma_atom",
+      "cute.tensor.tile"
     ]
   },
   {
@@ -1158,10 +1336,69 @@
       "tile_size": "读取乘加布局在指定轴上覆盖的元素数"
     },
     "knowledge_points": [
-      "一个 warp 覆盖 16×8 的输出和长度 16 的归约轴."
+      "一个 warp 覆盖 16×8 的输出和长度 16 的归约轴.",
+      "同样的 32 个线程, 显式设置 N 的覆盖为 16 后 tile_size<1> 从 8 变为 16."
     ],
     "prerequisites": [
       "cute.atom.make_tiled_mma"
+    ]
+  },
+  {
+    "id": "cute.atom.print",
+    "learned": false,
+    "title": "print · 查看乘加布局",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "print": "输出对象的结构信息. 对 TiledMMA 可查看线程布局、覆盖描述和指令形状."
+    },
+    "knowledge_points": [
+      "输出中的 ThrLayoutVMNK 包含 32 个线程, 指令形状为 16×8×16. 不执行乘加."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_a",
+    "learned": false,
+    "title": "partition_A · 定位线程的左输入",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_A": "按乘加计划把 A(M,K) 映射为当前线程的输入视图. 附加的块编号轴仍保留在末尾."
+    },
+    "knowledge_points": [
+      "每个线程在每个块中持有 8 个位置. 两个块内的同一位置沿 K 相差 16, 32 个线程合计覆盖所有坐标一次."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma",
+      "cute.atom.get_slice",
+      "cute.tensor.local_tile"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_b",
+    "learned": false,
+    "title": "partition_B · 定位线程的右输入",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_B": "按乘加计划把 B(N,K) 映射为当前线程的输入视图. 附加的块编号轴仍保留在末尾."
+    },
+    "knowledge_points": [
+      "每个线程在每个块中持有 4 个位置. 两个块内的同一位置沿 K 相差 16, 32 个线程合计覆盖所有坐标一次."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma",
+      "cute.atom.get_slice",
+      "cute.tensor.local_tile"
     ]
   },
   {
@@ -1229,10 +1466,32 @@
       "partition_fragment_A": "为线程分配 A 的输入片段"
     },
     "knowledge_points": [
-      "一个 warp 分摊 16×16 个半精度输入, 单线程有 8 个元素."
+      "一个 warp 分摊 16×16 个半精度输入, 单线程有 8 个元素.",
+      "用 partition_A 访问原值, 用 partition_fragment_A 暂存. 修改片段不会改变原视图."
     ],
     "prerequisites": [
-      "cute.atom.partition_c"
+      "cute.atom.partition_c",
+      "cute.atom.partition_a",
+      "cute.algorithm.copy"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_fragment_b",
+    "learned": false,
+    "title": "partition_fragment_B · 右输入的私有片段",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_fragment_B": "为当前线程按 B 的分工创建独立片段. 创建时不读取原矩阵的值."
+    },
+    "knowledge_points": [
+      "partition_B 返回原存储的视图, partition_fragment_B 提供 4 个独立元素. 复制后修改片段不会写回原矩阵."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_b",
+      "cute.algorithm.copy"
     ]
   },
   {
@@ -1274,6 +1533,49 @@
     ]
   },
   {
+    "id": "cute.atom.make_tiled_copy_b",
+    "learned": false,
+    "title": "make_tiled_copy_B · 从 B 反推加载分工",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_copy_B": "按乘加右输入的线程和值布局建立复制计划. B 的第一个轴是 N."
+    },
+    "knowledge_points": [
+      "单个 warp 的 8×16 右输入对应 32 个线程. 每线程的复制目标与 B 片段同为 4 个值.",
+      "N 的覆盖扩至 16 时, 每线程有 8 个 half, 恰好匹配一次 SM75_U32x4_LDSM_N 的目标宽度. 这里只核对布局, 不执行加载."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_fragment_b",
+      "cute.atom.copy_atom",
+      "cute.atom.partition_d",
+      "cute.atom.ldsm",
+      "cute.atom.tile_size"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tiled_copy_c",
+    "learned": false,
+    "title": "make_tiled_copy_C · 从输出反推写回分工",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_copy_C": "按乘加输出的线程和值布局建立复制计划, 使复制目标与输出坐标一致."
+    },
+    "knowledge_points": [
+      "一次 32 位访问覆盖两个 half. 每个线程有 4 个输出, 对应两次访问."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_fragment_c",
+      "cute.atom.copy_atom",
+      "cute.atom.partition_d"
+    ]
+  },
+  {
     "id": "cute.atom.retile_d",
     "learned": false,
     "title": "retile_D · 重排片段视图",
@@ -1285,11 +1587,71 @@
       "retile_D": "按复制目标的索引方式查看同一片段"
     },
     "knowledge_points": [
-      "用目标视图写入第一个元素, 原片段随之变化. 两个视图都有 8 个元素."
+      "用目标视图写入第一个元素, 原片段随之变化. 两个视图都有 8 个元素.",
+      "B 也能用 retile_D 获得复制目标. 源矩阵不变, 通过目标写入的数据只进入私有片段."
     ],
     "prerequisites": [
       "cute.atom.partition_fragment_a",
-      "cute.atom.make_tiled_copy_a"
+      "cute.atom.make_tiled_copy_a",
+      "cute.atom.partition_fragment_b",
+      "cute.atom.make_tiled_copy_b"
+    ]
+  },
+  {
+    "id": "cute.atom.retile_s",
+    "learned": false,
+    "title": "retile_S · 用复制源的索引查看寄存器",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "retile_S": "把已有片段重解释为复制操作的源视图, 保留底层存储."
+    },
+    "knowledge_points": [
+      "通过源视图清零后原片段也为零, 输出矩阵仍是原值. retile_S 没有写出数据."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy_c",
+      "cute.algorithm.clear"
+    ]
+  },
+  {
+    "id": "cute.atom.grouped_view",
+    "learned": false,
+    "title": "组合 · 合并源视图的两个重复轴",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "一个线程有 4 个基本输出位置, 沿 M 和 N 各重复两次. 合并后可以按一个下标遍历四组, 每次只清除一组."
+    ],
+    "prerequisites": [
+      "cute.atom.retile_s",
+      "cute.tensor.group_modes",
+      "cute.tensor.underscore"
+    ]
+  },
+  {
+    "id": "cute.atom.mma_accumulate",
+    "learned": false,
+    "title": "组合 · 区分乘加的输入片段和输出片段",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "gemm(mma,D,A,B,C) 读取旧 C 并写入 D. 每个线程用 8 个 A 值、4 个 B 值和 4 个 C 值参与一个 warp 的乘加.",
+      "所有 A 值为 2, B 值为 3, C 初值为 5. K 为 16, 独立输出为 101. 再让输出和累加输入共用 D, 结果为 197, 原 C 仍为 5."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_fragment_a",
+      "cute.atom.partition_fragment_b",
+      "cute.atom.partition_fragment_c",
+      "cute.algorithm.gemm"
     ]
   },
   {
@@ -1423,6 +1785,43 @@
     ],
     "prerequisites": [
       "cute.arch.cp_async_fence"
+    ]
+  },
+  {
+    "id": "cute.arch.cp_async_cacheglobal",
+    "learned": false,
+    "title": "SM80_CP_ASYNC_CACHEGLOBAL · 一次异步复制 16 字节",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM80_CP_ASYNC_CACHEGLOBAL": "以 .cg 缓存策略从全局内存异步搬到共享内存. 该操作要求单次访问为 16 字节."
+    },
+    "knowledge_points": [
+      "每个线程复制一个 int4, 提交并等待自己的组后读回. 验证四个分量, 不测缓存命中率."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_wait",
+      "cute.algorithm.copy"
+    ]
+  },
+  {
+    "id": "cute.arch.cacheglobal_atom",
+    "learned": false,
+    "title": "组合 · 从位布局推导一次异步搬运的元素数",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "一个线程的一次 .cg 访问有 128 位. Copy_Atom 将它解释为 8 个 half, 一个 warp 共搬运 512 字节. 这里只验证类型和布局."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_cacheglobal",
+      "cute.atom.copy_atom",
+      "cute.tensor.uint128"
     ]
   },
   {

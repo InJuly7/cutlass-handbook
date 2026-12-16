@@ -4,7 +4,7 @@ import tempfile
 from unittest.mock import patch
 import unittest
 from pathlib import Path
-from tools.scan import newer, newer_only, scan
+from tools.scan import newer, newer_only, scan, symbols
 
 
 class Sources(unittest.TestCase):
@@ -35,3 +35,10 @@ class Sources(unittest.TestCase):
                 self.assertEqual(hit[:2], ["demo.cu", 1])
                 with self.assertRaises(ValueError):
                     scan(repo, ".", [], "../../outside")
+
+    def test_unqualified_primitives(self):
+        line = "auto view = group_modes<1, 3>(lane.retile_S(regs));"
+        self.assertEqual(symbols.findall(line), ["group_modes", "retile_S"])
+        self.assertEqual(symbols.findall("using T = Copy_Traits<SM80_CP_ASYNC_CACHEGLOBAL<U>>;"),
+                         ["Copy_Traits", "SM80_CP_ASYNC_CACHEGLOBAL"])
+        self.assertEqual(symbols.findall("print_tensor(x); int size = 2;"), ["print_tensor"])
