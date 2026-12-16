@@ -44,5 +44,14 @@
       "tiled_copy.cpp",
       "sgemm.cpp"
     ]
+  },
+  {
+    "path": "cutlass/gemm",
+    "title": "从设备算子到 CollectiveBuilder",
+    "summary": "对照官方例 00 和 49. 前者用指针和主维步长描述矩阵, 后者把主循环和尾处理组合成共享一个参数入口的算子.",
+    "demos": [
+      "basic.cu",
+      "builder.cu"
+    ]
   }
 ]

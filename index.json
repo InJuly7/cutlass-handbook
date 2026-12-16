@@ -246,5 +246,53 @@
     "references": [
       "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244"
     ]
+  },
+  {
+    "id": "cutlass.gemm.basic",
+    "learned": false,
+    "title": "用 Gemm::Arguments 发起列主序 SGEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "tags": [
+      "cutlass",
+      "basic"
+    ],
+    "knowledge_points": [
+      "TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
+      "C 与 D 复用存储, 非零 beta 保留旧值贡献"
+    ],
+    "prerequisites": [
+      "cute.algorithm.sgemm"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/00_basic_gemm/basic_gemm.cu#L99-L137"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.builder",
+    "learned": false,
+    "title": "组装并执行 SM90 半精度 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "tags": [
+      "cutlass",
+      "builder"
+    ],
+    "knowledge_points": [
+      "CollectiveBuilder 先选 epilogue, StageCountAutoCarveout 扣除尾处理共享内存",
+      "GemmUniversalAdapter 连接参数检查、工作区、初始化和 run",
+      "make_cute_packed_stride 按 M-K-L、N-K-L 和 M-N-L 分别构建步长"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.basic",
+      "cutlass.pipeline.evt"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/49_hopper_gemm_with_collective_builder/49_collective_builder.cu#L307-L338",
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/49_hopper_gemm_with_collective_builder/49_collective_builder.cu#L412-L420",
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/49_hopper_gemm_with_collective_builder/49_collective_builder.cu#L437-L495"
+    ]
   }
 ]
