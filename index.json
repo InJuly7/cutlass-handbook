@@ -520,5 +520,53 @@
       "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L236-L250",
       "https://github.com/flashinfer-ai/flashinfer/blob/c574dfdbb4f9213d1b30de3898ef83f0c07651ca/include/flashinfer/attention/decode_mla_cute_sm80.cuh#L280-L294"
     ]
+  },
+  {
+    "id": "cutlass.grouped.strides",
+    "learned": false,
+    "title": "检查每组的主维步长",
+    "standard": "c++17",
+    "section": "cutlass/grouped",
+    "kind": "host",
+    "tags": [
+      "TensorRT-LLM",
+      "strides"
+    ],
+    "knowledge_points": [
+      "RowMajor::packed 和 ColumnMajor::packed 从物理形状计算步长",
+      "半精度每次访问 8 个元素, 区分 K 和 N 各自的对齐限制"
+    ],
+    "prerequisites": [
+      "cutlass.scatter.segment"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L189-L205"
+    ]
+  },
+  {
+    "id": "cutlass.grouped.grouped",
+    "learned": false,
+    "title": "一次启动两个不同尺寸的 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/grouped",
+    "kind": "cuda",
+    "tags": [
+      "TensorRT-LLM",
+      "grouped"
+    ],
+    "knowledge_points": [
+      "DefaultGemmGrouped 指定 SM80 TensorOp 和设备端调度",
+      "sufficient 按组估算 CTA 数量, Arguments 绑定每组的设备指针和步长数组",
+      "initialize 后调用 run, 分组检查结果"
+    ],
+    "prerequisites": [
+      "cutlass.grouped.strides",
+      "cutlass.gemm.basic"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L146-L172",
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L187-L205",
+      "https://github.com/NVIDIA/TensorRT-LLM/blob/1e926bebadedcec7ca629410799413b0c86d2b6f/cpp/tensorrt_llm/kernels/groupGemm.cu#L223-L247"
+    ]
   }
 ]

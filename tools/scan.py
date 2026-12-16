@@ -9,9 +9,18 @@ from pathlib import Path
 
 # Mixed dispatch files can contain multiple generations. Filter symbols there too.
 newer = re.compile(
-    r"blackwell|rubin|sm_?1\d{2}|tcgen05|\bumma\b|\btmem\b|nvfp4|blackwell_geforce|cute_dsl|cutedsl",
+    r"blackwell|rubin|sm_?1[0-9x][0-9x]|tcgen05|\bumma\b|\btmem\b|nvfp4|\bb[23]00\b|\bgb[23]00\b|cute_dsl|cutedsl",
     re.I,
 )
+supported = re.compile(
+    r"sm_?[5-9]\d(?!\d)|hopper|ampere|volta|turing|ada_lovelace", re.I
+)
+
+
+def newer_only(path, text):
+    return newer.search(text) and not supported.search(path + " " + text)
+
+
 marker = re.compile(r"\b(?:cute|cutlass)(?:::|/|\.|\b)")
 symbols = re.compile(
     r"\b(?:cute::|cutlass::)?(?:make_\w+|partition_\w+|retile_\w+|local_tile|local_partition|gemm|copy_if|tiled_divide|composition|coalesce|axpby|cp_async_\w+|warpgroup_\w+|GemmUniversal\w*|CollectiveBuilder|Pipeline\w*|Sm90EVT|Swizzle|TiledMMA|Copy_Atom|MMA_Atom|Numeric\w*Converter|Array|AlignedArray|TensorRef|RowMajor|ColumnMajor|FastDivmod|half_t|bfloat16_t|float_\w+_t)\b|\b(?:cutlass|cute)(?:::\w+)+"
@@ -54,7 +63,9 @@ def scan(repo, scope, exclude, name):
                 continue
             count += 1
             src = path.read_text(errors="replace")
-            if not marker.search(src):
+            if src.startswith("version https://git-lfs.github.com/spec/v1"):
+                raise ValueError(f"Fetch LFS source before scanning: {file}")
+            if not marker.search(src) or newer_only(file, src):
                 continue
             matched += 1
             for i, line in enumerate(src.splitlines(), 1):
@@ -69,7 +80,7 @@ def scan(repo, scope, exclude, name):
     rows = [
         f"# [{name}]({remote}/tree/{sha}" + (f"/{scope}" if scope != "." else "") + ")",
         "",
-        f"扫描 {count} 个源码文件, 其中 {matched} 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.",
+        f"扫描 {count} 个源码文件, 其中 {matched} 个含 CUTLASS 或 CuTe 标识且通过架构筛选. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.",
         "",
         "| 符号 | 文件数 | 首处 |",
         "|---|---:|---|",

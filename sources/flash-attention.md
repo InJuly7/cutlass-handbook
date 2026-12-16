@@ -1,6 +1,6 @@
 # [flash-attention](https://github.com/Dao-AILab/flash-attention/tree/a05e38220c1c16196c5995aae4bb91fe2b7e3bbd)
 
-扫描 679 个源码文件, 其中 481 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
+扫描 679 个源码文件, 其中 481 个含 CUTLASS 或 CuTe 标识且通过架构筛选. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
 
 | 符号 | 文件数 | 首处 |
 |---|---:|---|
