@@ -20,7 +20,7 @@ codex-output/demo
 
 [维护步骤](.agents/skills/cutlass-handbook-maintainer/SKILL.md) · [结构化索引](index.json) · [源码扫描](sources/)
 
-扫描在上游干净检出目录运行, 对 Git 跟踪的 C/C++、CUDA 和 Python 文件做词法筛选. 只把高频候选汇总提交到 sources, 全部匹配行保留在本地 codex-output/scan. 主题中的例子按固定版本源码手写缩小, 不要求上游工程可构建.
+扫描在上游干净检出目录运行, 对 Git 跟踪的 C++ 和 CUDA 文件做词法筛选. 以 H20 (SM90) 为上限, 按路径和代码行剔除标明更新架构的候选, 混合分发文件仍需人工核对. 只把高频候选汇总提交到 sources, 全部匹配行保留在本地 codex-output/scan. 主题中的例子按固定版本源码手写缩小, 不要求上游工程可构建.
 
 ## 项目与入口
 
