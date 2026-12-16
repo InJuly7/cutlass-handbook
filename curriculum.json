@@ -35,5 +35,14 @@
       "state.cu",
       "evt.cu"
     ]
+  },
+  {
+    "path": "cute/algorithm",
+    "title": "把 tile 搬进寄存器再计算",
+    "summary": "NVIDIA 教程先拆线程和值布局, 再用 gemm 完成归约, 最后把累加器写回输出. 这里用普通标量验证同一坐标约定.",
+    "demos": [
+      "tiled_copy.cpp",
+      "sgemm.cpp"
+    ]
   }
 ]
