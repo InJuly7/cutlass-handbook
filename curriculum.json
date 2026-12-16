@@ -15,5 +15,15 @@
     "demos": [
       "tail.cpp"
     ]
+  },
+  {
+    "path": "cute/atom",
+    "title": "把 GEMM 分到线程",
+    "summary": "cute-gemm 的 simple 版本直接划分矩阵, multi-stage 版本还要让搬运指令和 MMA 共用寄存器片段.",
+    "demos": [
+      "k_tiles.cpp",
+      "mma.cpp",
+      "retile.cpp"
+    ]
   }
 ]

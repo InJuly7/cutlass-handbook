@@ -1,8 +1,8 @@
-# 学习进度 0/3
+# 学习进度 0/6
 
 ✅ 已学 · ⬜ 未学
 
-<details open><summary>cute · 0/3</summary>
+<details open><summary>cute · 0/6</summary>
 
 <details><summary>cute/layout · 0/2</summary>
 
@@ -18,6 +18,16 @@
 [主题说明](cute/copy/README.md)
 
 - ⬜ [只复制最后一个 tile 的有效元素](cute/copy/tail.cpp)
+
+</details>
+
+<details><summary>cute/atom · 0/3</summary>
+
+[主题说明](cute/atom/README.md)
+
+- ⬜ [沿 K 保留归约循环](cute/atom/k_tiles.cpp)
+- ⬜ [从 SM80 指令推导每个 lane 的输出](cute/atom/mma.cpp)
+- ⬜ [用 LDSM 的复制视图解释 A 片段](cute/atom/retile.cpp)
 
 </details>
 

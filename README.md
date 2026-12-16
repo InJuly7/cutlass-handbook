@@ -27,3 +27,4 @@ codex-output/demo
 | 上游 | 从这里读 | 复现扫描 (传入上游目录) |
 |---|---|---|
 | [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [转置与地址重排](cute/layout/README.md) | `python3 tools/scan.py REPO CUTLASS-Examples` |
+| [cute-gemm](sources/cute-gemm.md) | [线程分工与寄存器视图](cute/atom/README.md) | `python3 tools/scan.py REPO cute-gemm` |
