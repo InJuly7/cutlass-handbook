@@ -26,4 +26,4 @@ codex-output/demo
 
 | 上游 | 从这里读 | 复现扫描 (传入上游目录) |
 |---|---|---|
-| [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [转置与地址重排](cute/layout/README.md) |  |
+| [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [转置与地址重排](cute/layout/README.md) | `python3 tools/scan.py REPO CUTLASS-Examples` |
