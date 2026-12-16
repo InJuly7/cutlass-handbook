@@ -1,4 +1,4 @@
-# 学习进度 0/260
+# 学习进度 0/308
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -38,7 +38,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/5</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/7</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -47,10 +47,12 @@
 - ⬜ [AlignedArray · 对齐由类型保证](cutlass/numeric/aligned_array.cpp)
 - ⬜ [NumericArrayConverter · 批量转换元素类型](cutlass/numeric/numeric_array_converter.cu)
 - ⬜ [sizeof_bits · 按位计算访问宽度](cutlass/numeric/sizeof_bits.cpp)
+- ⬜ [bfloat16_t · 浮点元素的存储宽度](cutlass/numeric/bf16.cpp)
+- ⬜ [float_e5m2_t · 浮点元素的存储宽度](cutlass/numeric/fp8_e5m2.cpp)
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/25</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/28</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -62,7 +64,6 @@
 - ⬜ [data · 取得切片的存储起点](cute/tensor/data.cpp)
 - ⬜ [make_identity_tensor · 用坐标追踪元素](cute/tensor/make_identity_tensor.cpp)
 - ⬜ [tiled_divide · 块内位置与块编号](cute/tensor/tiled_divide.cpp)
-- ⬜ [local_partition · 按线程编号选取元素](cute/tensor/local_partition.cpp)
 - ⬜ [make_tile · 组合各轴分块描述](cute/tensor/make_tile.cpp)
 - ⬜ [cute::Tile · 显式写出分块类型](cute/tensor/tile.cpp)
 - ⬜ [local_tile · 按块坐标选取元素](cute/tensor/local_tile.cpp)
@@ -70,6 +71,7 @@
 - ⬜ [print_tensor · 按逻辑坐标查看数值](cute/tensor/print_tensor.cpp)
 - ⬜ [select · 提取指定的轴](cute/tensor/select.cpp)
 - ⬜ [Step · 分块时忽略一个轴](cute/tensor/step.cpp)
+- ⬜ [local_partition · 按线程编号选取元素](cute/tensor/local_partition.cpp)
 - ⬜ [uint128_t · 128 位访问单位](cute/tensor/uint128.cpp)
 - ⬜ [recast · 改变访问单位](cute/tensor/recast.cpp)
 - ⬜ [make_gmem_ptr · 全局内存指针标签](cute/tensor/make_gmem_ptr.cpp)
@@ -79,10 +81,13 @@
 - ⬜ [flat_divide · 将块内轴和块号轴并列](cute/tensor/flat_divide.cpp)
 - ⬜ [make_coord_tensor · 把布局输出当作张量元素](cute/tensor/make_coord_tensor.cpp)
 - ⬜ [array_aligned · 按布局和字节对齐分配存储](cute/tensor/array_aligned.cpp)
+- ⬜ [elem_less · 逐轴判断是否在边界内](cute/tensor/elem_less.cpp)
+- ⬜ [lazy::transform · 按需生成坐标谓词](cute/tensor/lazy_transform.cpp)
+- ⬜ [ArrayEngine · 查看张量的自有元素存储](cute/tensor/array_engine.cpp)
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/10</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/11</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -96,10 +101,11 @@
 - ⬜ [axpby · 缩放相加与条件写回](cute/algorithm/axpby.cpp)
 - ⬜ [gemm · 沿共同轴累加](cute/algorithm/gemm.cpp)
 - ⬜ [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](cute/algorithm/auto_vector.cpp)
+- ⬜ [组合 · 用坐标谓词保护二维边缘块](cute/algorithm/predicated_copy_2d.cpp)
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/38</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/40</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -141,6 +147,8 @@
 - ⬜ [retile_S · 用复制源的索引查看寄存器](cute/atom/retile_s.cpp)
 - ⬜ [组合 · 合并源视图的两个重复轴](cute/atom/grouped_view.cpp)
 - ⬜ [组合 · 区分乘加的输入片段和输出片段](cute/atom/mma_accumulate.cu)
+- ⬜ [UniversalFMA · 用标量乘加作为操作原子](cute/atom/universal_fma.cpp)
+- ⬜ [make_fragment_C · 由输出视图构造累加片段](cute/atom/make_fragment_c.cpp)
 
 </details>
 
@@ -210,7 +218,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/7</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/16</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -221,6 +229,27 @@
 - ⬜ [make_cute_packed_stride · 连续存储和零步长广播](cutlass/layout/make_cute_packed_stride.cpp)
 - ⬜ [FastDivmod · 把线性编号拆成商和余数](cutlass/layout/fast_divmod.cpp)
 - ⬜ [TensorRef · 把指针与矩阵布局一起传递](cutlass/layout/tensor_ref.cpp)
+- ⬜ [MatrixCoord · 保存矩阵的行列坐标](cutlass/layout/matrix_coord.cpp)
+- ⬜ [MatrixShape · 在类型中保存行列维度](cutlass/layout/matrix_shape.cpp)
+- ⬜ [TensorView · 为矩阵引用加上逻辑范围](cutlass/layout/tensor_view.cpp)
+- ⬜ [RowMajorInterleaved · 每两行交错存储](cutlass/layout/rowmajorinterleaved.cpp)
+- ⬜ [ColumnMajorInterleaved · 每两列交错存储](cutlass/layout/columnmajorinterleaved.cpp)
+- ⬜ [LayoutTranspose · 在类型层面切换行列布局](cutlass/layout/layout_transpose.cpp)
+- ⬜ [TagToStrideA_t · A 的行主序步长](cutlass/layout/tag_stride_a.cpp)
+- ⬜ [TagToStrideB_t · B 的行主序步长](cutlass/layout/tag_stride_b.cpp)
+- ⬜ [TagToStrideC_t · C 的行主序步长](cutlass/layout/tag_stride_c.cpp)
+
+</details>
+
+<details><summary>cutlass/reference · 主机张量参考工具 · 0/5</summary>
+
+[主题说明](cutlass/reference/README.md)
+
+- ⬜ [TensorFill · 填充指定常量](cutlass/reference/tensor_fill.cu)
+- ⬜ [TensorFillIdentity · 写入单位矩阵](cutlass/reference/tensor_fill_identity.cu)
+- ⬜ [TensorEquals · 逐坐标核对结果](cutlass/reference/tensor_equals.cpp)
+- ⬜ [TensorCopy · 在两种内存布局间按坐标复制](cutlass/reference/tensor_copy.cpp)
+- ⬜ [BlockFillSequential · 在设备缓冲区生成等差数列](cutlass/reference/block_fill_sequential.cu)
 
 </details>
 
@@ -248,7 +277,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/14</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/16</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -266,10 +295,12 @@
 - ⬜ [ss_smem_selector · 选择能整除块形状的重排布局](cute/gmma/smem_selector.cu)
 - ⬜ [warpgroup_reg_alloc · 增加每线程的寄存器预算](cute/gmma/warpgroup_reg_alloc.cu)
 - ⬜ [warpgroup_reg_dealloc · 减少每线程的寄存器预算](cute/gmma/warpgroup_reg_dealloc.cu)
+- ⬜ [warpgroup_fence_operand · 约束编译器对累加值的排序](cute/gmma/warpgroup_fence_operand.cu)
+- ⬜ [SM90_64x64x16_F16F16F16_SS · 半精度输出的寄存器打包](cute/gmma/ss_half.cpp)
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/21</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/25</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -294,10 +325,14 @@
 - ⬜ [atomic_add · 将多个线程的值累加到同一地址](cutlass/epilogue/atomic_add.cu)
 - ⬜ [Sm90ScalarReduction · 把多行多列归约到一个标量](cutlass/epilogue/scalar_reduction.cu)
 - ⬜ [fusion::LinearCombination · 指定融合尾处理的线性组合](cutlass/epilogue/fusion_linear_combination.cu)
+- ⬜ [ReLu · 应用可配置的下界](cutlass/epilogue/relu.cu)
+- ⬜ [LinearCombinationRelu · 在线性组合后应用阈值](cutlass/epilogue/linear_relu.cu)
+- ⬜ [SiLu · 对输入乘上其 sigmoid](cutlass/epilogue/silu.cu)
+- ⬜ [NumericConverter · 转换一个元素并选择舍入方式](cutlass/epilogue/numeric_converter.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/43</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/53</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -344,6 +379,16 @@
 - ⬜ [PersistentScheduler · 选择 SM90 块调度器](cutlass/gemm/persistent_scheduler.cu)
 - ⬜ [StreamKScheduler · 选择 SM90 块调度器](cutlass/gemm/streamk_scheduler.cu)
 - ⬜ [TileScheduler::Arguments · 设置 K 拆分与遍历方向](cutlass/gemm/streamk_arguments.cu)
+- ⬜ [GemmBatched · 分开设置主维步长和批次跨度](cutlass/gemm/gemm_batched.cu)
+- ⬜ [GemmSplitKParallel · 为 K 分片保留部分结果空间](cutlass/gemm/gemm_splitk_parallel.cu)
+- ⬜ [OpMultiplyAdd · 指定普通乘加运算类别](cutlass/gemm/op_multiply_add.cu)
+- ⬜ [GemmArray · 用指针表选择每批数据的地址](cutlass/gemm/gemm_array.cu)
+- ⬜ [Sm75 · 标记 Turing 架构](cutlass/gemm/sm75.cpp)
+- ⬜ [OpMultiplyAddSaturate · 为整数乘加选择饱和操作](cutlass/gemm/op_saturate.cu)
+- ⬜ [SparseGemm · 读取结构化稀疏操作的压缩率](cutlass/gemm/sparse_gemm.cu)
+- ⬜ [PtrArrayTmaWarpSpecializedPingpong · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_pingpong.cu)
+- ⬜ [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_cooperative.cu)
+- ⬜ [NoSmemWarpSpecialized · 选择尾处理调度标签](cutlass/gemm/no_smem_warp_specialized.cu)
 
 </details>
 
@@ -357,5 +402,22 @@
 - ⬜ [cluster_sync · 同步集群内的块](cute/cluster/cluster_sync.cu)
 - ⬜ [cluster_wait · 等到已到达的集群屏障完成](cute/cluster/cluster_wait.cu)
 - ⬜ [cluster_arrive_relaxed · 把集群到达与等待拆成两步](cute/cluster/cluster_arrive_relaxed.cu)
+
+</details>
+
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/10</summary>
+
+[主题说明](cutlass/conv/README.md)
+
+- ⬜ [Tensor4DCoord · 用名称读取 NHWC 坐标](cutlass/conv/tensor4d_coord.cpp)
+- ⬜ [TensorNHWC · 计算 NHWC 布局的元素偏移](cutlass/conv/tensor_nhwc.cpp)
+- ⬜ [cutlass::conv::Mode · 选择卷积或互相关模式](cutlass/conv/mode.cpp)
+- ⬜ [Conv2dProblemSize · 从输入和滤波器计算输出尺寸](cutlass/conv/conv2d_size.cpp)
+- ⬜ [cutlass::conv::Operator · 标识前向和两类反向问题](cutlass/conv/operator.cpp)
+- ⬜ [implicit_gemm_problem_size · 换算卷积对应的矩阵尺寸](cutlass/conv/implicit_problem_size.cpp)
+- ⬜ [IteratorAlgorithm · 选择卷积迭代器策略](cutlass/conv/iterator_algorithm.cpp)
+- ⬜ [GemmIdentityThreadblockSwizzle · 将网格映射到输出块](cutlass/conv/identity_swizzle.cu)
+- ⬜ [DefaultConv2dFprop · 生成前向卷积的内核类型](cutlass/conv/default_fprop.cu)
+- ⬜ [ImplicitGemmConvolution · 把卷积内核包装成设备调用接口](cutlass/conv/implicit_conv.cu)
 
 </details>

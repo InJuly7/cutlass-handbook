@@ -74,3 +74,14 @@
   - `warpgroup_reg_dealloc` 在 Hopper 上为整个 warpgroup 减少寄存器预算. 模板参数是调整后的每线程寄存器数.
   - 只编译设备入口, 不发起调整. 实际执行要求整个组一致参与, 增加预算时还要保证有可用寄存器.
   - 先修 [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)
+
+- [ ] [warpgroup_fence_operand · 约束编译器对累加值的排序](warpgroup_fence_operand.cu)
+  - `warpgroup_fence_operand` 用读写操作数约束保持寄存器访问次序. 矩阵乘的完成仍需 warpgroup_wait.
+  - 分别对 float 与 32 位字调用, 核对值保持不变.
+  - 张量重载对片段中的每个寄存器值建立同样的编译器约束. 这里检查片段不被改写.
+  - 先修 [warpgroup_wait.cu](warpgroup_wait.cu), [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [SM90_64x64x16_F16F16F16_SS · 半精度输出的寄存器打包](ss_half.cpp)
+  - `SM90_64x64x16_F16F16F16_SS` 描述两个共享内存输入以及半精度累加的 Hopper 矩阵乘加指令.
+  - 一组覆盖 4096 个输出, 128 线程各有 32 个 half, 打包到每线程 16 个 32 位字. 只检查类型.
+  - 先修 [ss_64.cpp](ss_64.cpp)

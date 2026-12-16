@@ -44,11 +44,6 @@
   - 长度 8 按 4 拆成两块. 第 1 号块的局部下标 0 对应原下标 4.
   - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [logical_divide.cpp](../layout/logical_divide.cpp)
 
-- [ ] [local_partition · 按线程编号选取元素](local_partition.cpp)
-  - `local_partition` 根据线程布局和线程编号取出该线程负责的元素视图
-  - 两个线程交替取值. 编号 0 得到 0,2,4,6, 编号 1 得到 1,3,5,7. 划分不搬运数据.
-  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp)
-
 - [ ] [make_tile · 组合各轴分块描述](make_tile.cpp)
   - `make_tile` 把各轴的分块描述组合在一起. 此处两个整数分别是块的行数和列数.
   - (2,4) 描述一个 2 行 4 列的块. 这里只构造描述, 不切分数据.
@@ -84,6 +79,12 @@
   - `Step` 用 X 略去不参与当前视图的轴, 让不同张量复用同一分块坐标
   - select<0,2> 从 (4,6,8) 取出 (4,8). Step 中间的 X 忽略第 1 轴, 仅改变这个轴的块号不会改变视图.
   - 先修 [select.cpp](select.cpp), [local_tile.cpp](local_tile.cpp)
+
+- [ ] [local_partition · 按线程编号选取元素](local_partition.cpp)
+  - `local_partition` 根据线程布局和线程编号取出该线程负责的元素视图
+  - 两个线程交替取值. 编号 0 得到 0,2,4,6, 编号 1 得到 1,3,5,7. 划分不搬运数据.
+  - 投影 Step<_1,X> 将二维线程网格的列轴忽略. 同一行的线程取得相同的一维视图.
+  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [step.cpp](step.cpp)
 
 - [ ] [uint128_t · 128 位访问单位](uint128.cpp)
   - `uint128_t` 提供 128 位无符号整数类型, 可以表示一组连续数据的访问宽度
@@ -130,3 +131,18 @@
   - `array_aligned` 模板参数依次给出元素类型、元素个数与字节对齐.
   - 7 个 float 需要 28 字节有效容量. 对齐到 16 字节后对象大小为 32 字节.
   - 先修 [cosize_v.cpp](../layout/cosize_v.cpp), [data.cpp](data.cpp)
+
+- [ ] [elem_less · 逐轴判断是否在边界内](elem_less.cpp)
+  - `elem_less` 对两个等结构的坐标逐项做严格小于比较, 每轴都要满足.
+  - 对形状 (3,5), (2,4) 有效, (2,5) 和 (3,0) 越过边界.
+  - 先修 [make_coord.cpp](make_coord.cpp), [make_shape.cpp](../layout/make_shape.cpp)
+
+- [ ] [lazy::transform · 按需生成坐标谓词](lazy_transform.cpp)
+  - `lazy::transform` 把函数应用到张量元素, 在访问结果时计算, 不预先分配结果张量.
+  - 改变原张量元素后, 谓词视图读到的新结果随之变化.
+  - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [ArrayEngine · 查看张量的自有元素存储](array_engine.cpp)
+  - `ArrayEngine` 以固定容量保存元素, 用 begin 取得传给张量的迭代器.
+  - 容器内 4 个 int 与张量视图共享存储. 写入 (1,1) 后底层偏移 3 发生变化.
+  - 先修 [make_tensor.cpp](make_tensor.cpp)

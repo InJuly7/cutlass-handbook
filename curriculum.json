@@ -44,7 +44,9 @@
       "array.cpp",
       "aligned_array.cpp",
       "numeric_array_converter.cu",
-      "sizeof_bits.cpp"
+      "sizeof_bits.cpp",
+      "bf16.cpp",
+      "fp8_e5m2.cpp"
     ]
   },
   {
@@ -60,7 +62,6 @@
       "data.cpp",
       "make_identity_tensor.cpp",
       "tiled_divide.cpp",
-      "local_partition.cpp",
       "make_tile.cpp",
       "tile.cpp",
       "local_tile.cpp",
@@ -68,6 +69,7 @@
       "print_tensor.cpp",
       "select.cpp",
       "step.cpp",
+      "local_partition.cpp",
       "uint128.cpp",
       "recast.cpp",
       "make_gmem_ptr.cpp",
@@ -76,7 +78,10 @@
       "make_ordered_layout.cpp",
       "flat_divide.cpp",
       "make_coord_tensor.cpp",
-      "array_aligned.cpp"
+      "array_aligned.cpp",
+      "elem_less.cpp",
+      "lazy_transform.cpp",
+      "array_engine.cpp"
     ]
   },
   {
@@ -93,7 +98,8 @@
       "make_tensor_like.cpp",
       "axpby.cpp",
       "gemm.cpp",
-      "auto_vector.cpp"
+      "auto_vector.cpp",
+      "predicated_copy_2d.cpp"
     ]
   },
   {
@@ -138,7 +144,9 @@
       "retile_d.cpp",
       "retile_s.cpp",
       "grouped_view.cpp",
-      "mma_accumulate.cu"
+      "mma_accumulate.cu",
+      "universal_fma.cpp",
+      "make_fragment_c.cpp"
     ]
   },
   {
@@ -218,7 +226,28 @@
       "packed.cpp",
       "make_cute_packed_stride.cpp",
       "fast_divmod.cpp",
-      "tensor_ref.cpp"
+      "tensor_ref.cpp",
+      "matrix_coord.cpp",
+      "matrix_shape.cpp",
+      "tensor_view.cpp",
+      "rowmajorinterleaved.cpp",
+      "columnmajorinterleaved.cpp",
+      "layout_transpose.cpp",
+      "tag_stride_a.cpp",
+      "tag_stride_b.cpp",
+      "tag_stride_c.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/reference",
+    "title": "主机张量参考工具",
+    "summary": "通过小矩阵验证填值与结果比较.",
+    "demos": [
+      "tensor_fill.cu",
+      "tensor_fill_identity.cu",
+      "tensor_equals.cpp",
+      "tensor_copy.cpp",
+      "block_fill_sequential.cu"
     ]
   },
   {
@@ -263,7 +292,9 @@
       "shared_operands.cu",
       "smem_selector.cu",
       "warpgroup_reg_alloc.cu",
-      "warpgroup_reg_dealloc.cu"
+      "warpgroup_reg_dealloc.cu",
+      "warpgroup_fence_operand.cu",
+      "ss_half.cpp"
     ]
   },
   {
@@ -291,7 +322,11 @@
       "topological.cu",
       "atomic_add.cu",
       "scalar_reduction.cu",
-      "fusion_linear_combination.cu"
+      "fusion_linear_combination.cu",
+      "relu.cu",
+      "linear_relu.cu",
+      "silu.cu",
+      "numeric_converter.cu"
     ]
   },
   {
@@ -341,7 +376,17 @@
       "epi_tma_cooperative.cu",
       "persistent_scheduler.cu",
       "streamk_scheduler.cu",
-      "streamk_arguments.cu"
+      "streamk_arguments.cu",
+      "gemm_batched.cu",
+      "gemm_splitk_parallel.cu",
+      "op_multiply_add.cu",
+      "gemm_array.cu",
+      "sm75.cpp",
+      "op_saturate.cu",
+      "sparse_gemm.cu",
+      "ptr_array_tma_warp_specialized_pingpong.cu",
+      "ptr_array_tma_warp_specialized_cooperative.cu",
+      "no_smem_warp_specialized.cu"
     ]
   },
   {
@@ -355,6 +400,23 @@
       "cluster_sync.cu",
       "cluster_wait.cu",
       "cluster_arrive_relaxed.cu"
+    ]
+  },
+  {
+    "path": "cutlass/conv",
+    "title": "卷积尺寸与布局",
+    "summary": "先用小形状核对张量布局、输出尺寸与 GEMM 映射.",
+    "demos": [
+      "tensor4d_coord.cpp",
+      "tensor_nhwc.cpp",
+      "mode.cpp",
+      "conv2d_size.cpp",
+      "operator.cpp",
+      "implicit_problem_size.cpp",
+      "iterator_algorithm.cpp",
+      "identity_swizzle.cu",
+      "default_fprop.cu",
+      "implicit_conv.cu"
     ]
   }
 ]

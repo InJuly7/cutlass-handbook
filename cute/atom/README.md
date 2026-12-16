@@ -196,3 +196,13 @@
   - gemm(mma,D,A,B,C) 读取旧 C 并写入 D. 每个线程用 8 个 A 值、4 个 B 值和 4 个 C 值参与一个 warp 的乘加.
   - 所有 A 值为 2, B 值为 3, C 初值为 5. K 为 16, 独立输出为 101. 再让输出和累加输入共用 D, 结果为 197, 原 C 仍为 5.
   - 先修 [partition_fragment_a.cpp](partition_fragment_a.cpp), [partition_fragment_b.cpp](partition_fragment_b.cpp), [partition_fragment_c.cpp](partition_fragment_c.cpp), [gemm.cpp](../algorithm/gemm.cpp)
+
+- [ ] [UniversalFMA · 用标量乘加作为操作原子](universal_fma.cpp)
+  - `UniversalFMA` 接受结果、左输入、右输入和累加值四种类型, 对每组标量计算 a×b+c.
+  - 传入 2、3 和 5 得到 11, 累加输入保持为 5.
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [gemm.cpp](../algorithm/gemm.cpp)
+
+- [ ] [make_fragment_C · 由输出视图构造累加片段](make_fragment_c.cpp)
+  - `make_fragment_C` 以已分好的输出视图为输入, 创建本线程的私有片段.
+  - 输出视图有 4 个元素, 寄存器片段有同样的元素数. 写片段不会修改输出视图.
+  - 先修 [partition_fragment_c.cpp](partition_fragment_c.cpp), [fill.cpp](../algorithm/fill.cpp)

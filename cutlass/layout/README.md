@@ -37,3 +37,48 @@
   - `TensorRef` 引用外部存储并用布局解释坐标. 主维步长以元素为单位, 引用不保存矩阵边界.
   - 行距为 5 时 (1,2) 引用偏移 7, 写入可从原数组读到.
   - 先修 [row_major.cpp](row_major.cpp)
+
+- [ ] [MatrixCoord · 保存矩阵的行列坐标](matrix_coord.cpp)
+  - `MatrixCoord` 按行、列顺序保存两个整数, 用命名访问器区分轴.
+  - 行号为 2, 列号为 5. 坐标本身不表示线性偏移.
+  - 先修 无
+
+- [ ] [MatrixShape · 在类型中保存行列维度](matrix_shape.cpp)
+  - `MatrixShape` 将行数和列数编码为编译期常量, 常用于分块参数.
+  - 3×5 的形状有 15 个逻辑元素.
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [TensorView · 为矩阵引用加上逻辑范围](tensor_view.cpp)
+  - `TensorView` 在指针和布局之外保存 extent, 可对坐标执行包含判断.
+  - 两行三列的视图用行距 5, (1,2) 有效且写入偏移 7, (0,3) 越界.
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [RowMajorInterleaved · 每两行交错存储](rowmajorinterleaved.cpp)
+  - `RowMajorInterleaved` 按固定组宽将相邻行交错, 以组为单位推进主维步长.
+  - 组宽为 2, (1,1) 的偏移为 3, 沿未交错轴推进 1 会跨 2 个元素.
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [ColumnMajorInterleaved · 每两列交错存储](columnmajorinterleaved.cpp)
+  - `ColumnMajorInterleaved` 按固定组宽将相邻列交错, 以组为单位推进主维步长.
+  - 组宽为 2, (1,1) 的偏移为 3, 沿未交错轴推进 1 会跨 2 个元素.
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [LayoutTranspose · 在类型层面切换行列布局](layout_transpose.cpp)
+  - `LayoutTranspose` 这是布局类型映射. 行主序与列主序互为转置类型.
+  - 交换行列观察口径后, 相同元素仍落在原偏移.
+  - 先修 [column_major.cpp](column_major.cpp), [row_major.cpp](row_major.cpp)
+
+- [ ] [TagToStrideA_t · A 的行主序步长](tag_stride_a.cpp)
+  - `TagToStrideA_t` 把布局标签转换为 A 在 CuTe 的 (M,K,L) 步长类型.
+  - 使用同一个 3×4 形状, 第 1 轴连续, 另一轴取连续轴的长度作为步长.
+  - 先修 [make_cute_packed_stride.cpp](make_cute_packed_stride.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [TagToStrideB_t · B 的行主序步长](tag_stride_b.cpp)
+  - `TagToStrideB_t` 把布局标签转换为 B 在 CuTe 的 (N,K,L) 步长类型.
+  - 使用同一个 3×4 形状, 第 0 轴连续, 另一轴取连续轴的长度作为步长.
+  - 先修 [make_cute_packed_stride.cpp](make_cute_packed_stride.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [TagToStrideC_t · C 的行主序步长](tag_stride_c.cpp)
+  - `TagToStrideC_t` 把布局标签转换为 C 在 CuTe 的 (M,N,L) 步长类型.
+  - 使用同一个 3×4 形状, 第 1 轴连续, 另一轴取连续轴的长度作为步长.
+  - 先修 [make_cute_packed_stride.cpp](make_cute_packed_stride.cpp), [stride.cpp](../../cute/layout/stride.cpp)
