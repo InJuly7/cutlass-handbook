@@ -1,4 +1,4 @@
-# 学习进度 0/23
+# 学习进度 0/25
 
 ✅ 已学 · ⬜ 未学
 
@@ -71,7 +71,7 @@
 
 </details>
 
-<details open><summary>cutlass · 0/7</summary>
+<details open><summary>cutlass · 0/9</summary>
 
 <details><summary>cutlass/pipeline · 0/3</summary>
 
@@ -98,6 +98,15 @@
 
 - ⬜ [C 广播而 D 不广播](cutlass/scatter/bias.cpp)
 - ⬜ [按通信分段重排 CTA 的访问顺序](cutlass/scatter/segment.cpp)
+
+</details>
+
+<details><summary>cutlass/grouped · 0/2</summary>
+
+[主题说明](cutlass/grouped/README.md)
+
+- ⬜ [检查每组的主维步长](cutlass/grouped/strides.cpp)
+- ⬜ [一次启动两个不同尺寸的 GEMM](cutlass/grouped/grouped.cu)
 
 </details>
 

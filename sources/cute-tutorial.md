@@ -1,6 +1,6 @@
 # [cute-tutorial](https://github.com/NVIDIA/cutlass/tree/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial)
 
-扫描 8 个源码文件, 其中 8 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
+扫描 8 个源码文件, 其中 8 个含 CUTLASS 或 CuTe 标识且通过架构筛选. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
 
 | 符号 | 文件数 | 首处 |
 |---|---:|---|

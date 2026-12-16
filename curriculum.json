@@ -91,5 +91,14 @@
       "stages.cpp",
       "phases.cpp"
     ]
+  },
+  {
+    "path": "cutlass/grouped",
+    "title": "TensorRT-LLM 的变长矩阵组",
+    "summary": "groupGemm.cu 把每组形状、指针和步长整理成数组, 一次提交多组矩阵乘. 先检查对齐要求, 再运行两个不同尺寸的任务.",
+    "demos": [
+      "strides.cpp",
+      "grouped.cu"
+    ]
   }
 ]

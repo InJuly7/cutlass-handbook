@@ -1,6 +1,6 @@
 # [cfx-article-src](https://github.com/ColfaxResearch/cfx-article-src/tree/d142df3c69b0fd91bc8152a8191181c30a0987ad)
 
-扫描 43 个源码文件, 其中 41 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
+扫描 43 个源码文件, 其中 41 个含 CUTLASS 或 CuTe 标识且通过架构筛选. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
 
 | 符号 | 文件数 | 首处 |
 |---|---:|---|
