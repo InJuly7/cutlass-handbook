@@ -1,4 +1,4 @@
-# 学习进度 0/308
+# 学习进度 0/324
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -152,7 +152,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/34</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/35</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -190,6 +190,7 @@
 - ⬜ [Layout_MN_INTER_Atom · MN 连续的 16 字节基本布局](cute/arch/layout_mn_inter_atom.cpp)
 - ⬜ [Layout_MN_SW32_Atom · MN 连续的 32 字节基本布局](cute/arch/layout_mn_sw32_atom.cpp)
 - ⬜ [Layout_MN_SW64_Atom · MN 连续的 64 字节基本布局](cute/arch/layout_mn_sw64_atom.cpp)
+- ⬜ [cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址](cute/arch/cast_smem_ptr_to_uint.cu)
 
 </details>
 
@@ -205,7 +206,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/6</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/17</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -215,6 +216,17 @@
 - ⬜ [tma_partition · 配对全局坐标和共享内存](cute/tma/tma_partition.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST · 构造多播加载计划](cute/tma/multicast.cu)
 - ⬜ [alignment_for_swizzle · 计算重排布局的基址对齐](cute/tma/alignment_for_swizzle.cpp)
+- ⬜ [TmaDescriptor · 描述一个全局张量映射](cute/tma/tma_descriptor.cu)
+- ⬜ [CacheHintSm90 · 编码 Hopper 的 TMA 缓存提示](cute/tma/cache_hint_sm90.cpp)
+- ⬜ [tma_store_fence · 向 TMA 发布共享内存写入](cute/tma/tma_store_fence.cu)
+- ⬜ [SM90_TMA_LOAD_2D · 从 2 维描述符读取一块](cute/tma/load_2d.cu)
+- ⬜ [SM90_TMA_STORE_2D · 向 2 维全局张量写回](cute/tma/store_2d.cu)
+- ⬜ [SM90_TMA_REDUCE_ADD_2D · 向 2 维全局张量累加](cute/tma/reduce_add_2d.cu)
+- ⬜ [SM90_TMA_LOAD_3D · 从 3 维描述符读取一块](cute/tma/load_3d.cu)
+- ⬜ [SM90_TMA_STORE_3D · 向 3 维全局张量写回](cute/tma/store_3d.cu)
+- ⬜ [SM90_TMA_REDUCE_ADD_3D · 向 3 维全局张量累加](cute/tma/reduce_add_3d.cu)
+- ⬜ [tma_desc_commit_group · 提交描述符相关的异步操作组](cute/tma/tma_desc_commit_group.cu)
+- ⬜ [tma_desc_wait_group · 等待已提交组的源读取结束](cute/tma/tma_desc_wait_group.cu)
 
 </details>
 
@@ -277,7 +289,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/16</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/18</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -297,6 +309,8 @@
 - ⬜ [warpgroup_reg_dealloc · 减少每线程的寄存器预算](cute/gmma/warpgroup_reg_dealloc.cu)
 - ⬜ [warpgroup_fence_operand · 约束编译器对累加值的排序](cute/gmma/warpgroup_fence_operand.cu)
 - ⬜ [SM90_64x64x16_F16F16F16_SS · 半精度输出的寄存器打包](cute/gmma/ss_half.cpp)
+- ⬜ [MMA_64x64x16_F32BF16BF16_SS · BF16 从两个共享内存描述符读取](cute/gmma/ss_bf16.cpp)
+- ⬜ [MMA_64x8x8_F32TF32TF32_RS_TN · TF32 从寄存器 A 和共享内存 B 读取](cute/gmma/rs_tf32.cpp)
 
 </details>
 
@@ -392,7 +406,7 @@
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/6</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/8</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -402,6 +416,8 @@
 - ⬜ [cluster_sync · 同步集群内的块](cute/cluster/cluster_sync.cu)
 - ⬜ [cluster_wait · 等到已到达的集群屏障完成](cute/cluster/cluster_wait.cu)
 - ⬜ [cluster_arrive_relaxed · 把集群到达与等待拆成两步](cute/cluster/cluster_arrive_relaxed.cu)
+- ⬜ [SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块](cute/cluster/tma_multicast_2d.cu)
+- ⬜ [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](cute/cluster/tma_multicast_3d.cu)
 
 </details>
 

@@ -187,7 +187,8 @@
       "layout_k_sw64_atom.cpp",
       "layout_mn_inter_atom.cpp",
       "layout_mn_sw32_atom.cpp",
-      "layout_mn_sw64_atom.cpp"
+      "layout_mn_sw64_atom.cpp",
+      "cast_smem_ptr_to_uint.cu"
     ]
   },
   {
@@ -212,7 +213,18 @@
       "prefetch_tma_descriptor.cu",
       "tma_partition.cu",
       "multicast.cu",
-      "alignment_for_swizzle.cpp"
+      "alignment_for_swizzle.cpp",
+      "tma_descriptor.cu",
+      "cache_hint_sm90.cpp",
+      "tma_store_fence.cu",
+      "load_2d.cu",
+      "store_2d.cu",
+      "reduce_add_2d.cu",
+      "load_3d.cu",
+      "store_3d.cu",
+      "reduce_add_3d.cu",
+      "tma_desc_commit_group.cu",
+      "tma_desc_wait_group.cu"
     ]
   },
   {
@@ -294,7 +306,9 @@
       "warpgroup_reg_alloc.cu",
       "warpgroup_reg_dealloc.cu",
       "warpgroup_fence_operand.cu",
-      "ss_half.cpp"
+      "ss_half.cpp",
+      "ss_bf16.cpp",
+      "rs_tf32.cpp"
     ]
   },
   {
@@ -399,7 +413,9 @@
       "cluster_rank.cu",
       "cluster_sync.cu",
       "cluster_wait.cu",
-      "cluster_arrive_relaxed.cu"
+      "cluster_arrive_relaxed.cu",
+      "tma_multicast_2d.cu",
+      "tma_multicast_3d.cu"
     ]
   },
   {
