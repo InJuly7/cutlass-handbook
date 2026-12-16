@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "logical_divide": "按块长拆分轴, 同时保留块内和块间的索引"
   },
@@ -14,7 +15,8 @@
     "make_layout 分别组合行列, 注意原首维的低位给列"
   ],
   "prerequisites": [
-    "cute.layout.size"
+    "cute.layout.size",
+    "cute.layout.get"
   ]
 }
 */
@@ -25,7 +27,7 @@ using namespace cute;
 
 int main() {
     auto acc = make_layout(make_shape(_4{}, _2{}, _3{}));
-    auto parts = logical_divide(acc, Shape<_2>{});
+    auto parts = logical_divide(acc, make_shape(_2{}));
     auto rows = make_layout(get<0,1>(parts), get<1>(parts));
     auto cols = make_layout(get<0,0>(parts), get<2>(parts));
     auto view = make_layout(rows, cols);

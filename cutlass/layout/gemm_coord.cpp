@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "GemmCoord": "保存 M, N, K 三个整数, 通过 m(), n(), k() 分别读取"
   },

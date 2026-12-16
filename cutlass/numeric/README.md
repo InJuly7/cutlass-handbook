@@ -1,11 +1,23 @@
-# 固定长度数组和类型转换
+# 元素与数组
 
-先区分元素的数值转换和地址空间标记. 后者不会搬运数据.
+先看单个元素的宽度, 再看数组、对齐和数值转换.
 
-- [ ] [Array / NumericArrayConverter / make_rmem_ptr · 批量转换元素类型](numeric_array_converter.cu)
+- [ ] [half_t · 半精度数值](half_t.cpp)
+  - `half_t` 表示一个半精度浮点数
+  - 一个 half_t 占 2 字节. 1.5 可以精确往返转换.
+  - 先修 无
+
+- [ ] [Array · 固定长度数组](array.cpp)
   - `Array` 固定长度的同类型元素容器
+  - 下标范围从 0 到 3. 最后一个元素的值为 9.
+  - 先修 无
+
+- [ ] [AlignedArray · 对齐由类型保证](aligned_array.cpp)
+  - `AlignedArray` 固定元素数和对齐要求, 可作为一次向量访问的类型
+  - 连续 4 个 float 共 16 字节, 本例类型的对齐要求也为 16 字节.
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [NumericArrayConverter · 批量转换元素类型](numeric_array_converter.cu)
   - `NumericArrayConverter` 将固定数量的源元素转换为指定目标类型
-  - `make_rmem_ptr` 为已有指针附加寄存器空间标记
-  - NumericArrayConverter 成批转换 cutlass::Array
-  - make_rmem_ptr 给转换后的数组加寄存器标签, 视图不能超过数组寿命
-  - 先修 [make_gmem_ptr.cpp](../../cute/tensor/make_gmem_ptr.cpp)
+  - 4 个 float 转换成 4 个 half_t, 这些四分之一的倍数可精确表示.
+  - 先修 [array.cpp](array.cpp), [half_t.cpp](half_t.cpp)

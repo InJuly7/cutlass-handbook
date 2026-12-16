@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "size": "返回形状或布局的逻辑元素数, 指定模板下标时只计算该轴"
   },

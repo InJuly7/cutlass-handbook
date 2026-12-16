@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "tile_to_shape": "将小布局按目标形状重复铺开, 可以保留独立的缓冲槽轴"
   },
@@ -14,7 +15,9 @@
     "cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B"
   ],
   "prerequisites": [
-    "cute.layout.swizzle",
+    "cute.arch.layout_k_sw128",
+    "cutlass.numeric.half_t",
+    "cute.tensor.underscore",
     "cute.layout.cosize"
   ]
 }

@@ -2,23 +2,23 @@
 {
   "id": "cutlass.epilogue.sm90_evt",
   "learned": false,
-  "title": "Sm90EVT / Sm90ScalarBroadcast / Sm90AccFetch / Sm90SrcFetch · 区分表达式的输入来源",
+  "title": "Sm90EVT · 组装嵌套参数树",
   "standard": "c++17",
   "section": "cutlass/epilogue",
   "kind": "cuda",
+  "lesson": "primitive",
   "primitives": {
-    "Sm90EVT": "把计算节点与输入子树组合成表达式",
-    "Sm90ScalarBroadcast": "将一个标量作为各位置共用的输入",
-    "Sm90AccFetch": "取得累加器值",
-    "Sm90SrcFetch": "取得原输出矩阵的值"
+    "Sm90EVT": "把计算节点与输入子树组合成表达式"
   },
   "knowledge_points": [
-    "Sm90AccFetch 与标量广播组成乘法子树",
-    "Sm90SrcFetch 读取 C, 根节点按 beta,C,子树,操作参数的顺序初始化"
+    "依次绑定 beta、源矩阵和 alpha 乘累加值的子树. 检查参数对象能容纳两个标量."
   ],
   "prerequisites": [
-    "cute.algorithm.axpby",
-    "cute.algorithm.gemm"
+    "cutlass.epilogue.scalar_broadcast",
+    "cutlass.epilogue.acc_fetch",
+    "cutlass.epilogue.src_fetch",
+    "cutlass.epilogue.sm90_compute",
+    "cutlass.epilogue.multiply_add"
   ]
 }
 */

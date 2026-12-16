@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "tiled_divide": "把张量切成重复的小块, 首个模式表示块内坐标, 后续模式选择块"
   },

@@ -1,27 +1,27 @@
 # 张量、坐标与切片
 
-布局只计算偏移. Tensor 把访问数据的方式和布局结合起来. 先分清哪些对象共享内存, 哪些拥有独立存储.
+先区分拥有存储的张量和借用指针的视图. 再观察切片、分块如何保留原来的坐标.
 
-- [ ] [make_tensor · 视图与独立存储](make_tensor.cpp)
+- [ ] [make_tensor · 视图、自有存储和别名](make_tensor.cpp)
   - `make_tensor` 用指针和布局创建借用原存储的视图, 用显式元素类型和静态形状可以创建自有存储
-  - 写 view(1,2) 修改 data[5]. 写 owned 的同一坐标不会改变 data. 借用视图的寿命受原数组限制.
-  - 先修 [make_layout.cpp](../layout/make_layout.cpp), [size.cpp](../layout/size.cpp)
+  - 指针加布局创建视图. 写 view(1,2) 会修改 data[5]. 显式给出类型可另建独立存储.
+  - 同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素.
+  - 先修 [gen_row_major.cpp](../layout/gen_row_major.cpp), [gen_col_major.cpp](../layout/gen_col_major.cpp)
 
-- [ ] [make_tensor · 两个视图如何共享一次写入](make_tensor_alias.cpp)
-  - `make_tensor` 同一指针配不同布局可得到指向相同元素的多个视图
-  - 2×3 的行主序视图和 3×2 的列主序视图满足 a(i,j) 与 b(j,i) 引用同一元素.
-  - 先修 [make_tensor.cpp](make_tensor.cpp), [major.cpp](../layout/major.cpp)
-
-- [ ] [make_coord / _ · 固定一轴并保留另一轴](make_coord.cpp)
+- [ ] [make_coord · 用一组下标定位元素](make_coord.cpp)
   - `make_coord` 把各轴索引组合成一个坐标
-  - `_` 作为切片占位符时保留该轴, 其余轴按给定索引固定
-  - a(1,_) 是第 2 行的视图. 修改 row(2) 会改变原张量的 a(1,2).
+  - 把 (1,2) 作为整体传入和分开传入, 定位到同一个元素.
   - 先修 [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [_ · 切片时保留一轴](underscore.cpp)
+  - `_` 作为切片占位符时保留该轴, 其余轴按给定索引固定
+  - 固定第 1 行后还剩 4 个元素, 修改切片会写回原张量.
+  - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp)
 
 - [ ] [make_identity_tensor · 用坐标追踪元素](make_identity_tensor.cpp)
   - `make_identity_tensor` 创建按坐标返回坐标本身的张量, 无需存放一张坐标表
   - 切片后的下标 2 对应原坐标 (1,2). 可让坐标张量与数据经历同样的分块来检查边界.
-  - 先修 [make_coord.cpp](make_coord.cpp)
+  - 先修 [make_coord.cpp](make_coord.cpp), [underscore.cpp](underscore.cpp), [get.cpp](../layout/get.cpp)
 
 - [ ] [tiled_divide · 块内位置与块编号](tiled_divide.cpp)
   - `tiled_divide` 把张量切成重复的小块, 首个模式表示块内坐标, 后续模式选择块
@@ -33,27 +33,48 @@
   - 两个线程交替取值. 编号 0 得到 0,2,4,6, 编号 1 得到 1,3,5,7. 划分不搬运数据.
   - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp)
 
-- [ ] [local_tile / make_tile · 按块坐标选取元素](local_tile.cpp)
-  - `local_tile` 按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴
+- [ ] [make_tile · 组合各轴分块描述](make_tile.cpp)
   - `make_tile` 把各轴的分块描述组合在一起. 此处两个整数分别是块的行数和列数.
-  - 对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).
-  - 先修 [tiled_divide.cpp](tiled_divide.cpp)
+  - (2,4) 描述一个 2 行 4 列的块. 这里只构造描述, 不切分数据.
+  - 先修 [get.cpp](../layout/get.cpp)
 
-- [ ] [select / Step · 把三轴坐标投影到两轴](select.cpp)
+- [ ] [local_tile · 按块坐标选取元素](local_tile.cpp)
+  - `local_tile` 按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴
+  - 对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).
+  - 先修 [tiled_divide.cpp](tiled_divide.cpp), [make_tile.cpp](make_tile.cpp)
+
+- [ ] [select · 提取指定的轴](select.cpp)
   - `select` 从元组按下标抽取指定轴
+  - 在 (4,6,8) 中选第 0 和第 2 轴得到 (4,8), 交换次序得到 (8,4).
+  - 先修 [make_shape.cpp](../layout/make_shape.cpp)
+
+- [ ] [Step · 分块时忽略一个轴](step.cpp)
   - `Step` 用 X 略去不参与当前视图的轴, 让不同张量复用同一分块坐标
   - select<0,2> 从 (4,6,8) 取出 (4,8). Step 中间的 X 忽略第 1 轴, 仅改变这个轴的块号不会改变视图.
-  - 先修 [local_tile.cpp](local_tile.cpp)
+  - 先修 [select.cpp](select.cpp), [local_tile.cpp](local_tile.cpp)
+
+- [ ] [uint128_t · 128 位访问单位](uint128.cpp)
+  - `uint128_t` 提供 128 位无符号整数类型, 可以表示一组连续数据的访问宽度
+  - 一个 128 位整数占 16 字节.
+  - 先修 无
 
 - [ ] [recast · 改变访问单位](recast.cpp)
   - `recast` 用新的元素类型解释同一段存储, 相应调整连续轴长度和步长
   - recast 沿连续轴把 8 个 half 合成一个访问单位
   - local_partition 在新单位上分工, 不能继续用原元素数作边界
-  - 先修 [local_partition.cpp](local_partition.cpp), [major.cpp](../layout/major.cpp)
+  - 先修 [local_partition.cpp](local_partition.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [uint128.cpp](uint128.cpp)
 
-- [ ] [make_gmem_ptr / make_smem_ptr / make_rmem_ptr · 给指针标记地址空间](make_gmem_ptr.cpp)
+- [ ] [make_gmem_ptr · 全局内存指针标签](make_gmem_ptr.cpp)
   - `make_gmem_ptr` 标记全局内存指针
+  - 包装指针不会分配或搬运数据. 此处只检查包装类型, 不解引用.
+  - 先修 无
+
+- [ ] [make_smem_ptr · 共享内存指针标签](make_smem_ptr.cpp)
   - `make_smem_ptr` 标记共享内存指针
+  - 包装指针不会分配或搬运数据. 此处只检查包装类型, 不解引用.
+  - 先修 无
+
+- [ ] [make_rmem_ptr · 普通指针的默认空间](make_rmem_ptr.cpp)
   - `make_rmem_ptr` 标记寄存器空间指针
-  - 三个函数都不分配或搬运数据. 这里只用空指针检查类型标签, 不解引用.
-  - 先修 [make_tensor.cpp](make_tensor.cpp)
+  - CuTe 把未标为全局或共享空间的普通指针视为寄存器空间指针. 再次标记会返回原指针.
+  - 先修 无

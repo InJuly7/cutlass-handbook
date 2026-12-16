@@ -2,6 +2,12 @@
 
 从 [形状、步长与偏移](cute/layout/README.md) 开始. [学习目录](LEARNING.md) 按接口名列出实验. 每个主题先解释原语的含义, 再给出能用断言验证的结果和先修链接.
 
+## 怎么读一个实验
+
+- **基础实验**只引入一个新原语. 同一接口的多种用法在同一文件分段验证, 含元数据和空行最多 100 行. 超长时才拆成有先修关系的后篇.
+- **组合实验**复用已学接口, 不限行数. 例如先读 [make_tiled_copy](cute/atom/make_tiled_copy.cpp)、[partition_S](cute/atom/partition_s.cpp) 和 [partition_D](cute/atom/partition_d.cpp), 再看 [按线程复制](cute/atom/tiled_copy.cpp).
+- **CUDA 实验**默认每个手写线程块使用一个 warp (32 个线程). 单线程发起的操作只由指定线程提交. 调用设备算子时, 线程分工由库配置决定.
+
 ## 第一个问题 · 坐标 (2,3) 为什么对应偏移 13?
 
 约定用 (行,列) 表示坐标, 从 0 计数. 一个元素占一格, 行末可以留空位.

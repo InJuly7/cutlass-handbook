@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "make_tensor_like": "按已有张量的形状和布局特征创建独立的紧凑存储"
   },

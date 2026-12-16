@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "local_partition": "根据线程布局和线程编号取出该线程负责的元素视图"
   },

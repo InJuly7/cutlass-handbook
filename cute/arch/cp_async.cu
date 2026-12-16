@@ -2,20 +2,18 @@
 {
   "id": "cute.arch.cp_async",
   "learned": false,
-  "title": "SM80_CP_ASYNC_CACHEALWAYS / cp_async_fence / cp_async_wait · 提交和等待复制组",
+  "title": "组合 · 跨线程读取两组异步复制的结果",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
-  "primitives": {
-    "SM80_CP_ASYNC_CACHEALWAYS": "发起全局到共享内存的异步复制",
-    "cp_async_fence": "提交本线程之前尚未分组的复制",
-    "cp_async_wait": "等到本线程最多剩指定数量的最近提交组未完成"
-  },
+  "lesson": "combination",
+  "primitives": {},
   "knowledge_points": [
-    "cp_async_wait<1> 允许最近一组未完成, cp_async_wait<0> 排空. 读取相邻线程的数据前还要块同步."
+    "每个线程各提交两组. 等第一组后同步读取相邻线程的数据, 再排空第二组并逐项核对."
   ],
   "prerequisites": [
-    "cute.atom.aligned_array"
+    "cute.arch.cp_async_wait",
+    "cute.algorithm.copy"
   ]
 }
 */

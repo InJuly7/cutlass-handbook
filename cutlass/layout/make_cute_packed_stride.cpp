@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "make_cute_packed_stride": "根据形状和步长类型补齐连续存储所需的动态步长"
   },
@@ -14,8 +15,9 @@
     "C 的 M 和 L 步长为零, 所有行共享长度为 N 的偏置"
   ],
   "prerequisites": [
-    "cutlass.layout.packed",
-    "cute.layout.cosize"
+    "cute.layout.cosize",
+    "cutlass.layout.row_major",
+    "cute.layout.stride_type"
   ]
 }
 */

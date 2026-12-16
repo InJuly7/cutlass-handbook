@@ -2,21 +2,20 @@
 {
   "id": "cutlass.layout.packed",
   "learned": false,
-  "title": "RowMajor::packed / ColumnMajor::packed · 推导行列跨度",
+  "title": "组合 · 比较两种布局的对齐条件",
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "host",
-  "primitives": {
-    "RowMajor::packed": "由矩阵形状构造连续行主序布局, 行步长等于列数",
-    "ColumnMajor::packed": "构造连续列主序布局, 列步长等于行数"
-  },
+  "lesson": "combination",
+  "primitives": {},
   "knowledge_points": [
     "RowMajor::packed 和 ColumnMajor::packed 从物理形状计算步长",
     "半精度每次访问 8 个元素, 区分 K 和 N 各自的对齐限制"
   ],
   "prerequisites": [
     "cutlass.layout.gemm_coord",
-    "cute.layout.major"
+    "cutlass.layout.row_major",
+    "cutlass.layout.column_major"
   ]
 }
 */

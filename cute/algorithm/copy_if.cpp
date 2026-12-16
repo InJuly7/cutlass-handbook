@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "copy_if": "只在谓词为真时复制对应元素, 其余目标位置保持原值"
   },

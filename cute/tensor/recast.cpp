@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "recast": "用新的元素类型解释同一段存储, 相应调整连续轴长度和步长"
   },
@@ -15,7 +16,8 @@
   ],
   "prerequisites": [
     "cute.tensor.local_partition",
-    "cute.layout.major"
+    "cutlass.numeric.half_t",
+    "cute.tensor.uint128"
   ]
 }
 */

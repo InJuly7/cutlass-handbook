@@ -2,19 +2,19 @@
 {
   "id": "cute.algorithm.clear",
   "learned": false,
-  "title": "fill / clear · 初始化张量",
+  "title": "clear · 将所有位置清零",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
-    "fill": "将每个元素写成指定值",
     "clear": "将每个元素清零"
   },
   "knowledge_points": [
-    "同一块存储先全部变成 7, 再全部变成 0."
+    "先写入 7, 再清零, 三个位置都变为 0."
   ],
   "prerequisites": [
-    "cute.tensor.make_tensor"
+    "cute.algorithm.fill"
   ]
 }
 */

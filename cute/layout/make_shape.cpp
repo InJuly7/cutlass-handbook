@@ -2,17 +2,16 @@
 {
   "id": "cute.layout.make_shape",
   "learned": false,
-  "title": "make_shape / rank / get · 每个轴有多长",
+  "title": "make_shape · 按轴排列长度",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
-    "make_shape": "把各轴长度按给定次序组成形状, 不分配元素",
-    "rank": "返回最外层轴的数量",
-    "get": "按从 0 开始的模板下标取出一项"
+    "make_shape": "把各轴长度按给定次序组成形状, 不分配元素"
   },
   "knowledge_points": [
-    "约定第一轴为行, 第二轴为列. (3,4) 有 3 行 4 列, 合法坐标从 (0,0) 到 (2,3)."
+    "静态长度可以用 _3{} 表示, 动态长度可以用 int 表示. 交换轴顺序会改变形状."
   ],
   "prerequisites": [
     "cute.layout.int"
@@ -26,7 +25,8 @@ using namespace cute;
 
 int main() {
     constexpr auto shape = make_shape(_3{}, _4{});
-    static_assert(rank(shape) == 2);
-    static_assert(get<0>(shape) == 3);
-    static_assert(get<1>(shape) == 4);
+    static_assert(shape == make_shape(3, 4));
+    int rows = 3;
+    assert(shape == make_shape(rows, 4));
+    assert(shape != make_shape(4, rows));
 }

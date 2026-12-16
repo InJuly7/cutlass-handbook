@@ -1,38 +1,135 @@
-# 设备复制与矩阵指令
+# 内存指令与描述符
 
-SM80 和 SM90 表示指令所需的 GPU 架构. 异步复制的发起与完成分开观察. 仅检查类型或偏移的实验无需 GPU.
+先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.
+
+- [ ] [Layout_K_SW128_Atom · 128 字节重排的连续方向](layout_k_sw128.cpp)
+  - `Layout_K_SW128_Atom` 构造 K 方向连续的共享内存布局原子
+  - 以 float 为单位时, 连续轴有 32 个元素. K 对应第 1 轴.
+  - 先修 [swizzle.cpp](../layout/swizzle.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [Layout_MN_SW128_Atom · 128 字节重排的连续方向](layout_mn_sw128.cpp)
+  - `Layout_MN_SW128_Atom` 构造 MN 方向连续的共享内存布局原子
+  - 以 float 为单位时, 连续轴有 32 个元素. MN 对应第 0 轴.
+  - 先修 [swizzle.cpp](../layout/swizzle.cpp), [size.cpp](../layout/size.cpp)
 
 - [ ] [tile_to_shape · 扩展布局到指定形状](tile_to_shape.cpp)
   - `tile_to_shape` 将小布局按目标形状重复铺开, 可以保留独立的缓冲槽轴
   - tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage
   - cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B
-  - 先修 [swizzle.cpp](../layout/swizzle.cpp), [cosize.cpp](../layout/cosize.cpp)
+  - 先修 [layout_k_sw128.cpp](layout_k_sw128.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [underscore.cpp](../tensor/underscore.cpp), [cosize.cpp](../layout/cosize.cpp)
 
-- [ ] [SM80_CP_ASYNC_CACHEALWAYS / cp_async_fence / cp_async_wait · 提交和等待复制组](cp_async.cu)
+- [ ] [SRegisters · 一次复制的源操作数](s_registers.cu)
+  - `SRegisters` 复制操作声明的源寄存器数组类型.
+  - 以 int4 为访问类型时源操作数为 16 字节.
+  - 先修 [universal_copy.cpp](../atom/universal_copy.cpp)
+
+- [ ] [SM80_CP_ASYNC_CACHEALWAYS · 异步复制的访问宽度](cp_async_load.cu)
   - `SM80_CP_ASYNC_CACHEALWAYS` 发起全局到共享内存的异步复制
-  - `cp_async_fence` 提交本线程之前尚未分组的复制
-  - `cp_async_wait` 等到本线程最多剩指定数量的最近提交组未完成
-  - cp_async_wait<1> 允许最近一组未完成, cp_async_wait<0> 排空. 读取相邻线程的数据前还要块同步.
-  - 先修 [aligned_array.cpp](../atom/aligned_array.cpp)
+  - int4 作为访问类型时, 一次搬运 16 字节. 这里只核对指令类型, 提交与等待见组合实验.
+  - 先修 [d_registers.cpp](../atom/d_registers.cpp), [s_registers.cu](s_registers.cu)
 
-- [ ] [make_tma_copy / get_tma_tensor / ClusterTransactionBarrier / tma_store_arrive / tma_store_wait · 按事务字节等待复制](make_tma_copy.cu)
-  - `make_tma_copy` 绑定全局张量和共享布局以构造 TMA 搬运对象
-  - `get_tma_tensor` 返回用来指定搬运位置的坐标张量
+- [ ] [cp_async_fence · 提交当前组](cp_async_fence.cu)
+  - `cp_async_fence` 提交本线程之前尚未分组的复制
+  - 没有待提交的复制时形成空组. 这里每个线程独立提交一个空组, 不读共享内存.
+  - 先修 [cp_async_load.cu](cp_async_load.cu)
+
+- [ ] [cp_async_wait · 指定允许剩余的组数](cp_async_wait.cu)
+  - `cp_async_wait` 等到本线程最多剩指定数量的最近提交组未完成
+  - 先提交一个空组. wait<1> 允许剩一组, wait<0> 要求全部完成. 实际数据检查见组合实验.
+  - 先修 [cp_async_fence.cu](cp_async_fence.cu)
+
+- [ ] [组合 · 跨线程读取两组异步复制的结果](cp_async.cu)
+  - 每个线程各提交两组. 等第一组后同步读取相邻线程的数据, 再排空第二组并逐项核对.
+  - 先修 [cp_async_wait.cu](cp_async_wait.cu), [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [fence_barrier_init · 发布屏障初始化](fence_barrier_init.cu)
+  - `fence_barrier_init` 让屏障初始化对异步操作可见
+  - 检查一个 warp 可发出初始化栅栏. 该操作本身不登记事务字节数.
+  - 先修 无
+
+- [ ] [ClusterTransactionBarrier · 到达计数和事务字节数](transaction_barrier.cu)
   - `ClusterTransactionBarrier` 按到达数和事务字节数跟踪完成状态
+  - 只有线程 0 初始化并到达一次. 请求 0 个事务字节, 所有线程都可以等到第 0 相位结束.
+  - 先修 [fence_barrier_init.cu](fence_barrier_init.cu)
+
+- [ ] [fence_view_async_shared · 共享内存的异步可见性](fence_view_async_shared.cu)
+  - `fence_view_async_shared` 在普通共享内存访问和异步访问之间建立可见性顺序
+  - 普通写入后发出栅栏. 这里只检查指令可执行, 跨访问方式的复制另用组合实验验证.
+  - 先修 无
+
+- [ ] [SM90_TMA_LOAD · TMA 读入](sm90_tma_load.cu)
+  - `SM90_TMA_LOAD` 描述从全局内存读到共享内存的操作
+  - 这里仅构造操作标签, 不会产生内存传输.
+  - 先修 无
+
+- [ ] [SM90_TMA_STORE · TMA 写出](sm90_tma_store.cu)
+  - `SM90_TMA_STORE` 描述从共享内存写回全局内存的操作
+  - 这里仅构造操作标签, 不会产生内存传输.
+  - 先修 无
+
+- [ ] [make_tma_copy · 用两种布局构造传输计划](make_tma_copy.cu)
+  - `make_tma_copy` 绑定全局张量和共享布局以构造 TMA 搬运对象
+  - 末参数 1 表示单播, 读写计划各有一个逻辑参与者. 构造描述符不发起复制.
+  - 先修 [sm90_tma_load.cu](sm90_tma_load.cu), [sm90_tma_store.cu](sm90_tma_store.cu), [tile_to_shape.cpp](tile_to_shape.cpp), [layout_mn_sw128.cpp](layout_mn_sw128.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)
+
+- [ ] [get_tma_tensor · 按全局形状生成坐标视图](get_tma_tensor.cu)
+  - `get_tma_tensor` 返回用来指定搬运位置的坐标张量
+  - 生成的坐标张量保留两个轴的长度 32 和 8, 不读取全局内存中的 float.
+  - 先修 [make_tma_copy.cu](make_tma_copy.cu)
+
+- [ ] [tma_store_arrive · 提交异步写出组](tma_store_arrive.cu)
   - `tma_store_arrive` 提交本线程发起的 TMA 写出组
+  - 本例提交一个空组, 不读取共享内存. 有数据的写出见组合实验.
+  - 先修 [sm90_tma_store.cu](sm90_tma_store.cu)
+
+- [ ] [tma_store_wait · 等待写出组读取完毕](tma_store_wait.cu)
   - `tma_store_wait` 等待指定数量以外的写出组完成共享内存读取
-  - 用 int 表示列步长, 使 32×8 的布局保留两轴. SW128 下连续轴有 32 个 float, 即 128 字节.
-  - 加载等待 1024 字节到达. 写出提交后等待读完共享内存, 主机同步后逐项核对结果.
-  - 先修 [tile_to_shape.cpp](tile_to_shape.cpp), [make_tiled_copy.cpp](../atom/make_tiled_copy.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)
+  - 参数 0 要求没有待读取的组. 这里用空组验证调用, 不以此判断全局写回对主机可见.
+  - 先修 [tma_store_arrive.cu](tma_store_arrive.cu)
+
+- [ ] [with · 绑定加载完成屏障](with.cu)
+  - `with` 把加载描述符和完成屏障绑定成可执行的加载对象.
+  - 只在 decltype 中验证返回类型发生变化. 实际执行时必须使用已初始化的共享内存屏障.
+  - 先修 [make_tma_copy.cu](make_tma_copy.cu), [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [组合 · 一个 warp 协同完成 TMA 往返复制](tma_roundtrip.cu)
+  - 32 个线程共享一个屏障, 只有线程 0 提交操作, 全部线程等待 1024 字节到达.
+  - 主机同步后验证全部 256 个元素.
+  - 先修 [get_tma_tensor.cu](get_tma_tensor.cu), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [partition_s.cpp](../atom/partition_s.cpp), [partition_d.cpp](../atom/partition_d.cpp), [transaction_barrier.cu](transaction_barrier.cu), [fence_view_async_shared.cu](fence_view_async_shared.cu), [tma_store_wait.cu](tma_store_wait.cu), [with.cu](with.cu)
+
+- [ ] [ScaleOut · 是否使用旧的累加值](scale_out.cpp)
+  - `ScaleOut` Zero 忽略原累加值, One 保留其贡献.
+  - 这里检查两个控制值的编码, 不发起矩阵乘加.
+  - 先修 无
+
+- [ ] [MMA_64x8x32_F32E4M3E4M3_SS_TN · 每线程的累加器数量](gmma_n8.cpp)
+  - `MMA_64x8x32_F32E4M3E4M3_SS_TN` SM90 上由 4 个 warp 协作的 FP8 输入、FP32 累加操作类型.
+  - 该指令覆盖 64×8 个输出, 在 128 个线程之间分摊. 只检查类型.
+  - 先修 [c_registers.cpp](../atom/c_registers.cpp)
+
+- [ ] [MMA_64x64x32_F32E4M3E4M3_SS_TN · 每线程的累加器数量](gmma_n64.cpp)
+  - `MMA_64x64x32_F32E4M3E4M3_SS_TN` SM90 上由 4 个 warp 协作的 FP8 输入、FP32 累加操作类型.
+  - 该指令覆盖 64×64 个输出, 在 128 个线程之间分摊. 只检查类型.
+  - 先修 [c_registers.cpp](../atom/c_registers.cpp)
 
 - [ ] [fma · 验证寄存器展开后的签名](gmma_fma.cpp)
   - `fma` 一次矩阵乘加指令的入口, 此处只在 decltype 中检查参数类型
   - MMA 的 CRegisters 是每线程的输出数组, 64*N 个元素分给 128 个线程
   - make_index_sequence 把数组下标展开成 fma 所需的独立引用
-  - 先修 [registers.cpp](../atom/registers.cpp)
+  - 先修 [c_registers.cpp](../atom/c_registers.cpp), [scale_out.cpp](scale_out.cpp), [gmma_n8.cpp](gmma_n8.cpp), [gmma_n64.cpp](gmma_n64.cpp)
+
+- [ ] [float_e4m3_t · FP8 元素宽度](float_e4m3.cpp)
+  - `float_e4m3_t` 用 4 位指数与 3 位尾数表示的八位浮点类型
+  - 单个值占 1 字节, 128 个值占 128 字节.
+  - 先修 无
+
+- [ ] [LayoutType · 共享内存布局的编码](layout_type.cpp)
+  - `LayoutType` 选择 GMMA 描述符采用的地址排列方式.
+  - B128 对应编码 1, B64 对应 2.
+  - 先修 无
 
 - [ ] [GmmaDescriptor · 字节偏移的编码单位](gmma_descriptor.cpp)
   - `GmmaDescriptor` 编码共享内存操作数的起点、步长和排列方式
   - GmmaDescriptor 的起点和步长以 16 字节为单位
   - B128 布局下 8 行 FP8 数据共 1024 字节, 编码步长为 64
-  - 先修 [gmma_fma.cpp](gmma_fma.cpp), [tile_to_shape.cpp](tile_to_shape.cpp)
+  - 先修 [float_e4m3.cpp](float_e4m3.cpp), [layout_k_sw128.cpp](layout_k_sw128.cpp), [layout_type.cpp](layout_type.cpp)

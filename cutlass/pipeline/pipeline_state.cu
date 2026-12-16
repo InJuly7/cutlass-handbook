@@ -6,12 +6,12 @@
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
+  "lesson": "primitive",
   "primitives": {
     "PipelineState": "记录流水线游标, 递增时更新槽号和相位"
   },
   "knowledge_points": [
-    "PipelineState 的 index 循环复用, phase 每圈翻转",
-    "读写游标独立递增, 改变游标本身不会等待 barrier"
+    "每次递增切换槽位, 每绕一圈翻转相位. 读写游标独立, 递增操作本身不等待数据."
   ],
   "prerequisites": []
 }
@@ -32,7 +32,7 @@ __global__ void check_state() {
 }
 
 int main() {
-    check_state<<<1, 1>>>();
+    check_state<<<1, 32>>>();
     auto result = cudaDeviceSynchronize();
     assert(result == cudaSuccess);
 }

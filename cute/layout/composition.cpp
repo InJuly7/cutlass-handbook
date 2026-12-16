@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "composition": "组合两个映射, 先用右侧布局算索引, 再交给左侧布局"
   },
@@ -13,7 +14,7 @@
     "交换前两轴, 第三轴不动. 对所有坐标验证组合后的 (c,t,s) 与原来的 (t,c,s) 偏移相等."
   ],
   "prerequisites": [
-    "cute.layout.major"
+    "cute.layout.make_layout"
   ]
 }
 */

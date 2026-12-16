@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "GmmaDescriptor": "编码共享内存操作数的起点、步长和排列方式"
   },
@@ -14,8 +15,9 @@
     "B128 布局下 8 行 FP8 数据共 1024 字节, 编码步长为 64"
   ],
   "prerequisites": [
-    "cute.arch.gmma_fma",
-    "cute.arch.tile_to_shape"
+    "cute.arch.float_e4m3",
+    "cute.arch.layout_k_sw128",
+    "cute.arch.layout_type"
   ]
 }
 */

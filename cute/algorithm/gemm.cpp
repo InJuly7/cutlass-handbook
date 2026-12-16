@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "gemm": "对二维输入 A(M,K) 与 B(N,K) 沿 K 计算内积并加到 C(M,N)"
   },
@@ -13,7 +14,7 @@
     "B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加."
   ],
   "prerequisites": [
-    "cute.algorithm.clear"
+    "cute.algorithm.fill"
   ]
 }
 */

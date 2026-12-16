@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "cosize": "度量布局覆盖的偏移跨度, 包含中间空位. 对这里的非空、非负步长布局, 它等于最大元素偏移加 1"
   },

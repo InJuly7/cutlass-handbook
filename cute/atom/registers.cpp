@@ -2,22 +2,20 @@
 {
   "id": "cute.atom.registers",
   "learned": false,
-  "title": "ARegisters / BRegisters / CRegisters / DRegisters · 从类型读取每线程寄存器数",
+  "title": "组合 · 核对一个 warp 的寄存器总容量",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
-  "primitives": {
-    "ARegisters": "单个线程提供的左输入寄存器数组",
-    "BRegisters": "单个线程提供的右输入寄存器数组",
-    "CRegisters": "累加输入的寄存器数组",
-    "DRegisters": "结果寄存器数组"
-  },
+  "lesson": "combination",
+  "primitives": {},
   "knowledge_points": [
-    "SM80 的 16x8x16 FP16 MMA 用 ARegisters 和 BRegisters 表示每个 lane 打包的输入",
-    "CRegisters 与 DRegisters 各用两个 32 位字, 对照 fma 参数顺序核算整个 warp 的元素数"
+    "32 个线程的寄存器合计容纳 A 的 16×16, B 的 8×16 和 C 的 16×8 个半精度值."
   ],
   "prerequisites": [
-    "cute.atom.make_tiled_mma"
+    "cute.atom.a_registers",
+    "cute.atom.b_registers",
+    "cute.atom.c_registers",
+    "cute.atom.d_registers"
   ]
 }
 */

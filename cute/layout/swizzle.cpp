@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "Swizzle": "用一组偏移位异或另一组位, 改变元素的存放位置"
   },
@@ -14,7 +15,8 @@
     "Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞"
   ],
   "prerequisites": [
-    "cute.layout.composition"
+    "cute.layout.composition",
+    "cute.layout.gen_row_major"
   ]
 }
 */

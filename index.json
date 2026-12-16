@@ -6,6 +6,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "Int": "把整数值编码在类型中, 使形状和步长可以在编译期确定"
     },
@@ -17,20 +18,73 @@
   {
     "id": "cute.layout.make_shape",
     "learned": false,
-    "title": "make_shape / rank / get · 每个轴有多长",
+    "title": "make_shape · 按轴排列长度",
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "make_shape": "把各轴长度按给定次序组成形状, 不分配元素",
-      "rank": "返回最外层轴的数量",
-      "get": "按从 0 开始的模板下标取出一项"
+      "make_shape": "把各轴长度按给定次序组成形状, 不分配元素"
     },
     "knowledge_points": [
-      "约定第一轴为行, 第二轴为列. (3,4) 有 3 行 4 列, 合法坐标从 (0,0) 到 (2,3)."
+      "静态长度可以用 _3{} 表示, 动态长度可以用 int 表示. 交换轴顺序会改变形状."
     ],
     "prerequisites": [
       "cute.layout.int"
+    ]
+  },
+  {
+    "id": "cute.layout.shape",
+    "learned": false,
+    "title": "Shape · 显式写出形状类型",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Shape": "指定各轴类型的元组. make_shape 根据参数推导同一种类型."
+    },
+    "knowledge_points": [
+      "前一轴是静态长度, 后一轴是运行时整数."
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ]
+  },
+  {
+    "id": "cute.layout.rank",
+    "learned": false,
+    "title": "rank · 最外层有几个轴",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "rank": "返回最外层轴的数量"
+    },
+    "knowledge_points": [
+      "嵌套的 (2,3) 在最外层只算一轴."
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ]
+  },
+  {
+    "id": "cute.layout.get",
+    "learned": false,
+    "title": "get · 按下标取一项",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get": "按从 0 开始的模板下标取出一项"
+    },
+    "knowledge_points": [
+      "下标从 0 开始. 多个模板下标可逐层访问嵌套项."
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
     ]
   },
   {
@@ -40,6 +94,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "make_stride": "把各轴前进一步时的偏移增量组成步长元组"
     },
@@ -47,7 +102,25 @@
       "(5,1) 表示下一行加 5, 下一列加 1. 步长不决定有几行几列."
     ],
     "prerequisites": [
-      "cute.layout.make_shape"
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.stride_type",
+    "learned": false,
+    "title": "Stride · 显式写出步长类型",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Stride": "在类型中固定部分轴的步长, 其余轴可在运行时给出."
+    },
+    "knowledge_points": [
+      "第二个轴步长恒为 1, 第一个轴可传入 5."
+    ],
+    "prerequisites": [
+      "cute.layout.make_stride"
     ]
   },
   {
@@ -57,11 +130,14 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "make_layout": "把形状和步长组合成可调用的坐标到偏移映射, 本身不持有数据"
     },
     "knowledge_points": [
-      "对这个二维布局, layout(i,j) = i × 5 + j × 1. (2,3) 对应偏移 13, 无需分配数组即可计算."
+      "默认步长让首轴连续. 对形状 (3,4), 坐标 (2,3) 的偏移为 2 + 3 × 3 = 11.",
+      "显式步长 (5,1) 将同一坐标映射到 2 × 5 + 3 = 13.",
+      "传入两个已有布局时, 它们分别成为新布局的两个轴, 各自的偏移相加."
     ],
     "prerequisites": [
       "cute.layout.make_stride"
@@ -74,6 +150,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "size": "返回形状或布局的逻辑元素数, 指定模板下标时只计算该轴"
     },
@@ -91,6 +168,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "cosize": "度量布局覆盖的偏移跨度, 包含中间空位. 对这里的非空、非负步长布局, 它等于最大元素偏移加 1"
     },
@@ -103,22 +181,57 @@
     ]
   },
   {
-    "id": "cute.layout.major",
+    "id": "cute.layout.stride",
     "learned": false,
-    "title": "GenRowMajor / GenColMajor / stride · 行主序与列主序",
+    "title": "stride · 读取某一轴的步长",
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "GenRowMajor": "为形状生成末轴连续的紧凑步长",
-      "GenColMajor": "为形状生成首轴连续的紧凑步长",
       "stride": "读取指定轴的步长"
     },
     "knowledge_points": [
-      "对 3×4 的平坦形状, 省略步长时默认首轴连续. 相同坐标 (1,2) 在两种顺序下分别落在 6 和 7."
+      "stride<0> 对应行步长, stride<1> 对应列步长."
     ],
     "prerequisites": [
       "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.gen_row_major",
+    "learned": false,
+    "title": "GenRowMajor · 行主序",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "GenRowMajor": "为形状生成末轴连续的紧凑步长"
+    },
+    "knowledge_points": [
+      "3×4 的步长是 (4,1), 坐标 (1,2) 落在偏移 6."
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
+    ]
+  },
+  {
+    "id": "cute.layout.gen_col_major",
+    "learned": false,
+    "title": "GenColMajor · 列主序",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "GenColMajor": "为形状生成首轴连续的紧凑步长"
+    },
+    "knowledge_points": [
+      "3×4 的步长是 (1,3), 坐标 (1,2) 落在偏移 7."
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
     ]
   },
   {
@@ -128,6 +241,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "composition": "组合两个映射, 先用右侧布局算索引, 再交给左侧布局"
     },
@@ -135,7 +249,7 @@
       "交换前两轴, 第三轴不动. 对所有坐标验证组合后的 (c,t,s) 与原来的 (t,c,s) 偏移相等."
     ],
     "prerequisites": [
-      "cute.layout.major"
+      "cute.layout.make_layout"
     ]
   },
   {
@@ -145,6 +259,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "Swizzle": "用一组偏移位异或另一组位, 改变元素的存放位置"
     },
@@ -153,7 +268,8 @@
       "Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞"
     ],
     "prerequisites": [
-      "cute.layout.composition"
+      "cute.layout.composition",
+      "cute.layout.gen_row_major"
     ]
   },
   {
@@ -163,6 +279,7 @@
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "logical_divide": "按块长拆分轴, 同时保留块内和块间的索引"
     },
@@ -171,61 +288,134 @@
       "make_layout 分别组合行列, 注意原首维的低位给列"
     ],
     "prerequisites": [
-      "cute.layout.size"
+      "cute.layout.size",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.half_t",
+    "learned": false,
+    "title": "half_t · 半精度数值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "half_t": "表示一个半精度浮点数"
+    },
+    "knowledge_points": [
+      "一个 half_t 占 2 字节. 1.5 可以精确往返转换."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.array",
+    "learned": false,
+    "title": "Array · 固定长度数组",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Array": "固定长度的同类型元素容器"
+    },
+    "knowledge_points": [
+      "下标范围从 0 到 3. 最后一个元素的值为 9."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.aligned_array",
+    "learned": false,
+    "title": "AlignedArray · 对齐由类型保证",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AlignedArray": "固定元素数和对齐要求, 可作为一次向量访问的类型"
+    },
+    "knowledge_points": [
+      "连续 4 个 float 共 16 字节, 本例类型的对齐要求也为 16 字节."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.numeric_array_converter",
+    "learned": false,
+    "title": "NumericArrayConverter · 批量转换元素类型",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "NumericArrayConverter": "将固定数量的源元素转换为指定目标类型"
+    },
+    "knowledge_points": [
+      "4 个 float 转换成 4 个 half_t, 这些四分之一的倍数可精确表示."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.numeric.half_t"
     ]
   },
   {
     "id": "cute.tensor.make_tensor",
     "learned": false,
-    "title": "make_tensor · 视图与独立存储",
+    "title": "make_tensor · 视图、自有存储和别名",
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "make_tensor": "用指针和布局创建借用原存储的视图, 用显式元素类型和静态形状可以创建自有存储"
     },
     "knowledge_points": [
-      "写 view(1,2) 修改 data[5]. 写 owned 的同一坐标不会改变 data. 借用视图的寿命受原数组限制."
+      "指针加布局创建视图. 写 view(1,2) 会修改 data[5]. 显式给出类型可另建独立存储.",
+      "同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素."
     ],
     "prerequisites": [
-      "cute.layout.make_layout",
-      "cute.layout.size"
-    ]
-  },
-  {
-    "id": "cute.tensor.make_tensor_alias",
-    "learned": false,
-    "title": "make_tensor · 两个视图如何共享一次写入",
-    "standard": "c++17",
-    "section": "cute/tensor",
-    "kind": "host",
-    "primitives": {
-      "make_tensor": "同一指针配不同布局可得到指向相同元素的多个视图"
-    },
-    "knowledge_points": [
-      "2×3 的行主序视图和 3×2 的列主序视图满足 a(i,j) 与 b(j,i) 引用同一元素."
-    ],
-    "prerequisites": [
-      "cute.tensor.make_tensor",
-      "cute.layout.major"
+      "cute.layout.gen_row_major",
+      "cute.layout.gen_col_major"
     ]
   },
   {
     "id": "cute.tensor.make_coord",
     "learned": false,
-    "title": "make_coord / _ · 固定一轴并保留另一轴",
+    "title": "make_coord · 用一组下标定位元素",
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "make_coord": "把各轴索引组合成一个坐标",
-      "_": "作为切片占位符时保留该轴, 其余轴按给定索引固定"
+      "make_coord": "把各轴索引组合成一个坐标"
     },
     "knowledge_points": [
-      "a(1,_) 是第 2 行的视图. 修改 row(2) 会改变原张量的 a(1,2)."
+      "把 (1,2) 作为整体传入和分开传入, 定位到同一个元素."
     ],
     "prerequisites": [
       "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.tensor.underscore",
+    "learned": false,
+    "title": "_ · 切片时保留一轴",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "_": "作为切片占位符时保留该轴, 其余轴按给定索引固定"
+    },
+    "knowledge_points": [
+      "固定第 1 行后还剩 4 个元素, 修改切片会写回原张量."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor",
+      "cute.layout.size"
     ]
   },
   {
@@ -235,6 +425,7 @@
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "make_identity_tensor": "创建按坐标返回坐标本身的张量, 无需存放一张坐标表"
     },
@@ -242,7 +433,9 @@
       "切片后的下标 2 对应原坐标 (1,2). 可让坐标张量与数据经历同样的分块来检查边界."
     ],
     "prerequisites": [
-      "cute.tensor.make_coord"
+      "cute.tensor.make_coord",
+      "cute.tensor.underscore",
+      "cute.layout.get"
     ]
   },
   {
@@ -252,6 +445,7 @@
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "tiled_divide": "把张量切成重复的小块, 首个模式表示块内坐标, 后续模式选择块"
     },
@@ -270,6 +464,7 @@
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "local_partition": "根据线程布局和线程编号取出该线程负责的元素视图"
     },
@@ -281,40 +476,94 @@
     ]
   },
   {
-    "id": "cute.tensor.local_tile",
+    "id": "cute.tensor.make_tile",
     "learned": false,
-    "title": "local_tile / make_tile · 按块坐标选取元素",
+    "title": "make_tile · 组合各轴分块描述",
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "local_tile": "按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴",
       "make_tile": "把各轴的分块描述组合在一起. 此处两个整数分别是块的行数和列数."
+    },
+    "knowledge_points": [
+      "(2,4) 描述一个 2 行 4 列的块. 这里只构造描述, 不切分数据."
+    ],
+    "prerequisites": [
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.tensor.local_tile",
+    "learned": false,
+    "title": "local_tile · 按块坐标选取元素",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "local_tile": "按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴"
     },
     "knowledge_points": [
       "对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4)."
     ],
     "prerequisites": [
-      "cute.tensor.tiled_divide"
+      "cute.tensor.tiled_divide",
+      "cute.tensor.make_tile"
     ]
   },
   {
     "id": "cute.tensor.select",
     "learned": false,
-    "title": "select / Step · 把三轴坐标投影到两轴",
+    "title": "select · 提取指定的轴",
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "select": "从元组按下标抽取指定轴",
+      "select": "从元组按下标抽取指定轴"
+    },
+    "knowledge_points": [
+      "在 (4,6,8) 中选第 0 和第 2 轴得到 (4,8), 交换次序得到 (8,4)."
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ]
+  },
+  {
+    "id": "cute.tensor.step",
+    "learned": false,
+    "title": "Step · 分块时忽略一个轴",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
       "Step": "用 X 略去不参与当前视图的轴, 让不同张量复用同一分块坐标"
     },
     "knowledge_points": [
       "select<0,2> 从 (4,6,8) 取出 (4,8). Step 中间的 X 忽略第 1 轴, 仅改变这个轴的块号不会改变视图."
     ],
     "prerequisites": [
+      "cute.tensor.select",
       "cute.tensor.local_tile"
     ]
+  },
+  {
+    "id": "cute.tensor.uint128",
+    "learned": false,
+    "title": "uint128_t · 128 位访问单位",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "uint128_t": "提供 128 位无符号整数类型, 可以表示一组连续数据的访问宽度"
+    },
+    "knowledge_points": [
+      "一个 128 位整数占 16 字节."
+    ],
+    "prerequisites": []
   },
   {
     "id": "cute.tensor.recast",
@@ -323,6 +572,7 @@
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "recast": "用新的元素类型解释同一段存储, 相应调整连续轴长度和步长"
     },
@@ -332,23 +582,71 @@
     ],
     "prerequisites": [
       "cute.tensor.local_partition",
-      "cute.layout.major"
+      "cutlass.numeric.half_t",
+      "cute.tensor.uint128"
     ]
   },
   {
     "id": "cute.tensor.make_gmem_ptr",
     "learned": false,
-    "title": "make_gmem_ptr / make_smem_ptr / make_rmem_ptr · 给指针标记地址空间",
+    "title": "make_gmem_ptr · 全局内存指针标签",
     "standard": "c++17",
     "section": "cute/tensor",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "make_gmem_ptr": "标记全局内存指针",
-      "make_smem_ptr": "标记共享内存指针",
+      "make_gmem_ptr": "标记全局内存指针"
+    },
+    "knowledge_points": [
+      "包装指针不会分配或搬运数据. 此处只检查包装类型, 不解引用."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.tensor.make_smem_ptr",
+    "learned": false,
+    "title": "make_smem_ptr · 共享内存指针标签",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_smem_ptr": "标记共享内存指针"
+    },
+    "knowledge_points": [
+      "包装指针不会分配或搬运数据. 此处只检查包装类型, 不解引用."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.tensor.make_rmem_ptr",
+    "learned": false,
+    "title": "make_rmem_ptr · 普通指针的默认空间",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
       "make_rmem_ptr": "标记寄存器空间指针"
     },
     "knowledge_points": [
-      "三个函数都不分配或搬运数据. 这里只用空指针检查类型标签, 不解引用."
+      "CuTe 把未标为全局或共享空间的普通指针视为寄存器空间指针. 再次标记会返回原指针."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.algorithm.fill",
+    "learned": false,
+    "title": "fill · 写入同一个值",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "fill": "将每个元素写成指定值"
+    },
+    "knowledge_points": [
+      "每个位置都变为 7."
     ],
     "prerequisites": [
       "cute.tensor.make_tensor"
@@ -357,37 +655,57 @@
   {
     "id": "cute.algorithm.clear",
     "learned": false,
-    "title": "fill / clear · 初始化张量",
+    "title": "clear · 将所有位置清零",
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "fill": "将每个元素写成指定值",
       "clear": "将每个元素清零"
     },
     "knowledge_points": [
-      "同一块存储先全部变成 7, 再全部变成 0."
+      "先写入 7, 再清零, 三个位置都变为 0."
     ],
     "prerequisites": [
-      "cute.tensor.make_tensor"
+      "cute.algorithm.fill"
+    ]
+  },
+  {
+    "id": "cute.algorithm.make_fragment_like",
+    "learned": false,
+    "title": "make_fragment_like · 创建独立片段",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_fragment_like": "按输入张量的形状和元素类型创建独立片段, 不自动复制值"
+    },
+    "knowledge_points": [
+      "形状相同, 存储独立. 新片段不会自动复制原值."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor",
+      "cute.layout.size"
     ]
   },
   {
     "id": "cute.algorithm.copy",
     "learned": false,
-    "title": "copy / make_fragment_like · 分配片段与复制数据",
+    "title": "copy · 分配片段与复制数据",
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "copy": "把源张量的元素写入目标张量",
-      "make_fragment_like": "按输入张量的形状和元素类型创建独立片段, 不自动复制值"
+      "copy": "把源张量的元素写入目标张量"
     },
     "knowledge_points": [
       "copy 之后清空源, 目标仍为 5. 这和指针视图共享写入的行为不同."
     ],
     "prerequisites": [
-      "cute.algorithm.clear"
+      "cute.algorithm.clear",
+      "cute.algorithm.make_fragment_like"
     ]
   },
   {
@@ -397,6 +715,7 @@
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "copy_if": "只在谓词为真时复制对应元素, 其余目标位置保持原值"
     },
@@ -408,15 +727,14 @@
     ]
   },
   {
-    "id": "cute.algorithm.copy_if_partition",
+    "id": "cute.algorithm.copy_partition",
     "learned": false,
-    "title": "copy_if · 按原坐标过滤分片",
+    "title": "组合 · 用原坐标过滤分片",
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
-    "primitives": {
-      "copy_if": "用坐标生成的布尔张量限制局部分片的复制范围"
-    },
+    "lesson": "combination",
+    "primitives": {},
     "knowledge_points": [
       "tiled_divide 和 local_partition 让线程 t 负责 t 与 t+2",
       "make_identity_tensor 提供元素坐标, get<0> 取出下标生成谓词, copy_if 保持越界位置的哨兵值"
@@ -434,6 +752,7 @@
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "make_tensor_like": "按已有张量的形状和布局特征创建独立的紧凑存储"
     },
@@ -448,18 +767,20 @@
   {
     "id": "cute.algorithm.axpby",
     "learned": false,
-    "title": "axpby · 缩放后相加",
+    "title": "axpby · 缩放相加与条件写回",
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "axpby": "对每个位置计算 alpha × x + beta × y, 结果写回 y"
     },
     "knowledge_points": [
-      "beta 为 -1 时得到 2×3 - 5 = 1. beta 为 0 时覆盖旧值, 得到 6."
+      "beta 为 -1 时得到 2×3 - 5 = 1. beta 为 0 时直接覆盖旧值.",
+      "第五个参数是谓词. 中间一项为假, 目标保持 -1."
     ],
     "prerequisites": [
-      "cute.algorithm.clear"
+      "cute.algorithm.fill"
     ]
   },
   {
@@ -469,6 +790,7 @@
     "standard": "c++17",
     "section": "cute/algorithm",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "gemm": "对二维输入 A(M,K) 与 B(N,K) 沿 K 计算内积并加到 C(M,N)"
     },
@@ -476,168 +798,536 @@
       "B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加."
     ],
     "prerequisites": [
-      "cute.algorithm.clear"
+      "cute.algorithm.fill"
     ]
   },
   {
-    "id": "cute.algorithm.axpby_if",
+    "id": "cute.atom.universal_copy",
     "learned": false,
-    "title": "axpby · 有条件地更新旧值",
+    "title": "UniversalCopy · 指定一次赋值的访问类型",
     "standard": "c++17",
-    "section": "cute/algorithm",
+    "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "axpby": "传入第五个参数时只更新谓词为真的目标元素"
+      "UniversalCopy": "用指定访问类型做一次普通赋值"
     },
     "knowledge_points": [
-      "左右两项得到 2×5 - 1 = 9. 中间一项即使输入非零也保持原值 -1."
+      "把一个 int 从 src 复制到 dst, 源值不变."
     ],
     "prerequisites": [
-      "cute.algorithm.axpby",
-      "cute.algorithm.copy_if"
+      "cute.algorithm.copy"
+    ]
+  },
+  {
+    "id": "cute.atom.copy_atom",
+    "learned": false,
+    "title": "Copy_Atom · 一次操作对应多少个值",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Copy_Atom": "把一次复制操作和元素类型绑定"
+    },
+    "knowledge_points": [
+      "同为 float 元素, 标量访问取一个值, 16 字节访问取四个值."
+    ],
+    "prerequisites": [
+      "cute.atom.universal_copy",
+      "cutlass.numeric.aligned_array"
     ]
   },
   {
     "id": "cute.atom.make_tiled_copy",
     "learned": false,
-    "title": "Copy_Atom / UniversalCopy / make_tiled_copy / partition_S / partition_D / get_thread_slice · 把复制分配给线程",
+    "title": "make_tiled_copy · 把线程布局和值布局组合为复制计划",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "Copy_Atom": "把一次复制操作和元素类型绑定",
-      "UniversalCopy": "用指定访问类型做一次普通赋值",
-      "make_tiled_copy": "组合复制原子、线程布局和值布局",
-      "partition_S": "取当前线程的源视图",
-      "partition_D": "取对应的目标视图",
+      "make_tiled_copy": "组合复制原子、线程布局和值布局"
+    },
+    "knowledge_points": [
+      "4 个线程各负责 2 个值. size(plan) 得到线程数 4, 不会发起搬运."
+    ],
+    "prerequisites": [
+      "cute.atom.copy_atom",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.atom.get_slice",
+    "learned": false,
+    "title": "get_slice · 选取编号对应的线程对象",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_slice": "按编号选取线程对应的操作对象"
+    },
+    "knowledge_points": [
+      "编号 0 和 3 得到相同类型的对象, 各自保存传入的线程号."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy"
+    ]
+  },
+  {
+    "id": "cute.atom.get_thread_slice",
+    "learned": false,
+    "title": "get_thread_slice · 按编号取得复制对象",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
       "get_thread_slice": "按线程编号取得复制对象, 用它分别划分源和目标."
     },
     "knowledge_points": [
-      "2×2 的线程网格配合每线程 2×1 个值, 共覆盖 8 个元素. 线程 t 的片段包含 2t+1 和 2t+2."
+      "在此复制计划中, 两个入口对同一编号返回相同类型的线程对象."
     ],
     "prerequisites": [
-      "cute.algorithm.copy",
-      "cute.tensor.local_partition"
+      "cute.atom.get_slice"
     ]
   },
   {
     "id": "cute.atom.partition_s",
     "learned": false,
-    "title": "get_slice / partition_S · 取出线程对应的源坐标",
+    "title": "partition_S · 线程从哪里读",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "get_slice": "按编号选取线程对应的操作对象",
-      "partition_S": "将源端分工同样应用到坐标张量"
+      "partition_S": "取当前线程的源视图"
     },
     "knowledge_points": [
-      "对 4×8 坐标只保留列号小于 5 的位置. 同一列的谓词跨行复用, 所有线程共保留 20 个位置."
+      "线程 1 对应源坐标 2 和 3, 划分视图不执行复制."
     ],
     "prerequisites": [
-      "cute.atom.make_tiled_copy",
+      "cute.atom.get_thread_slice",
       "cute.tensor.make_identity_tensor"
     ]
   },
   {
-    "id": "cute.atom.aligned_array",
+    "id": "cute.atom.partition_d",
     "learned": false,
-    "title": "AlignedArray / copy_if · 一组元素共用一个谓词",
+    "title": "partition_D · 线程向哪里写",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "AlignedArray": "固定元素数和对齐要求, 可作为一次向量访问的类型",
-      "copy_if": "接受 TiledCopy 时可按访问组设置谓词"
+      "partition_D": "取对应的目标视图"
     },
+    "knowledge_points": [
+      "通过线程 1 的目标视图写入, 原数组只有位置 2 和 3 改变."
+    ],
+    "prerequisites": [
+      "cute.atom.get_thread_slice"
+    ]
+  },
+  {
+    "id": "cute.atom.tiled_copy",
+    "learned": false,
+    "title": "组合 · 按线程配对源、片段和目标",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "4 个线程各经独立片段复制 2 个值. 线程 t 搬运 2t+1 和 2t+2."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_s",
+      "cute.atom.partition_d"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_coords",
+    "learned": false,
+    "title": "组合 · 按原坐标生成列谓词",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "对 4×8 坐标只保留列号小于 5 的位置. 同一列的谓词跨行复用, 所有线程共保留 20 个位置."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_s"
+    ]
+  },
+  {
+    "id": "cute.atom.vector_copy",
+    "learned": false,
+    "title": "组合 · 每组四个值共用一个谓词",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
     "knowledge_points": [
       "Copy_Atom 用 AlignedArray 和 UniversalCopy 把连续 4 个 float 组成对齐的 128 位访问",
       "partition_S 同步切分坐标和数据. 长度须为 4 的倍数, copy_if 每组只检查首坐标"
     ],
     "prerequisites": [
-      "cute.atom.make_tiled_copy",
-      "cute.algorithm.copy_if_partition"
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.algorithm.copy_if"
     ]
   },
   {
-    "id": "cute.atom.make_tiled_mma",
+    "id": "cute.atom.sm80_mma",
     "learned": false,
-    "title": "MMA_Traits / MMA_Atom / make_tiled_mma / partition_C / partition_fragment_C · 区分输出视图和私有片段",
+    "title": "SM80_16x8x16_F16F16F16F16_TN · 识别单个 warp 的乘加指令",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "MMA_Traits": "描述乘加指令的形状和分工",
-      "MMA_Atom": "把单条乘加操作封装为基本单元",
-      "make_tiled_mma": "将基本单元组织为线程协作的乘加布局",
-      "partition_C": "取得线程负责的输出视图",
-      "partition_fragment_C": "创建该线程独立的输出片段"
+      "SM80_16x8x16_F16F16F16F16_TN": "描述一个 warp 共同执行的半精度矩阵乘加操作"
     },
     "knowledge_points": [
-      "MMA_Traits 取得 M,N,K, make_tiled_mma 用一个 warp 覆盖 16x8",
-      "partition_C 和 partition_fragment_C 分别给出共享视图和私有存储"
+      "名称中的 16×8×16 对应 M,N,K. 本例只检查操作类型, 不执行设备指令."
     ],
     "prerequisites": [
-      "cute.algorithm.gemm",
-      "cute.atom.make_tiled_copy"
+      "cutlass.numeric.half_t"
     ]
   },
   {
-    "id": "cute.atom.tile_size",
+    "id": "cute.atom.a_registers",
     "learned": false,
-    "title": "tile_size · 区分线程数和覆盖范围",
+    "title": "ARegisters · 每个线程的 A 寄存器",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "tile_size": "读取乘加布局在指定轴上覆盖的元素数"
+      "ARegisters": "单个线程提供的左输入寄存器数组"
     },
     "knowledge_points": [
-      "size 给出参与线程数. tile_size<0>, <1>, <2> 分别读取 M, N, K. 两种布局的 M 都是 32, 线程数分别为 64 和 128."
+      "每个线程持有 4 个 32 位字, 共 16 字节."
     ],
     "prerequisites": [
-      "cute.atom.make_tiled_mma"
+      "cute.atom.sm80_mma"
     ]
   },
   {
-    "id": "cute.atom.retile_d",
+    "id": "cute.atom.b_registers",
     "learned": false,
-    "title": "make_tiled_copy_A / partition_fragment_A / retile_D · 重排片段视图",
+    "title": "BRegisters · 每个线程的 B 寄存器",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "make_tiled_copy_A": "根据乘加的 A 操作数推导搬运布局",
-      "partition_fragment_A": "为线程分配 A 的输入片段",
-      "retile_D": "按复制目标的索引方式查看同一片段"
+      "BRegisters": "单个线程提供的右输入寄存器数组"
     },
     "knowledge_points": [
-      "make_tiled_copy_A 从 MMA 反推加载分工",
-      "retile_D 只改变索引方式, 不发起共享内存加载"
+      "每个线程持有 2 个 32 位字, 共 8 字节."
     ],
     "prerequisites": [
-      "cute.atom.make_tiled_mma"
+      "cute.atom.sm80_mma"
+    ]
+  },
+  {
+    "id": "cute.atom.c_registers",
+    "learned": false,
+    "title": "CRegisters · 每个线程的 C 寄存器",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "CRegisters": "累加输入的寄存器数组"
+    },
+    "knowledge_points": [
+      "每个线程持有 2 个 32 位字, 共 8 字节."
+    ],
+    "prerequisites": [
+      "cute.atom.sm80_mma"
+    ]
+  },
+  {
+    "id": "cute.atom.d_registers",
+    "learned": false,
+    "title": "DRegisters · 每个线程的 D 寄存器",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "DRegisters": "结果寄存器数组"
+    },
+    "knowledge_points": [
+      "每个线程持有 2 个 32 位字, 共 8 字节."
+    ],
+    "prerequisites": [
+      "cute.atom.sm80_mma"
     ]
   },
   {
     "id": "cute.atom.registers",
     "learned": false,
-    "title": "ARegisters / BRegisters / CRegisters / DRegisters · 从类型读取每线程寄存器数",
+    "title": "组合 · 核对一个 warp 的寄存器总容量",
     "standard": "c++17",
     "section": "cute/atom",
     "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "32 个线程的寄存器合计容纳 A 的 16×16, B 的 8×16 和 C 的 16×8 个半精度值."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ]
+  },
+  {
+    "id": "cute.atom.mma_traits",
+    "learned": false,
+    "title": "MMA_Traits · 从操作类型读取矩阵形状",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "ARegisters": "单个线程提供的左输入寄存器数组",
-      "BRegisters": "单个线程提供的右输入寄存器数组",
-      "CRegisters": "累加输入的寄存器数组",
-      "DRegisters": "结果寄存器数组"
+      "MMA_Traits": "描述乘加指令的形状和分工"
     },
     "knowledge_points": [
-      "SM80 的 16x8x16 FP16 MMA 用 ARegisters 和 BRegisters 表示每个 lane 打包的输入",
-      "CRegisters 与 DRegisters 各用两个 32 位字, 对照 fma 参数顺序核算整个 warp 的元素数"
+      "Shape_MNK 给出 16 行、8 列和长度 16 的归约轴."
+    ],
+    "prerequisites": [
+      "cute.atom.sm80_mma",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.atom.mma_atom",
+    "learned": false,
+    "title": "MMA_Atom · 读取乘加原子需要的线程数",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "MMA_Atom": "把单条乘加操作封装为基本单元"
+    },
+    "knowledge_points": [
+      "ThrID 布局覆盖 32 个线程."
+    ],
+    "prerequisites": [
+      "cute.atom.mma_traits"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tiled_mma",
+    "learned": false,
+    "title": "make_tiled_mma · 从单个原子构造乘加计划",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_mma": "将基本单元组织为线程协作的乘加布局"
+    },
+    "knowledge_points": [
+      "默认布局占用一个 warp, 即 32 个线程."
+    ],
+    "prerequisites": [
+      "cute.atom.mma_atom"
+    ]
+  },
+  {
+    "id": "cute.atom.tile_size",
+    "learned": false,
+    "title": "tile_size · 读取三个轴的覆盖范围",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "tile_size": "读取乘加布局在指定轴上覆盖的元素数"
+    },
+    "knowledge_points": [
+      "一个 warp 覆盖 16×8 的输出和长度 16 的归约轴."
     ],
     "prerequisites": [
       "cute.atom.make_tiled_mma"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_c",
+    "learned": false,
+    "title": "partition_C · 线程持有的输出视图",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_C": "取得线程负责的输出视图"
+    },
+    "knowledge_points": [
+      "每个线程负责 4 个元素, 通过视图写入会改变原存储."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma",
+      "cute.atom.get_slice"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_fragment_c",
+    "learned": false,
+    "title": "partition_fragment_C · 私有输出片段",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_fragment_C": "创建该线程独立的输出片段"
+    },
+    "knowledge_points": [
+      "修改线程持有的 4 元素片段, 原存储保持不变."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_c"
+    ]
+  },
+  {
+    "id": "cute.atom.mma_coverage",
+    "learned": false,
+    "title": "组合 · 核对输出覆盖和片段大小",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "32 个线程各负责 4 个输出, 16×8 个位置恰好各覆盖一次."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_fragment_c"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_fragment_a",
+    "learned": false,
+    "title": "partition_fragment_A · 左输入的私有片段",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_fragment_A": "为线程分配 A 的输入片段"
+    },
+    "knowledge_points": [
+      "一个 warp 分摊 16×16 个半精度输入, 单线程有 8 个元素."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_c"
+    ]
+  },
+  {
+    "id": "cute.atom.ldsm",
+    "learned": false,
+    "title": "SM75_U32x4_LDSM_N · 共享内存加载的目标宽度",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "SM75_U32x4_LDSM_N": "按非转置方式从共享内存加载矩阵片段的操作类型"
+    },
+    "knowledge_points": [
+      "每个线程接收 4 个 32 位字, 等于 8 个半精度元素."
+    ],
+    "prerequisites": [
+      "cute.atom.d_registers"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tiled_copy_a",
+    "learned": false,
+    "title": "make_tiled_copy_A · 由乘加分工推导左输入加载计划",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_copy_A": "根据乘加的 A 操作数推导搬运布局"
+    },
+    "knowledge_points": [
+      "复制计划和乘加计划使用相同的 32 个线程."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma",
+      "cute.atom.ldsm",
+      "cute.atom.copy_atom"
+    ]
+  },
+  {
+    "id": "cute.atom.retile_d",
+    "learned": false,
+    "title": "retile_D · 重排片段视图",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "retile_D": "按复制目标的索引方式查看同一片段"
+    },
+    "knowledge_points": [
+      "用目标视图写入第一个元素, 原片段随之变化. 两个视图都有 8 个元素."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_fragment_a",
+      "cute.atom.make_tiled_copy_a"
+    ]
+  },
+  {
+    "id": "cute.arch.layout_k_sw128",
+    "learned": false,
+    "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Layout_K_SW128_Atom": "构造 K 方向连续的共享内存布局原子"
+    },
+    "knowledge_points": [
+      "以 float 为单位时, 连续轴有 32 个元素. K 对应第 1 轴."
+    ],
+    "prerequisites": [
+      "cute.layout.swizzle",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.arch.layout_mn_sw128",
+    "learned": false,
+    "title": "Layout_MN_SW128_Atom · 128 字节重排的连续方向",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Layout_MN_SW128_Atom": "构造 MN 方向连续的共享内存布局原子"
+    },
+    "knowledge_points": [
+      "以 float 为单位时, 连续轴有 32 个元素. MN 对应第 0 轴."
+    ],
+    "prerequisites": [
+      "cute.layout.swizzle",
+      "cute.layout.size"
     ]
   },
   {
@@ -647,6 +1337,7 @@
     "standard": "c++17",
     "section": "cute/arch",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "tile_to_shape": "将小布局按目标形状重复铺开, 可以保留独立的缓冲槽轴"
     },
@@ -655,51 +1346,354 @@
       "cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B"
     ],
     "prerequisites": [
-      "cute.layout.swizzle",
+      "cute.arch.layout_k_sw128",
+      "cutlass.numeric.half_t",
+      "cute.tensor.underscore",
       "cute.layout.cosize"
+    ]
+  },
+  {
+    "id": "cute.arch.s_registers",
+    "learned": false,
+    "title": "SRegisters · 一次复制的源操作数",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SRegisters": "复制操作声明的源寄存器数组类型."
+    },
+    "knowledge_points": [
+      "以 int4 为访问类型时源操作数为 16 字节."
+    ],
+    "prerequisites": [
+      "cute.atom.universal_copy"
+    ]
+  },
+  {
+    "id": "cute.arch.cp_async_load",
+    "learned": false,
+    "title": "SM80_CP_ASYNC_CACHEALWAYS · 异步复制的访问宽度",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM80_CP_ASYNC_CACHEALWAYS": "发起全局到共享内存的异步复制"
+    },
+    "knowledge_points": [
+      "int4 作为访问类型时, 一次搬运 16 字节. 这里只核对指令类型, 提交与等待见组合实验."
+    ],
+    "prerequisites": [
+      "cute.atom.d_registers",
+      "cute.arch.s_registers"
+    ]
+  },
+  {
+    "id": "cute.arch.cp_async_fence",
+    "learned": false,
+    "title": "cp_async_fence · 提交当前组",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cp_async_fence": "提交本线程之前尚未分组的复制"
+    },
+    "knowledge_points": [
+      "没有待提交的复制时形成空组. 这里每个线程独立提交一个空组, 不读共享内存."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_load"
+    ]
+  },
+  {
+    "id": "cute.arch.cp_async_wait",
+    "learned": false,
+    "title": "cp_async_wait · 指定允许剩余的组数",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cp_async_wait": "等到本线程最多剩指定数量的最近提交组未完成"
+    },
+    "knowledge_points": [
+      "先提交一个空组. wait<1> 允许剩一组, wait<0> 要求全部完成. 实际数据检查见组合实验."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_fence"
     ]
   },
   {
     "id": "cute.arch.cp_async",
     "learned": false,
-    "title": "SM80_CP_ASYNC_CACHEALWAYS / cp_async_fence / cp_async_wait · 提交和等待复制组",
+    "title": "组合 · 跨线程读取两组异步复制的结果",
     "standard": "c++17",
     "section": "cute/arch",
     "kind": "cuda",
-    "primitives": {
-      "SM80_CP_ASYNC_CACHEALWAYS": "发起全局到共享内存的异步复制",
-      "cp_async_fence": "提交本线程之前尚未分组的复制",
-      "cp_async_wait": "等到本线程最多剩指定数量的最近提交组未完成"
-    },
+    "lesson": "combination",
+    "primitives": {},
     "knowledge_points": [
-      "cp_async_wait<1> 允许最近一组未完成, cp_async_wait<0> 排空. 读取相邻线程的数据前还要块同步."
+      "每个线程各提交两组. 等第一组后同步读取相邻线程的数据, 再排空第二组并逐项核对."
     ],
     "prerequisites": [
-      "cute.atom.aligned_array"
+      "cute.arch.cp_async_wait",
+      "cute.algorithm.copy"
     ]
+  },
+  {
+    "id": "cute.arch.fence_barrier_init",
+    "learned": false,
+    "title": "fence_barrier_init · 发布屏障初始化",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "fence_barrier_init": "让屏障初始化对异步操作可见"
+    },
+    "knowledge_points": [
+      "检查一个 warp 可发出初始化栅栏. 该操作本身不登记事务字节数."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.transaction_barrier",
+    "learned": false,
+    "title": "ClusterTransactionBarrier · 到达计数和事务字节数",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ClusterTransactionBarrier": "按到达数和事务字节数跟踪完成状态"
+    },
+    "knowledge_points": [
+      "只有线程 0 初始化并到达一次. 请求 0 个事务字节, 所有线程都可以等到第 0 相位结束."
+    ],
+    "prerequisites": [
+      "cute.arch.fence_barrier_init"
+    ]
+  },
+  {
+    "id": "cute.arch.fence_view_async_shared",
+    "learned": false,
+    "title": "fence_view_async_shared · 共享内存的异步可见性",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "fence_view_async_shared": "在普通共享内存访问和异步访问之间建立可见性顺序"
+    },
+    "knowledge_points": [
+      "普通写入后发出栅栏. 这里只检查指令可执行, 跨访问方式的复制另用组合实验验证."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.sm90_tma_load",
+    "learned": false,
+    "title": "SM90_TMA_LOAD · TMA 读入",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_LOAD": "描述从全局内存读到共享内存的操作"
+    },
+    "knowledge_points": [
+      "这里仅构造操作标签, 不会产生内存传输."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.sm90_tma_store",
+    "learned": false,
+    "title": "SM90_TMA_STORE · TMA 写出",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_STORE": "描述从共享内存写回全局内存的操作"
+    },
+    "knowledge_points": [
+      "这里仅构造操作标签, 不会产生内存传输."
+    ],
+    "prerequisites": []
   },
   {
     "id": "cute.arch.make_tma_copy",
     "learned": false,
-    "title": "make_tma_copy / get_tma_tensor / ClusterTransactionBarrier / tma_store_arrive / tma_store_wait · 按事务字节等待复制",
+    "title": "make_tma_copy · 用两种布局构造传输计划",
     "standard": "c++17",
     "section": "cute/arch",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
-      "make_tma_copy": "绑定全局张量和共享布局以构造 TMA 搬运对象",
-      "get_tma_tensor": "返回用来指定搬运位置的坐标张量",
-      "ClusterTransactionBarrier": "按到达数和事务字节数跟踪完成状态",
-      "tma_store_arrive": "提交本线程发起的 TMA 写出组",
+      "make_tma_copy": "绑定全局张量和共享布局以构造 TMA 搬运对象"
+    },
+    "knowledge_points": [
+      "末参数 1 表示单播, 读写计划各有一个逻辑参与者. 构造描述符不发起复制."
+    ],
+    "prerequisites": [
+      "cute.arch.sm90_tma_load",
+      "cute.arch.sm90_tma_store",
+      "cute.arch.tile_to_shape",
+      "cute.arch.layout_mn_sw128",
+      "cute.tensor.make_tensor",
+      "cute.tensor.make_gmem_ptr"
+    ]
+  },
+  {
+    "id": "cute.arch.get_tma_tensor",
+    "learned": false,
+    "title": "get_tma_tensor · 按全局形状生成坐标视图",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "get_tma_tensor": "返回用来指定搬运位置的坐标张量"
+    },
+    "knowledge_points": [
+      "生成的坐标张量保留两个轴的长度 32 和 8, 不读取全局内存中的 float."
+    ],
+    "prerequisites": [
+      "cute.arch.make_tma_copy"
+    ]
+  },
+  {
+    "id": "cute.arch.tma_store_arrive",
+    "learned": false,
+    "title": "tma_store_arrive · 提交异步写出组",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "tma_store_arrive": "提交本线程发起的 TMA 写出组"
+    },
+    "knowledge_points": [
+      "本例提交一个空组, 不读取共享内存. 有数据的写出见组合实验."
+    ],
+    "prerequisites": [
+      "cute.arch.sm90_tma_store"
+    ]
+  },
+  {
+    "id": "cute.arch.tma_store_wait",
+    "learned": false,
+    "title": "tma_store_wait · 等待写出组读取完毕",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
       "tma_store_wait": "等待指定数量以外的写出组完成共享内存读取"
     },
     "knowledge_points": [
-      "用 int 表示列步长, 使 32×8 的布局保留两轴. SW128 下连续轴有 32 个 float, 即 128 字节.",
-      "加载等待 1024 字节到达. 写出提交后等待读完共享内存, 主机同步后逐项核对结果."
+      "参数 0 要求没有待读取的组. 这里用空组验证调用, 不以此判断全局写回对主机可见."
     ],
     "prerequisites": [
-      "cute.arch.tile_to_shape",
-      "cute.atom.make_tiled_copy",
-      "cute.tensor.make_gmem_ptr"
+      "cute.arch.tma_store_arrive"
+    ]
+  },
+  {
+    "id": "cute.arch.with",
+    "learned": false,
+    "title": "with · 绑定加载完成屏障",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "with": "把加载描述符和完成屏障绑定成可执行的加载对象."
+    },
+    "knowledge_points": [
+      "只在 decltype 中验证返回类型发生变化. 实际执行时必须使用已初始化的共享内存屏障."
+    ],
+    "prerequisites": [
+      "cute.arch.make_tma_copy",
+      "cute.arch.transaction_barrier"
+    ]
+  },
+  {
+    "id": "cute.arch.tma_roundtrip",
+    "learned": false,
+    "title": "组合 · 一个 warp 协同完成 TMA 往返复制",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "32 个线程共享一个屏障, 只有线程 0 提交操作, 全部线程等待 1024 字节到达.",
+      "主机同步后验证全部 256 个元素."
+    ],
+    "prerequisites": [
+      "cute.arch.get_tma_tensor",
+      "cute.tensor.make_smem_ptr",
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.arch.transaction_barrier",
+      "cute.arch.fence_view_async_shared",
+      "cute.arch.tma_store_wait",
+      "cute.arch.with"
+    ]
+  },
+  {
+    "id": "cute.arch.scale_out",
+    "learned": false,
+    "title": "ScaleOut · 是否使用旧的累加值",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ScaleOut": "Zero 忽略原累加值, One 保留其贡献."
+    },
+    "knowledge_points": [
+      "这里检查两个控制值的编码, 不发起矩阵乘加."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.gmma_n8",
+    "learned": false,
+    "title": "MMA_64x8x32_F32E4M3E4M3_SS_TN · 每线程的累加器数量",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "MMA_64x8x32_F32E4M3E4M3_SS_TN": "SM90 上由 4 个 warp 协作的 FP8 输入、FP32 累加操作类型."
+    },
+    "knowledge_points": [
+      "该指令覆盖 64×8 个输出, 在 128 个线程之间分摊. 只检查类型."
+    ],
+    "prerequisites": [
+      "cute.atom.c_registers"
+    ]
+  },
+  {
+    "id": "cute.arch.gmma_n64",
+    "learned": false,
+    "title": "MMA_64x64x32_F32E4M3E4M3_SS_TN · 每线程的累加器数量",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "MMA_64x64x32_F32E4M3E4M3_SS_TN": "SM90 上由 4 个 warp 协作的 FP8 输入、FP32 累加操作类型."
+    },
+    "knowledge_points": [
+      "该指令覆盖 64×64 个输出, 在 128 个线程之间分摊. 只检查类型."
+    ],
+    "prerequisites": [
+      "cute.atom.c_registers"
     ]
   },
   {
@@ -709,6 +1703,7 @@
     "standard": "c++17",
     "section": "cute/arch",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "fma": "一次矩阵乘加指令的入口, 此处只在 decltype 中检查参数类型"
     },
@@ -717,8 +1712,43 @@
       "make_index_sequence 把数组下标展开成 fma 所需的独立引用"
     ],
     "prerequisites": [
-      "cute.atom.registers"
+      "cute.atom.c_registers",
+      "cute.arch.scale_out",
+      "cute.arch.gmma_n8",
+      "cute.arch.gmma_n64"
     ]
+  },
+  {
+    "id": "cute.arch.float_e4m3",
+    "learned": false,
+    "title": "float_e4m3_t · FP8 元素宽度",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_e4m3_t": "用 4 位指数与 3 位尾数表示的八位浮点类型"
+    },
+    "knowledge_points": [
+      "单个值占 1 字节, 128 个值占 128 字节."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.layout_type",
+    "learned": false,
+    "title": "LayoutType · 共享内存布局的编码",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "LayoutType": "选择 GMMA 描述符采用的地址排列方式."
+    },
+    "knowledge_points": [
+      "B128 对应编码 1, B64 对应 2."
+    ],
+    "prerequisites": []
   },
   {
     "id": "cute.arch.gmma_descriptor",
@@ -727,6 +1757,7 @@
     "standard": "c++17",
     "section": "cute/arch",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "GmmaDescriptor": "编码共享内存操作数的起点、步长和排列方式"
     },
@@ -735,8 +1766,9 @@
       "B128 布局下 8 行 FP8 数据共 1024 字节, 编码步长为 64"
     ],
     "prerequisites": [
-      "cute.arch.gmma_fma",
-      "cute.arch.tile_to_shape"
+      "cute.arch.float_e4m3",
+      "cute.arch.layout_k_sw128",
+      "cute.arch.layout_type"
     ]
   },
   {
@@ -746,6 +1778,7 @@
     "standard": "c++17",
     "section": "cutlass/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "GemmCoord": "保存 M, N, K 三个整数, 通过 m(), n(), k() 分别读取"
     },
@@ -755,23 +1788,58 @@
     "prerequisites": []
   },
   {
-    "id": "cutlass.layout.packed",
+    "id": "cutlass.layout.row_major",
     "learned": false,
-    "title": "RowMajor::packed / ColumnMajor::packed · 推导行列跨度",
+    "title": "RowMajor::packed · 行主序的行距",
     "standard": "c++17",
     "section": "cutlass/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
-      "RowMajor::packed": "由矩阵形状构造连续行主序布局, 行步长等于列数",
+      "RowMajor::packed": "由矩阵形状构造连续行主序布局, 行步长等于列数"
+    },
+    "knowledge_points": [
+      "3×4 矩阵的主维步长为 4."
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
+    ]
+  },
+  {
+    "id": "cutlass.layout.column_major",
+    "learned": false,
+    "title": "ColumnMajor::packed · 列主序的列距",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
       "ColumnMajor::packed": "构造连续列主序布局, 列步长等于行数"
     },
+    "knowledge_points": [
+      "3×4 矩阵的主维步长为 3."
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
+    ]
+  },
+  {
+    "id": "cutlass.layout.packed",
+    "learned": false,
+    "title": "组合 · 比较两种布局的对齐条件",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
     "knowledge_points": [
       "RowMajor::packed 和 ColumnMajor::packed 从物理形状计算步长",
       "半精度每次访问 8 个元素, 区分 K 和 N 各自的对齐限制"
     ],
     "prerequisites": [
       "cutlass.layout.gemm_coord",
-      "cute.layout.major"
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major"
     ]
   },
   {
@@ -781,6 +1849,7 @@
     "standard": "c++17",
     "section": "cutlass/layout",
     "kind": "host",
+    "lesson": "primitive",
     "primitives": {
       "make_cute_packed_stride": "根据形状和步长类型补齐连续存储所需的动态步长"
     },
@@ -789,28 +1858,9 @@
       "C 的 M 和 L 步长为零, 所有行共享长度为 N 的偏置"
     ],
     "prerequisites": [
-      "cutlass.layout.packed",
-      "cute.layout.cosize"
-    ]
-  },
-  {
-    "id": "cutlass.numeric.numeric_array_converter",
-    "learned": false,
-    "title": "Array / NumericArrayConverter / make_rmem_ptr · 批量转换元素类型",
-    "standard": "c++17",
-    "section": "cutlass/numeric",
-    "kind": "cuda",
-    "primitives": {
-      "Array": "固定长度的同类型元素容器",
-      "NumericArrayConverter": "将固定数量的源元素转换为指定目标类型",
-      "make_rmem_ptr": "为已有指针附加寄存器空间标记"
-    },
-    "knowledge_points": [
-      "NumericArrayConverter 成批转换 cutlass::Array",
-      "make_rmem_ptr 给转换后的数组加寄存器标签, 视图不能超过数组寿命"
-    ],
-    "prerequisites": [
-      "cute.tensor.make_gmem_ptr"
+      "cute.layout.cosize",
+      "cutlass.layout.row_major",
+      "cute.layout.stride_type"
     ]
   },
   {
@@ -820,119 +1870,800 @@
     "standard": "c++17",
     "section": "cutlass/pipeline",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
       "PipelineState": "记录流水线游标, 递增时更新槽号和相位"
     },
     "knowledge_points": [
-      "PipelineState 的 index 循环复用, phase 每圈翻转",
-      "读写游标独立递增, 改变游标本身不会等待 barrier"
+      "每次递增切换槽位, 每绕一圈翻转相位. 读写游标独立, 递增操作本身不等待数据."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.scalar_broadcast",
+    "learned": false,
+    "title": "Sm90ScalarBroadcast · 保存广播常量",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90ScalarBroadcast": "将一个标量作为各位置共用的输入"
+    },
+    "knowledge_points": [
+      "按值传入 2, 默认标量指针为空."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.acc_fetch",
+    "learned": false,
+    "title": "Sm90AccFetch · 读取累加器",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90AccFetch": "取得累加器值"
+    },
+    "knowledge_points": [
+      "从累加器取值的叶节点无需额外的标量参数."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.src_fetch",
+    "learned": false,
+    "title": "Sm90SrcFetch · 读取源矩阵",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90SrcFetch": "取得原输出矩阵的值"
+    },
+    "knowledge_points": [
+      "从源矩阵取值的叶节点无需额外的标量参数."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.round_style",
+    "learned": false,
+    "title": "FloatRoundStyle · 数值转换中的舍入方向",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FloatRoundStyle": "选择舍入到最近值、朝零或其他方向."
+    },
+    "knowledge_points": [
+      "最近值和朝零是不同的策略, 这里检查策略选择."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.multiplies",
+    "learned": false,
+    "title": "multiplies · 两个同类型值相乘",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "multiplies": "提供可作为模板参数传递的乘法函数对象."
+    },
+    "knowledge_points": [
+      "输入 3 和 4 得到 12."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.sm90_compute",
+    "learned": false,
+    "title": "Sm90Compute · 描述逐元素计算",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90Compute": "用运算类型、输出类型、计算类型和舍入方式定义计算节点"
+    },
+    "knowledge_points": [
+      "乘法节点不需要单独存放标量."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.round_style",
+      "cutlass.epilogue.multiplies"
+    ]
+  },
+  {
+    "id": "cutlass.epilogue.multiply_add",
+    "learned": false,
+    "title": "homogeneous_multiply_add · 三个同类型值的乘加",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "homogeneous_multiply_add": "函数对象接收 a,b,c 并返回 a × b + c."
+    },
+    "knowledge_points": [
+      "输入 3,4,5 得到 17."
     ],
     "prerequisites": []
   },
   {
     "id": "cutlass.epilogue.sm90_evt",
     "learned": false,
-    "title": "Sm90EVT / Sm90ScalarBroadcast / Sm90AccFetch / Sm90SrcFetch · 区分表达式的输入来源",
+    "title": "Sm90EVT · 组装嵌套参数树",
     "standard": "c++17",
     "section": "cutlass/epilogue",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
-      "Sm90EVT": "把计算节点与输入子树组合成表达式",
-      "Sm90ScalarBroadcast": "将一个标量作为各位置共用的输入",
-      "Sm90AccFetch": "取得累加器值",
-      "Sm90SrcFetch": "取得原输出矩阵的值"
+      "Sm90EVT": "把计算节点与输入子树组合成表达式"
     },
     "knowledge_points": [
-      "Sm90AccFetch 与标量广播组成乘法子树",
-      "Sm90SrcFetch 读取 C, 根节点按 beta,C,子树,操作参数的顺序初始化"
+      "依次绑定 beta、源矩阵和 alpha 乘累加值的子树. 检查参数对象能容纳两个标量."
     ],
     "prerequisites": [
-      "cute.algorithm.axpby",
-      "cute.algorithm.gemm"
+      "cutlass.epilogue.scalar_broadcast",
+      "cutlass.epilogue.acc_fetch",
+      "cutlass.epilogue.src_fetch",
+      "cutlass.epilogue.sm90_compute",
+      "cutlass.epilogue.multiply_add"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.device_gemm",
+    "learned": false,
+    "title": "device::Gemm · 绑定输入输出类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "device::Gemm": "由元素类型和布局实例化可在主机端调用的矩阵乘对象"
+    },
+    "knowledge_points": [
+      "本例用 float 累加, A 和 B 都按列主序解释."
+    ],
+    "prerequisites": [
+      "cutlass.layout.column_major"
     ]
   },
   {
     "id": "cutlass.gemm.gemm_arguments",
     "learned": false,
-    "title": "Gemm::Arguments · 绑定指针与主维步长",
+    "title": "Gemm::Arguments · 绑定形状和步长",
     "standard": "c++17",
     "section": "cutlass/gemm",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
       "Gemm::Arguments": "将问题形状、矩阵引用和缩放因子打包为一次调用的参数"
     },
     "knowledge_points": [
-      "Gemm::Arguments 中 TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
-      "C 与 D 复用存储, 非零 beta 保留旧值贡献"
+      "形状按 M,N,K 排列, 两个列主序输入分别使用 M 和 K 作为主维步长."
     ],
     "prerequisites": [
-      "cutlass.layout.packed",
-      "cute.algorithm.gemm"
+      "cutlass.gemm.device_gemm",
+      "cutlass.layout.gemm_coord"
     ]
   },
   {
-    "id": "cutlass.gemm.gemm_universal",
+    "id": "cutlass.gemm.status",
     "learned": false,
-    "title": "GemmUniversal / can_implement / get_workspace_size / initialize / run · 检查参数和工作区",
+    "title": "Status · 区分成功和失败",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Status": "CUTLASS 接口返回的状态码, 需要与 kSuccess 比较."
+    },
+    "knowledge_points": [
+      "参数无效时不能按成功处理."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.can_implement",
+    "learned": false,
+    "title": "can_implement · 检查给定参数",
     "standard": "c++17",
     "section": "cutlass/gemm",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
-      "GemmUniversal": "通过模式参数选择设备端矩阵乘调用方式",
-      "can_implement": "检查当前配置能否处理给定参数",
-      "get_workspace_size": "查询额外存储字节数",
-      "initialize": "绑定本次参数和工作区",
-      "run": "启动已初始化的操作"
+      "can_implement": "检查当前配置能否处理给定参数"
     },
     "knowledge_points": [
-      "kGemm 的第三个参数设为 1, 表示不拆 K. batch_stride 跨矩阵, leading dimension 跨行",
-      "can_implement 后查询工作区, initialize 再运行. C 和 D 分开存放, 检查 C 保持不变"
+      "对当前标量布局做参数检查, 不启动设备操作. 通过检查不代表主机指针可供设备使用."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_arguments",
+      "cutlass.gemm.status"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.get_workspace_size",
+    "learned": false,
+    "title": "get_workspace_size · 查询工作区字节数",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "get_workspace_size": "查询额外存储字节数"
+    },
+    "knowledge_points": [
+      "本例没有拆分 K, 不需要额外工作区."
     ],
     "prerequisites": [
       "cutlass.gemm.gemm_arguments"
     ]
   },
   {
-    "id": "cutlass.gemm.collective_builder",
+    "id": "cutlass.gemm.allocation",
     "learned": false,
-    "title": "CollectiveBuilder / StageCountAutoCarveout / GemmUniversalAdapter · 从配置得到可调用类型",
+    "title": "device_memory::allocation · 按元素数量申请设备存储",
     "standard": "c++17",
     "section": "cutlass/gemm",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
-      "CollectiveBuilder": "根据类型、架构和分块配置选择主循环或尾处理类型",
-      "StageCountAutoCarveout": "为其他共享存储预留容量后推导级数",
-      "GemmUniversalAdapter": "将内核类型包装为设备调用接口"
+      "device_memory::allocation": "在对象生存期内持有设备存储, 析构时释放"
     },
     "knowledge_points": [
-      "CollectiveBuilder 先选 epilogue, StageCountAutoCarveout 扣除尾处理共享内存",
-      "GemmUniversalAdapter 连接参数检查、工作区、初始化和 run",
-      "make_cute_packed_stride 按 M-K-L、N-K-L 和 M-N-L 分别构建步长"
+      "申请 4 个 int. get() 提供设备指针, count 为元素数."
     ],
     "prerequisites": [
-      "cutlass.gemm.gemm_universal",
-      "cutlass.layout.make_cute_packed_stride",
-      "cutlass.epilogue.sm90_evt"
+      "cutlass.gemm.get_workspace_size"
     ]
   },
   {
-    "id": "cutlass.gemm.gemm_grouped",
+    "id": "cutlass.gemm.initialize",
     "learned": false,
-    "title": "DefaultGemmGrouped / sufficient · 按组传入形状和指针",
+    "title": "initialize · 准备设备端参数",
     "standard": "c++17",
     "section": "cutlass/gemm",
     "kind": "cuda",
+    "lesson": "primitive",
     "primitives": {
-      "DefaultGemmGrouped": "从模板配置得到分组计算的内核类型",
-      "sufficient": "根据问题集合估计所需线程块数"
+      "initialize": "绑定本次参数和工作区"
     },
     "knowledge_points": [
-      "DefaultGemmGrouped 指定 SM80 TensorOp 和设备端调度",
-      "sufficient 按组估算 CTA 数量, Arguments 绑定每组的设备指针和步长数组",
-      "initialize 后调用 run, 分组检查结果"
+      "一次初始化绑定三个设备指针, 不提交运行."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.can_implement",
+      "cutlass.gemm.get_workspace_size",
+      "cutlass.gemm.allocation"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.run",
+    "learned": false,
+    "title": "run · 提交已经初始化的操作",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "run": "启动已初始化的操作"
+    },
+    "knowledge_points": [
+      "同步后检查 8 个输出. beta 为 -1, 因此每个输出都减去原值 5."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.initialize"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.universal_mode",
+    "learned": false,
+    "title": "GemmUniversalMode · 单次与批量调用模式",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalMode": "控制设备算子如何解释问题数量和批次跨度."
+    },
+    "knowledge_points": [
+      "kGemm 表示单次调用, kBatched 表示固定跨度的批量调用."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.gemm_universal",
+    "learned": false,
+    "title": "device::GemmUniversal · 配置通用调用模式",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "device::GemmUniversal": "通过模式参数选择通用设备矩阵乘的调用方式"
+    },
+    "knowledge_points": [
+      "kGemm 的第三个参数是拆分数. 设为 1 时不拆 K. 这里只查询工作区."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.run",
+      "cutlass.layout.row_major",
+      "cutlass.gemm.universal_mode"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.universal_call",
+    "learned": false,
+    "title": "组合 · 验证矩阵跨度与行步长",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "kGemm 的第三个参数设为 1, 表示不拆 K. batch_stride 跨矩阵, leading dimension 跨行",
+      "can_implement 后查询工作区, initialize 再运行. C 和 D 分开存放, 检查 C 保持不变"
     ],
     "prerequisites": [
       "cutlass.gemm.gemm_universal"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.stage_count",
+    "learned": false,
+    "title": "StageCountAutoCarveout · 预留共享存储容量",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "StageCountAutoCarveout": "为其他共享存储预留容量后推导级数"
+    },
+    "knowledge_points": [
+      "模板实参的单位为字节. 4096 表示先扣除 4 KiB."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.sm80",
+    "learned": false,
+    "title": "Sm80 · 目标架构标签",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm80": "为模板选择最低计算能力, 不读取当前 GPU."
+    },
+    "knowledge_points": [
+      "kMinComputeCapability 以主版本乘 10 加次版本表示."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.sm90",
+    "learned": false,
+    "title": "Sm90 · 目标架构标签",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm90": "为模板选择最低计算能力, 不读取当前 GPU."
+    },
+    "knowledge_points": [
+      "kMinComputeCapability 以主版本乘 10 加次版本表示."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.tensor_op",
+    "learned": false,
+    "title": "OpClassTensorOp · 选择张量核心操作类别",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OpClassTensorOp": "指定使用 Tensor Core 操作类别, 具体指令由其他模板参数决定."
+    },
+    "knowledge_points": [
+      "这是不持有数值的类型标签."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.epilogue_tile",
+    "learned": false,
+    "title": "EpilogueTileAuto · 自动选择尾处理的分块形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueTileAuto": "把尾处理的分块形状交给构建器在编译期选择."
+    },
+    "knowledge_points": [
+      "该标签没有运行时字段. 具体选择还取决于架构和输入类型."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.epilogue_schedule",
+    "learned": false,
+    "title": "EpilogueScheduleAuto · 自动选择尾处理的调度方式",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueScheduleAuto": "把尾处理的调度方式交给构建器在编译期选择."
+    },
+    "knowledge_points": [
+      "该标签没有运行时字段. 具体选择还取决于架构和输入类型."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.kernel_schedule",
+    "learned": false,
+    "title": "KernelScheduleAuto · 自动选择主循环的调度方式",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelScheduleAuto": "把主循环的调度方式交给构建器在编译期选择."
+    },
+    "knowledge_points": [
+      "该标签没有运行时字段. 具体选择还取决于架构和输入类型."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.collective_builder",
+    "learned": false,
+    "title": "CollectiveBuilder · 选择主循环和尾处理类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveBuilder": "根据类型、架构和分块配置选择主循环或尾处理类型"
+    },
+    "knowledge_points": [
+      "先取得尾处理的共享存储大小, 再供主循环推导缓冲级数. 编译期检查两个类型."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.stage_count",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.half_t",
+      "cute.layout.make_shape",
+      "cutlass.gemm.sm90",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.epilogue_tile",
+      "cutlass.gemm.epilogue_schedule",
+      "cutlass.gemm.kernel_schedule",
+      "cute.layout.shape"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.kernel_universal",
+    "learned": false,
+    "title": "kernel::GemmUniversal · 组合主循环和尾处理",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "kernel::GemmUniversal": "将问题形状与两个协作组件绑定为内核类型"
+    },
+    "knowledge_points": [
+      "四个维度依次为 M,N,K 和批次. 内核保留主循环与尾处理类型."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.universal_adapter",
+    "learned": false,
+    "title": "GemmUniversalAdapter · 包装内核类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter": "将内核类型包装为设备调用接口"
+    },
+    "knowledge_points": [
+      "适配器保留被包装的内核类型, 提供调用参数类型."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal",
+      "cutlass.gemm.gemm_universal"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.host_tensor",
+    "learned": false,
+    "title": "HostTensor · 同时持有主机和设备存储",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "HostTensor": "同时持有主机和设备存储."
+    },
+    "knowledge_points": [
+      "构造 1×1 的缓冲区, 容量为一个元素."
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.host_data",
+    "learned": false,
+    "title": "host_data · 取得主机副本的起始指针",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "host_data": "取得主机副本的起始指针."
+    },
+    "knowledge_points": [
+      "通过指针改写主机值, 再次访问仍读到 9."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.host_tensor"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.device_data",
+    "learned": false,
+    "title": "device_data · 取得设备副本的起始指针",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "device_data": "取得设备副本的起始指针."
+    },
+    "knowledge_points": [
+      "设备地址与主机副本不同. 不在主机上解引用设备指针."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.host_data"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sync_device",
+    "learned": false,
+    "title": "sync_device · 把主机副本复制到设备",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "sync_device": "把主机副本复制到设备."
+    },
+    "knowledge_points": [
+      "通过 CUDA 回读设备值, 确认同步后设备中保存了 9."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_data"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sync_host",
+    "learned": false,
+    "title": "sync_host · 从设备恢复主机副本",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "sync_host": "将设备内容复制到主机缓冲区."
+    },
+    "knowledge_points": [
+      "同步到设备后将主机副本改成 0, 再从设备同步回来得到 9."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.sync_device"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.adapter_call",
+    "learned": false,
+    "title": "组合 · 绑定步长并提交适配器",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "A 和 B 的归约轴长度为 64. 旧 C 值为 3, 所有结果应为 2×64+3."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.universal_adapter",
+      "cutlass.layout.make_cute_packed_stride",
+      "cutlass.gemm.host_tensor",
+      "cutlass.gemm.sync_host"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.gemm_shape",
+    "learned": false,
+    "title": "GemmShape · 静态块的三个轴",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmShape": "把 M,N,K 三个常量编码成分块类型"
+    },
+    "knowledge_points": [
+      "类型中的常量给出 128×64×32 的块形状."
+    ],
+    "prerequisites": [
+      "cutlass.layout.gemm_coord"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.linear_combination",
+    "learned": false,
+    "title": "LinearCombination · 每次处理的元素数",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombination": "描述按缩放系数组合累加值与旧输出的尾处理操作"
+    },
+    "knowledge_points": [
+      "模板中的 8 指定一次处理 8 个半精度输出."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.half_t"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.group_schedule",
+    "learned": false,
+    "title": "GroupScheduleMode · 分组调度发生在哪里",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GroupScheduleMode": "选择在设备端调度, 或先在主机预计算每个块处理的问题."
+    },
+    "knowledge_points": [
+      "kDeviceOnly 和 kHostPrecompute 是不同的选择."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.batched_swizzle",
+    "learned": false,
+    "title": "GemmBatchedIdentityThreadblockSwizzle · 从矩阵尺寸得到块网格",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmBatchedIdentityThreadblockSwizzle": "沿行列方向向上取整, 用第三个坐标表示批次."
+    },
+    "knowledge_points": [
+      "用 4×4 的块处理 9×5 矩阵, 两个批次需要 3×2×2 个块."
+    ],
+    "prerequisites": [
+      "cutlass.layout.gemm_coord"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.complex_transform",
+    "learned": false,
+    "title": "ComplexTransform · 输入是否需要共轭",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ComplexTransform": "用 kNone 表示无需共轭, kConjugate 表示取共轭."
+    },
+    "knowledge_points": [
+      "实数输入的示例选用 kNone."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.default_gemm_grouped",
+    "learned": false,
+    "title": "DefaultGemmGrouped · 选择分组内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmGrouped": "从模板配置得到分组计算的内核类型"
+    },
+    "knowledge_points": [
+      "通过 GemmKernel 取得设备调度的分组内核类型."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.gemm.group_schedule",
+      "cutlass.gemm.batched_swizzle",
+      "cutlass.gemm.complex_transform",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.tensor_op"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.device_grouped",
+    "learned": false,
+    "title": "device::GemmGrouped · 为分组内核提供主机接口",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "device::GemmGrouped": "包装分组内核, 允许各组使用独立的矩阵形状和指针"
+    },
+    "knowledge_points": [
+      "检查主机接口提供了打包多组参数的类型."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.default_gemm_grouped",
+      "cutlass.gemm.gemm_universal"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sufficient",
+    "learned": false,
+    "title": "sufficient · 估计启动块数",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "sufficient": "根据问题集合估计所需线程块数"
+    },
+    "knowledge_points": [
+      "为两组不同形状查询非零的线程块数. 具体数值还取决于设备."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_grouped"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.grouped_call",
+    "learned": false,
+    "title": "组合 · 准备两组形状和指针数组",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "两组矩阵各自使用独立步长. 输出分别为 32 和 128."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.sufficient"
     ]
   }
 ]

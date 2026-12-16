@@ -2,21 +2,20 @@
 {
   "id": "cute.atom.retile_d",
   "learned": false,
-  "title": "make_tiled_copy_A / partition_fragment_A / retile_D · 重排片段视图",
+  "title": "retile_D · 重排片段视图",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
-    "make_tiled_copy_A": "根据乘加的 A 操作数推导搬运布局",
-    "partition_fragment_A": "为线程分配 A 的输入片段",
     "retile_D": "按复制目标的索引方式查看同一片段"
   },
   "knowledge_points": [
-    "make_tiled_copy_A 从 MMA 反推加载分工",
-    "retile_D 只改变索引方式, 不发起共享内存加载"
+    "用目标视图写入第一个元素, 原片段随之变化. 两个视图都有 8 个元素."
   ],
   "prerequisites": [
-    "cute.atom.make_tiled_mma"
+    "cute.atom.partition_fragment_a",
+    "cute.atom.make_tiled_copy_a"
   ]
 }
 */

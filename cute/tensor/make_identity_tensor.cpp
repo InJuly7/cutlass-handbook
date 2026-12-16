@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "make_identity_tensor": "创建按坐标返回坐标本身的张量, 无需存放一张坐标表"
   },
@@ -13,7 +14,9 @@
     "切片后的下标 2 对应原坐标 (1,2). 可让坐标张量与数据经历同样的分块来检查边界."
   ],
   "prerequisites": [
-    "cute.tensor.make_coord"
+    "cute.tensor.make_coord",
+    "cute.tensor.underscore",
+    "cute.layout.get"
   ]
 }
 */

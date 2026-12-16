@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "make_stride": "把各轴前进一步时的偏移增量组成步长元组"
   },
@@ -13,7 +14,7 @@
     "(5,1) 表示下一行加 5, 下一列加 1. 步长不决定有几行几列."
   ],
   "prerequisites": [
-    "cute.layout.make_shape"
+    "cute.layout.get"
   ]
 }
 */

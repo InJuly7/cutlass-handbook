@@ -6,6 +6,7 @@
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
+  "lesson": "primitive",
   "primitives": {
     "Int": "把整数值编码在类型中, 使形状和步长可以在编译期确定"
   },
