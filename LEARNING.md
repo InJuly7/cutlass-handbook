@@ -1,4 +1,4 @@
-# 学习进度 0/18
+# 学习进度 0/20
 
 ✅ 已学 · ⬜ 未学
 
@@ -61,7 +61,7 @@
 
 </details>
 
-<details open><summary>cutlass · 0/5</summary>
+<details open><summary>cutlass · 0/7</summary>
 
 <details><summary>cutlass/pipeline · 0/3</summary>
 
@@ -79,6 +79,15 @@
 
 - ⬜ [用 Gemm::Arguments 发起列主序 SGEMM](cutlass/gemm/basic.cu)
 - ⬜ [组装并执行 SM90 半精度 GEMM](cutlass/gemm/builder.cu)
+
+</details>
+
+<details><summary>cutlass/scatter · 0/2</summary>
+
+[主题说明](cutlass/scatter/README.md)
+
+- ⬜ [C 广播而 D 不广播](cutlass/scatter/bias.cpp)
+- ⬜ [按通信分段重排 CTA 的访问顺序](cutlass/scatter/segment.cpp)
 
 </details>
 
