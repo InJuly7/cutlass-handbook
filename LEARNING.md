@@ -1,8 +1,8 @@
-# 学习进度 0/168
+# 学习进度 0/260
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/18</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/29</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -24,10 +24,21 @@
 - ⬜ [composition · 组合两个布局](cute/layout/composition.cpp)
 - ⬜ [Swizzle · 按位重排偏移](cute/layout/swizzle.cpp)
 - ⬜ [logical_divide · 拆分布局的轴](cute/layout/logical_divide.cpp)
+- ⬜ [cute::Layout · 显式指定布局类型](cute/layout/layout.cpp)
+- ⬜ [is_static · 检查长度是否编码在类型中](cute/layout/is_static.cpp)
+- ⬜ [cosize_v · 按类型确定存储跨度](cute/layout/cosize_v.cpp)
+- ⬜ [cute::shape · 从布局取回形状](cute/layout/shape_of.cpp)
+- ⬜ [congruent · 比较轴的嵌套结构](cute/layout/congruent.cpp)
+- ⬜ [ceil_div · 计算覆盖范围所需的块数](cute/layout/ceil_div.cpp)
+- ⬜ [round_up · 补齐到指定倍数](cute/layout/round_up.cpp)
+- ⬜ [append · 把缺少的轴补到指定数量](cute/layout/append.cpp)
+- ⬜ [take · 截取连续的轴](cute/layout/take.cpp)
+- ⬜ [LayoutRight · 末轴连续的紧凑布局](cute/layout/layout_right.cpp)
+- ⬜ [LayoutLeft · 首轴连续的紧凑布局](cute/layout/layout_left.cpp)
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/4</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/5</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -35,10 +46,11 @@
 - ⬜ [Array · 固定长度数组](cutlass/numeric/array.cpp)
 - ⬜ [AlignedArray · 对齐由类型保证](cutlass/numeric/aligned_array.cpp)
 - ⬜ [NumericArrayConverter · 批量转换元素类型](cutlass/numeric/numeric_array_converter.cu)
+- ⬜ [sizeof_bits · 按位计算访问宽度](cutlass/numeric/sizeof_bits.cpp)
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/21</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/25</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -63,10 +75,14 @@
 - ⬜ [make_gmem_ptr · 全局内存指针标签](cute/tensor/make_gmem_ptr.cpp)
 - ⬜ [make_smem_ptr · 共享内存指针标签](cute/tensor/make_smem_ptr.cpp)
 - ⬜ [make_rmem_ptr · 普通指针的默认空间](cute/tensor/make_rmem_ptr.cpp)
+- ⬜ [make_ordered_layout · 指定各轴紧凑排列的优先级](cute/tensor/make_ordered_layout.cpp)
+- ⬜ [flat_divide · 将块内轴和块号轴并列](cute/tensor/flat_divide.cpp)
+- ⬜ [make_coord_tensor · 把布局输出当作张量元素](cute/tensor/make_coord_tensor.cpp)
+- ⬜ [array_aligned · 按布局和字节对齐分配存储](cute/tensor/array_aligned.cpp)
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/9</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/10</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -79,6 +95,7 @@
 - ⬜ [make_tensor_like · 为带空位的视图创建紧凑副本](cute/algorithm/make_tensor_like.cpp)
 - ⬜ [axpby · 缩放相加与条件写回](cute/algorithm/axpby.cpp)
 - ⬜ [gemm · 沿共同轴累加](cute/algorithm/gemm.cpp)
+- ⬜ [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](cute/algorithm/auto_vector.cpp)
 
 </details>
 
@@ -127,7 +144,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/28</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/34</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -159,10 +176,41 @@
 - ⬜ [float_e4m3_t · FP8 元素宽度](cute/arch/float_e4m3.cpp)
 - ⬜ [LayoutType · 共享内存布局的编码](cute/arch/layout_type.cpp)
 - ⬜ [GmmaDescriptor · 字节偏移的编码单位](cute/arch/gmma_descriptor.cpp)
+- ⬜ [Layout_K_INTER_Atom · K 连续的 16 字节基本布局](cute/arch/layout_k_inter_atom.cpp)
+- ⬜ [Layout_K_SW32_Atom · K 连续的 32 字节基本布局](cute/arch/layout_k_sw32_atom.cpp)
+- ⬜ [Layout_K_SW64_Atom · K 连续的 64 字节基本布局](cute/arch/layout_k_sw64_atom.cpp)
+- ⬜ [Layout_MN_INTER_Atom · MN 连续的 16 字节基本布局](cute/arch/layout_mn_inter_atom.cpp)
+- ⬜ [Layout_MN_SW32_Atom · MN 连续的 32 字节基本布局](cute/arch/layout_mn_sw32_atom.cpp)
+- ⬜ [Layout_MN_SW64_Atom · MN 连续的 64 字节基本布局](cute/arch/layout_mn_sw64_atom.cpp)
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/5</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/5</summary>
+
+[主题说明](cutlass/runtime/README.md)
+
+- ⬜ [CommandLine · 读取命令行参数](cutlass/runtime/command_line.cpp)
+- ⬜ [DeviceAllocation · 持有可重置的设备存储](cutlass/runtime/device_allocation.cu)
+- ⬜ [KernelHardwareInfo · 读取设备的 SM 数量](cutlass/runtime/kernel_info.cu)
+- ⬜ [BlockCompareEqual · 验证设备缓冲区的逐位相等](cutlass/runtime/block_compare_equal.cu)
+- ⬜ [BlockFillRandomUniform · 生成范围内的均匀随机元素](cutlass/runtime/block_fill_uniform.cu)
+
+</details>
+
+<details><summary>cute/tma · TMA 描述符与分片 · 0/6</summary>
+
+[主题说明](cute/tma/README.md)
+
+- ⬜ [make_tma_atom · 以单个块构造传输原子](cute/tma/make_tma_atom.cu)
+- ⬜ [get_tma_descriptor · 取出描述符地址](cute/tma/get_tma_descriptor.cu)
+- ⬜ [prefetch_tma_descriptor · 预取描述符](cute/tma/prefetch_tma_descriptor.cu)
+- ⬜ [tma_partition · 配对全局坐标和共享内存](cute/tma/tma_partition.cu)
+- ⬜ [SM90_TMA_LOAD_MULTICAST · 构造多播加载计划](cute/tma/multicast.cu)
+- ⬜ [alignment_for_swizzle · 计算重排布局的基址对齐](cute/tma/alignment_for_swizzle.cpp)
+
+</details>
+
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/7</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -171,18 +219,57 @@
 - ⬜ [ColumnMajor::packed · 列主序的列距](cutlass/layout/column_major.cpp)
 - ⬜ [组合 · 比较两种布局的对齐条件](cutlass/layout/packed.cpp)
 - ⬜ [make_cute_packed_stride · 连续存储和零步长广播](cutlass/layout/make_cute_packed_stride.cpp)
+- ⬜ [FastDivmod · 把线性编号拆成商和余数](cutlass/layout/fast_divmod.cpp)
+- ⬜ [TensorRef · 把指针与矩阵布局一起传递](cutlass/layout/tensor_ref.cpp)
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/1</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/17</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
 - ⬜ [PipelineState · 区分槽号与轮次](cutlass/pipeline/pipeline_state.cu)
+- ⬜ [NumThreadsPerWarp · 一个 warp 的线程数](cutlass/pipeline/warp_size.cpp)
+- ⬜ [NumThreadsPerWarpGroup · 一个 warpgroup 的线程数](cutlass/pipeline/warpgroup_size.cpp)
+- ⬜ [canonical_warp_idx_sync · 获得块内一致的 warp 编号](cutlass/pipeline/warp_idx.cu)
+- ⬜ [canonical_warp_group_idx · 获得块内 warpgroup 编号](cutlass/pipeline/group_idx.cu)
+- ⬜ [elect_one_sync · 从一个 warp 选出发起者](cutlass/pipeline/elect.cu)
+- ⬜ [ClusterBarrier · 按到达数完成一个相位](cutlass/pipeline/cluster_barrier.cu)
+- ⬜ [NamedBarrier · 按编号同步指定数量的线程](cutlass/pipeline/named_barrier.cu)
+- ⬜ [PipelineTmaAsync · 配置流水线的参与者与事务大小](cutlass/pipeline/pipeline_tma_async.cu)
+- ⬜ [make_producer_start_state · 从空槽开始写](cutlass/pipeline/producer_start.cu)
+- ⬜ [producer_get_barrier · 取当前槽的传输屏障](cutlass/pipeline/producer_get_barrier.cu)
+- ⬜ [producer_acquire · 等待可写槽位](cutlass/pipeline/producer_acquire.cu)
+- ⬜ [consumer_wait · 等待当前槽完成事务](cutlass/pipeline/consumer_wait.cu)
+- ⬜ [consumer_release · 通知生产者允许复用槽位](cutlass/pipeline/consumer_release.cu)
+- ⬜ [producer_tail · 退出前等所有槽释放](cutlass/pipeline/producer_tail.cu)
+- ⬜ [组合 · 按事务完成信号复用两个槽位](cutlass/pipeline/tma_pipeline.cu)
+- ⬜ [NamedBarrierManager · 协调一次到达计数](cutlass/pipeline/named_barrier_manager.cu)
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/8</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/14</summary>
+
+[主题说明](cute/gmma/README.md)
+
+- ⬜ [GMMA::Major · 选择输入连续方向](cute/gmma/major.cpp)
+- ⬜ [SM90_64x64x16_F32F16F16_SS · 核算共享内存输入的累加器数量](cute/gmma/ss_64.cpp)
+- ⬜ [SM90_64x192x16_F32F16F16_SS · 核算共享内存输入的累加器数量](cute/gmma/ss_192.cpp)
+- ⬜ [ss_op_selector · 根据静态块形状选择指令](cute/gmma/ss_op_selector.cpp)
+- ⬜ [SM90_U32x4_STSM_N · 从寄存器向共享内存存储矩阵](cute/gmma/stsm.cpp)
+- ⬜ [make_fragment_A · 从已分片的 A 构造操作数](cute/gmma/make_fragment_a.cpp)
+- ⬜ [make_fragment_B · 从已分片的 B 构造操作数](cute/gmma/make_fragment_b.cpp)
+- ⬜ [warpgroup_arrive · 为异步矩阵乘建立寄存器顺序](cute/gmma/warpgroup_arrive.cu)
+- ⬜ [warpgroup_commit_batch · 提交当前异步乘加组](cute/gmma/warpgroup_commit_batch.cu)
+- ⬜ [warpgroup_wait · 等到只剩指定数量的未完成组](cute/gmma/warpgroup_wait.cu)
+- ⬜ [组合 · 让整个 warpgroup 检查同一个内积](cute/gmma/shared_operands.cu)
+- ⬜ [ss_smem_selector · 选择能整除块形状的重排布局](cute/gmma/smem_selector.cu)
+- ⬜ [warpgroup_reg_alloc · 增加每线程的寄存器预算](cute/gmma/warpgroup_reg_alloc.cu)
+- ⬜ [warpgroup_reg_dealloc · 减少每线程的寄存器预算](cute/gmma/warpgroup_reg_dealloc.cu)
+
+</details>
+
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/21</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -194,10 +281,23 @@
 - ⬜ [Sm90Compute · 描述逐元素计算](cutlass/epilogue/sm90_compute.cu)
 - ⬜ [homogeneous_multiply_add · 三个同类型值的乘加](cutlass/epilogue/multiply_add.cpp)
 - ⬜ [Sm90EVT · 组装嵌套参数树](cutlass/epilogue/sm90_evt.cu)
+- ⬜ [plus · 逐元素加法](cutlass/epilogue/plus.cpp)
+- ⬜ [minus · 逐元素减法](cutlass/epilogue/minus.cpp)
+- ⬜ [Sigmoid · 把输入映射为概率值](cutlass/epilogue/sigmoid.cu)
+- ⬜ [Clamp · 限制元素取值范围](cutlass/epilogue/clamp.cu)
+- ⬜ [fast_log · 对正数求自然对数](cutlass/epilogue/fast_log.cu)
+- ⬜ [Sm90ColBroadcast · 沿列重复同一个行值](cutlass/epilogue/col_broadcast.cu)
+- ⬜ [to_underlying_arguments · 把调用参数转换成设备参数](cutlass/epilogue/underlying.cu)
+- ⬜ [cute::seq · 用类型表示输入节点编号](cutlass/epilogue/seq.cpp)
+- ⬜ [cute::tuple · 组合不同类型的参数](cutlass/epilogue/tuple.cpp)
+- ⬜ [Sm90TopologicalVisitor · 按依赖顺序绑定节点](cutlass/epilogue/topological.cu)
+- ⬜ [atomic_add · 将多个线程的值累加到同一地址](cutlass/epilogue/atomic_add.cu)
+- ⬜ [Sm90ScalarReduction · 把多行多列归约到一个标量](cutlass/epilogue/scalar_reduction.cu)
+- ⬜ [fusion::LinearCombination · 指定融合尾处理的线性组合](cutlass/epilogue/fusion_linear_combination.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/36</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/43</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -237,5 +337,25 @@
 - ⬜ [device::GemmGrouped · 为分组内核提供主机接口](cutlass/gemm/device_grouped.cu)
 - ⬜ [sufficient · 估计启动块数](cutlass/gemm/sufficient.cu)
 - ⬜ [组合 · 准备两组形状和指针数组](cutlass/gemm/grouped_call.cu)
+- ⬜ [StageCountAuto · 选择编译期调度策略](cutlass/gemm/stage_auto.cu)
+- ⬜ [KernelTmaWarpSpecializedCooperative · 选择编译期调度策略](cutlass/gemm/kernel_cooperative.cu)
+- ⬜ [TmaWarpSpecialized · 选择编译期调度策略](cutlass/gemm/epi_tma.cu)
+- ⬜ [TmaWarpSpecializedCooperative · 选择编译期调度策略](cutlass/gemm/epi_tma_cooperative.cu)
+- ⬜ [PersistentScheduler · 选择 SM90 块调度器](cutlass/gemm/persistent_scheduler.cu)
+- ⬜ [StreamKScheduler · 选择 SM90 块调度器](cutlass/gemm/streamk_scheduler.cu)
+- ⬜ [TileScheduler::Arguments · 设置 K 拆分与遍历方向](cutlass/gemm/streamk_arguments.cu)
+
+</details>
+
+<details><summary>cute/cluster · 集群启动与同步 · 0/6</summary>
+
+[主题说明](cute/cluster/README.md)
+
+- ⬜ [ClusterLaunchParams · 描述线程块怎样组成集群](cute/cluster/cluster_launch_params.cu)
+- ⬜ [launch_kernel_on_cluster · 按集群配置提交 kernel](cute/cluster/cluster_launch.cu)
+- ⬜ [block_rank_in_cluster · 读取当前块在集群内的编号](cute/cluster/cluster_rank.cu)
+- ⬜ [cluster_sync · 同步集群内的块](cute/cluster/cluster_sync.cu)
+- ⬜ [cluster_wait · 等到已到达的集群屏障完成](cute/cluster/cluster_wait.cu)
+- ⬜ [cluster_arrive_relaxed · 把集群到达与等待拆成两步](cute/cluster/cluster_arrive_relaxed.cu)
 
 </details>

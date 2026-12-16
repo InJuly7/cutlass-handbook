@@ -41,3 +41,68 @@
   - `Sm90EVT` 把计算节点与输入子树组合成表达式
   - 依次绑定 beta、源矩阵和 alpha 乘累加值的子树. 检查参数对象能容纳两个标量.
   - 先修 [scalar_broadcast.cu](scalar_broadcast.cu), [acc_fetch.cu](acc_fetch.cu), [src_fetch.cu](src_fetch.cu), [sm90_compute.cu](sm90_compute.cu), [multiply_add.cpp](multiply_add.cpp)
+
+- [ ] [plus · 逐元素加法](plus.cpp)
+  - `plus` 可传给计算节点的二元函数对象.
+  - 用两个不同的整数核对操作数顺序.
+  - 先修 无
+
+- [ ] [minus · 逐元素减法](minus.cpp)
+  - `minus` 可传给计算节点的二元函数对象.
+  - 用两个不同的整数核对操作数顺序.
+  - 先修 无
+
+- [ ] [Sigmoid · 把输入映射为概率值](sigmoid.cu)
+  - `Sigmoid` 对每个值执行 logistic 函数 1 / (1 + exp(-x)).
+  - 输入 0 时结果为 0.5, 正负输入的结果分居两侧.
+  - 先修 无
+
+- [ ] [Clamp · 限制元素取值范围](clamp.cu)
+  - `Clamp` 将低于下界的值替换为下界, 高于上界的值替换为上界.
+  - 区间内的值保持原样. 此处使用可精确表示的二进制分数.
+  - 先修 无
+
+- [ ] [fast_log · 对正数求自然对数](fast_log.cu)
+  - `fast_log` 使用快速自然对数实现. 浮点结果按容差检查.
+  - log(1) 接近 0, log(2) 接近 0.693147.
+  - 先修 无
+
+- [ ] [Sm90ColBroadcast · 沿列重复同一个行值](col_broadcast.cu)
+  - `Sm90ColBroadcast` 把列向量广播到每一列. 步长 (1,0,0) 让 M 轴选择行值, N 轴和批次共用它.
+  - 按当前接口依次给出输入类型、计算类型和步长类型. 第 2 行跨两列都读到 30. 这里只验证参数和布局.
+  - 先修 [stride_type.cpp](../../cute/layout/stride_type.cpp), [shape.cpp](../../cute/layout/shape.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp)
+
+- [ ] [to_underlying_arguments · 把调用参数转换成设备参数](underlying.cu)
+  - `to_underlying_arguments` 根据问题形状和工作区生成节点执行时读取的 Params. 转换细节取决于具体节点.
+  - 列广播节点保留原指针, 并将空指针回退值从 float 转成 double.
+  - 先修 [col_broadcast.cu](col_broadcast.cu)
+
+- [ ] [cute::seq · 用类型表示输入节点编号](seq.cpp)
+  - `cute::seq` 把一组编译期整数编码为索引序列, 可表示一行有向边.
+  - 空序列表示没有前驱, 两个编号表示有两个输入.
+  - 先修 [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [cute::tuple · 组合不同类型的参数](tuple.cpp)
+  - `cute::tuple` 按位置存放异构数据, 可以用 get 访问某一项.
+  - 元组中的两项分别是整数和浮点数.
+  - 先修 [get.cpp](../../cute/layout/get.cpp)
+
+- [ ] [Sm90TopologicalVisitor · 按依赖顺序绑定节点](topological.cu)
+  - `Sm90TopologicalVisitor` 用边表为每个节点声明来自先前节点的输入. 节点和边表的条目数要一致.
+  - 前两个节点分别取累加器和源矩阵. 最后的减法节点按编号 0,1 接收输入. 只验证参数类型.
+  - 先修 [seq.cpp](seq.cpp), [tuple.cpp](tuple.cpp), [acc_fetch.cu](acc_fetch.cu), [src_fetch.cu](src_fetch.cu), [sm90_compute.cu](sm90_compute.cu), [minus.cpp](minus.cpp), [rank.cpp](../../cute/layout/rank.cpp)
+
+- [ ] [atomic_add · 将多个线程的值累加到同一地址](atomic_add.cu)
+  - `atomic_add` 以原子方式把输入加到目标指针所指的值上.
+  - 一个 warp 每线程加 1, 同步后总和为 32.
+  - 先修 无
+
+- [ ] [Sm90ScalarReduction · 把多行多列归约到一个标量](scalar_reduction.cu)
+  - `Sm90ScalarReduction` 分别指定寄存器内归约和写到全局内存的原子操作, 参数提供目标地址与归约单位元.
+  - 所有行列使用同一个输出地址. 加法的单位元是 0. 这里只检查参数, 不启动归约内核.
+  - 先修 [plus.cpp](plus.cpp), [atomic_add.cu](atomic_add.cu), [round_style.cu](round_style.cu), [stride_type.cpp](../../cute/layout/stride_type.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp)
+
+- [ ] [fusion::LinearCombination · 指定融合尾处理的线性组合](fusion_linear_combination.cu)
+  - `fusion::LinearCombination` 为构建器描述 alpha × 乘加结果 + beta × 原输出的融合操作及元素类型.
+  - 检查输出采用 half, 计算采用 float. 参数的实际数值由尾处理调用时提供.
+  - 先修 [sm90_evt.cu](sm90_evt.cu), [half_t.cpp](../numeric/half_t.cpp)

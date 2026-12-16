@@ -21,3 +21,8 @@
   - `NumericArrayConverter` 将固定数量的源元素转换为指定目标类型
   - 4 个 float 转换成 4 个 half_t, 这些四分之一的倍数可精确表示.
   - 先修 [array.cpp](array.cpp), [half_t.cpp](half_t.cpp)
+
+- [ ] [sizeof_bits · 按位计算访问宽度](sizeof_bits.cpp)
+  - `sizeof_bits` 取得元素类型的位数. 除以 8 才是整字节类型的字节数.
+  - 一次 128 位访问可以承载 8 个 half 或 4 个 float.
+  - 先修 [half_t.cpp](half_t.cpp)

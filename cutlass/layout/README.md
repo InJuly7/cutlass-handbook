@@ -27,3 +27,13 @@
   - make_cute_packed_stride 生成连续的 D(M,N,L) 步长
   - C 的 M 和 L 步长为零, 所有行共享长度为 N 的偏置
   - 先修 [cosize.cpp](../../cute/layout/cosize.cpp), [row_major.cpp](row_major.cpp), [stride_type.cpp](../../cute/layout/stride_type.cpp)
+
+- [ ] [FastDivmod · 把线性编号拆成商和余数](fast_divmod.cpp)
+  - `FastDivmod` 为固定正除数预计算参数, 之后可重复使用同一个对象求商和余数.
+  - 以 5 为一组, 编号 13 对应第 2 组的第 3 项. divmod 返回商并写回余数.
+  - 先修 无
+
+- [ ] [TensorRef · 把指针与矩阵布局一起传递](tensor_ref.cpp)
+  - `TensorRef` 引用外部存储并用布局解释坐标. 主维步长以元素为单位, 引用不保存矩阵边界.
+  - 行距为 5 时 (1,2) 引用偏移 7, 写入可从原数组读到.
+  - 先修 [row_major.cpp](row_major.cpp)

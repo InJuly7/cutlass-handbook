@@ -97,3 +97,58 @@
   - logical_divide 把长度 4 的首维拆成两个 2
   - make_layout 分别组合行列, 注意原首维的低位给列
   - 先修 [size.cpp](size.cpp), [get.cpp](get.cpp)
+
+- [ ] [cute::Layout · 显式指定布局类型](layout.cpp)
+  - `cute::Layout` 用形状类型和步长类型描述从坐标到偏移的映射. 静态布局可以默认构造.
+  - 形状 (2,3) 配步长 (3,1), 类型与 make_layout 推导的结果一致.
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [is_static · 检查长度是否编码在类型中](is_static.cpp)
+  - `is_static` 判断类型是否为静态描述, 常用于要求编译期已知的布局.
+  - 两个形状数值相同. 用 int 表示行数后, 即使值是常量 3, 类型也不再是静态形状.
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [cosize_v · 按类型确定存储跨度](cosize_v.cpp)
+  - `cosize_v` 在编译期读取静态布局的偏移跨度, 可直接用作数组长度.
+  - 2×3 的两行起点相隔 4, 最后一个元素偏移为 6, 总跨度为 7.
+  - 先修 [layout.cpp](layout.cpp), [cosize.cpp](cosize.cpp)
+
+- [ ] [cute::shape · 从布局取回形状](shape_of.cpp)
+  - `cute::shape` 读取布局各轴的长度或指定子轴的形状, 不把步长算进长度.
+  - 步长 (8,1) 不改变 (3,4) 的逻辑范围.
+  - 先修 [make_layout.cpp](make_layout.cpp)
+
+- [ ] [congruent · 比较轴的嵌套结构](congruent.cpp)
+  - `congruent` 检查两个描述的树形结构是否相同, 不比较每个叶子的数值.
+  - (3,4) 与步长 (8,1) 结构一致. (3,(2,2)) 和平坦的 (3,4) 不一致.
+  - 先修 [make_shape.cpp](make_shape.cpp), [make_stride.cpp](make_stride.cpp)
+
+- [ ] [ceil_div · 计算覆盖范围所需的块数](ceil_div.cpp)
+  - `ceil_div` 对非负长度和正块长计算向上取整的商, 也可逐轴处理形状.
+  - 长度 17 分成 8 个元素一块需要 3 块, 长度 16 恰好需要 2 块.
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [round_up · 补齐到指定倍数](round_up.cpp)
+  - `round_up` 返回不小于给定长度的最小对齐倍数.
+  - 17 向上对齐到 8 的倍数得到 24. 先求块数再乘块长得到相同结果.
+  - 先修 [ceil_div.cpp](ceil_div.cpp)
+
+- [ ] [append · 把缺少的轴补到指定数量](append.cpp)
+  - `append` 模板参数给出目标轴数, 末尾用指定值填充.
+  - 把二维形状补成三维时, 新增的批次长度为 1. 已有三个轴时不追加.
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [take · 截取连续的轴](take.cpp)
+  - `take` 保留下标属于半开区间 [B,E) 的项, 不包含 E.
+  - 对 (M,N,K) 取 [0,2) 得到 (M,N), 取 [1,3) 得到 (N,K).
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [LayoutRight · 末轴连续的紧凑布局](layout_right.cpp)
+  - `LayoutRight` 为 make_layout 选择末轴连续的步长, 与 GenRowMajor 为同一类型.
+  - 3×4 的坐标 (1,2) 对应偏移 6.
+  - 先修 [gen_row_major.cpp](gen_row_major.cpp)
+
+- [ ] [LayoutLeft · 首轴连续的紧凑布局](layout_left.cpp)
+  - `LayoutLeft` 为 make_layout 选择首轴连续的步长, 与 GenColMajor 为同一类型.
+  - 3×4 的坐标 (1,2) 对应偏移 7.
+  - 先修 [gen_col_major.cpp](gen_col_major.cpp)

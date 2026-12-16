@@ -110,3 +110,23 @@
   - `make_rmem_ptr` 标记寄存器空间指针
   - CuTe 把未标为全局或共享空间的普通指针视为寄存器空间指针. 再次标记会返回原指针.
   - 先修 无
+
+- [ ] [make_ordered_layout · 指定各轴紧凑排列的优先级](make_ordered_layout.cpp)
+  - `make_ordered_layout` 顺序元组中 0 所在的轴最先变化, 后续轴依次乘上前面各轴的长度.
+  - 对 (2,3,4) 使用顺序 (1,0,2), 第 1 轴连续, 步长为 (3,1,6).
+  - 先修 [step.cpp](step.cpp), [stride.cpp](../layout/stride.cpp)
+
+- [ ] [flat_divide · 将块内轴和块号轴并列](flat_divide.cpp)
+  - `flat_divide` 将每个轴分为块内位置和块编号, 先列出所有块内轴, 再列出所有块号轴.
+  - 4×6 按 2×3 分块得到 (2,3,2,2). 块号 (1,1) 内的 (1,2) 对应原坐标 (3,5).
+  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [make_tile.cpp](make_tile.cpp), [rank.cpp](../layout/rank.cpp)
+
+- [ ] [make_coord_tensor · 把布局输出当作张量元素](make_coord_tensor.cpp)
+  - `make_coord_tensor` 按布局计算索引值, 无需分配元素数组. 普通线性布局返回偏移, 坐标布局可返回坐标.
+  - 有空位的两行从 0 和 4 开始. 与坐标张量不同, 位置 (1,2) 返回标量 6.
+  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [make_layout.cpp](../layout/make_layout.cpp)
+
+- [ ] [array_aligned · 按布局和字节对齐分配存储](array_aligned.cpp)
+  - `array_aligned` 模板参数依次给出元素类型、元素个数与字节对齐.
+  - 7 个 float 需要 28 字节有效容量. 对齐到 16 字节后对象大小为 32 字节.
+  - 先修 [cosize_v.cpp](../layout/cosize_v.cpp), [data.cpp](data.cpp)

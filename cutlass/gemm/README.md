@@ -179,3 +179,38 @@
 - [ ] [组合 · 准备两组形状和指针数组](grouped_call.cu)
   - 两组矩阵各自使用独立步长. 输出分别为 32 和 128.
   - 先修 [sufficient.cu](sufficient.cu)
+
+- [ ] [StageCountAuto · 选择编译期调度策略](stage_auto.cu)
+  - `StageCountAuto` 根据主循环的配置自动推导缓冲级数.
+  - 策略作为类型参数传入构建器. 本例只检查该类型可实例化.
+  - 先修 无
+
+- [ ] [KernelTmaWarpSpecializedCooperative · 选择编译期调度策略](kernel_cooperative.cu)
+  - `KernelTmaWarpSpecializedCooperative` 选择由不同 warpgroup 搬运与计算的协作主循环.
+  - 策略作为类型参数传入构建器. 本例只检查该类型可实例化.
+  - 先修 无
+
+- [ ] [TmaWarpSpecialized · 选择编译期调度策略](epi_tma.cu)
+  - `TmaWarpSpecialized` 为尾处理选择按 warp 分工的 TMA 调度.
+  - 策略作为类型参数传入构建器. 本例只检查该类型可实例化.
+  - 先修 无
+
+- [ ] [TmaWarpSpecializedCooperative · 选择编译期调度策略](epi_tma_cooperative.cu)
+  - `TmaWarpSpecializedCooperative` 为尾处理选择协作式的 TMA 调度.
+  - 策略作为类型参数传入构建器. 本例只检查该类型可实例化.
+  - 先修 无
+
+- [ ] [PersistentScheduler · 选择 SM90 块调度器](persistent_scheduler.cu)
+  - `PersistentScheduler` 为 SM90 选择持续处理多个输出块的调度器.
+  - 默认 swizzle 上限为 1.
+  - 先修 [sm90.cpp](sm90.cpp), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [StreamKScheduler · 选择 SM90 块调度器](streamk_scheduler.cu)
+  - `StreamKScheduler` 允许沿 K 拆分工作, 具体分解由调度参数决定.
+  - 默认 swizzle 上限为 1. 默认 splits 为 1, 仍可通过调度参数选择分解模式.
+  - 先修 [sm90.cpp](sm90.cpp), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [TileScheduler::Arguments · 设置 K 拆分与遍历方向](streamk_arguments.cu)
+  - `TileScheduler::Arguments` 传递拆分数、重排上限、块遍历方向和分解模式. 用明确的枚举选择沿 N 遍历与 Split-K.
+  - 把两个拆分和沿 N 遍历写到独立的调度参数中. 这里只检查参数, 不运行 GEMM.
+  - 先修 [streamk_scheduler.cu](streamk_scheduler.cu)
