@@ -539,10 +539,26 @@ __syncthreads();
 
 先修 [cutlass.pipeline.bytes](../cutlass/pipeline/bytes.cpp), [cute.algorithm.tiled_copy](../cute/algorithm/tiled_copy.cpp) · [主题](../cutlass/pipeline/README.md)
 
+- 用 int 表示列步长, 避免 CuTe 把 32x8 合并成一维. SW128 下连续轴是 32 个 float (128 字节)
 - make_tma_copy 绑定 make_gmem_ptr 标记的全局地址与 tile_to_shape 生成的共享布局. get_tma_tensor 提供坐标, get_slice(0) 负责单播分片
 - ClusterTransactionBarrier 按字节等待 load. store 用 tma_store_arrive 提交并用 tma_store_wait<0> 等待读完共享内存
 
-<details><summary>查看 7 段上游代码</summary>
+<details><summary>查看 8 段上游代码</summary>
+
+[cute_tma_copy.cu:L182-L191](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L182-L191)
+
+```cpp
+auto const tensor_shape{
+    cute::make_shape(static_cast<int>(m), static_cast<int>(n))};
+// Row-major global memory layout
+// auto const global_memory_layout{
+//     cute::make_layout(tensor_shape, cute::LayoutRight{})};
+auto const global_memory_layout{
+    cute::make_layout(tensor_shape, cute::LayoutLeft{})};
+
+auto const tensor_src{cute::make_tensor(cute::make_gmem_ptr(input_matrix),
+                                        global_memory_layout)};
+```
 
 [cute_tma_copy.cu:L209-L212](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L209-L212)
 

@@ -11,6 +11,7 @@
     "tma"
   ],
   "knowledge_points": [
+    "用 int 表示列步长, 避免 CuTe 把 32x8 合并成一维. SW128 下连续轴是 32 个 float (128 字节)",
     "make_tma_copy 绑定 make_gmem_ptr 标记的全局地址与 tile_to_shape 生成的共享布局. get_tma_tensor 提供坐标, get_slice(0) 负责单播分片",
     "ClusterTransactionBarrier 按字节等待 load. store 用 tma_store_arrive 提交并用 tma_store_wait<0> 等待读完共享内存"
   ],
@@ -19,6 +20,7 @@
     "cute.algorithm.tiled_copy"
   ],
   "references": [
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L182-L191",
     "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L209-L212",
     "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L221-L226",
     "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L92-L96",
@@ -71,8 +73,10 @@ int main() {
         src[i] = i + 1;
         dst[i] = 0;
     }
-    auto x = make_tensor(make_gmem_ptr(src), BlockShape{});
-    auto y = make_tensor(make_gmem_ptr(dst), BlockShape{});
+    int leading_dim = size<0>(BlockShape{});
+    auto global = make_layout(BlockShape{}, make_stride(_1{}, leading_dim));
+    auto x = make_tensor(make_gmem_ptr(src), global);
+    auto y = make_tensor(make_gmem_ptr(dst), global);
     auto load = make_tma_copy(SM90_TMA_LOAD{}, x, LayoutS{}, BlockShape{}, _1{});
     auto store = make_tma_copy(SM90_TMA_STORE{}, y, LayoutS{}, BlockShape{}, _1{});
     roundtrip<<<1, 1>>>(load, store);
