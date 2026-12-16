@@ -1,0 +1,29 @@
+# CUTLASS 接口手册
+
+从 [学习目录](LEARNING.md) 进入主题. 每个 demo 都能独立运行. 先预测断言结果, 再用主题 README 的源码链接对照真实 kernel.
+
+## 运行
+
+需要 C++17 编译器和 CUDA Toolkit 头文件 (含 CCCL). 主机实验无需 GPU, 不测吞吐或设备同步.
+
+```sh
+git submodule update --init
+export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
+mkdir -p codex-output
+g++ -std=c++17 -Ithird-party/cutlass/include -I"$CUDA_HOME/include" cute/layout/transpose.cpp -o codex-output/demo
+codex-output/demo
+```
+
+## 学习与扩展
+
+在源码 demo-meta 改 learned, 在主题 README 勾选, 或在 LEARNING.md 改图标. 任一处已学即合并为已学. 执行 `python3 tools/learning.py progress` 同步并记录本地时间. 用 `python3 tools/learning.py reset cute.layout.transpose` 清除单项记录.
+
+[维护步骤](.agents/skills/cutlass-handbook-maintainer/SKILL.md) · [结构化索引](index.json) · [源码扫描](sources/)
+
+扫描在上游干净检出目录运行, 对 Git 跟踪的 C/C++、CUDA 和 Python 文件做词法筛选. 只把高频候选汇总提交到 sources, 全部匹配行保留在本地 codex-output/scan. 主题中的例子按固定版本源码手写缩小, 不要求上游工程可构建.
+
+## 项目与入口
+
+| 上游 | 从这里读 | 复现扫描 (传入上游目录) |
+|---|---|---|
+| [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [转置与地址重排](cute/layout/README.md) |  |

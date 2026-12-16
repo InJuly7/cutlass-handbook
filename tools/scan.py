@@ -1,0 +1,87 @@
+"""Scan tracked sources at HEAD. Keep complete matching lines local."""
+
+import argparse
+import collections
+import json
+import re
+import subprocess
+from pathlib import Path
+
+marker = re.compile(r"\b(?:cute|cutlass)(?:::|/|\.|\b)")
+symbols = re.compile(
+    r"\b(?:cute::|cutlass::)?(?:make_\w+|partition_\w+|retile_\w+|local_tile|local_partition|gemm|copy_if|tiled_divide|composition|coalesce|axpby|cp_async_\w+|warpgroup_\w+|GemmUniversal\w*|CollectiveBuilder|Pipeline\w*|Sm90EVT|Swizzle|TiledMMA|Copy_Atom|MMA_Atom|Numeric\w*Converter|Array|AlignedArray|TensorRef|RowMajor|ColumnMajor|FastDivmod|half_t|bfloat16_t|float_\w+_t)\b|\b(?:cutlass|cute)(?:::\w+)+"
+)
+
+
+def scan(repo, scope, exclude, name):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", repo, *args]).decode().strip()
+
+    sha = git("rev-parse", "HEAD")
+    remote = git("remote", "get-url", "origin").removesuffix(".git")
+    base = f"{remote}/blob/{sha}/"
+    hits = collections.defaultdict(dict)
+    count = matched = 0
+    out = Path("codex-output/scan")
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / (name + ".jsonl")).open("w") as log:
+        for file in git("ls-files", "--", scope).splitlines():
+            if Path(file).suffix not in {
+                ".cu",
+                ".cuh",
+                ".cpp",
+                ".cc",
+                ".c",
+                ".h",
+                ".hpp",
+                ".inl",
+                ".py",
+                ".cxx",
+            } or file.startswith(tuple(exclude)):
+                continue
+            path = repo / file
+            if path.is_symlink() or not path.is_file():
+                continue
+            count += 1
+            src = path.read_text(errors="replace")
+            if not marker.search(src):
+                continue
+            matched += 1
+            for i, line in enumerate(src.splitlines(), 1):
+                code = line.split("#" if file.endswith(".py") else "//")[0]
+                tokens = symbols.findall(code)
+                if tokens or marker.search(code):
+                    print(json.dumps([file, i, line], ensure_ascii=False), file=log)
+                for token in tokens:
+                    hits[token.split("::")[-1]].setdefault(file, i)
+    rows = [
+        f"# [{name}]({remote}/tree/{sha}/{scope})",
+        "",
+        f"扫描 {count} 个源码文件, 其中 {matched} 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.",
+        "",
+        "| 符号 | 文件数 | 首处 |",
+        "|---|---:|---|",
+    ]
+    for key, files in sorted(hits.items(), key=lambda pair: (-len(pair[1]), pair[0]))[
+        :25
+    ]:
+        file, i = next(iter(files.items()))
+        rows.append(
+            f"| `{key}` | {len(files)} | [{Path(file).name}:{i}]({base}{file}#L{i}) |"
+        )
+    Path("sources").mkdir(exist_ok=True)
+    Path(f"sources/{name}.md").write_text("\n".join(rows) + "\n")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("repo", type=Path)
+    p.add_argument("name")
+    p.add_argument("--scope", default=".")
+    p.add_argument(
+        "--exclude",
+        action="append",
+        default=["3rd/", "third_party/", "3rdparty/", "external/"],
+    )
+    a = p.parse_args()
+    scan(a.repo, a.scope, a.exclude, a.name)
