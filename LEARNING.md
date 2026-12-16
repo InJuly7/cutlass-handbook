@@ -1,4 +1,4 @@
-# 学习进度 0/11
+# 学习进度 0/13
 
 ✅ 已学 · ⬜ 未学
 
@@ -42,7 +42,7 @@
 
 </details>
 
-<details open><summary>cutlass · 0/3</summary>
+<details open><summary>cutlass · 0/5</summary>
 
 <details><summary>cutlass/pipeline · 0/3</summary>
 
@@ -51,6 +51,15 @@
 - ⬜ [TMA 一次到达应登记多少字节](cutlass/pipeline/bytes.cpp)
 - ⬜ [环形缓冲的槽位和相位](cutlass/pipeline/state.cu)
 - ⬜ [把线性组合写成嵌套 EVT](cutlass/pipeline/evt.cu)
+
+</details>
+
+<details><summary>cutlass/gemm · 0/2</summary>
+
+[主题说明](cutlass/gemm/README.md)
+
+- ⬜ [用 Gemm::Arguments 发起列主序 SGEMM](cutlass/gemm/basic.cu)
+- ⬜ [组装并执行 SM90 半精度 GEMM](cutlass/gemm/builder.cu)
 
 </details>
 

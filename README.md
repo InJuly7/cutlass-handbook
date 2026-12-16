@@ -32,3 +32,4 @@ CUDA 示例 (.cu) 改用 `nvcc -std=c++17 -arch=sm_90a -Ithird-party/cutlass/inc
 | [cute-gemm](sources/cute-gemm.md) | [线程分工与寄存器视图](cute/atom/README.md) | `python3 tools/scan.py REPO cute-gemm` |
 | [cfx-article-src](sources/cfx-article-src.md) | [TMA、流水线与融合](cutlass/pipeline/README.md) | `python3 tools/scan.py REPO cfx-article-src` |
 | [cute-tutorial](sources/cute-tutorial.md) | [线程复制与矩阵乘加](cute/algorithm/README.md) | `python3 tools/scan.py REPO cute-tutorial --scope examples/cute/tutorial` |
+| [cutlass-examples](sources/cutlass-examples.md) | [设备算子与构建器](cutlass/gemm/README.md) | `python3 tools/scan.py REPO cutlass-examples --scope examples --exclude examples/cute/tutorial/` |
