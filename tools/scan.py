@@ -31,6 +31,7 @@ symbols = re.compile(
     r"Copy_Traits|MMA_Traits|UniversalCopy|SM\d+_(?:CP_ASYNC|U\d+|\d+x)\w*|"
     r"Numeric\w*Converter|Array|AlignedArray|TensorRef|RowMajor|ColumnMajor|"
     r"FastDivmod|half_t|bfloat16_t|float_\w+_t|Tensor|Tile|Shape|Stride|Int|"
+    r"(?<=::)value_type|(?:(?<=\.)|(?<=->))data(?=\s*\()|_|"
     r"(?:size|cosize|get|copy|clear|print_tensor|print|min|max)(?=\s*[(<])"
     r")\b|\b(?:cutlass|cute)(?:::\w+)+"
 )

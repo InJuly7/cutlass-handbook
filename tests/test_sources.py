@@ -42,3 +42,9 @@ class Sources(unittest.TestCase):
         self.assertEqual(symbols.findall("using T = Copy_Traits<SM80_CP_ASYNC_CACHEGLOBAL<U>>;"),
                          ["Copy_Traits", "SM80_CP_ASYNC_CACHEGLOBAL"])
         self.assertEqual(symbols.findall("print_tensor(x); int size = 2;"), ["print_tensor"])
+
+    def test_tensor_access_and_slice(self):
+        self.assertEqual(symbols.findall("using V = typename T::value_type;"), ["value_type"])
+        self.assertEqual(symbols.findall("auto ptr = t(_, _, i).data();"), ["_", "_", "data"])
+        self.assertEqual(symbols.findall("return t->data();"), ["data"])
+        self.assertEqual(symbols.findall("int data[4]; int _offset;"), [])

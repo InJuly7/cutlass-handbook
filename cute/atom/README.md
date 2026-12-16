@@ -103,10 +103,17 @@
   - 第二个参数指定原子的线程布局, 第三个参数描述各轴覆盖. 这里扩大 N 轴覆盖, 线程数仍为 32.
   - 先修 [mma_atom.cpp](mma_atom.cpp), [tile.cpp](../tensor/tile.cpp)
 
+- [ ] [TiledMMA · 从返回值推导乘加计划类型](tiled_mma.cpp)
+  - `TiledMMA` 把乘加原子、线程布局和各轴的排布描述组合成计划类型. make_tiled_mma 返回这个类型的对象.
+  - 显式指定三个模板参数得到的类型与 decltype(make_tiled_mma(...)) 相同.
+  - 静态计划可以按类型重新构造. 一个 warp 仍有 32 个线程, 不会因构造对象而启动设备计算.
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp)
+
 - [ ] [tile_size · 读取三个轴的覆盖范围](tile_size.cpp)
   - `tile_size` 读取乘加布局在指定轴上覆盖的元素数
   - 一个 warp 覆盖 16×8 的输出和长度 16 的归约轴.
   - 同样的 32 个线程, 显式设置 N 的覆盖为 16 后 tile_size<1> 从 8 变为 16.
+  - 用 2×2 个 warp 对比两个参数. 线程布局把参与线程数增加到 128, 再把 N 的覆盖从 16 扩到 32, 线程数保持不变. 这里只在主机检查布局.
   - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp)
 
 - [ ] [print · 查看乘加布局](print.cpp)

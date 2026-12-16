@@ -104,6 +104,7 @@
       "mma_traits.cpp",
       "mma_atom.cpp",
       "make_tiled_mma.cpp",
+      "tiled_mma.cpp",
       "tile_size.cpp",
       "print.cpp",
       "partition_a.cpp",

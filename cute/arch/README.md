@@ -16,6 +16,7 @@
   - `tile_to_shape` 将小布局按目标形状重复铺开, 可以保留独立的缓冲槽轴
   - tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage
   - cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B
+  - 扩展带 Swizzle 的布局时, 先扩展内层布局, 再对完整偏移做重排. 8×32 的第二个块从偏移 256 开始, 其首个逻辑元素映到 288.
   - 先修 [layout_k_sw128.cpp](layout_k_sw128.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [underscore.cpp](../tensor/underscore.cpp), [cosize.cpp](../layout/cosize.cpp)
 
 - [ ] [SRegisters · 一次复制的源操作数](s_registers.cu)
