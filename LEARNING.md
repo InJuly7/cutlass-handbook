@@ -1,8 +1,8 @@
-# 学习进度 0/13
+# 学习进度 0/15
 
 ✅ 已学 · ⬜ 未学
 
-<details open><summary>cute · 0/8</summary>
+<details open><summary>cute · 0/10</summary>
 
 <details><summary>cute/layout · 0/2</summary>
 
@@ -37,6 +37,15 @@
 
 - ⬜ [每个线程复制两个元素](cute/algorithm/tiled_copy.cpp)
 - ⬜ [验证 CuTe 的 B(N,K) 和写回公式](cute/algorithm/sgemm.cpp)
+
+</details>
+
+<details><summary>cute/gmma · 0/2</summary>
+
+[主题说明](cute/gmma/README.md)
+
+- ⬜ [从 N 推导每线程的 FP32 累加器](cute/gmma/fp8.cpp)
+- ⬜ [解读 K 连续的共享内存描述符](cute/gmma/descriptor.cpp)
 
 </details>
 
