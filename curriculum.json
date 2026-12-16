@@ -62,5 +62,15 @@
       "fp8.cpp",
       "descriptor.cpp"
     ]
+  },
+  {
+    "path": "cute/attention",
+    "title": "FlashAttention 的线程内数据",
+    "summary": "从 flash_fwd_kernel.h 到 utils.h. 先把分数片段解释成行列视图以便按行归约, 再把浮点片段转换成下一次乘法需要的输入类型.",
+    "demos": [
+      "rows.cpp",
+      "convert.cu",
+      "head_mask.cpp"
+    ]
   }
 ]
