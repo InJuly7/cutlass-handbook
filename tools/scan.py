@@ -5,6 +5,7 @@ import collections
 import json
 import re
 import subprocess
+import textwrap
 from pathlib import Path
 
 # Mixed dispatch files can contain multiple generations. Filter symbols there too.
@@ -27,6 +28,45 @@ symbols = re.compile(
 )
 
 
+def excerpts(index, base, sources):
+    paths = {
+        m["id"]: m["id"].replace(".", "/") + (".cu" if m["kind"] == "cuda" else ".cpp")
+        for m in index
+    }
+    rows = []
+    for m in index:
+        urls = [url for url in m["references"] if url.startswith(base)]
+        if not urls:
+            continue
+        path = paths[m["id"]]
+        deps = ", ".join(f"[{d}](../{paths[d]})" for d in m["prerequisites"])
+        rows += [
+            f"### [{m['title']}](../{path})",
+            "",
+            f"先修 {deps or '无'} · [主题](../{m['section']}/README.md)",
+            "",
+            *["- " + point for point in m["knowledge_points"]],
+            "",
+            f"<details><summary>查看 {len(urls)} 段上游代码</summary>",
+            "",
+        ]
+        for url in urls:
+            file, lines = url[len(base):].split("#L")
+            start, end = map(int, lines.split("-L"))
+            if (
+                file not in sources
+                or not (1 <= start <= end <= len(sources[file]))
+                or end - start >= 10
+            ):
+                raise ValueError(f"Expected 1-10 lines from a scanned file: {url}")
+            code = textwrap.dedent("\n".join(sources[file][start - 1 : end]))
+            rows += [f"[{Path(file).name}:L{lines}]({url})", "", "```cpp", code, "```", ""]
+        rows += ["</details>", ""]
+    if not rows:
+        raise ValueError(f"No demo references match {base}")
+    return rows
+
+
 def scan(repo, scope, exclude, name):
     def git(*args):
         return subprocess.check_output(["git", "-C", repo, *args]).decode().strip()
@@ -37,6 +77,8 @@ def scan(repo, scope, exclude, name):
         raise ValueError("Scan a clean checkout to keep source links reproducible")
     base = f"{remote}/blob/{sha}/"
     hits = collections.defaultdict(dict)
+    notice = Path("sources/notices") / (name + ".txt")
+    sources = {}
     count = matched = 0
     out = Path("codex-output/scan")
     out.mkdir(parents=True, exist_ok=True)
@@ -68,6 +110,8 @@ def scan(repo, scope, exclude, name):
             if not marker.search(src) or newer_only(file, src):
                 continue
             matched += 1
+            if notice.exists():
+                sources[file] = src.splitlines()
             for i, line in enumerate(src.splitlines(), 1):
                 code = line.split("//")[0]
                 if newer.search(code):
@@ -82,6 +126,18 @@ def scan(repo, scope, exclude, name):
         "",
         f"扫描 {count} 个源码文件, 其中 {matched} 个含 CUTLASS 或 CuTe 标识且通过架构筛选. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.",
         "",
+    ]
+    if notice.exists():
+        rows += [
+            f"## [源码摘录与许可](notices/{notice.name})",
+            "",
+            "按学习顺序列出手册里的对应实验. 点击标题打开独立 demo, 展开查看原始调用. 同一接口的多个用法分别列出.",
+            "",
+            *excerpts(json.loads(Path("index.json").read_text()), base, sources),
+            "## 高频候选",
+            "",
+        ]
+    rows += [
         "| 符号 | 文件数 | 首处 |",
         "|---|---:|---|",
     ]

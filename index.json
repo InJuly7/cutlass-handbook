@@ -11,12 +11,36 @@
       "transpose"
     ],
     "knowledge_points": [
-      "make_layout 指定行和列各走多少元素",
+      "make_shape 给出各轴长度, make_layout 用 GenRowMajor 或 GenColMajor 确定连续轴",
       "make_tensor 复用同一块内存, 验证写入别名"
     ],
     "prerequisites": [],
     "references": [
-      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L704-L717"
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L708-L713"
+    ]
+  },
+  {
+    "id": "cute.layout.padding",
+    "learned": false,
+    "title": "行尾补一格要分配多少空间?",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "tags": [
+      "lei",
+      "padding"
+    ],
+    "knowledge_points": [
+      "make_stride(5,1) 让 3x4 矩阵每行起点相隔 5 个元素",
+      "size 为 12, cosize 为 14, 最后一行末尾无需再留空位"
+    ],
+    "prerequisites": [
+      "cute.layout.transpose"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_swizzle_preview/cute_swizzle_preview.cu#L176-L178",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L494-L499",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L112-L113"
     ]
   },
   {
@@ -35,10 +59,10 @@
       "Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞"
     ],
     "prerequisites": [
-      "cute.layout.transpose"
+      "cute.layout.padding"
     ],
     "references": [
-      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L708-L721"
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L715-L718"
     ]
   },
   {
@@ -54,14 +78,42 @@
     ],
     "knowledge_points": [
       "tiled_divide 和 local_partition 让线程 t 负责 t 与 t+2",
-      "坐标张量生成谓词, copy_if 保持越界位置的哨兵值"
+      "make_identity_tensor 提供元素坐标, get<0> 取出下标生成谓词, copy_if 保持越界位置的哨兵值"
     ],
     "prerequisites": [
       "cute.layout.transpose"
     ],
     "references": [
-      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L12-L43",
-      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L54-L70"
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L60-L63",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L13-L19",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy.cu#L33-L42"
+    ]
+  },
+  {
+    "id": "cute.copy.transpose_tile",
+    "learned": false,
+    "title": "转置时如何保护右下角的残块?",
+    "standard": "c++17",
+    "section": "cute/copy",
+    "kind": "host",
+    "tags": [
+      "lei",
+      "transpose",
+      "copy_if"
+    ],
+    "knowledge_points": [
+      "同一输出缓冲区用列主序 (M,N) 写入, 再按行主序 (N,M) 读出",
+      "local_partition 对齐数据和坐标, 两次 copy_if 用相同的行列谓词保护读写"
+    ],
+    "prerequisites": [
+      "cute.layout.transpose",
+      "cute.copy.tail"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_naive.cu#L82-L89",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_naive.cu#L21-L26",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_naive.cu#L48-L55",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_naive.cu#L59-L60"
     ]
   },
   {
@@ -73,7 +125,8 @@
     "kind": "host",
     "tags": [
       "cute-gemm",
-      "k_tiles"
+      "k_tiles",
+      "lei"
     ],
     "knowledge_points": [
       "local_tile 固定 M 块并用 _ 保留 K 块",
@@ -83,7 +136,8 @@
       "cute.layout.transpose"
     ],
     "references": [
-      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L15-L32"
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L15-L32",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L89-L91"
     ]
   },
   {
@@ -95,7 +149,8 @@
     "kind": "host",
     "tags": [
       "cute-gemm",
-      "mma"
+      "mma",
+      "lei"
     ],
     "knowledge_points": [
       "MMA_Traits 取得 M,N,K, make_tiled_mma 用一个 warp 覆盖 16x8",
@@ -106,7 +161,10 @@
     ],
     "references": [
       "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L244-L263",
-      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L25-L39"
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L25-L39",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tiled_mma_preview/cute_tiled_mma_preview.cu#L74-L76",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tiled_mma_preview/cute_tiled_mma_preview.cu#L99-L104",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tiled_mma_preview/cute_tiled_mma_preview.cu#L141-L148"
     ]
   },
   {
@@ -118,7 +176,8 @@
     "kind": "host",
     "tags": [
       "cute-gemm",
-      "retile"
+      "retile",
+      "lei"
     ],
     "knowledge_points": [
       "make_tiled_copy_A 从 MMA 反推加载分工",
@@ -129,7 +188,181 @@
     ],
     "references": [
       "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L70-L88",
-      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L275-L282"
+      "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-multi-stage.cu#L275-L282",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication_tensor_core_gmem_tiled_copy_smem_tiled_copy_tiled_mma_sm80_pipeline.cu#L211-L214",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L450-L455"
+    ]
+  },
+  {
+    "id": "cute.atom.registers",
+    "learned": false,
+    "title": "为什么每个 lane 输出 4 个 half 却只传 2 个寄存器?",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "tags": [
+      "lei",
+      "registers"
+    ],
+    "knowledge_points": [
+      "SM80 的 16x8x16 FP16 MMA 用 ARegisters 和 BRegisters 表示每个 lane 打包的输入",
+      "CRegisters 与 DRegisters 各用两个 32 位字, 对照 fma 参数顺序核算整个 warp 的元素数"
+    ],
+    "prerequisites": [
+      "cute.atom.mma"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_mma_benchmark/cute_mma_benchmark_sm80.cu#L24-L27",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_mma_benchmark/cute_mma_benchmark_sm80.cu#L54-L60"
+    ]
+  },
+  {
+    "id": "cute.algorithm.tiled_copy",
+    "learned": false,
+    "title": "每个线程复制两个元素",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "cutlass",
+      "tiled_copy",
+      "lei"
+    ],
+    "knowledge_points": [
+      "make_tiled_copy 分别描述线程网格和每线程的值布局",
+      "partition_S 与 partition_D 配对, make_fragment_like 分配临时片段"
+    ],
+    "prerequisites": [
+      "cute.copy.tail"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L101-L120",
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L196-L210",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy_vectorized.cu#L17-L22"
+    ]
+  },
+  {
+    "id": "cute.algorithm.vector_mask",
+    "learned": false,
+    "title": "一次搬 4 个 float 时怎样检查尾部?",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "lei",
+      "vector_mask"
+    ],
+    "knowledge_points": [
+      "Copy_Atom 用 AlignedArray 和 UniversalCopy 把连续 4 个 float 组成对齐的 128 位访问",
+      "partition_S 同步切分坐标和数据. 长度须为 4 的倍数, copy_if 每组只检查首坐标"
+    ],
+    "prerequisites": [
+      "cute.algorithm.tiled_copy"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy_vectorized.cu#L56-L64",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy_vectorized.cu#L93-L98",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_vector_copy/cute_vector_copy_vectorized.cu#L38-L46"
+    ]
+  },
+  {
+    "id": "cute.algorithm.sgemm",
+    "learned": false,
+    "title": "验证 CuTe 的 B(N,K) 和写回公式",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "cutlass",
+      "sgemm",
+      "lei"
+    ],
+    "knowledge_points": [
+      "gemm 对 A 与 B 的第二维做内积, 累加到已清零的片段",
+      "axpby 计算 alpha * acc + beta * C, 用非零 beta 检查旧值"
+    ],
+    "prerequisites": [
+      "cute.atom.k_tiles",
+      "cute.algorithm.tiled_copy"
+    ],
+    "references": [
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L292-L294",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L306-L307"
+    ]
+  },
+  {
+    "id": "cute.algorithm.project",
+    "learned": false,
+    "title": "用一个 CTA 坐标同时切出 A, B, C",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "lei",
+      "project"
+    ],
+    "knowledge_points": [
+      "make_coord 固定块号, select 从 (M,N,K) 提取矩阵形状. Step 用 X 跳过与矩阵无关的轴",
+      "local_tile 固定输出块, 保留两个 K 块. clear 只做一次, 两次 gemm 累加到同一片段"
+    ],
+    "prerequisites": [
+      "cute.algorithm.sgemm"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L63-L72",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L99-L101",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L107-L109"
+    ]
+  },
+  {
+    "id": "cute.algorithm.bounds",
+    "learned": false,
+    "title": "输入越界补零, 输出越界保留原值",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "tags": [
+      "lei",
+      "bounds"
+    ],
+    "knowledge_points": [
+      "步长 (1,0) 让同一行共享谓词. clear 后用 copy_if 跳过无效行, K 尾部另做判断",
+      "axpby 的第五个参数控制写回, 无效的 C 坐标保持哨兵值"
+    ],
+    "prerequisites": [
+      "cute.algorithm.project",
+      "cute.copy.tail"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L182-L189",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L242-L243",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L256-L261",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L309-L311"
+    ]
+  },
+  {
+    "id": "cute.algorithm.async_copy",
+    "learned": false,
+    "title": "SM80 提交两组复制, 先消费第一组",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "cuda",
+    "tags": [
+      "lei",
+      "async_copy"
+    ],
+    "knowledge_points": [
+      "SM80_CP_ASYNC_CACHEALWAYS 从全局内存异步搬到共享内存, cp_async_fence 按线程提交一组",
+      "cp_async_wait<1> 允许最近一组未完成, cp_async_wait<0> 排空. 读取相邻线程的数据前还要块同步"
+    ],
+    "prerequisites": [
+      "cute.algorithm.vector_mask"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication_tensor_core_gmem_tiled_copy_smem_tiled_copy_tiled_mma_sm80_pipeline.cu#L278-L281",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L1391-L1391",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L1435-L1436"
     ]
   },
   {
@@ -201,50 +434,32 @@
     ]
   },
   {
-    "id": "cute.algorithm.tiled_copy",
+    "id": "cutlass.pipeline.tma",
     "learned": false,
-    "title": "每个线程复制两个元素",
+    "title": "SM90 用 TMA 往返复制一块矩阵",
     "standard": "c++17",
-    "section": "cute/algorithm",
-    "kind": "host",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
     "tags": [
-      "cutlass",
-      "tiled_copy"
+      "lei",
+      "tma"
     ],
     "knowledge_points": [
-      "make_tiled_copy 分别描述线程网格和每线程的值布局",
-      "partition_S 与 partition_D 配对, make_fragment_like 分配临时片段"
+      "make_tma_copy 绑定 make_gmem_ptr 标记的全局地址与 tile_to_shape 生成的共享布局. get_tma_tensor 提供坐标, get_slice(0) 负责单播分片",
+      "ClusterTransactionBarrier 按字节等待 load. store 用 tma_store_arrive 提交并用 tma_store_wait<0> 等待读完共享内存"
     ],
     "prerequisites": [
-      "cute.copy.tail",
-      "cute.atom.retile"
-    ],
-    "references": [
-      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L101-L120",
-      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L196-L210"
-    ]
-  },
-  {
-    "id": "cute.algorithm.sgemm",
-    "learned": false,
-    "title": "验证 CuTe 的 B(N,K) 和写回公式",
-    "standard": "c++17",
-    "section": "cute/algorithm",
-    "kind": "host",
-    "tags": [
-      "cutlass",
-      "sgemm"
-    ],
-    "knowledge_points": [
-      "gemm 对 A 与 B 的第二维做内积, 累加到已清零的片段",
-      "axpby 计算 alpha * acc + beta * C, 用非零 beta 检查旧值"
-    ],
-    "prerequisites": [
-      "cute.atom.k_tiles",
+      "cutlass.pipeline.bytes",
       "cute.algorithm.tiled_copy"
     ],
     "references": [
-      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244"
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L209-L212",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L221-L226",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L92-L96",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L108-L113",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L128-L137",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L148-L152",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L160-L164"
     ]
   },
   {
@@ -256,17 +471,44 @@
     "kind": "cuda",
     "tags": [
       "cutlass",
-      "basic"
+      "basic",
+      "lei"
     ],
     "knowledge_points": [
-      "TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
+      "Gemm::Arguments 中 TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
       "C 与 D 复用存储, 非零 beta 保留旧值贡献"
     ],
     "prerequisites": [
       "cute.algorithm.sgemm"
     ],
     "references": [
-      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/00_basic_gemm/basic_gemm.cu#L99-L137"
+      "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/00_basic_gemm/basic_gemm.cu#L99-L137",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/backup/gemm_api_v2/main.cu#L59-L66"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.universal",
+    "learned": false,
+    "title": "GemmUniversal 分开指定矩阵跨度与行步长",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "tags": [
+      "lei",
+      "universal"
+    ],
+    "knowledge_points": [
+      "kGemm 的第三个参数设为 1, 表示不拆 K. batch_stride 跨矩阵, leading dimension 跨行",
+      "can_implement 后查询工作区, initialize 再运行. C 和 D 分开存放, 检查 C 保持不变"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.basic"
+    ],
+    "references": [
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/backup/gemm_api_v3/main.cu#L176-L180",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/backup/gemm_api_v3/main.cu#L307-L316",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/backup/gemm_api_v3/main.cu#L317-L324",
+      "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/backup/gemm_api_v3/main.cu#L379-L388"
     ]
   },
   {

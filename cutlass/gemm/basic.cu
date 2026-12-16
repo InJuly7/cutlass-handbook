@@ -8,17 +8,19 @@
   "kind": "cuda",
   "tags": [
     "cutlass",
-    "basic"
+    "basic",
+    "lei"
   ],
   "knowledge_points": [
-    "TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
+    "Gemm::Arguments 中 TensorRef 的 leading dimension 以元素计, 列主序 A 取 M, B 取 K",
     "C 与 D 复用存储, 非零 beta 保留旧值贡献"
   ],
   "prerequisites": [
     "cute.algorithm.sgemm"
   ],
   "references": [
-    "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/00_basic_gemm/basic_gemm.cu#L99-L137"
+    "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/00_basic_gemm/basic_gemm.cu#L99-L137",
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/backup/gemm_api_v2/main.cu#L59-L66"
   ]
 }
 */

@@ -15,10 +15,10 @@
     "Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞"
   ],
   "prerequisites": [
-    "cute.layout.transpose"
+    "cute.layout.padding"
   ],
   "references": [
-    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L708-L721"
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L715-L718"
   ]
 }
 */

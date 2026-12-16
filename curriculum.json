@@ -2,55 +2,64 @@
   {
     "path": "cute/layout",
     "title": "从逻辑坐标到物理地址",
-    "summary": "Lei Mao 的转置让两个视图共享存储. 先算地址, 再看线程如何分工.",
+    "summary": "先学 shape (各轴长度) 和 stride (沿该轴走一步的元素偏移). 转置交换步长, padding 留空位, swizzle 重排地址.",
     "demos": [
       "transpose.cpp",
+      "padding.cpp",
       "swizzle.cpp"
     ]
   },
   {
     "path": "cute/copy",
     "title": "分块与尾部保护",
-    "summary": "把向量复制的线程块缩成 4 个元素, 在 CPU 上依次模拟两个线程.",
+    "summary": "先用两个线程模拟一维尾块, 再把同一套坐标检查扩展到转置的行和列. 两个实验都在 CPU 上运行.",
     "demos": [
-      "tail.cpp"
+      "tail.cpp",
+      "transpose_tile.cpp"
     ]
   },
   {
     "path": "cute/atom",
     "title": "把 GEMM 分到线程",
-    "summary": "cute-gemm 的 simple 版本直接划分矩阵, multi-stage 版本还要让搬运指令和 MMA 共用寄存器片段.",
+    "summary": "先用 local_tile 找到当前 K 块. 再对照 Lei Mao 的 MMA 预览与基准, 从一个 warp 的输出位置推到每个 lane 持有的寄存器.",
     "demos": [
       "k_tiles.cpp",
       "mma.cpp",
-      "retile.cpp"
-    ]
-  },
-  {
-    "path": "cutlass/pipeline",
-    "title": "Hopper 的生产者与消费者",
-    "summary": "Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA 用完才能覆盖. 分开验证事务大小和槽位状态.",
-    "demos": [
-      "bytes.cpp",
-      "state.cu",
-      "evt.cu"
+      "retile.cpp",
+      "registers.cpp"
     ]
   },
   {
     "path": "cute/algorithm",
     "title": "把 tile 搬进寄存器再计算",
-    "summary": "NVIDIA 教程先拆线程和值布局, 再用 gemm 完成归约, 最后把累加器写回输出. 这里用普通标量验证同一坐标约定.",
+    "summary": "先分清线程数和值数, 再沿 K 累加并控制边界写回. 最后一例在设备上用两组 cp.async 演示提交与等待.",
     "demos": [
       "tiled_copy.cpp",
-      "sgemm.cpp"
+      "vector_mask.cpp",
+      "sgemm.cpp",
+      "project.cpp",
+      "bounds.cpp",
+      "async_copy.cu"
+    ]
+  },
+  {
+    "path": "cutlass/pipeline",
+    "title": "Hopper 的生产者与消费者",
+    "summary": "先算每个槽的字节数, 再看环形游标与事务完成条件. TMA 示例把 Lei Mao 的单播缩成一个线程和一块矩阵, 无需选举发起线程.",
+    "demos": [
+      "bytes.cpp",
+      "state.cu",
+      "evt.cu",
+      "tma.cu"
     ]
   },
   {
     "path": "cutlass/gemm",
     "title": "从设备算子到 CollectiveBuilder",
-    "summary": "对照官方例 00 和 49. 前者用指针和主维步长描述矩阵, 后者把主循环和尾处理组合成共享一个参数入口的算子.",
+    "summary": "从指针和主维步长开始. Lei Mao 的 backup/gemm_api_v3 使用 device::GemmUniversal. 最后一例再看 NVIDIA 官方例 49 的 CollectiveBuilder 和 GemmUniversalAdapter.",
     "demos": [
       "basic.cu",
+      "universal.cu",
       "builder.cu"
     ]
   },

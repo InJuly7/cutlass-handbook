@@ -35,3 +35,13 @@ class Learning(unittest.TestCase):
     def test_invalid_target(self):
         with self.assertRaises(ValueError):
             sync(self.root, "reset", ["missing"])
+
+    def test_find_reads_live_metadata_without_sync(self):
+        from tools.learning import find
+
+        path = self.root / "cute/layout/transpose.cpp"
+        path.write_text(path.read_text().replace("make_layout", "DemoMarker"))
+        results = list(find(self.root, "demomarker"))
+        self.assertEqual(len(results), 1)
+        self.assertIn("cute/layout/transpose.cpp", results[0])
+        self.assertNotIn("DemoMarker", (self.root / "index.json").read_text())

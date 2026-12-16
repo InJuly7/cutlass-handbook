@@ -8,7 +8,8 @@
   "kind": "host",
   "tags": [
     "cutlass",
-    "sgemm"
+    "sgemm",
+    "lei"
   ],
   "knowledge_points": [
     "gemm 对 A 与 B 的第二维做内积, 累加到已清零的片段",
@@ -19,7 +20,9 @@
     "cute.algorithm.tiled_copy"
   ],
   "references": [
-    "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244"
+    "https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244",
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L292-L294",
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L306-L307"
   ]
 }
 */

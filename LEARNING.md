@@ -1,42 +1,49 @@
-# 学习进度 0/25
+# 学习进度 0/34
 
 ✅ 已学 · ⬜ 未学
 
-<details open><summary>cute · 0/16</summary>
+<details open><summary>cute · 0/23</summary>
 
-<details><summary>cute/layout · 0/2</summary>
+<details><summary>cute/layout · 0/3</summary>
 
 [主题说明](cute/layout/README.md)
 
 - ⬜ [交换步长得到转置视图](cute/layout/transpose.cpp)
+- ⬜ [行尾补一格要分配多少空间?](cute/layout/padding.cpp)
 - ⬜ [用 XOR 重排共享内存地址](cute/layout/swizzle.cpp)
 
 </details>
 
-<details><summary>cute/copy · 0/1</summary>
+<details><summary>cute/copy · 0/2</summary>
 
 [主题说明](cute/copy/README.md)
 
 - ⬜ [只复制最后一个 tile 的有效元素](cute/copy/tail.cpp)
+- ⬜ [转置时如何保护右下角的残块?](cute/copy/transpose_tile.cpp)
 
 </details>
 
-<details><summary>cute/atom · 0/3</summary>
+<details><summary>cute/atom · 0/4</summary>
 
 [主题说明](cute/atom/README.md)
 
 - ⬜ [沿 K 保留归约循环](cute/atom/k_tiles.cpp)
 - ⬜ [从 SM80 指令推导每个 lane 的输出](cute/atom/mma.cpp)
 - ⬜ [用 LDSM 的复制视图解释 A 片段](cute/atom/retile.cpp)
+- ⬜ [为什么每个 lane 输出 4 个 half 却只传 2 个寄存器?](cute/atom/registers.cpp)
 
 </details>
 
-<details><summary>cute/algorithm · 0/2</summary>
+<details><summary>cute/algorithm · 0/6</summary>
 
 [主题说明](cute/algorithm/README.md)
 
 - ⬜ [每个线程复制两个元素](cute/algorithm/tiled_copy.cpp)
+- ⬜ [一次搬 4 个 float 时怎样检查尾部?](cute/algorithm/vector_mask.cpp)
 - ⬜ [验证 CuTe 的 B(N,K) 和写回公式](cute/algorithm/sgemm.cpp)
+- ⬜ [用一个 CTA 坐标同时切出 A, B, C](cute/algorithm/project.cpp)
+- ⬜ [输入越界补零, 输出越界保留原值](cute/algorithm/bounds.cpp)
+- ⬜ [SM80 提交两组复制, 先消费第一组](cute/algorithm/async_copy.cu)
 
 </details>
 
@@ -71,23 +78,25 @@
 
 </details>
 
-<details open><summary>cutlass · 0/9</summary>
+<details open><summary>cutlass · 0/11</summary>
 
-<details><summary>cutlass/pipeline · 0/3</summary>
+<details><summary>cutlass/pipeline · 0/4</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
 - ⬜ [TMA 一次到达应登记多少字节](cutlass/pipeline/bytes.cpp)
 - ⬜ [环形缓冲的槽位和相位](cutlass/pipeline/state.cu)
 - ⬜ [把线性组合写成嵌套 EVT](cutlass/pipeline/evt.cu)
+- ⬜ [SM90 用 TMA 往返复制一块矩阵](cutlass/pipeline/tma.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 0/2</summary>
+<details><summary>cutlass/gemm · 0/3</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
 - ⬜ [用 Gemm::Arguments 发起列主序 SGEMM](cutlass/gemm/basic.cu)
+- ⬜ [GemmUniversal 分开指定矩阵跨度与行步长](cutlass/gemm/universal.cu)
 - ⬜ [组装并执行 SM90 半精度 GEMM](cutlass/gemm/builder.cu)
 
 </details>

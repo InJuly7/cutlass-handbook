@@ -1,6 +1,6 @@
 # Hopper 的生产者与消费者
 
-Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA 用完才能覆盖. 分开验证事务大小和槽位状态.
+先算每个槽的字节数, 再看环形游标与事务完成条件. TMA 示例把 Lei Mao 的单播缩成一个线程和一块矩阵, 无需选举发起线程.
 
 - [ ] [TMA 一次到达应登记多少字节](bytes.cpp)
   - tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage
@@ -16,3 +16,8 @@ Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA �
   - Sm90AccFetch 与标量广播组成乘法子树
   - Sm90SrcFetch 读取 C, 根节点按 beta,C,子树,操作参数的顺序初始化
   - 先修 [state.cu](state.cu) · [源码 1](https://github.com/ColfaxResearch/cfx-article-src/blob/d142df3c69b0fd91bc8152a8191181c30a0987ad/evt/evt_gemm_cute.cu#L547-L578)
+
+- [ ] [SM90 用 TMA 往返复制一块矩阵](tma.cu)
+  - make_tma_copy 绑定 make_gmem_ptr 标记的全局地址与 tile_to_shape 生成的共享布局. get_tma_tensor 提供坐标, get_slice(0) 负责单播分片
+  - ClusterTransactionBarrier 按字节等待 load. store 用 tma_store_arrive 提交并用 tma_store_wait<0> 等待读完共享内存
+  - 先修 [bytes.cpp](bytes.cpp), [tiled_copy.cpp](../../cute/algorithm/tiled_copy.cpp) · [源码 1](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L209-L212) [源码 2](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L221-L226) [源码 3](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L92-L96) [源码 4](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L108-L113) [源码 5](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L128-L137) [源码 6](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L148-L152) [源码 7](https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_tma_copy/cute_tma_copy.cu#L160-L164)

@@ -11,12 +11,12 @@
     "transpose"
   ],
   "knowledge_points": [
-    "make_layout 指定行和列各走多少元素",
+    "make_shape 给出各轴长度, make_layout 用 GenRowMajor 或 GenColMajor 确定连续轴",
     "make_tensor 复用同一块内存, 验证写入别名"
   ],
   "prerequisites": [],
   "references": [
-    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L704-L717"
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_matrix_transpose/cute_matrix_transpose_shared_memory.cu#L708-L713"
   ]
 }
 */

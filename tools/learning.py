@@ -14,6 +14,17 @@ def read(path):
     return path.read_text() if path.exists() else ""
 
 
+def find(root, term):
+    for section in json.loads((root / "curriculum.json").read_text()):
+        for name in section["demos"]:
+            path = Path(section["path"]) / name
+            meta = json.loads(META.match(read(root / path))[1])
+            points = meta["knowledge_points"]
+            fields = [meta["id"], meta["title"], *meta["tags"], *points]
+            if any(term.casefold() in field.casefold() for field in fields):
+                yield f"{path}  {meta['title']}\n  " + "\n  ".join(points)
+
+
 def sync(root, action, targets=()):
     course = json.loads((root / "curriculum.json").read_text())
     cache = root / "codex-output/learning/progress.json"
@@ -152,9 +163,16 @@ def sync(root, action, targets=()):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["progress", "reset", "index", "check"])
+    parser.add_argument("action", choices=["progress", "reset", "index", "check", "find"])
     parser.add_argument("targets", nargs="*")
     args = parser.parse_args()
-    if bool(args.targets) != (args.action == "reset"):
+    root = Path(__file__).resolve().parents[1]
+    if args.action == "find":
+        if len(args.targets) != 1 or not args.targets[0].strip():
+            parser.error("find requires one search term")
+        for result in find(root, args.targets[0]):
+            print(result)
+    elif bool(args.targets) != (args.action == "reset"):
         parser.error("only reset takes one or more IDs or paths")
-    sync(Path(__file__).resolve().parents[1], args.action, args.targets)
+    else:
+        sync(root, args.action, args.targets)

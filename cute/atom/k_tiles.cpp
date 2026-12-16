@@ -8,7 +8,8 @@
   "kind": "host",
   "tags": [
     "cute-gemm",
-    "k_tiles"
+    "k_tiles",
+    "lei"
   ],
   "knowledge_points": [
     "local_tile 固定 M 块并用 _ 保留 K 块",
@@ -18,7 +19,8 @@
     "cute.layout.transpose"
   ],
   "references": [
-    "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L15-L32"
+    "https://github.com/reed-lau/cute-gemm/blob/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/gemm-simple.cu#L15-L32",
+    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_general_matrix_multiplication/cute_general_matrix_multiplication.cuh#L89-L91"
   ]
 }
 */

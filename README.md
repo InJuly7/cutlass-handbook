@@ -2,6 +2,15 @@
 
 从 [学习目录](LEARNING.md) 进入主题. 每个 demo 都能独立运行. 先预测断言结果, 再用主题 README 的源码链接对照真实 kernel.
 
+## 从 Lei Mao 的 CUTLASS-Examples 开始
+
+打开 [上游代码与实验](sources/CUTLASS-Examples.md). 先看每个问题下的两个知识点, 再展开原始代码, 对照标题链接里的断言. 前三步可以在 CPU 上完成.
+
+1. **地址**. 从 [转置](cute/layout/transpose.cpp) 到 [行尾补齐](cute/layout/padding.cpp). 对 3 行 4 列的矩阵, 行步长为 5, 最后一个元素的偏移是 2 × 5 + 3 = 13. 试着解释为什么只需分配 14 格.
+2. **搬运**. 从 [逐元素保护](cute/copy/tail.cpp) 到 [向量复制](cute/algorithm/vector_mask.cpp). 每组 4 个 float 时, 长度 12 可以按组判断. 如果长度是 13, 直接搬最后一组会多读 3 个元素, 上游入口会拒绝这个长度.
+3. **乘加**. 先读 [K 分块](cute/atom/k_tiles.cpp), 再看 [一个线程块的 A, B, C](cute/algorithm/project.cpp) 和 [边界写回](cute/algorithm/bounds.cpp). A 与 B 都沿 K 取值, 输出只保留 M 和 N. 试着预测把 clear 移入 K 循环会丢掉哪部分结果.
+4. **设备执行**. [SM80 异步复制](cute/algorithm/async_copy.cu) 按线程提交组, [SM90 TMA](cutlass/pipeline/tma.cu) 按事务字节等待加载. 只需调用矩阵乘时可直接读 [Gemm](cutlass/gemm/basic.cu) 和 [GemmUniversal](cutlass/gemm/universal.cu).
+
 ## 运行
 
 需要 C++17 编译器和 CUDA Toolkit 头文件 (含 CCCL). 主机实验无需 GPU, 不测吞吐或设备同步.
@@ -25,7 +34,7 @@ CUDA 示例 (.cu) 改用 `nvcc --expt-relaxed-constexpr -std=c++17 -arch=sm_90a 
 
 [维护步骤](.agents/skills/cutlass-handbook-maintainer/SKILL.md) · [结构化索引](index.json) · [源码扫描](sources/)
 
-扫描在上游干净检出目录运行, 对 Git 跟踪的 C++ 和 CUDA 文件做词法筛选. 以 H20 (SM90) 为上限, 按路径和代码行剔除标明更新架构的候选, 混合分发文件仍需人工核对. 只把高频候选汇总提交到 sources, 全部匹配行保留在本地 codex-output/scan. 主题中的例子按固定版本源码手写缩小, 不要求上游工程可构建.
+扫描在上游干净检出目录运行, 对 Git 跟踪的 C++ 和 CUDA 文件做词法筛选. 以 H20 (SM90) 为上限, 按路径和代码行剔除标明更新架构的候选, 混合分发文件仍需人工核对. 全部匹配行保留在本地 codex-output/scan. 用 `python3 tools/learning.py find copy_if` 从源码元数据查已有知识点. 已覆盖的用法补 references, 行为不同再加 demo. 执行 `python3 tools/learning.py index` 后重新扫描. 有 `sources/notices/<项目名>.txt` 的项目会从固定版本的 references 提取每段 1 到 10 行, 其余项目只生成候选汇总. 主题中的例子按固定版本源码手写缩小, 不要求上游工程可构建.
 
 ## 先按问题选接口
 
@@ -50,7 +59,7 @@ CUDA 示例 (.cu) 改用 `nvcc --expt-relaxed-constexpr -std=c++17 -arch=sm_90a 
 
 | 上游 | 从这里读 | 复现扫描 (传入上游目录) |
 |---|---|---|
-| [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [转置与地址重排](cute/layout/README.md) | `python3 tools/scan.py REPO CUTLASS-Examples` |
+| [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [从地址到设备执行](#从-lei-mao-的-cutlass-examples-开始) | `python3 tools/scan.py REPO CUTLASS-Examples` |
 | [cute-gemm](sources/cute-gemm.md) | [线程分工与寄存器视图](cute/atom/README.md) | `python3 tools/scan.py REPO cute-gemm` |
 | [cfx-article-src](sources/cfx-article-src.md) | [TMA、流水线与融合](cutlass/pipeline/README.md) | `python3 tools/scan.py REPO cfx-article-src` |
 | [cute-tutorial](sources/cute-tutorial.md) | [线程复制与矩阵乘加](cute/algorithm/README.md) | `python3 tools/scan.py REPO cute-tutorial --scope examples/cute/tutorial` |
