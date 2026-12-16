@@ -10,13 +10,14 @@
 git submodule update --init
 export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
 mkdir -p codex-output
-g++ -std=c++17 -Ithird-party/cutlass/include -Ithird-party/cutlass/tools/util/include -I"$CUDA_HOME/include" cute/layout/transpose.cpp -o codex-output/demo
+g++ -std=c++17 -Ithird-party/cutlass/include -Ithird-party/cutlass/tools/util/include -I"$CUDA_HOME/include" -I"$CUDA_HOME/include/cccl" cute/layout/transpose.cpp -o codex-output/demo
 codex-output/demo
 ```
 
 CUDA 示例 (.cu) 改用 `nvcc --expt-relaxed-constexpr -std=c++17 -arch=sm_90a -Ithird-party/cutlass/include -Ithird-party/cutlass/tools/util/include cutlass/pipeline/state.cu -o codex-output/state`. 运行设备代码需要兼容的 GPU.
 
 批量验证用 `tools/run.sh host` 跑所有 .cpp. `tools/run.sh build` 还会编译 .cu. 在 H20 节点用 `tools/run.sh h20` 编译并运行全部断言. 默认 g++, 可设置 CXX=clang++.
+本地复测使用 CUDA 13.0.88 和 glibc 2.41. 如果 CUDA 12.9 报 sinpi 或 cospi 的 noexcept 声明冲突, 可改用兼容的工具链并将 CUDA_HOME 指向对应目录.
 
 ## 学习与扩展
 

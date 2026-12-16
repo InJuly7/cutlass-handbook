@@ -24,7 +24,7 @@ for src in cute/*/*.cpp cutlass/*/*.cpp cutlass/*/*.cu cute/*/*.cu; do
             continue
         fi
     else
-        "${CXX:-g++}" -std=c++17 "${includes[@]}" -I"$cuda/include" "$src" -o "$bin"
+        "${CXX:-g++}" -std=c++17 "${includes[@]}" -I"$cuda/include" -I"$cuda/include/cccl" "$src" -o "$bin"
     fi
     "$bin"
     echo "PASS $src"
