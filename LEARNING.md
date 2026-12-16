@@ -1,4 +1,4 @@
-# 学习进度 0/6
+# 学习进度 0/9
 
 ✅ 已学 · ⬜ 未学
 
@@ -28,6 +28,20 @@
 - ⬜ [沿 K 保留归约循环](cute/atom/k_tiles.cpp)
 - ⬜ [从 SM80 指令推导每个 lane 的输出](cute/atom/mma.cpp)
 - ⬜ [用 LDSM 的复制视图解释 A 片段](cute/atom/retile.cpp)
+
+</details>
+
+</details>
+
+<details open><summary>cutlass · 0/3</summary>
+
+<details><summary>cutlass/pipeline · 0/3</summary>
+
+[主题说明](cutlass/pipeline/README.md)
+
+- ⬜ [TMA 一次到达应登记多少字节](cutlass/pipeline/bytes.cpp)
+- ⬜ [环形缓冲的槽位和相位](cutlass/pipeline/state.cu)
+- ⬜ [把线性组合写成嵌套 EVT](cutlass/pipeline/evt.cu)
 
 </details>
 

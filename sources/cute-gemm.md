@@ -1,6 +1,6 @@
-# [cute-gemm](https://github.com/reed-lau/cute-gemm/tree/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2/.)
+# [cute-gemm](https://github.com/reed-lau/cute-gemm/tree/37f3a01eeef7ac7f404343b2cc67e8f0c21018f2)
 
-扫描 9 个源码文件, 其中 3 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
+扫描 8 个源码文件, 其中 3 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
 
 | 符号 | 文件数 | 首处 |
 |---|---:|---|

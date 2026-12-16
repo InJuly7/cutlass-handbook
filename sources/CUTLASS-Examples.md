@@ -1,6 +1,6 @@
-# [CUTLASS-Examples](https://github.com/leimao/CUTLASS-Examples/tree/359b33ac07a80697e2fafada3b0e06ad54f681aa/.)
+# [CUTLASS-Examples](https://github.com/leimao/CUTLASS-Examples/tree/359b33ac07a80697e2fafada3b0e06ad54f681aa)
 
-扫描 73 个源码文件, 其中 43 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
+扫描 71 个源码文件, 其中 41 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.
 
 | 符号 | 文件数 | 首处 |
 |---|---:|---|

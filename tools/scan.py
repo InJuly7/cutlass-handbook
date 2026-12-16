@@ -7,6 +7,11 @@ import re
 import subprocess
 from pathlib import Path
 
+# Mixed dispatch files can contain multiple generations. Filter symbols there too.
+newer = re.compile(
+    r"blackwell|rubin|sm_?1\d{2}|tcgen05|\bumma\b|\btmem\b|nvfp4|blackwell_geforce|cute_dsl|cutedsl",
+    re.I,
+)
 marker = re.compile(r"\b(?:cute|cutlass)(?:::|/|\.|\b)")
 symbols = re.compile(
     r"\b(?:cute::|cutlass::)?(?:make_\w+|partition_\w+|retile_\w+|local_tile|local_partition|gemm|copy_if|tiled_divide|composition|coalesce|axpby|cp_async_\w+|warpgroup_\w+|GemmUniversal\w*|CollectiveBuilder|Pipeline\w*|Sm90EVT|Swizzle|TiledMMA|Copy_Atom|MMA_Atom|Numeric\w*Converter|Array|AlignedArray|TensorRef|RowMajor|ColumnMajor|FastDivmod|half_t|bfloat16_t|float_\w+_t)\b|\b(?:cutlass|cute)(?:::\w+)+"
@@ -19,6 +24,8 @@ def scan(repo, scope, exclude, name):
 
     sha = git("rev-parse", "HEAD")
     remote = git("remote", "get-url", "origin").removesuffix(".git")
+    if git("status", "--porcelain", "--untracked-files=no", "--", scope):
+        raise ValueError("Scan a clean checkout to keep source links reproducible")
     base = f"{remote}/blob/{sha}/"
     hits = collections.defaultdict(dict)
     count = matched = 0
@@ -26,18 +33,21 @@ def scan(repo, scope, exclude, name):
     out.mkdir(parents=True, exist_ok=True)
     with (out / (name + ".jsonl")).open("w") as log:
         for file in git("ls-files", "--", scope).splitlines():
-            if Path(file).suffix not in {
-                ".cu",
-                ".cuh",
-                ".cpp",
-                ".cc",
-                ".c",
-                ".h",
-                ".hpp",
-                ".inl",
-                ".py",
-                ".cxx",
-            } or file.startswith(tuple(exclude)):
+            if (
+                Path(file).suffix
+                not in {
+                    ".cu",
+                    ".cuh",
+                    ".cpp",
+                    ".cc",
+                    ".h",
+                    ".hpp",
+                    ".inl",
+                    ".cxx",
+                }
+                or file.startswith(tuple(exclude))
+                or newer.search(file)
+            ):
                 continue
             path = repo / file
             if path.is_symlink() or not path.is_file():
@@ -48,14 +58,16 @@ def scan(repo, scope, exclude, name):
                 continue
             matched += 1
             for i, line in enumerate(src.splitlines(), 1):
-                code = line.split("#" if file.endswith(".py") else "//")[0]
+                code = line.split("//")[0]
+                if newer.search(code):
+                    continue
                 tokens = symbols.findall(code)
                 if tokens or marker.search(code):
                     print(json.dumps([file, i, line], ensure_ascii=False), file=log)
                 for token in tokens:
                     hits[token.split("::")[-1]].setdefault(file, i)
     rows = [
-        f"# [{name}]({remote}/tree/{sha}/{scope})",
+        f"# [{name}]({remote}/tree/{sha}" + (f"/{scope}" if scope != "." else "") + ")",
         "",
         f"扫描 {count} 个源码文件, 其中 {matched} 个含 CUTLASS 或 CuTe 标识. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.",
         "",
