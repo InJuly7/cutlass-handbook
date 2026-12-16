@@ -1,0 +1,6 @@
+[submodule "third-party/cutlass"]
+	path = third-party/cutlass
+	url = https://github.com/NVIDIA/cutlass.git
+[submodule "third-party/cpp-handbook"]
+	path = third-party/cpp-handbook
+	url = https://github.com/InJuly7/cpp-handbook.git

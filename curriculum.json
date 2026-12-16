@@ -1,0 +1,19 @@
+[
+  {
+    "path": "cute/layout",
+    "title": "从逻辑坐标到物理地址",
+    "summary": "Lei Mao 的转置让两个视图共享存储. 先算地址, 再看线程如何分工.",
+    "demos": [
+      "transpose.cpp",
+      "swizzle.cpp"
+    ]
+  },
+  {
+    "path": "cute/copy",
+    "title": "分块与尾部保护",
+    "summary": "把向量复制的线程块缩成 4 个元素, 在 CPU 上依次模拟两个线程.",
+    "demos": [
+      "tail.cpp"
+    ]
+  }
+]
