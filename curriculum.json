@@ -53,5 +53,14 @@
       "basic.cu",
       "builder.cu"
     ]
+  },
+  {
+    "path": "cute/gmma",
+    "title": "DeepGEMM 的 SM90 FP8 路径",
+    "summary": "从 FP8MMASelector 跟到 wgmma. 先看指令要几个输出寄存器, 再看共享内存描述符如何记录输入位置. 不执行异步指令.",
+    "demos": [
+      "fp8.cpp",
+      "descriptor.cpp"
+    ]
   }
 ]
