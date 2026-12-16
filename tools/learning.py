@@ -15,14 +15,20 @@ def read(path):
 
 
 def find(root, term):
+    exact, related = [], []
+    query = term.strip().casefold().removeprefix("cute::").removeprefix("cutlass::")
     for section in json.loads((root / "curriculum.json").read_text()):
         for name in section["demos"]:
             path = Path(section["path"]) / name
             meta = json.loads(META.match(read(root / path))[1])
+            definitions = meta["primitives"]
             points = meta["knowledge_points"]
-            fields = [meta["id"], meta["title"], *meta["tags"], *points]
-            if any(term.casefold() in field.casefold() for field in fields):
-                yield f"{path}  {meta['title']}\n  " + "\n  ".join(points)
+            fields = [meta["id"], meta["title"], *definitions, *definitions.values(), *points]
+            if any(query in field.casefold() for field in fields):
+                matches = exact if query in map(str.casefold, definitions) else related
+                lines = [f"{key}  {value}" for key, value in definitions.items()]
+                matches.append(f"{path}  {meta['title']}\n  " + "\n  ".join(lines + points))
+    yield from exact or related
 
 
 def sync(root, action, targets=()):
@@ -52,15 +58,18 @@ def sync(root, action, targets=()):
                 or meta["section"] != section["path"]
                 or key != os.path.splitext(rel)[0].replace("/", ".")
                 or type(meta["learned"]) != bool
+                or not isinstance(meta.get("primitives"), dict)
+                or not all(k.strip() and v.strip() for k, v in meta["primitives"].items())
+                or "references" in meta
+                or not meta["title"].startswith(" / ".join(meta["primitives"]) + " · ")
                 or not all(
                     meta[k]
                     for k in (
                         "title",
                         "standard",
                         "kind",
-                        "tags",
+                        "primitives",
                         "knowledge_points",
-                        "references",
                     )
                 )
             ):
@@ -94,13 +103,12 @@ def sync(root, action, targets=()):
         rows = [f"# {section['title']}", "", section["summary"], ""]
         for m, path, deps in entries:
             links = ", ".join(f"[{d.name}]({os.path.relpath(d, folder)})" for d in deps)
-            refs = " ".join(
-                f"[源码 {i}]({url})" for i, url in enumerate(m["references"], 1)
-            )
+
             rows += [
                 f"- [{'x' if m['learned'] else ' '}] [{m['title']}]({path.name})",
+                *[f"  - `{api}` {meaning}" for api, meaning in m["primitives"].items()],
                 *["  - " + point for point in m["knowledge_points"]],
-                "  - 先修 " + (links or "无") + " · " + refs,
+                "  - 先修 " + (links or "无"),
                 "",
             ]
         files[page] = "\n".join(rows)
@@ -119,7 +127,7 @@ def sync(root, action, targets=()):
     rows = [
         "# 学习进度 " + count(sum(groups.values(), [])),
         "",
-        "✅ 已学 · ⬜ 未学",
+        "✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.",
         "",
     ]
     for top in dict.fromkeys(k.split("/")[0] for k in groups):

@@ -27,8 +27,11 @@ class Sources(unittest.TestCase):
                 self.assertIn(f"/{repo}/blob/{sha}/", link)
                 self.assertFalse(newer.search(link))
         used = set()
-        for meta in json.loads(Path("index.json").read_text()):
-            for url in meta["references"]:
+        refs = json.loads(Path("sources/references.json").read_text())
+        ids = {m["id"] for m in json.loads(Path("index.json").read_text())}
+        self.assertFalse(refs.keys() - ids)
+        for urls in refs.values():
+            for url in urls:
                 match = re.fullmatch(
                     r"https://github.com/([^/]+/[^/]+)/blob/([a-f0-9]{40})/(.+\.(?:cu|cuh|cpp|cc|h|hpp|inl|cxx))#L(\d+)-L(\d+)",
                     url,
@@ -46,7 +49,8 @@ class Sources(unittest.TestCase):
             page = (Path("sources") / (notice.stem + ".md")).read_text()
             base = re.search(r"https://github.com/[^)]+/tree/[a-f0-9]{40}", page)[0]
             base = base.replace("/tree/", "/blob/") + "/"
-            expected = [u for m in index for u in m["references"] if u.startswith(base)]
+            refs = json.loads(Path("sources/references.json").read_text())
+            expected = [u for m in index for u in refs.get(m["id"], []) if u.startswith(base)]
             blocks = re.findall(r"\]\((https://[^)]+)\)\n\n```cpp\n(.*?)\n```", page, re.S)
             self.assertTrue(expected)
             self.assertEqual([url for url, _ in blocks], expected)
@@ -62,9 +66,9 @@ class Sources(unittest.TestCase):
                     title="demo", knowledge_points=["copy"], prerequisites=[])
         src = {"kernel.cu": ["copy(a, b);"] * 11}
         for lines in ("0-L2", "3-L2", "1-L11", "11-L12"):
-            meta["references"] = ["base/kernel.cu#L" + lines]
+            urls = ["base/kernel.cu#L" + lines]
             with self.assertRaises(ValueError):
-                excerpts([meta], "base/", src)
-        meta["references"] = ["base/kernel.cu#L2-L11"]
-        rows = excerpts([meta], "base/", src)
+                excerpts([meta], "base/", src, {meta["id"]: urls})
+        urls = ["base/kernel.cu#L2-L11"]
+        rows = excerpts([meta], "base/", src, {meta["id"]: urls})
         self.assertEqual("\n".join(rows).count("copy(a, b);"), 10)

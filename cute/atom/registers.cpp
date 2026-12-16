@@ -2,24 +2,22 @@
 {
   "id": "cute.atom.registers",
   "learned": false,
-  "title": "为什么每个 lane 输出 4 个 half 却只传 2 个寄存器?",
+  "title": "ARegisters / BRegisters / CRegisters / DRegisters · 从类型读取每线程寄存器数",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
-  "tags": [
-    "lei",
-    "registers"
-  ],
+  "primitives": {
+    "ARegisters": "单个线程提供的左输入寄存器数组",
+    "BRegisters": "单个线程提供的右输入寄存器数组",
+    "CRegisters": "累加输入的寄存器数组",
+    "DRegisters": "结果寄存器数组"
+  },
   "knowledge_points": [
     "SM80 的 16x8x16 FP16 MMA 用 ARegisters 和 BRegisters 表示每个 lane 打包的输入",
     "CRegisters 与 DRegisters 各用两个 32 位字, 对照 fma 参数顺序核算整个 warp 的元素数"
   ],
   "prerequisites": [
-    "cute.atom.mma"
-  ],
-  "references": [
-    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_mma_benchmark/cute_mma_benchmark_sm80.cu#L24-L27",
-    "https://github.com/leimao/CUTLASS-Examples/blob/359b33ac07a80697e2fafada3b0e06ad54f681aa/examples/cute_mma_benchmark/cute_mma_benchmark_sm80.cu#L54-L60"
+    "cute.atom.make_tiled_mma"
   ]
 }
 */

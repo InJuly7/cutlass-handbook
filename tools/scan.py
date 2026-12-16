@@ -28,14 +28,14 @@ symbols = re.compile(
 )
 
 
-def excerpts(index, base, sources):
+def excerpts(index, base, sources, references):
     paths = {
         m["id"]: m["id"].replace(".", "/") + (".cu" if m["kind"] == "cuda" else ".cpp")
         for m in index
     }
     rows = []
     for m in index:
-        urls = [url for url in m["references"] if url.startswith(base)]
+        urls = [url for url in references.get(m["id"], []) if url.startswith(base)]
         if not urls:
             continue
         path = paths[m["id"]]
@@ -133,7 +133,10 @@ def scan(repo, scope, exclude, name):
             "",
             "按学习顺序列出手册里的对应实验. 点击标题打开独立 demo, 展开查看原始调用. 同一接口的多个用法分别列出.",
             "",
-            *excerpts(json.loads(Path("index.json").read_text()), base, sources),
+            *excerpts(
+                json.loads(Path("index.json").read_text()), base, sources,
+                json.loads(Path("sources/references.json").read_text()),
+            ),
             "## 高频候选",
             "",
         ]
