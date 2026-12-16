@@ -81,5 +81,15 @@
       "bias.cpp",
       "segment.cpp"
     ]
+  },
+  {
+    "path": "cute/mla",
+    "title": "FlashInfer 的 MLA 解码",
+    "summary": "SM80 解码路径把 Q 和压缩 KV 按向量搬运. 算完注意力分数后, 同一块 KV 存储要换方向参与输出乘法.",
+    "demos": [
+      "vector.cpp",
+      "stages.cpp",
+      "phases.cpp"
+    ]
   }
 ]

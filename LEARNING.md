@@ -1,8 +1,8 @@
-# 学习进度 0/20
+# 学习进度 0/23
 
 ✅ 已学 · ⬜ 未学
 
-<details open><summary>cute · 0/13</summary>
+<details open><summary>cute · 0/16</summary>
 
 <details><summary>cute/layout · 0/2</summary>
 
@@ -56,6 +56,16 @@
 - ⬜ [不搬数据地拆分 MMA 累加器](cute/attention/rows.cpp)
 - ⬜ [把连续片段从 FP32 转成 FP16](cute/attention/convert.cu)
 - ⬜ [按 head dimension 屏蔽尾列](cute/attention/head_mask.cpp)
+
+</details>
+
+<details><summary>cute/mla · 0/3</summary>
+
+[主题说明](cute/mla/README.md)
+
+- ⬜ [按 128 位重新划分 FP16 行](cute/mla/vector.cpp)
+- ⬜ [转置 KV 并保留流水线槽位](cute/mla/stages.cpp)
+- ⬜ [同一解码过程切换两种 MMA](cute/mla/phases.cpp)
 
 </details>
 

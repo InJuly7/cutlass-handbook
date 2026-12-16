@@ -36,3 +36,4 @@ CUDA 示例 (.cu) 改用 `nvcc -std=c++17 -arch=sm_90a -Ithird-party/cutlass/inc
 | [DeepGEMM](sources/DeepGEMM.md) | [FP8 指令与描述符](cute/gmma/README.md) | `python3 tools/scan.py REPO DeepGEMM` |
 | [flash-attention](sources/flash-attention.md) | [累加器布局与尾列保护](cute/attention/README.md) | `python3 tools/scan.py REPO flash-attention` |
 | [flux](sources/flux.md) | [偏置广播与 CTA 调度](cutlass/scatter/README.md) | `python3 tools/scan.py REPO flux` |
+| [flashinfer](sources/flashinfer.md) | [MLA 的向量化和两阶段 MMA](cute/mla/README.md) | `python3 tools/scan.py REPO flashinfer` |
