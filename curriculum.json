@@ -32,7 +32,8 @@
       "append.cpp",
       "take.cpp",
       "layout_right.cpp",
-      "layout_left.cpp"
+      "layout_left.cpp",
+      "get_nonswizzle_portion.cpp"
     ]
   },
   {
@@ -81,7 +82,8 @@
       "array_aligned.cpp",
       "elem_less.cpp",
       "lazy_transform.cpp",
-      "array_engine.cpp"
+      "array_engine.cpp",
+      "domain_offset.cpp"
     ]
   },
   {
@@ -99,7 +101,9 @@
       "axpby.cpp",
       "gemm.cpp",
       "auto_vector.cpp",
-      "predicated_copy_2d.cpp"
+      "predicated_copy_2d.cpp",
+      "online_attention.cpp",
+      "attention_backward.cpp"
     ]
   },
   {
@@ -146,7 +150,11 @@
       "grouped_view.cpp",
       "mma_accumulate.cu",
       "universal_fma.cpp",
-      "make_fragment_c.cpp"
+      "make_fragment_c.cpp",
+      "get_layout_b_tv.cpp",
+      "get_layout_c_tv.cpp",
+      "sm80_mma_f16_f32.cu",
+      "sm80_mma_bf16_f32.cu"
     ]
   },
   {
@@ -224,7 +232,9 @@
       "store_3d.cu",
       "reduce_add_3d.cu",
       "tma_desc_commit_group.cu",
-      "tma_desc_wait_group.cu"
+      "tma_desc_wait_group.cu",
+      "make_tma_copy_a_sm90.cu",
+      "make_tma_copy_b_sm90.cu"
     ]
   },
   {
@@ -283,7 +293,10 @@
       "consumer_release.cu",
       "producer_tail.cu",
       "tma_pipeline.cu",
-      "named_barrier_manager.cu"
+      "named_barrier_manager.cu",
+      "pipeline_async.cu",
+      "producer_commit.cu",
+      "consumer_try_wait.cu"
     ]
   },
   {
@@ -308,7 +321,8 @@
       "warpgroup_fence_operand.cu",
       "ss_half.cpp",
       "ss_bf16.cpp",
-      "rs_tf32.cpp"
+      "rs_tf32.cpp",
+      "as_position_independent_swizzle_tensor.cu"
     ]
   },
   {

@@ -95,3 +95,8 @@
   - `MMA_64x8x8_F32TF32TF32_RS_TN` 指定 WGMMA 指令的输入格式、操作数来源和累加形状.
   - 每线程 A 操作数由 4 个 uint32_t 表示. B 用一个 64 位描述符, C 有 4 个 float.
   - 先修 [ss_64.cpp](ss_64.cpp), [gmma_fma.cpp](../arch/gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp)
+
+- [ ] [as_position_independent_swizzle_tensor · 把共享指针的重排移到张量布局](as_position_independent_swizzle_tensor.cu)
+  - `as_position_independent_swizzle_tensor` 在满足对齐的共享内存上, 将字节地址重排转换成元素布局重排, 保留对应元素的地址.
+  - 对一块 K 主序 tile 逐项核对转换前后的元素地址和值. 对普通共享视图也核对地址保持.
+  - 先修 [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [data.cpp](../tensor/data.cpp), [layout_k_sw32_atom.cpp](../arch/layout_k_sw32_atom.cpp), [tile_to_shape.cpp](../arch/tile_to_shape.cpp)

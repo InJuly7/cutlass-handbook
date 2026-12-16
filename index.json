@@ -528,6 +528,24 @@
     ]
   },
   {
+    "id": "cute.layout.get_nonswizzle_portion",
+    "learned": false,
+    "title": "get_nonswizzle_portion · 取出重排之前的布局",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_nonswizzle_portion": "从带 Swizzle 的组合布局里取出底层坐标到偏移的映射. 普通布局原样返回."
+    },
+    "knowledge_points": [
+      "同一坐标在重排前后的偏移不同. 取出底层布局后, 对所有偏移恢复原有的计算结果."
+    ],
+    "prerequisites": [
+      "cute.layout.swizzle"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1170,6 +1188,25 @@
     ]
   },
   {
+    "id": "cute.tensor.domain_offset",
+    "learned": false,
+    "title": "domain_offset · 从共享缓冲区切到某条序列的起点",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "domain_offset": "从给定坐标移动张量视图的原点, 保留视图形状. 有效访问范围由调用者控制."
+    },
+    "knowledge_points": [
+      "原点移动到 (2, 0) 后, 用 local_tile 只访问剩余的两行. 读写仍作用在原来的存储."
+    ],
+    "prerequisites": [
+      "cute.tensor.local_tile",
+      "cute.tensor.data"
+    ]
+  },
+  {
     "id": "cute.algorithm.fill",
     "learned": false,
     "title": "fill · 写入同一个值",
@@ -1374,6 +1411,44 @@
       "cute.tensor.elem_less",
       "cute.tensor.lazy_transform",
       "cute.tensor.make_identity_tensor"
+    ]
+  },
+  {
+    "id": "cute.algorithm.online_attention",
+    "learned": false,
+    "title": "组合 · 分块计算注意力并重标定旧输出",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "依次处理两个 K/V tile. 第二个 tile 抬高最大分数时, 按相同尺度更新旧分母和旧输出.",
+      "最后的输出和 log-sum-exp 与直接逐元素参考实现一致."
+    ],
+    "prerequisites": [
+      "cute.algorithm.gemm",
+      "cute.algorithm.clear",
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.algorithm.attention_backward",
+    "learned": false,
+    "title": "组合 · 从 log-sum-exp 重算概率并求注意力梯度",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "从 QK 和前向 log-sum-exp 重算 P. 从输出和 dO 的内积求行校正项, 再得到 softmax 对 QK 的梯度.",
+      "用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对."
+    ],
+    "prerequisites": [
+      "cute.algorithm.online_attention",
+      "cute.tensor.data",
+      "cute.layout.make_stride"
     ]
   },
   {
@@ -2134,6 +2209,85 @@
     "prerequisites": [
       "cute.atom.partition_fragment_c",
       "cute.algorithm.fill"
+    ]
+  },
+  {
+    "id": "cute.atom.get_layout_b_tv",
+    "learned": false,
+    "title": "get_layoutB_TV · 把线程编号和槽位映射到 B 的偏移",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_layoutB_TV": "导出 TiledMMA 对 B 的线程和值布局, 参考偏移以紧凑的 N、K 轴为序."
+    },
+    "knowledge_points": [
+      "一个 warp 的所有槽位与 partition_B 返回的线性索引逐项一致."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_b",
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.atom.get_layout_c_tv",
+    "learned": false,
+    "title": "get_layoutC_TV · 把线程编号和槽位映射到 C 的偏移",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_layoutC_TV": "导出 TiledMMA 对 C 的线程和值布局, 参考偏移以紧凑的 M、N 轴为序."
+    },
+    "knowledge_points": [
+      "一个 warp 的所有槽位与 partition_C 返回的线性索引逐项一致."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_c",
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.atom.sm80_mma_f16_f32",
+    "learned": false,
+    "title": "SM80_16x8x16_F32F16F16F32_TN · F16 输入与 FP32 累加",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM80_16x8x16_F32F16F16F32_TN": "用一个 warp 计算 16×8×16 的矩阵乘加, 在 FP32 中读写累加器."
+    },
+    "knowledge_points": [
+      "每项输入都为 0.25. 从 4096.25 开始, 两次 K=16 的乘加分别得到 4097.25 和 4098.25, 保留 FP32 小数."
+    ],
+    "prerequisites": [
+      "cute.atom.mma_accumulate",
+      "cute.tensor.value_type",
+      "cutlass.numeric.half_t"
+    ]
+  },
+  {
+    "id": "cute.atom.sm80_mma_bf16_f32",
+    "learned": false,
+    "title": "SM80_16x8x16_F32BF16BF16F32_TN · BF16 输入与 FP32 累加",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM80_16x8x16_F32BF16BF16F32_TN": "用一个 warp 计算 16×8×16 的矩阵乘加, 在 FP32 中读写累加器."
+    },
+    "knowledge_points": [
+      "每项输入都为 0.25. 从 4096.25 开始, 两次 K=16 的乘加分别得到 4097.25 和 4098.25, 保留 FP32 小数."
+    ],
+    "prerequisites": [
+      "cute.atom.mma_accumulate",
+      "cute.tensor.value_type",
+      "cutlass.numeric.bf16",
+      "cute.atom.sm80_mma_f16_f32"
     ]
   },
   {
@@ -3208,6 +3362,46 @@
     ]
   },
   {
+    "id": "cute.tma.make_tma_copy_a_sm90",
+    "learned": false,
+    "title": "make_tma_copy_A_sm90 · 从 MNK 构造 A 操作数的 TMA 计划",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tma_copy_A_sm90": "保留 M 和 K 两轴生成 tile, 多播参与者取自集群 N 轴."
+    },
+    "knowledge_points": [
+      "对于 MNK = (8, 4, 16), 提取 8×16 的 tile. 改变集群 N 轴后, 计划参与者数量从 1 变为 2."
+    ],
+    "prerequisites": [
+      "cute.tma.multicast",
+      "cute.atom.tile_size",
+      "cute.tensor.make_gmem_ptr"
+    ]
+  },
+  {
+    "id": "cute.tma.make_tma_copy_b_sm90",
+    "learned": false,
+    "title": "make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tma_copy_B_sm90": "保留 N 和 K 两轴生成 tile, 多播参与者取自集群 M 轴."
+    },
+    "knowledge_points": [
+      "对于 MNK = (8, 4, 16), 提取 4×16 的 tile. 改变集群 M 轴后, 计划参与者数量从 1 变为 2."
+    ],
+    "prerequisites": [
+      "cute.tma.multicast",
+      "cute.atom.tile_size",
+      "cute.tensor.make_gmem_ptr"
+    ]
+  },
+  {
     "id": "cutlass.layout.gemm_coord",
     "learned": false,
     "title": "GemmCoord · 读取三个维度",
@@ -3900,6 +4094,62 @@
     ]
   },
   {
+    "id": "cutlass.pipeline.pipeline_async",
+    "learned": false,
+    "title": "PipelineAsync · 用两组屏障管理普通共享内存槽",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PipelineAsync": "full 屏障通知消费者可读, empty 屏障通知生产者可重用槽位."
+    },
+    "knowledge_points": [
+      "用 2 个槽交接 3 次. 验证第一次与第三次使用相同槽位, 且每轮读取对应的值."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_get_barrier",
+      "cutlass.pipeline.consumer_release",
+      "cutlass.pipeline.cluster_barrier"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.producer_commit",
+    "learned": false,
+    "title": "producer_commit · 向消费者发布当前槽",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "producer_commit": "为当前写阶段的 full 屏障记一次生产者到达."
+    },
+    "knowledge_points": [
+      "写槽、提交、等待并读取, 连续交接 3 次. 每轮核对读到的是当前值."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.pipeline_async"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.consumer_try_wait",
+    "learned": false,
+    "title": "consumer_try_wait · 取得槽位等待令牌",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "consumer_try_wait": "尝试等待当前读槽, 把令牌传给 consumer_wait 以保证最终可读."
+    },
+    "knowledge_points": [
+      "提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_commit"
+    ]
+  },
+  {
     "id": "cute.gmma.major",
     "learned": false,
     "title": "GMMA::Major · 选择输入连续方向",
@@ -4249,6 +4499,27 @@
       "cute.arch.gmma_fma",
       "cute.atom.a_registers",
       "cute.atom.b_registers"
+    ]
+  },
+  {
+    "id": "cute.gmma.as_position_independent_swizzle_tensor",
+    "learned": false,
+    "title": "as_position_independent_swizzle_tensor · 把共享指针的重排移到张量布局",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "as_position_independent_swizzle_tensor": "在满足对齐的共享内存上, 将字节地址重排转换成元素布局重排, 保留对应元素的地址."
+    },
+    "knowledge_points": [
+      "对一块 K 主序 tile 逐项核对转换前后的元素地址和值. 对普通共享视图也核对地址保持."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.data",
+      "cute.arch.layout_k_sw32_atom",
+      "cute.arch.tile_to_shape"
     ]
   },
   {

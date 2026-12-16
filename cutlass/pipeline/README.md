@@ -89,3 +89,18 @@
   - `NamedBarrierManager` 为一组线程管理具名屏障和全局内存中的计数存储. 可递增某个标志并等待它等于期望值.
   - 一个 warp 共同递增标志 3 次, 每轮结束时计数增加 1.
   - 先修 [named_barrier.cu](named_barrier.cu)
+
+- [ ] [PipelineAsync · 用两组屏障管理普通共享内存槽](pipeline_async.cu)
+  - `PipelineAsync` full 屏障通知消费者可读, empty 屏障通知生产者可重用槽位.
+  - 用 2 个槽交接 3 次. 验证第一次与第三次使用相同槽位, 且每轮读取对应的值.
+  - 先修 [producer_get_barrier.cu](producer_get_barrier.cu), [consumer_release.cu](consumer_release.cu), [cluster_barrier.cu](cluster_barrier.cu)
+
+- [ ] [producer_commit · 向消费者发布当前槽](producer_commit.cu)
+  - `producer_commit` 为当前写阶段的 full 屏障记一次生产者到达.
+  - 写槽、提交、等待并读取, 连续交接 3 次. 每轮核对读到的是当前值.
+  - 先修 [pipeline_async.cu](pipeline_async.cu)
+
+- [ ] [consumer_try_wait · 取得槽位等待令牌](consumer_try_wait.cu)
+  - `consumer_try_wait` 尝试等待当前读槽, 把令牌传给 consumer_wait 以保证最终可读.
+  - 提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接.
+  - 先修 [producer_commit.cu](producer_commit.cu)

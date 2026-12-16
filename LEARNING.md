@@ -1,8 +1,8 @@
-# 学习进度 0/324
+# 学习进度 0/338
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/29</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/30</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -35,6 +35,7 @@
 - ⬜ [take · 截取连续的轴](cute/layout/take.cpp)
 - ⬜ [LayoutRight · 末轴连续的紧凑布局](cute/layout/layout_right.cpp)
 - ⬜ [LayoutLeft · 首轴连续的紧凑布局](cute/layout/layout_left.cpp)
+- ⬜ [get_nonswizzle_portion · 取出重排之前的布局](cute/layout/get_nonswizzle_portion.cpp)
 
 </details>
 
@@ -52,7 +53,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/28</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/29</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -84,10 +85,11 @@
 - ⬜ [elem_less · 逐轴判断是否在边界内](cute/tensor/elem_less.cpp)
 - ⬜ [lazy::transform · 按需生成坐标谓词](cute/tensor/lazy_transform.cpp)
 - ⬜ [ArrayEngine · 查看张量的自有元素存储](cute/tensor/array_engine.cpp)
+- ⬜ [domain_offset · 从共享缓冲区切到某条序列的起点](cute/tensor/domain_offset.cpp)
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/11</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/13</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -102,10 +104,12 @@
 - ⬜ [gemm · 沿共同轴累加](cute/algorithm/gemm.cpp)
 - ⬜ [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](cute/algorithm/auto_vector.cpp)
 - ⬜ [组合 · 用坐标谓词保护二维边缘块](cute/algorithm/predicated_copy_2d.cpp)
+- ⬜ [组合 · 分块计算注意力并重标定旧输出](cute/algorithm/online_attention.cpp)
+- ⬜ [组合 · 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cpp)
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/40</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/44</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -149,6 +153,10 @@
 - ⬜ [组合 · 区分乘加的输入片段和输出片段](cute/atom/mma_accumulate.cu)
 - ⬜ [UniversalFMA · 用标量乘加作为操作原子](cute/atom/universal_fma.cpp)
 - ⬜ [make_fragment_C · 由输出视图构造累加片段](cute/atom/make_fragment_c.cpp)
+- ⬜ [get_layoutB_TV · 把线程编号和槽位映射到 B 的偏移](cute/atom/get_layout_b_tv.cpp)
+- ⬜ [get_layoutC_TV · 把线程编号和槽位映射到 C 的偏移](cute/atom/get_layout_c_tv.cpp)
+- ⬜ [SM80_16x8x16_F32F16F16F32_TN · F16 输入与 FP32 累加](cute/atom/sm80_mma_f16_f32.cu)
+- ⬜ [SM80_16x8x16_F32BF16BF16F32_TN · BF16 输入与 FP32 累加](cute/atom/sm80_mma_bf16_f32.cu)
 
 </details>
 
@@ -206,7 +214,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/17</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/19</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -227,6 +235,8 @@
 - ⬜ [SM90_TMA_REDUCE_ADD_3D · 向 3 维全局张量累加](cute/tma/reduce_add_3d.cu)
 - ⬜ [tma_desc_commit_group · 提交描述符相关的异步操作组](cute/tma/tma_desc_commit_group.cu)
 - ⬜ [tma_desc_wait_group · 等待已提交组的源读取结束](cute/tma/tma_desc_wait_group.cu)
+- ⬜ [make_tma_copy_A_sm90 · 从 MNK 构造 A 操作数的 TMA 计划](cute/tma/make_tma_copy_a_sm90.cu)
+- ⬜ [make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划](cute/tma/make_tma_copy_b_sm90.cu)
 
 </details>
 
@@ -265,7 +275,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/17</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/20</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -286,10 +296,13 @@
 - ⬜ [producer_tail · 退出前等所有槽释放](cutlass/pipeline/producer_tail.cu)
 - ⬜ [组合 · 按事务完成信号复用两个槽位](cutlass/pipeline/tma_pipeline.cu)
 - ⬜ [NamedBarrierManager · 协调一次到达计数](cutlass/pipeline/named_barrier_manager.cu)
+- ⬜ [PipelineAsync · 用两组屏障管理普通共享内存槽](cutlass/pipeline/pipeline_async.cu)
+- ⬜ [producer_commit · 向消费者发布当前槽](cutlass/pipeline/producer_commit.cu)
+- ⬜ [consumer_try_wait · 取得槽位等待令牌](cutlass/pipeline/consumer_try_wait.cu)
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/18</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/19</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -311,6 +324,7 @@
 - ⬜ [SM90_64x64x16_F16F16F16_SS · 半精度输出的寄存器打包](cute/gmma/ss_half.cpp)
 - ⬜ [MMA_64x64x16_F32BF16BF16_SS · BF16 从两个共享内存描述符读取](cute/gmma/ss_bf16.cpp)
 - ⬜ [MMA_64x8x8_F32TF32TF32_RS_TN · TF32 从寄存器 A 和共享内存 B 读取](cute/gmma/rs_tf32.cpp)
+- ⬜ [as_position_independent_swizzle_tensor · 把共享指针的重排移到张量布局](cute/gmma/as_position_independent_swizzle_tensor.cu)
 
 </details>
 
