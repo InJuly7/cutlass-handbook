@@ -25,5 +25,15 @@
       "mma.cpp",
       "retile.cpp"
     ]
+  },
+  {
+    "path": "cutlass/pipeline",
+    "title": "Hopper 的生产者与消费者",
+    "summary": "Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA 用完才能覆盖. 分开验证事务大小和槽位状态.",
+    "demos": [
+      "bytes.cpp",
+      "state.cu",
+      "evt.cu"
+    ]
   }
 ]
