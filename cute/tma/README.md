@@ -121,3 +121,9 @@
   - `SM90_BULK_COPY_S2G` 从共享地址、全局地址和大小发出 bulk copy, 由 bulk group 管理完成.
   - 每个 lane 填一个共享值. 单 lane 发布写入并提交传输组, 主机检查全部 32 个元素.
   - 先修 [copy.cpp](../algorithm/copy.cpp), [tma_store_fence.cu](tma_store_fence.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu)
+
+- [ ] [cute::prefetch · 用复制原子预取 TMA 源数据](prefetch.cu)
+  - `cute::prefetch` 按 TMA 源分片坐标发出全局数据预取提示, 无需物化共享内存目标.
+  - 仅首 lane 预取有效 tile. 同步后检查源内容, 并通过生成的 PTX 查验数据预取指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tma_partition.cu](tma_partition.cu)

@@ -1,8 +1,8 @@
-# 学习进度 0/625
+# 学习进度 0/639
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/60</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/68</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -66,10 +66,18 @@
 - ⬜ [is_tuple · 识别支持元组协议的类型](cute/layout/is_tuple.cpp)
 - ⬜ [cute::group · 把相邻布局模式收进一个坐标](cute/layout/group.cpp)
 - ⬜ [upcast · 把布局转换为宽元素单位](cute/layout/upcast.cpp)
+- ⬜ [is_layout · 判断类型是否为 CuTe 布局](cute/layout/is_layout.cpp)
+- ⬜ [rank_v · 从类型读取顶层模式数](cute/layout/rank_v.cpp)
+- ⬜ [size_v · 从静态类型取得元素总数](cute/layout/size_v.cpp)
+- ⬜ [prepend · 在前端拼入或填充模式](cute/layout/prepend.cpp)
+- ⬜ [reverse · 反转顶层模式的顺序](cute/layout/reverse.cpp)
+- ⬜ [transform_leaf · 变换元组叶子并保留层次](cute/layout/transform_leaf.cpp)
+- ⬜ [make_arithmetic_tuple · 直接构造支持逐轴运算的坐标](cute/layout/make_arithmetic_tuple.cpp)
+- ⬜ [is_scaled_basis · 识别带坐标基底的步长](cute/layout/is_scaled_basis.cpp)
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/25</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/26</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -98,6 +106,7 @@
 - ⬜ [mx_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/mx_float4_t.cpp)
 - ⬜ [nv_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/nv_float4_t.cpp)
 - ⬜ [AlignedBuffer · 保留静态容量和起始地址对齐](cutlass/numeric/aligned_buffer.cu)
+- ⬜ [cutlass::bits_to_bytes · 将位数向上取整为字节数](cutlass/numeric/bits_to_bytes.cpp)
 
 </details>
 
@@ -172,7 +181,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/57</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/58</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -233,6 +242,7 @@
 - ⬜ [tile_shape · 查询 TiledMMA 的 M、N、K 覆盖](cute/atom/tile_shape.cpp)
 - ⬜ [make_tiled_copy_S · 为新复制原子沿用源分工](cute/atom/make_tiled_copy_s.cpp)
 - ⬜ [make_tiled_copy_D · 为新复制原子沿用目标分工](cute/atom/make_tiled_copy_d.cpp)
+- ⬜ [tile_size_mnk · 读取 TiledMMA 单个轴的 tile 大小](cute/atom/tile_size_mnk.cpp)
 
 </details>
 
@@ -324,7 +334,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/24</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/25</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -352,6 +362,7 @@
 - ⬜ [CacheHintSm100 · 选择 SM100 TMA 的 L2 驱逐提示](cute/tma/cache_hint_sm100.cpp)
 - ⬜ [SM90_BULK_COPY_G2S · 按字节传输连续的全局内存区间](cute/tma/bulk_copy_g2s.cu)
 - ⬜ [SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存](cute/tma/bulk_copy_s2g.cu)
+- ⬜ [cute::prefetch · 用复制原子预取 TMA 源数据](cute/tma/prefetch.cu)
 
 </details>
 
@@ -750,12 +761,15 @@
 
 </details>
 
-<details><summary>cutlass/library · CUTLASS Library 操作发现与运行期描述 · 0/3</summary>
+<details><summary>cutlass/library · CUTLASS Library 操作发现与运行期描述 · 0/6</summary>
 
 [主题说明](cutlass/library/README.md)
 
 - ⬜ [cutlass::library::NumericTypeID · 用运行期值描述元素类型](cutlass/library/numeric_type_id.cpp)
 - ⬜ [cutlass::library::LayoutTypeID · 用运行期值描述矩阵布局](cutlass/library/layout_type_id.cpp)
 - ⬜ [cutlass::library::ComplexTransform · 指定库操作数的共轭标记](cutlass/library/complex_transform.cpp)
+- ⬜ [cutlass::library::Manifest · 查询运行期操作注册表](cutlass/library/manifest.cpp)
+- ⬜ [cutlass::library::initialize_all · 注册构建时生成的操作](cutlass/library/initialize_all.cpp)
+- ⬜ [cutlass::library::Handle · 持有流与设备工作区](cutlass/library/handle.cpp)
 
 </details>

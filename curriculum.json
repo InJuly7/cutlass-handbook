@@ -63,7 +63,15 @@
       "is_static_v.cpp",
       "is_tuple.cpp",
       "group.cpp",
-      "upcast.cpp"
+      "upcast.cpp",
+      "is_layout.cpp",
+      "rank_v.cpp",
+      "size_v.cpp",
+      "prepend.cpp",
+      "reverse.cpp",
+      "transform_leaf.cpp",
+      "make_arithmetic_tuple.cpp",
+      "is_scaled_basis.cpp"
     ]
   },
   {
@@ -95,7 +103,8 @@
       "mx_float6_t.cpp",
       "mx_float4_t.cpp",
       "nv_float4_t.cpp",
-      "aligned_buffer.cu"
+      "aligned_buffer.cu",
+      "bits_to_bytes.cpp"
     ]
   },
   {
@@ -230,7 +239,8 @@
       "thr_mma.cpp",
       "tile_shape.cpp",
       "make_tiled_copy_s.cpp",
-      "make_tiled_copy_d.cpp"
+      "make_tiled_copy_d.cpp",
+      "tile_size_mnk.cpp"
     ]
   },
   {
@@ -349,7 +359,8 @@
       "create_tma_multicast_mask.cpp",
       "cache_hint_sm100.cpp",
       "bulk_copy_g2s.cu",
-      "bulk_copy_s2g.cu"
+      "bulk_copy_s2g.cu",
+      "prefetch.cu"
     ]
   },
   {
@@ -753,8 +764,11 @@
     "demos": [
       "numeric_type_id.cpp",
       "layout_type_id.cpp",
-      "complex_transform.cpp"
+      "complex_transform.cpp",
+      "manifest.cpp",
+      "initialize_all.cpp",
+      "handle.cpp"
     ],
-    "summary": "运行期类型和布局描述用于选择已注册的操作. 本组主机示例需增加 third-party/cutlass/tools/library/include 头文件目录."
+    "summary": "运行期类型和布局描述用于选择已注册的操作。编译本组示例需添加 `third-party/cutlass/tools/library/include`。\n\n`manifest.cpp`、`initialize_all.cpp` 和 `handle.cpp` 需要链接 CUDA 运行库及编译后的 CUTLASS Library。下面是在 H20 上用 CUDA 13.0 构建单个 FP32 kernel 的命令。\n\n```bash\nhandbook_cuda=/usr/local/cuda-13.0\nCUDACXX=\"$handbook_cuda/bin/nvcc\" cmake -S third-party/cutlass -B build/cutlass-library -DCUTLASS_NVCC_ARCHS=80 \\\n  -DCUTLASS_ENABLE_EXAMPLES=OFF -DCUTLASS_ENABLE_TESTS=OFF \\\n  -DCUTLASS_ENABLE_TOOLS=ON -DCUTLASS_ENABLE_LIBRARY=ON -DCUTLASS_ENABLE_PROFILER=OFF \\\n  -DCUTLASS_LIBRARY_OPERATIONS=gemm \\\n  -DCUTLASS_LIBRARY_KERNELS=cutlass_simt_sgemm_128x128_8x2_nn_align1\ncmake --build build/cutlass-library --target cutlass_library_static -j 6\n```\n\n从仓库根目录编译并运行三个需要链接 Library 的实验。\n\n```bash\n(\nset -e\nfor name in manifest initialize_all handle; do\n  g++ -std=c++17 -Ithird-party/cutlass/include -Ithird-party/cutlass/tools/library/include \\\n    -I\"$handbook_cuda/include\" -I\"$handbook_cuda/include/cccl\" \"cutlass/library/$name.cpp\" \\\n    -Wl,--start-group build/cutlass-library/tools/library/libcutlass*.a -Wl,--end-group \\\n    -L\"$handbook_cuda/lib64\" -Wl,-rpath,\"$handbook_cuda/lib64\" -lcudart \\\n    -o \"build/cutlass-library/$name\"\n  \"build/cutlass-library/$name\"\ndone\n)\n```"
   }
 ]

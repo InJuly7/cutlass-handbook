@@ -291,3 +291,8 @@
   - `make_tiled_copy_D` 用已有 TiledCopy 的目标线程和值坐标以及原 tile 形状建立新复制计划.
   - 对具有源、目标不对称分工的矩阵加载, 逐个比较新复制的坐标与参考复制的目标坐标.
   - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [ldsm.cpp](ldsm.cpp), [partition_s.cpp](partition_s.cpp), [partition_d.cpp](partition_d.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [shape.cpp](../layout/shape.cpp), [stride_type.cpp](../layout/stride_type.cpp)
+
+- [ ] [tile_size_mnk · 读取 TiledMMA 单个轴的 tile 大小](tile_size_mnk.cpp)
+  - `tile_size_mnk` 以模板索引读取 TiledMMA 的 M、N 或 K 覆盖范围, 结果可用于编译期分片.
+  - 把同一 MMA 原子沿 N 轴复制三次, 核对 M、K 保留原尺寸而 N 扩展到 24.
+  - 先修 [tile_shape.cpp](tile_shape.cpp), [layout.cpp](../layout/layout.cpp)

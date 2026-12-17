@@ -307,3 +307,43 @@
   - `upcast` 按元素宽度比调整布局, 压缩连续轴并以新元素字节宽度表示其他轴的步长.
   - 连续轴的长度除以 2, 跨行步长按新单位除以 2, 广播步长保持 0.
   - 先修 [make_layout.cpp](make_layout.cpp), [size.cpp](size.cpp), [stride.cpp](stride.cpp)
+
+- [ ] [is_layout · 判断类型是否为 CuTe 布局](is_layout.cpp)
+  - `is_layout` 通过类型特征识别普通 Layout 和 ComposedLayout, 用于选择按布局或按元组解释的分支.
+  - 用数值相同的形状和布局比较类型判断, 并核对复合布局和顶层 const 对结果的影响.
+  - 先修 [composed_layout.cpp](composed_layout.cpp), [make_shape.cpp](make_shape.cpp)
+
+- [ ] [rank_v · 从类型读取顶层模式数](rank_v.cpp)
+  - `rank_v` 以编译期变量模板返回形状、步长或布局的顶层 rank.
+  - 两层嵌套形状在顶层只有两个模式, 动态轴长度不影响 rank.
+  - 先修 [make_layout.cpp](make_layout.cpp)
+
+- [ ] [size_v · 从静态类型取得元素总数](size_v.cpp)
+  - `size_v` 把静态形状或布局的逻辑大小作为编译期变量模板公开.
+  - 用嵌套形状验证三个叶子维度连乘, 用带空隙布局验证大小仍按逻辑元素计数.
+  - 先修 [make_layout.cpp](make_layout.cpp)
+
+- [ ] [prepend · 在前端拼入或填充模式](prepend.cpp)
+  - `prepend` 在元组前端拼入值或填充到指定 rank. 布局重载同步处理形状和步长.
+  - 核对元组尾部顺序, 再验证布局前端填充同时保留各模式的形状和步长.
+  - 先修 [make_tuple.cpp](make_tuple.cpp), [get.cpp](get.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [reverse · 反转顶层模式的顺序](reverse.cpp)
+  - `reverse` 重排元组的顶层元素, 每项所含的子模式保持原有结构和顺序.
+  - 反转包含嵌套模式和普通模式的元组, 比较前后深层值.
+  - 先修 [make_tuple.cpp](make_tuple.cpp), [get.cpp](get.cpp)
+
+- [ ] [transform_leaf · 变换元组叶子并保留层次](transform_leaf.cpp)
+  - `transform_leaf` 递归遍历元组并对每个叶子调用同一个函数, 保留输入的嵌套结构.
+  - 给所有叶子加一, 验证两个层次上的路径保持一致.
+  - 先修 [make_tuple.cpp](make_tuple.cpp), [get.cpp](get.cpp)
+
+- [ ] [make_arithmetic_tuple · 直接构造支持逐轴运算的坐标](make_arithmetic_tuple.cpp)
+  - `make_arithmetic_tuple` 从各个坐标值构造 ArithmeticTuple, 支持编译期和运行期值的逐轴加减.
+  - 使用静态整数与运行期整数构造两个坐标, 检查相加后各轴的实际值.
+  - 先修 [as_arithmetic_tuple.cpp](as_arithmetic_tuple.cpp), [get.cpp](get.cpp)
+
+- [ ] [is_scaled_basis · 识别带坐标基底的步长](is_scaled_basis.cpp)
+  - `is_scaled_basis` 判断类型能否按带坐标基底的步长处理. 恒等布局的轴步长携带坐标轴信息.
+  - 核对恒等布局的第一轴步长和普通线性布局的第一轴步长拥有不同类型标记.
+  - 先修 [identity_layout.cpp](identity_layout.cpp), [stride.cpp](stride.cpp)
