@@ -94,7 +94,12 @@
       "make_basis_like.cpp",
       "is_congruent.cpp",
       "is_tuple_v.cpp",
-      "make_inttuple_iter.cpp"
+      "make_inttuple_iter.cpp",
+      "scaled_basis.cpp",
+      "index_sequence.cpp",
+      "make_index_sequence.cpp",
+      "cute_remove_cvref.cpp",
+      "cute_is_integral.cpp"
     ]
   },
   {
@@ -128,7 +133,28 @@
       "nv_float4_t.cpp",
       "aligned_buffer.cu",
       "bits_to_bytes.cpp",
-      "tfloat32_t.cpp"
+      "tfloat32_t.cpp",
+      "float_e2m3.cpp",
+      "float_ue5m3.cpp",
+      "uint1.cpp",
+      "cutlass_is_subbyte.cpp",
+      "complex_number.cpp",
+      "cutlass_is_complex.cpp",
+      "quaternion.cpp",
+      "numeric_converter_clamp.cu",
+      "absolute_value_op.cpp",
+      "maximum.cpp",
+      "minimum.cpp",
+      "maximum_nan_propagation.cpp",
+      "maximum_absolute_value_reduction.cpp",
+      "multiply_add_functor.cpp",
+      "reciprocal_approximate.cu",
+      "reciprocal_approximate_ftz.cu",
+      "fast_exp_op.cu",
+      "identity_activation.cu",
+      "index_sequence.cpp",
+      "make_index_sequence.cpp",
+      "cutlass_numeric_limits.cpp"
     ]
   },
   {
@@ -564,7 +590,9 @@
       "tensorop_multiplicand_congruous.cpp",
       "tensorop_multiplicand_crosswise.cpp",
       "packed_vector_layout.cpp",
-      "tensor_view_write.cpp"
+      "tensor_view_write.cpp",
+      "fast_divmod_u64.cu",
+      "fast_divmod_u64_pow2.cu"
     ]
   },
   {

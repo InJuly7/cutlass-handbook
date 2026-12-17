@@ -1712,6 +1712,91 @@
     ]
   },
   {
+    "id": "cute.layout.scaled_basis",
+    "learned": false,
+    "title": "ScaledBasis · 把标量附到分层坐标指定的叶子位置",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ScaledBasis": "把标量附到分层坐标指定的叶子位置"
+    },
+    "knowledge_points": [
+      "将值 7 挂到坐标层级 (1,0)，转换为 ArithmeticTuple，并检查相邻叶子的零与目标值。"
+    ],
+    "prerequisites": [
+      "cute.layout.as_arithmetic_tuple",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.index_sequence",
+    "learned": false,
+    "title": "cute::index_sequence · 用类型携带编译期下标包",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::index_sequence": "用类型携带编译期下标包"
+    },
+    "knowledge_points": [
+      "在不需要运行期数组的情况下区分不同的下标包，并检查相同下标产生同一类型。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.layout.make_index_sequence",
+    "learned": false,
+    "title": "cute::make_index_sequence · 生成从零到上界之前的编译期下标",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::make_index_sequence": "生成从零到上界之前的编译期下标"
+    },
+    "knowledge_points": [
+      "对 N=4 验证类型包含 0、1、2、3，供模板参数包展开使用。"
+    ],
+    "prerequisites": [
+      "cute.layout.index_sequence"
+    ]
+  },
+  {
+    "id": "cute.layout.cute_remove_cvref",
+    "learned": false,
+    "title": "cute::remove_cvref_t · 移除顶层 const 和引用以复用张量元素类型",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::remove_cvref_t": "移除顶层 const 和引用以复用张量元素类型"
+    },
+    "knowledge_points": [
+      "从 const int 引用提取 int。指针的底层 const 保留，因为它不属于被去除的顶层修饰。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.layout.cute_is_integral",
+    "learned": false,
+    "title": "cute::is_integral · 同时识别运行期整数与静态整数",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::is_integral": "识别 CuTe 坐标运算可以使用的整数类型"
+    },
+    "knowledge_points": [
+      "普通 int 与编译期常量都满足 CuTe 的整数判定。标准整型 trait 只识别前者。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -2185,6 +2270,383 @@
       "用两个靠近 1 的 FP32 值验证舍入到 1.0 和相邻的 TF32 值."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.float_e2m3",
+    "learned": false,
+    "title": "float_e2m3_t · 检查低精度浮点格式的位宽和可表示值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_e2m3_t": "检查低精度浮点格式的位宽和可表示值"
+    },
+    "knowledge_points": [
+      "类型的逻辑位宽为 6。用两个可精确表示的数验证 float 构造与转换。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.sizeof_bits"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.float_ue5m3",
+    "learned": false,
+    "title": "float_ue5m3_t · 检查低精度浮点格式的位宽和可表示值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_ue5m3_t": "检查低精度浮点格式的位宽和可表示值"
+    },
+    "knowledge_points": [
+      "类型的逻辑位宽为 8。用两个可精确表示的数验证 float 构造与转换。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.sizeof_bits"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.uint1",
+    "learned": false,
+    "title": "uint1b_t · 用一个逻辑位存储 0 或 1",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "uint1b_t": "用一个逻辑位存储 0 或 1"
+    },
+    "knowledge_points": [
+      "由八个 1 位元素组成的 CUTLASS 数组占一个字节。依次写入交替模式并逐元素读回。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.cutlass_is_subbyte",
+    "learned": false,
+    "title": "cutlass::is_subbyte · 按逻辑位宽区分小于字节的元素",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::is_subbyte": "按逻辑位宽区分小于字节的元素"
+    },
+    "knowledge_points": [
+      "FP6 和 1 位掩码包括 const 修饰时仍为亚字节类型，FP8 和普通整数字节不满足该判定。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.float_e2m3",
+      "cutlass.numeric.fp8_e5m2",
+      "cutlass.numeric.uint1"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.complex_number",
+    "learned": false,
+    "title": "cutlass::complex · 表示实部和虚部并执行复数乘法",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::complex": "表示实部和虚部并执行复数乘法"
+    },
+    "knowledge_points": [
+      "检查 (2+3i)×(4−i) 的实部 11 和虚部 10。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.cutlass_is_complex",
+    "learned": false,
+    "title": "cutlass::is_complex · 在编译期识别 CUTLASS 复数",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::is_complex": "在编译期识别 CUTLASS 复数"
+    },
+    "knowledge_points": [
+      "一个复数类型和一个实标量分别走不同的编译期分支。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.complex_number"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.quaternion",
+    "learned": false,
+    "title": "Quaternion · 验证四元数的分量顺序和非交换乘法",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Quaternion": "验证四元数的分量顺序和非交换乘法"
+    },
+    "knowledge_points": [
+      "构造纯虚基 i 与 j。验证 i×j 产生 +k，交换顺序得到 −k。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.numeric_converter_clamp",
+    "learned": false,
+    "title": "NumericConverterClamp · 转换前将数值限制到目标类型的值域",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "NumericConverterClamp": "转换前将数值限制到目标类型的值域"
+    },
+    "knowledge_points": [
+      "将 int32 转为 int8，验证 −200 与 200 分别饱和到 −128 与 127，范围内的值保持一致。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.numeric.absolute_value_op",
+    "learned": false,
+    "title": "cutlass::absolute_value_op · 逐元素计算标量和数组绝对值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::absolute_value_op": "逐元素计算标量和数组绝对值"
+    },
+    "knowledge_points": [
+      "验证标量 −3 和长度 3 数组中的负数取绝对值，零与正数保持一致。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.maximum",
+    "learned": false,
+    "title": "cutlass::maximum · 逐对选择两个数组各位置的较大值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::maximum": "逐对选择两个数组各位置的较大值"
+    },
+    "knowledge_points": [
+      "比较 (−2,4) 和 (3,−7)，验证较大值逐元素得到 (3,4)。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.minimum",
+    "learned": false,
+    "title": "cutlass::minimum · 逐对选择两个数组各位置的较小值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::minimum": "逐对选择两个数组各位置的较小值"
+    },
+    "knowledge_points": [
+      "比较 (−2,4) 和 (3,−7)，验证较小值逐元素得到 (-2,-7)。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.maximum_nan_propagation",
+    "learned": false,
+    "title": "maximum_with_nan_propogation · 在最大值比较中保留 NaN",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "maximum_with_nan_propogation": "在最大值比较中保留 NaN"
+    },
+    "knowledge_points": [
+      "验证单侧 NaN 都会传递到结果。旧拼法是 maximum_with_nan_propagation 的兼容别名。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.maximum_absolute_value_reduction",
+    "learned": false,
+    "title": "maximum_absolute_value_reduction · 将绝对值最大值归约到已有标量",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "maximum_absolute_value_reduction": "将绝对值最大值归约到已有标量"
+    },
+    "knowledge_points": [
+      "用已有标量初始化归约，负值 −7 取绝对值得到 7。更大的初始值 11 保留。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.multiply_add_functor",
+    "learned": false,
+    "title": "cutlass::multiply_add · 为每个片段元素执行乘加累积",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::multiply_add": "为每个片段元素执行乘加累积"
+    },
+    "knowledge_points": [
+      "逐个核对 a×b+c，数组分量互不影响。这里使用可精确表示的输入和输出。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.reciprocal_approximate",
+    "learned": false,
+    "title": "cutlass::reciprocal_approximate · 在 GPU 上逐元素估算倒数",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reciprocal_approximate": "在 GPU 上逐元素估算倒数"
+    },
+    "knowledge_points": [
+      "用一个 warp 比较两个浮点元素的近似倒数和除法参考值。对负元素同时检查符号。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.numeric.reciprocal_approximate_ftz",
+    "learned": false,
+    "title": "cutlass::reciprocal_approximate_ftz · 在倒数计算中将非正规输入置零",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reciprocal_approximate_ftz": "在倒数计算中将非正规输入置零"
+    },
+    "knowledge_points": [
+      "一个 warp 校验最小正非正规 FP32 输入返回正无穷，并对同一数组的普通输入核对 1/4。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.numeric.fast_exp_op",
+    "learned": false,
+    "title": "cutlass::fast_exp_op · 逐槽计算片段中的指数函数",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::fast_exp_op": "逐槽计算片段中的指数函数"
+    },
+    "knowledge_points": [
+      "一个 warp 核对长度为 3 的 FP16 片段。前两项进入两个半精度元素的路径，第三项验证奇数尾部。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.numeric.identity_activation",
+    "learned": false,
+    "title": "cutlass::epilogue::thread::Identity · 在尾处理传递数值而不应用激活",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::epilogue::thread::Identity": "在尾处理传递数值而不应用激活"
+    },
+    "knowledge_points": [
+      "比较两个元素的输出和输入，包括负值。尾处理可以用同一套激活模板选择恒等操作。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.numeric.index_sequence",
+    "learned": false,
+    "title": "cutlass::index_sequence · 用类型携带编译期下标包",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::index_sequence": "用类型携带编译期下标包"
+    },
+    "knowledge_points": [
+      "在不需要运行期数组的情况下区分不同的下标包，并检查相同下标产生同一类型。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.numeric.make_index_sequence",
+    "learned": false,
+    "title": "cutlass::make_index_sequence · 生成从零到上界之前的编译期下标",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::make_index_sequence": "生成从零到上界之前的编译期下标"
+    },
+    "knowledge_points": [
+      "对 N=4 验证类型包含 0、1、2、3，供模板参数包展开使用。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.index_sequence"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.cutlass_numeric_limits",
+    "learned": false,
+    "title": "cutlass::platform::numeric_limits · 读取 CUTLASS 浮点类型的数值界限",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::platform::numeric_limits": "读取 CUTLASS 浮点类型的数值界限"
+    },
+    "knowledge_points": [
+      "读取 BF16 的最大有限值和正无穷。用 float 表示这两个值并检查它们的分类。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.bf16",
+      "cute.layout.max"
+    ]
   },
   {
     "id": "cute.tensor.make_tensor",
@@ -9915,6 +10377,40 @@
       "cutlass.layout.tensor_view",
       "cutlass.layout.row_major"
     ]
+  },
+  {
+    "id": "cutlass.layout.fast_divmod_u64",
+    "learned": false,
+    "title": "FastDivmodU64 · 预计算任意正除数的 64 位商和余数",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FastDivmodU64": "预计算任意正除数的 64 位商和余数"
+    },
+    "knowledge_points": [
+      "在主机以除数 7 构造对象，一个 warp 按线程处理不同的 64 位整数，逐项与除法和取模对照。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.layout.fast_divmod_u64_pow2",
+    "learned": false,
+    "title": "FastDivmodU64Pow2 · 以移位和掩码计算 2 的幂除法",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FastDivmodU64Pow2": "以移位和掩码计算 2 的幂除法"
+    },
+    "knowledge_points": [
+      "在主机以除数 16 构造对象，一个 warp 按线程处理不同的 64 位整数，逐项与除法和取模对照。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.arch.ldsm",

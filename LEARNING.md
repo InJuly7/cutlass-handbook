@@ -1,8 +1,8 @@
-# 学习进度 0/1046
+# 学习进度 0/1074
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/91</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/96</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -97,10 +97,15 @@
 - ⬜ [is_congruent · 检查两个类型的嵌套形状是否一致](cute/layout/is_congruent.cpp)
 - ⬜ [is_tuple_v · 区分单个模式与 CuTe 元组](cute/layout/is_tuple_v.cpp)
 - ⬜ [make_inttuple_iter · 用坐标元组作为迭代器的元素](cute/layout/make_inttuple_iter.cpp)
+- ⬜ [ScaledBasis · 把标量附到分层坐标指定的叶子位置](cute/layout/scaled_basis.cpp)
+- ⬜ [cute::index_sequence · 用类型携带编译期下标包](cute/layout/index_sequence.cpp)
+- ⬜ [cute::make_index_sequence · 生成从零到上界之前的编译期下标](cute/layout/make_index_sequence.cpp)
+- ⬜ [cute::remove_cvref_t · 移除顶层 const 和引用以复用张量元素类型](cute/layout/cute_remove_cvref.cpp)
+- ⬜ [cute::is_integral · 同时识别运行期整数与静态整数](cute/layout/cute_is_integral.cpp)
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/27</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/48</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -131,6 +136,27 @@
 - ⬜ [AlignedBuffer · 保留静态容量和起始地址对齐](cutlass/numeric/aligned_buffer.cu)
 - ⬜ [cutlass::bits_to_bytes · 将位数向上取整为字节数](cutlass/numeric/bits_to_bytes.cpp)
 - ⬜ [cutlass::tfloat32_t · 存放舍入到 TF32 精度的数值](cutlass/numeric/tfloat32_t.cpp)
+- ⬜ [float_e2m3_t · 检查低精度浮点格式的位宽和可表示值](cutlass/numeric/float_e2m3.cpp)
+- ⬜ [float_ue5m3_t · 检查低精度浮点格式的位宽和可表示值](cutlass/numeric/float_ue5m3.cpp)
+- ⬜ [uint1b_t · 用一个逻辑位存储 0 或 1](cutlass/numeric/uint1.cpp)
+- ⬜ [cutlass::is_subbyte · 按逻辑位宽区分小于字节的元素](cutlass/numeric/cutlass_is_subbyte.cpp)
+- ⬜ [cutlass::complex · 表示实部和虚部并执行复数乘法](cutlass/numeric/complex_number.cpp)
+- ⬜ [cutlass::is_complex · 在编译期识别 CUTLASS 复数](cutlass/numeric/cutlass_is_complex.cpp)
+- ⬜ [Quaternion · 验证四元数的分量顺序和非交换乘法](cutlass/numeric/quaternion.cpp)
+- ⬜ [NumericConverterClamp · 转换前将数值限制到目标类型的值域](cutlass/numeric/numeric_converter_clamp.cu)
+- ⬜ [cutlass::absolute_value_op · 逐元素计算标量和数组绝对值](cutlass/numeric/absolute_value_op.cpp)
+- ⬜ [cutlass::maximum · 逐对选择两个数组各位置的较大值](cutlass/numeric/maximum.cpp)
+- ⬜ [cutlass::minimum · 逐对选择两个数组各位置的较小值](cutlass/numeric/minimum.cpp)
+- ⬜ [maximum_with_nan_propogation · 在最大值比较中保留 NaN](cutlass/numeric/maximum_nan_propagation.cpp)
+- ⬜ [maximum_absolute_value_reduction · 将绝对值最大值归约到已有标量](cutlass/numeric/maximum_absolute_value_reduction.cpp)
+- ⬜ [cutlass::multiply_add · 为每个片段元素执行乘加累积](cutlass/numeric/multiply_add_functor.cpp)
+- ⬜ [cutlass::reciprocal_approximate · 在 GPU 上逐元素估算倒数](cutlass/numeric/reciprocal_approximate.cu)
+- ⬜ [cutlass::reciprocal_approximate_ftz · 在倒数计算中将非正规输入置零](cutlass/numeric/reciprocal_approximate_ftz.cu)
+- ⬜ [cutlass::fast_exp_op · 逐槽计算片段中的指数函数](cutlass/numeric/fast_exp_op.cu)
+- ⬜ [cutlass::epilogue::thread::Identity · 在尾处理传递数值而不应用激活](cutlass/numeric/identity_activation.cu)
+- ⬜ [cutlass::index_sequence · 用类型携带编译期下标包](cutlass/numeric/index_sequence.cpp)
+- ⬜ [cutlass::make_index_sequence · 生成从零到上界之前的编译期下标](cutlass/numeric/make_index_sequence.cpp)
+- ⬜ [cutlass::platform::numeric_limits · 读取 CUTLASS 浮点类型的数值界限](cutlass/numeric/cutlass_numeric_limits.cpp)
 
 </details>
 
@@ -534,7 +560,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/29</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/31</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -567,6 +593,8 @@
 - ⬜ [TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_crosswise.cpp)
 - ⬜ [PackedVectorLayout · 表示紧凑的一维向量](cutlass/layout/packed_vector_layout.cpp)
 - ⬜ [cutlass::TensorViewWrite · 按逻辑坐标导出张量](cutlass/layout/tensor_view_write.cpp)
+- ⬜ [FastDivmodU64 · 预计算任意正除数的 64 位商和余数](cutlass/layout/fast_divmod_u64.cu)
+- ⬜ [FastDivmodU64Pow2 · 以移位和掩码计算 2 的幂除法](cutlass/layout/fast_divmod_u64_pow2.cu)
 
 </details>
 

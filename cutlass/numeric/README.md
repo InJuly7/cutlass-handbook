@@ -138,3 +138,113 @@
   - `cutlass::tfloat32_t` 使用 32 位存储和 FP32 指数范围表达 10 位尾数的 TensorFloat-32.
   - 用两个靠近 1 的 FP32 值验证舍入到 1.0 和相邻的 TF32 值.
   - 先修 无
+
+- [ ] [float_e2m3_t · 检查低精度浮点格式的位宽和可表示值](float_e2m3.cpp)
+  - `float_e2m3_t` 检查低精度浮点格式的位宽和可表示值
+  - 类型的逻辑位宽为 6。用两个可精确表示的数验证 float 构造与转换。
+  - 先修 [sizeof_bits.cpp](sizeof_bits.cpp)
+
+- [ ] [float_ue5m3_t · 检查低精度浮点格式的位宽和可表示值](float_ue5m3.cpp)
+  - `float_ue5m3_t` 检查低精度浮点格式的位宽和可表示值
+  - 类型的逻辑位宽为 8。用两个可精确表示的数验证 float 构造与转换。
+  - 先修 [sizeof_bits.cpp](sizeof_bits.cpp)
+
+- [ ] [uint1b_t · 用一个逻辑位存储 0 或 1](uint1.cpp)
+  - `uint1b_t` 用一个逻辑位存储 0 或 1
+  - 由八个 1 位元素组成的 CUTLASS 数组占一个字节。依次写入交替模式并逐元素读回。
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::is_subbyte · 按逻辑位宽区分小于字节的元素](cutlass_is_subbyte.cpp)
+  - `cutlass::is_subbyte` 按逻辑位宽区分小于字节的元素
+  - FP6 和 1 位掩码包括 const 修饰时仍为亚字节类型，FP8 和普通整数字节不满足该判定。
+  - 先修 [float_e2m3.cpp](float_e2m3.cpp), [fp8_e5m2.cpp](fp8_e5m2.cpp), [uint1.cpp](uint1.cpp)
+
+- [ ] [cutlass::complex · 表示实部和虚部并执行复数乘法](complex_number.cpp)
+  - `cutlass::complex` 表示实部和虚部并执行复数乘法
+  - 检查 (2+3i)×(4−i) 的实部 11 和虚部 10。
+  - 先修 无
+
+- [ ] [cutlass::is_complex · 在编译期识别 CUTLASS 复数](cutlass_is_complex.cpp)
+  - `cutlass::is_complex` 在编译期识别 CUTLASS 复数
+  - 一个复数类型和一个实标量分别走不同的编译期分支。
+  - 先修 [complex_number.cpp](complex_number.cpp)
+
+- [ ] [Quaternion · 验证四元数的分量顺序和非交换乘法](quaternion.cpp)
+  - `Quaternion` 验证四元数的分量顺序和非交换乘法
+  - 构造纯虚基 i 与 j。验证 i×j 产生 +k，交换顺序得到 −k。
+  - 先修 无
+
+- [ ] [NumericConverterClamp · 转换前将数值限制到目标类型的值域](numeric_converter_clamp.cu)
+  - `NumericConverterClamp` 转换前将数值限制到目标类型的值域
+  - 将 int32 转为 int8，验证 −200 与 200 分别饱和到 −128 与 127，范围内的值保持一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [cutlass::absolute_value_op · 逐元素计算标量和数组绝对值](absolute_value_op.cpp)
+  - `cutlass::absolute_value_op` 逐元素计算标量和数组绝对值
+  - 验证标量 −3 和长度 3 数组中的负数取绝对值，零与正数保持一致。
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::maximum · 逐对选择两个数组各位置的较大值](maximum.cpp)
+  - `cutlass::maximum` 逐对选择两个数组各位置的较大值
+  - 比较 (−2,4) 和 (3,−7)，验证较大值逐元素得到 (3,4)。
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::minimum · 逐对选择两个数组各位置的较小值](minimum.cpp)
+  - `cutlass::minimum` 逐对选择两个数组各位置的较小值
+  - 比较 (−2,4) 和 (3,−7)，验证较小值逐元素得到 (-2,-7)。
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [maximum_with_nan_propogation · 在最大值比较中保留 NaN](maximum_nan_propagation.cpp)
+  - `maximum_with_nan_propogation` 在最大值比较中保留 NaN
+  - 验证单侧 NaN 都会传递到结果。旧拼法是 maximum_with_nan_propagation 的兼容别名。
+  - 先修 无
+
+- [ ] [maximum_absolute_value_reduction · 将绝对值最大值归约到已有标量](maximum_absolute_value_reduction.cpp)
+  - `maximum_absolute_value_reduction` 将绝对值最大值归约到已有标量
+  - 用已有标量初始化归约，负值 −7 取绝对值得到 7。更大的初始值 11 保留。
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::multiply_add · 为每个片段元素执行乘加累积](multiply_add_functor.cpp)
+  - `cutlass::multiply_add` 为每个片段元素执行乘加累积
+  - 逐个核对 a×b+c，数组分量互不影响。这里使用可精确表示的输入和输出。
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::reciprocal_approximate · 在 GPU 上逐元素估算倒数](reciprocal_approximate.cu)
+  - `cutlass::reciprocal_approximate` 在 GPU 上逐元素估算倒数
+  - 用一个 warp 比较两个浮点元素的近似倒数和除法参考值。对负元素同时检查符号。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::reciprocal_approximate_ftz · 在倒数计算中将非正规输入置零](reciprocal_approximate_ftz.cu)
+  - `cutlass::reciprocal_approximate_ftz` 在倒数计算中将非正规输入置零
+  - 一个 warp 校验最小正非正规 FP32 输入返回正无穷，并对同一数组的普通输入核对 1/4。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::fast_exp_op · 逐槽计算片段中的指数函数](fast_exp_op.cu)
+  - `cutlass::fast_exp_op` 逐槽计算片段中的指数函数
+  - 一个 warp 核对长度为 3 的 FP16 片段。前两项进入两个半精度元素的路径，第三项验证奇数尾部。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](array.cpp), [half_t.cpp](half_t.cpp)
+
+- [ ] [cutlass::epilogue::thread::Identity · 在尾处理传递数值而不应用激活](identity_activation.cu)
+  - `cutlass::epilogue::thread::Identity` 在尾处理传递数值而不应用激活
+  - 比较两个元素的输出和输入，包括负值。尾处理可以用同一套激活模板选择恒等操作。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](array.cpp)
+
+- [ ] [cutlass::index_sequence · 用类型携带编译期下标包](index_sequence.cpp)
+  - `cutlass::index_sequence` 用类型携带编译期下标包
+  - 在不需要运行期数组的情况下区分不同的下标包，并检查相同下标产生同一类型。
+  - 先修 无
+
+- [ ] [cutlass::make_index_sequence · 生成从零到上界之前的编译期下标](make_index_sequence.cpp)
+  - `cutlass::make_index_sequence` 生成从零到上界之前的编译期下标
+  - 对 N=4 验证类型包含 0、1、2、3，供模板参数包展开使用。
+  - 先修 [index_sequence.cpp](index_sequence.cpp)
+
+- [ ] [cutlass::platform::numeric_limits · 读取 CUTLASS 浮点类型的数值界限](cutlass_numeric_limits.cpp)
+  - `cutlass::platform::numeric_limits` 读取 CUTLASS 浮点类型的数值界限
+  - 读取 BF16 的最大有限值和正无穷。用 float 表示这两个值并检查它们的分类。
+  - 先修 [bf16.cpp](bf16.cpp), [max.cpp](../../cute/layout/max.cpp)

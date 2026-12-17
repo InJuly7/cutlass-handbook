@@ -462,3 +462,28 @@
   - `make_inttuple_iter` 用坐标元组作为迭代器的元素
   - 迭代器起点保存坐标 (3,5)，索引 (2,4) 按轴相加并返回 (5,9)。
   - 先修 [get.cpp](get.cpp), [make_arithmetic_tuple.cpp](make_arithmetic_tuple.cpp)
+
+- [ ] [ScaledBasis · 把标量附到分层坐标指定的叶子位置](scaled_basis.cpp)
+  - `ScaledBasis` 把标量附到分层坐标指定的叶子位置
+  - 将值 7 挂到坐标层级 (1,0)，转换为 ArithmeticTuple，并检查相邻叶子的零与目标值。
+  - 先修 [as_arithmetic_tuple.cpp](as_arithmetic_tuple.cpp), [get.cpp](get.cpp)
+
+- [ ] [cute::index_sequence · 用类型携带编译期下标包](index_sequence.cpp)
+  - `cute::index_sequence` 用类型携带编译期下标包
+  - 在不需要运行期数组的情况下区分不同的下标包，并检查相同下标产生同一类型。
+  - 先修 无
+
+- [ ] [cute::make_index_sequence · 生成从零到上界之前的编译期下标](make_index_sequence.cpp)
+  - `cute::make_index_sequence` 生成从零到上界之前的编译期下标
+  - 对 N=4 验证类型包含 0、1、2、3，供模板参数包展开使用。
+  - 先修 [index_sequence.cpp](index_sequence.cpp)
+
+- [ ] [cute::remove_cvref_t · 移除顶层 const 和引用以复用张量元素类型](cute_remove_cvref.cpp)
+  - `cute::remove_cvref_t` 移除顶层 const 和引用以复用张量元素类型
+  - 从 const int 引用提取 int。指针的底层 const 保留，因为它不属于被去除的顶层修饰。
+  - 先修 无
+
+- [ ] [cute::is_integral · 同时识别运行期整数与静态整数](cute_is_integral.cpp)
+  - `cute::is_integral` 识别 CuTe 坐标运算可以使用的整数类型
+  - 普通 int 与编译期常量都满足 CuTe 的整数判定。标准整型 trait 只识别前者。
+  - 先修 无

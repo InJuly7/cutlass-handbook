@@ -149,3 +149,15 @@
   - `cutlass::TensorViewWrite` 将 TensorView 的逻辑元素按各轴分隔写入流, 可配合宿主机张量导出调试数据.
   - 两行的实际跨度为 3, 验证输出只包含每行的两个有效元素.
   - 先修 [tensor_view.cpp](tensor_view.cpp), [row_major.cpp](row_major.cpp)
+
+- [ ] [FastDivmodU64 · 预计算任意正除数的 64 位商和余数](fast_divmod_u64.cu)
+  - `FastDivmodU64` 预计算任意正除数的 64 位商和余数
+  - 在主机以除数 7 构造对象，一个 warp 按线程处理不同的 64 位整数，逐项与除法和取模对照。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [FastDivmodU64Pow2 · 以移位和掩码计算 2 的幂除法](fast_divmod_u64_pow2.cu)
+  - `FastDivmodU64Pow2` 以移位和掩码计算 2 的幂除法
+  - 在主机以除数 16 构造对象，一个 warp 按线程处理不同的 64 位整数，逐项与除法和取模对照。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
