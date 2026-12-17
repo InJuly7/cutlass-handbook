@@ -11,7 +11,7 @@
     "CollectiveBuilder": "根据类型、架构和分块配置选择主循环或尾处理类型"
   },
   "knowledge_points": [
-    "先取得尾处理的共享存储大小, 再供主循环推导缓冲级数. 编译期检查两个类型."
+    "先取得尾处理的共享存储大小，再供主循环推导缓冲级数。A、B 对齐参数以元素数计，核对 16 字节等于 8 个 FP16 元素。"
   ],
   "prerequisites": [
     "cutlass.gemm.stage_count",
@@ -58,6 +58,7 @@ using Main = collective::CollectiveBuilder<Arch, Op, H, Row, align_elems,
     collective::KernelScheduleAuto>::CollectiveOp;
 
 int main() {
+    static_assert(align_elems == 8 && align_elems * sizeof(H) == 16);
     static_assert(Stages::bytes == sizeof(End::SharedStorage));
     static_assert(sizeof(Main::SharedStorage) > 0);
 }

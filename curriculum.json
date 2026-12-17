@@ -619,7 +619,22 @@
       "pitch_linear_layout.cpp",
       "column_major_tensor_op_congruous.cpp",
       "tensor_ref_add_pointer_offset.cpp",
-      "tensor_ref_reset.cu"
+      "tensor_ref_reset.cu",
+      "coord_index.cpp",
+      "matrix_coord_index.cpp",
+      "gemm_coord_index.cpp",
+      "tensor_ref_index.cpp",
+      "affine_rank_n.cpp",
+      "affine_rank_2_column_major.cpp",
+      "affine_rank_2_row_major.cpp",
+      "row_major_index.cpp",
+      "column_major_index.cpp",
+      "pitch_linear_index.cpp",
+      "affine_rank_n_index.cpp",
+      "affine_rank_2_column_major_index.cpp",
+      "affine_rank_2_row_major_index.cpp",
+      "row_major_interleaved_index.cpp",
+      "column_major_interleaved_index.cpp"
     ]
   },
   {

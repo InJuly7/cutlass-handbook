@@ -10932,6 +10932,278 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.layout.coord_index",
+    "learned": false,
+    "title": "Coord::Index · 读取坐标每个分量的整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Coord::Index": "读取坐标每个分量的整数类型"
+    },
+    "knowledge_points": [
+      "用默认坐标和列主序的步长坐标对照 32 位索引与 64 位步长，包括大于 32 位上限的行距。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.column_major",
+      "cutlass.layout.coord_long_index"
+    ]
+  },
+  {
+    "id": "cutlass.layout.matrix_coord_index",
+    "learned": false,
+    "title": "MatrixCoord::Index · 构造有符号的行列坐标",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "MatrixCoord::Index": "构造有符号的行列坐标"
+    },
+    "knowledge_points": [
+      "用两个有符号 Index 构造矩阵坐标，验证负行坐标可用于表达相对位移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.gemm_coord_index",
+    "learned": false,
+    "title": "GemmCoord::Index · 以构造参数的类型传入 MNK",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmCoord::Index": "以构造参数的类型传入 MNK"
+    },
+    "knowledge_points": [
+      "将三个整数分别转成 Index，并核对 M、N、K 的构造顺序。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.gemm_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_ref_index",
+    "learned": false,
+    "title": "TensorRef::Index · 从张量引用取得布局的逻辑索引类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRef::Index": "从张量引用取得布局的逻辑索引类型"
+    },
+    "knowledge_points": [
+      "TensorRef 保留布局的逻辑行列类型。用宽行距验证元素偏移同时可以超过 32 位。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.row_major_long_index"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_n",
+    "learned": false,
+    "title": "AffineRankN · 用独立的轴步长映射坐标",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRankN": "用独立的轴步长映射坐标"
+    },
+    "knowledge_points": [
+      "用带填充的布局核对坐标 (2, 3) 的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_column_major",
+    "learned": false,
+    "title": "AffineRank2ColumnMajor · 以列主序默认值建立二维仿射布局",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2ColumnMajor": "以列主序默认值建立二维仿射布局"
+    },
+    "knowledge_points": [
+      "用带填充的布局核对坐标 (2, 3) 的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_row_major",
+    "learned": false,
+    "title": "AffineRank2RowMajor · 以行主序默认值建立二维仿射布局",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2RowMajor": "以行主序默认值建立二维仿射布局"
+    },
+    "knowledge_points": [
+      "用带填充的布局核对坐标 (2, 3) 的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.row_major_index",
+    "learned": false,
+    "title": "RowMajor::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RowMajor::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major_long_index"
+    ]
+  },
+  {
+    "id": "cutlass.layout.column_major_index",
+    "learned": false,
+    "title": "ColumnMajor::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajor::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.column_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.pitch_linear_index",
+    "learned": false,
+    "title": "PitchLinear::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinear::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_layout"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_n_index",
+    "learned": false,
+    "title": "AffineRankN::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRankN::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_n"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_column_major_index",
+    "learned": false,
+    "title": "AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2ColumnMajor::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_column_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_row_major_index",
+    "learned": false,
+    "title": "AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2RowMajor::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_row_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.row_major_interleaved_index",
+    "learned": false,
+    "title": "RowMajorInterleaved::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RowMajorInterleaved::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.rowmajorinterleaved"
+    ]
+  },
+  {
+    "id": "cutlass.layout.column_major_interleaved_index",
+    "learned": false,
+    "title": "ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajorInterleaved::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.columnmajorinterleaved"
+    ]
+  },
+  {
     "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
     "learned": false,
     "title": "PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问",
@@ -17446,7 +17718,7 @@
       "CollectiveBuilder": "根据类型、架构和分块配置选择主循环或尾处理类型"
     },
     "knowledge_points": [
-      "先取得尾处理的共享存储大小, 再供主循环推导缓冲级数. 编译期检查两个类型."
+      "先取得尾处理的共享存储大小，再供主循环推导缓冲级数。A、B 对齐参数以元素数计，核对 16 字节等于 8 个 FP16 元素。"
     ],
     "prerequisites": [
       "cutlass.gemm.stage_count",

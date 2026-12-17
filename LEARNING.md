@@ -1,4 +1,4 @@
-# 学习进度 0/1267
+# 学习进度 0/1282
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -574,7 +574,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/44</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/59</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -622,6 +622,21 @@
 - ⬜ [ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射](cutlass/layout/column_major_tensor_op_congruous.cpp)
 - ⬜ [TensorRef::add_pointer_offset · 按元素调整引用的基地址](cutlass/layout/tensor_ref_add_pointer_offset.cpp)
 - ⬜ [TensorRef::reset · 重新绑定指针和布局](cutlass/layout/tensor_ref_reset.cu)
+- ⬜ [Coord::Index · 读取坐标每个分量的整数类型](cutlass/layout/coord_index.cpp)
+- ⬜ [MatrixCoord::Index · 构造有符号的行列坐标](cutlass/layout/matrix_coord_index.cpp)
+- ⬜ [GemmCoord::Index · 以构造参数的类型传入 MNK](cutlass/layout/gemm_coord_index.cpp)
+- ⬜ [TensorRef::Index · 从张量引用取得布局的逻辑索引类型](cutlass/layout/tensor_ref_index.cpp)
+- ⬜ [AffineRankN · 用独立的轴步长映射坐标](cutlass/layout/affine_rank_n.cpp)
+- ⬜ [AffineRank2ColumnMajor · 以列主序默认值建立二维仿射布局](cutlass/layout/affine_rank_2_column_major.cpp)
+- ⬜ [AffineRank2RowMajor · 以行主序默认值建立二维仿射布局](cutlass/layout/affine_rank_2_row_major.cpp)
+- ⬜ [RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_index.cpp)
+- ⬜ [ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_index.cpp)
+- ⬜ [PitchLinear::Index · 读取布局的逻辑坐标类型](cutlass/layout/pitch_linear_index.cpp)
+- ⬜ [AffineRankN::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_n_index.cpp)
+- ⬜ [AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_2_column_major_index.cpp)
+- ⬜ [AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_2_row_major_index.cpp)
+- ⬜ [RowMajorInterleaved::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_interleaved_index.cpp)
+- ⬜ [ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_interleaved_index.cpp)
 
 </details>
 

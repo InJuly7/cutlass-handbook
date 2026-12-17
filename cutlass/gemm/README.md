@@ -119,7 +119,7 @@
 
 - [ ] [CollectiveBuilder · 选择主循环和尾处理类型](collective_builder.cu)
   - `CollectiveBuilder` 根据类型、架构和分块配置选择主循环或尾处理类型
-  - 先取得尾处理的共享存储大小, 再供主循环推导缓冲级数. 编译期检查两个类型.
+  - 先取得尾处理的共享存储大小，再供主循环推导缓冲级数。A、B 对齐参数以元素数计，核对 16 字节等于 8 个 FP16 元素。
   - 先修 [stage_count.cu](stage_count.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [sm90.cpp](sm90.cpp), [tensor_op.cu](tensor_op.cu), [epilogue_tile.cu](epilogue_tile.cu), [epilogue_schedule.cu](epilogue_schedule.cu), [kernel_schedule.cu](kernel_schedule.cu), [shape.cpp](../../cute/layout/shape.cpp)
 
 - [ ] [kernel::GemmUniversal · 组合主循环和尾处理](kernel_universal.cu)

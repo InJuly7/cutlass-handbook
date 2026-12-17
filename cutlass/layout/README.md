@@ -227,3 +227,78 @@
   - 一个 warp 核对两个重载。仅传指针时保持原行距 4，再传显式布局时以行距 6 访问第二个缓冲区。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tensor_ref.cpp](tensor_ref.cpp), [row_major.cpp](row_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [Coord::Index · 读取坐标每个分量的整数类型](coord_index.cpp)
+  - `Coord::Index` 读取坐标每个分量的整数类型
+  - 用默认坐标和列主序的步长坐标对照 32 位索引与 64 位步长，包括大于 32 位上限的行距。
+  - 先修 [column_major.cpp](column_major.cpp), [coord_long_index.cpp](coord_long_index.cpp)
+
+- [ ] [MatrixCoord::Index · 构造有符号的行列坐标](matrix_coord_index.cpp)
+  - `MatrixCoord::Index` 构造有符号的行列坐标
+  - 用两个有符号 Index 构造矩阵坐标，验证负行坐标可用于表达相对位移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [GemmCoord::Index · 以构造参数的类型传入 MNK](gemm_coord_index.cpp)
+  - `GemmCoord::Index` 以构造参数的类型传入 MNK
+  - 将三个整数分别转成 Index，并核对 M、N、K 的构造顺序。
+  - 先修 [gemm_coord.cpp](gemm_coord.cpp)
+
+- [ ] [TensorRef::Index · 从张量引用取得布局的逻辑索引类型](tensor_ref_index.cpp)
+  - `TensorRef::Index` 从张量引用取得布局的逻辑索引类型
+  - TensorRef 保留布局的逻辑行列类型。用宽行距验证元素偏移同时可以超过 32 位。
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [row_major_long_index.cpp](row_major_long_index.cpp)
+
+- [ ] [AffineRankN · 用独立的轴步长映射坐标](affine_rank_n.cpp)
+  - `AffineRankN` 用独立的轴步长映射坐标
+  - 用带填充的布局核对坐标 (2, 3) 的元素偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [AffineRank2ColumnMajor · 以列主序默认值建立二维仿射布局](affine_rank_2_column_major.cpp)
+  - `AffineRank2ColumnMajor` 以列主序默认值建立二维仿射布局
+  - 用带填充的布局核对坐标 (2, 3) 的元素偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [AffineRank2RowMajor · 以行主序默认值建立二维仿射布局](affine_rank_2_row_major.cpp)
+  - `AffineRank2RowMajor` 以行主序默认值建立二维仿射布局
+  - 用带填充的布局核对坐标 (2, 3) 的元素偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [RowMajor::Index · 读取布局的逻辑坐标类型](row_major_index.cpp)
+  - `RowMajor::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [row_major_long_index.cpp](row_major_long_index.cpp)
+
+- [ ] [ColumnMajor::Index · 读取布局的逻辑坐标类型](column_major_index.cpp)
+  - `ColumnMajor::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [column_major.cpp](column_major.cpp)
+
+- [ ] [PitchLinear::Index · 读取布局的逻辑坐标类型](pitch_linear_index.cpp)
+  - `PitchLinear::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [pitch_linear_layout.cpp](pitch_linear_layout.cpp)
+
+- [ ] [AffineRankN::Index · 读取布局的逻辑坐标类型](affine_rank_n_index.cpp)
+  - `AffineRankN::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [affine_rank_n.cpp](affine_rank_n.cpp)
+
+- [ ] [AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型](affine_rank_2_column_major_index.cpp)
+  - `AffineRank2ColumnMajor::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [affine_rank_2_column_major.cpp](affine_rank_2_column_major.cpp)
+
+- [ ] [AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型](affine_rank_2_row_major_index.cpp)
+  - `AffineRank2RowMajor::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [affine_rank_2_row_major.cpp](affine_rank_2_row_major.cpp)
+
+- [ ] [RowMajorInterleaved::Index · 读取布局的逻辑坐标类型](row_major_interleaved_index.cpp)
+  - `RowMajorInterleaved::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [rowmajorinterleaved.cpp](rowmajorinterleaved.cpp)
+
+- [ ] [ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型](column_major_interleaved_index.cpp)
+  - `ColumnMajorInterleaved::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [columnmajorinterleaved.cpp](columnmajorinterleaved.cpp)
