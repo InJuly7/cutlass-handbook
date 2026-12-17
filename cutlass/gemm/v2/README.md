@@ -104,6 +104,30 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [relu.cu](../../epilogue/relu.cu), [float_e4m3.cpp](../../../cute/arch/float_e4m3.cpp)
 
+- [ ] [LinearCombinationGenericWithScalingAndAbsMax::ElementOutput · 取得尾处理主输出类型](linear_scaling_absmax_element_output.cu)
+  - `LinearCombinationGenericWithScalingAndAbsMax::ElementOutput` 读取 D 矩阵的元素类型.
+  - 用 FP8 主输出、FP16 辅助输出和 FP32 累加, 核对读取的是主输出类型.
+  - CUDA 目标架构 `sm_89`
+  - 先修 [linear_scaling_absmax.cu](linear_scaling_absmax.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [LinearCombinationGenericWithScalingAndAbsMax::ElementCompute · 取得尾处理计算类型](linear_scaling_absmax_element_compute.cu)
+  - `LinearCombinationGenericWithScalingAndAbsMax::ElementCompute` 读取缩放与激活的计算类型.
+  - 用 FP8 输出、FP64 累加和 FP32 计算, 核对运算类型由计算参数决定.
+  - CUDA 目标架构 `sm_89`
+  - 先修 [linear_scaling_absmax.cu](linear_scaling_absmax.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [LinearCombinationGenericWithScalingAndAbsMax::ElementScalingFactor · 取得尾处理缩放系数类型](linear_scaling_absmax_element_scaling_factor.cu)
+  - `LinearCombinationGenericWithScalingAndAbsMax::ElementScalingFactor` 用累加器类型存储缩放系数.
+  - 核对 FP32 累加实例的缩放系数为 float. 改用 double 累加并保留 float 计算, 核对缩放系数随累加类型改变.
+  - CUDA 目标架构 `sm_89`
+  - 先修 [linear_scaling_absmax.cu](linear_scaling_absmax.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [LinearCombinationGenericWithScalingAndAbsMax::ElementAbsmax · 取得最大绝对值统计类型](linear_scaling_absmax_element_absmax.cu)
+  - `LinearCombinationGenericWithScalingAndAbsMax::ElementAbsmax` 读取接收最大绝对值的类型.
+  - 分别使用 FP32 和 FP64 累加, 核对两种配置都以 float 存储绝对最大值.
+  - CUDA 目标架构 `sm_89`
+  - 先修 [linear_scaling_absmax.cu](linear_scaling_absmax.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
 - [ ] [DefaultGemmWithAbsMax · 从 FP8 GEMM 生成带 amax 的内核](default_gemm_absmax.cu)
   - `DefaultGemmWithAbsMax` 从 FP8 GEMM 生成带 amax 的内核
   - 为 Ada FP8 GEMM 实例化缩放和绝对最大值尾处理，验证内部 Arguments 类型可用。

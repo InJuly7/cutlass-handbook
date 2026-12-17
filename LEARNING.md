@@ -1,4 +1,4 @@
-# 学习进度 0/1386
+# 学习进度 0/1390
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1391,7 +1391,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/61</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/65</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1412,6 +1412,10 @@
 - ⬜ [LinearCombinationResidualBlock · 在尾处理中合并 bias 与两路残差](cutlass/gemm/v2/linear_combination_residual_block.cu)
 - ⬜ [GemmUniversalWithBroadcast · 构造支持广播和残差尾处理的通用 GEMM](cutlass/gemm/v2/gemm_universal_broadcast.cu)
 - ⬜ [LinearCombinationGenericWithScalingAndAbsMax · 配置带缩放和绝对最大值的 FP8 尾处理](cutlass/gemm/v2/linear_scaling_absmax.cu)
+- ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementOutput · 取得尾处理主输出类型](cutlass/gemm/v2/linear_scaling_absmax_element_output.cu)
+- ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementCompute · 取得尾处理计算类型](cutlass/gemm/v2/linear_scaling_absmax_element_compute.cu)
+- ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementScalingFactor · 取得尾处理缩放系数类型](cutlass/gemm/v2/linear_scaling_absmax_element_scaling_factor.cu)
+- ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementAbsmax · 取得最大绝对值统计类型](cutlass/gemm/v2/linear_scaling_absmax_element_absmax.cu)
 - ⬜ [DefaultGemmWithAbsMax · 从 FP8 GEMM 生成带 amax 的内核](cutlass/gemm/v2/default_gemm_absmax.cu)
 - ⬜ [GemmUniversalWithAbsMax · 暴露带 FP8 缩放与 amax 参数的设备接口](cutlass/gemm/v2/gemm_universal_absmax.cu)
 - ⬜ [OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图](cutlass/gemm/v2/output_tile_thread_layout.cu)
