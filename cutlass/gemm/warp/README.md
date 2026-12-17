@@ -138,3 +138,9 @@
   - 把 16×16 warp 累加器分成两个 16×8 片段，核对每段的值乘 alpha 后按顺序读出。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [linear_combination.cu](../linear_combination.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp)
+
+- [ ] [MmaTensorOpFragmentIterator::Fragment · 双 GEMM 累加切片的输出片段](mma_tensor_op_fragment_iterator_fragment.cu)
+  - `MmaTensorOpFragmentIterator::Fragment` 双 GEMM 累加切片的输出片段。
+  - 用 16×8 切片核对每线程取得四个元素，原 16×16 累加 tile 每线程保存八个元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_fragment_iterator.cu](mma_tensor_op_fragment_iterator.cu), [array.cpp](../../numeric/array.cpp)

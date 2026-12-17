@@ -250,6 +250,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [activation_iterator_analytic.cu](activation_iterator_analytic.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [tensor_nhwc.cpp](tensor_nhwc.cpp), [half_t.cpp](../numeric/half_t.cpp)
 
+- [ ] [TileIterator::Fragment · 卷积输入 tile 的线程片段类型](conv_tile_iterator_fragment.cu)
+  - `TileIterator::Fragment` 卷积输入 tile 的线程片段类型。
+  - 以 64×32 卷积输入 tile 核对每线程片段容量。片段包含每次向量访问的所有 FP16 元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv_tile_iterator.cu](conv_tile_iterator.cu), [array.cpp](../numeric/array.cpp)
+
 - [ ] [DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核](default_dgrad.cu)
   - `DefaultConv2dDgrad` 为有步幅的二维输入梯度选择卷积内核
   - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Dgrad 运算方向。令步幅支持为 kStrided，并使用对应的 CTA 映射。

@@ -68,6 +68,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu)
 
+- [ ] [SharedLoadIterator::Fragment · 尾处理共享内存读取的片段类型](shared_load_iterator_fragment.cu)
+  - `SharedLoadIterator::Fragment` 尾处理共享内存读取的片段类型。
+  - 以 32×32 tile 的紧凑线程图核对 FP32 片段容量，由列、行、组、簇四级迭代次数与向量宽度共同确定。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_load_iterator.cu](shared_load_iterator.cu), [array.cpp](../../numeric/array.cpp)
+
 - [ ] [EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数](epilogue_base_warp_count.cu)
   - `EpilogueBase::WarpCount` 读取尾处理的输出 warp 网格与 K 分片数
   - 核对尾处理从输出分块推导 M/N 两轴，并将两个 K 部分累加分片计入总 warp 数。

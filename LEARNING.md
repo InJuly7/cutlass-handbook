@@ -1,4 +1,4 @@
-# 学习进度 0/1423
+# 学习进度 0/1428
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -669,7 +669,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/22</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/23</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -694,6 +694,7 @@
 - ⬜ [PredicatedTileAccessIteratorParams · 预计算移到下一次访问及下一 tile 的字节增量](cutlass/transform/predicated_tile_access_iterator_params.cpp)
 - ⬜ [PredicatedVectorAccessIterator · 从向量中取得带边界谓词的读地址](cutlass/transform/predicated_vector_access_iterator.cu)
 - ⬜ [VectorIterator · 把向量访问聚合为每个 lane 的寄存器片段](cutlass/transform/vector_iterator.cu)
+- ⬜ [VectorIterator::Fragment · 向量输入迭代器的线程片段类型](cutlass/transform/vector_iterator_fragment.cu)
 - ⬜ [PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词](cutlass/transform/predicated_tile_access_iterator_predicates.cu)
 
 </details>
@@ -1327,7 +1328,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/60</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/61</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1377,6 +1378,7 @@
 - ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](cutlass/conv/filter_iterator_optimized.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap · 取回卷积滤波器迭代器的线程映射](cutlass/conv/filter_iterator_optimized_thread_map.cu)
 - ⬜ [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](cutlass/conv/conv_tile_iterator.cu)
+- ⬜ [TileIterator::Fragment · 卷积输入 tile 的线程片段类型](cutlass/conv/conv_tile_iterator_fragment.cu)
 - ⬜ [DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核](cutlass/conv/default_dgrad.cu)
 - ⬜ [DefaultConv2dWgrad · 为二维滤波器梯度选择卷积内核](cutlass/conv/default_wgrad.cu)
 - ⬜ [DefaultConv2dGroupFprop · 区分单组和多组的正向卷积内核](cutlass/conv/default_group_fprop.cu)
@@ -1492,7 +1494,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/25</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/26</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1507,6 +1509,7 @@
 - ⬜ [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](cutlass/epilogue/threadblock/output_predicated_tile_iterator_tensor_coord.cu)
 - ⬜ [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](cutlass/epilogue/threadblock/output_iterator_fragment.cu)
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
+- ⬜ [SharedLoadIterator::Fragment · 尾处理共享内存读取的片段类型](cutlass/epilogue/threadblock/shared_load_iterator_fragment.cu)
 - ⬜ [EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数](cutlass/epilogue/threadblock/epilogue_base_warp_count.cu)
 - ⬜ [Epilogue::kElementsPerAccess · 读取默认尾处理的向量宽度](cutlass/epilogue/threadblock/epilogue_elements_per_access.cu)
 - ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
@@ -1536,7 +1539,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/23</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/24</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1563,14 +1566,16 @@
 - ⬜ [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](cutlass/gemm/warp/mma_simt_tile_iterator_tensor_coord.cu)
 - ⬜ [MmaSimtTileIterator::add_tile_offset · 以逻辑 tile 坐标移动 SIMT 乘数](cutlass/gemm/warp/mma_simt_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](cutlass/gemm/warp/mma_tensor_op_fragment_iterator.cu)
+- ⬜ [MmaTensorOpFragmentIterator::Fragment · 双 GEMM 累加切片的输出片段](cutlass/gemm/warp/mma_tensor_op_fragment_iterator_fragment.cu)
 
 </details>
 
-<details><summary>cutlass/transform/warp · Warp 向量片段 · 0/1</summary>
+<details><summary>cutlass/transform/warp · Warp 向量片段 · 0/2</summary>
 
 [主题说明](cutlass/transform/warp/README.md)
 
 - ⬜ [VectorFragmentIterator · 从线程块向量片段中切出连续的 warp 输入切片](cutlass/transform/warp/vector_fragment_iterator.cu)
+- ⬜ [VectorFragmentIterator::Fragment · warp 尺度向量的一次读取片段](cutlass/transform/warp/vector_fragment_iterator_fragment.cu)
 
 </details>
 

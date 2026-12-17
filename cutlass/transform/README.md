@@ -123,6 +123,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [matrix_shape.cpp](../layout/matrix_shape.cpp), [predicated_vector_access_iterator.cu](predicated_vector_access_iterator.cu)
 
+- [ ] [VectorIterator::Fragment · 向量输入迭代器的线程片段类型](vector_iterator_fragment.cu)
+  - `VectorIterator::Fragment` 向量输入迭代器的线程片段类型。
+  - 在 8×32 tile 中改变向量访问宽度，核对片段仍有八个 FP32 元素。将连续轴扩大到 64 后，片段有十六个元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [vector_iterator.cu](vector_iterator.cu), [array.cpp](../numeric/array.cpp)
+
 - [ ] [PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词](predicated_tile_access_iterator_predicates.cu)
   - `PredicatedTileAccessIteratorPredicates` 独立计算每次 tile 访问的边界谓词
   - 对 32 列 tile 的 19 列逻辑范围核对每个 lane 的掩码，然后清空并重新启用掩码。

@@ -12181,6 +12181,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.transform.vector_iterator_fragment",
+    "learned": false,
+    "title": "VectorIterator::Fragment · 向量输入迭代器的线程片段类型",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VectorIterator::Fragment": "向量输入迭代器的线程片段类型。"
+    },
+    "knowledge_points": [
+      "在 8×32 tile 中改变向量访问宽度，核对片段仍有八个 FP32 元素。将连续轴扩大到 64 后，片段有十六个元素。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.vector_iterator",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.transform.predicated_tile_access_iterator_predicates",
     "learned": false,
     "title": "PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词",
@@ -25129,6 +25149,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.conv.conv_tile_iterator_fragment",
+    "learned": false,
+    "title": "TileIterator::Fragment · 卷积输入 tile 的线程片段类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIterator::Fragment": "卷积输入 tile 的线程片段类型。"
+    },
+    "knowledge_points": [
+      "以 64×32 卷积输入 tile 核对每线程片段容量。片段包含每次向量访问的所有 FP16 元素。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_tile_iterator",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.conv.default_dgrad",
     "learned": false,
     "title": "DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核",
@@ -27499,6 +27539,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.shared_load_iterator_fragment",
+    "learned": false,
+    "title": "SharedLoadIterator::Fragment · 尾处理共享内存读取的片段类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SharedLoadIterator::Fragment": "尾处理共享内存读取的片段类型。"
+    },
+    "knowledge_points": [
+      "以 32×32 tile 的紧凑线程图核对 FP32 片段容量，由列、行、组、簇四级迭代次数与向量宽度共同确定。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.shared_load_iterator",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.epilogue_base_warp_count",
     "learned": false,
     "title": "EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数",
@@ -28372,6 +28432,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.warp.mma_tensor_op_fragment_iterator_fragment",
+    "learned": false,
+    "title": "MmaTensorOpFragmentIterator::Fragment · 双 GEMM 累加切片的输出片段",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpFragmentIterator::Fragment": "双 GEMM 累加切片的输出片段。"
+    },
+    "knowledge_points": [
+      "用 16×8 切片核对每线程取得四个元素，原 16×16 累加 tile 每线程保存八个元素。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_fragment_iterator",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.transform.warp.vector_fragment_iterator",
     "learned": false,
     "title": "VectorFragmentIterator · 从线程块向量片段中切出连续的 warp 输入切片",
@@ -28389,6 +28469,26 @@
       "cutlass.gemm.gemm_shape",
       "cutlass.layout.pitch_linear_layout",
       "cutlass.layout.pitch_linear_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.warp.vector_fragment_iterator_fragment",
+    "learned": false,
+    "title": "VectorFragmentIterator::Fragment · warp 尺度向量的一次读取片段",
+    "standard": "c++17",
+    "section": "cutlass/transform/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VectorFragmentIterator::Fragment": "warp 尺度向量的一次读取片段。"
+    },
+    "knowledge_points": [
+      "核对 FP32 尺度向量的单次片段有四个元素，完整输入有十六个。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.warp.vector_fragment_iterator",
+      "cutlass.numeric.array"
     ],
     "cuda_arch": "sm_90a"
   },
