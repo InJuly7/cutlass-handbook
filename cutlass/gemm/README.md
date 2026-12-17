@@ -313,3 +313,8 @@
   - `KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum` 为逐组 A/B 指针与 stride 的 E4M3 主循环选择协作及 fast accumulation 路径.
   - 构建器同时保留 FP8 fast accumulation 调度和 A/B 的指针式步长. 静态检查 128 位输入对齐所对应的元素数量.
   - 先修 [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [kernel_cooperative_fp8_fast_accum.cu](kernel_cooperative_fp8_fast_accum.cu), [sizeof_bits.cpp](../numeric/sizeof_bits.cpp)
+
+- [ ] [组合 · 将 INT4 权重按 K 分组解量化后做 GEMM](mixed_int4_group_scale.cu)
+  - A 用 BF16, B 用紧凑的有符号 INT4. 一个输出列沿 K 使用两个不同缩放值.
+  - 用 CuTe tuple 将权重与缩放类型配对, 交换并转置乘法的描述. H20 实跑结果与逐元素参考一致.
+  - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp), [adapter_call.cu](adapter_call.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [epi_tma_cooperative.cu](epi_tma_cooperative.cu)
