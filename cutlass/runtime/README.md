@@ -32,6 +32,11 @@
   - 一个 warp 中每个线程验证返回值，lane 0 单独写出观察值.
   - 先修 无
 
+- [ ] [cutlass::arch::LaneId · 读取 warp 内的硬件 lane 编号](arch_lane_id.cu)
+  - `cutlass::arch::LaneId` 读取 laneid 寄存器，返回当前线程在 warp 内的编号.
+  - 一个 warp 中每个线程核对硬件 lane 编号，由 lane 0 写出 warp 共用的值.
+  - 先修 无
+
 - [ ] [launch_dependent_grids · 在生产者内发出依赖启动信号](launch_dependent_grids.cu)
   - `launch_dependent_grids` 给运行时发出允许后继网格提前启动的提示. 调度时机由运行时决定.
   - 生产者提前发出信号. 后继使用 CUDA 的依赖同步, 并逐个核对一个 warp 的输出.

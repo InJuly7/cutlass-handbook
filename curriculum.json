@@ -256,6 +256,7 @@
       "block_compare_equal.cu",
       "block_fill_uniform.cu",
       "canonical_lane_idx.cu",
+      "arch_lane_id.cu",
       "launch_dependent_grids.cu",
       "wait_on_dependent_grids.cu",
       "device_kernel.cu"
@@ -505,6 +506,8 @@
       "sm100_dense_2sm.cu",
       "sm100_ptr_array_dense_1sm.cu",
       "sm100_ptr_array_dense_2sm.cu",
+      "sm100_nvf4_1sm.cu",
+      "sm100_nvf4_2sm.cu",
       "sm100_ptr_array_nvf4_1sm.cu",
       "sm100_ptr_array_nvf4_2sm.cu",
       "sm100_ptr_array_mxf8f6f4_1sm.cu",
