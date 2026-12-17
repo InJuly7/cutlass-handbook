@@ -27923,6 +27923,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator_fragment",
+    "learned": false,
+    "title": "MmaTensorOpMultiplicandTileIterator::Fragment · 取得 TensorOp 输入迭代器的片段类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpMultiplicandTileIterator::Fragment": "取得 TensorOp 输入迭代器的片段类型。"
+    },
+    "knowledge_points": [
+      "对同一 FP16 warp MMA 核对 A、B 迭代器的片段类型，每 lane 的两个片段均有 16 个半精度元素。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator_add_tile_offset",
     "learned": false,
     "title": "MmaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 warp 的乘数 tile",
@@ -28001,6 +28021,26 @@
     "prerequisites": [
       "cutlass.gemm.gemm_shape",
       "cutlass.layout.matrix_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_accumulator_tile_iterator_fragment",
+    "learned": false,
+    "title": "MmaTensorOpAccumulatorTileIterator::Fragment · 取得 TensorOp 累加迭代器的片段类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpAccumulatorTileIterator::Fragment": "取得 TensorOp 累加迭代器的片段类型。"
+    },
+    "knowledge_points": [
+      "核对 16×8 与 16×16 累加 tile 的片段容量。N 轴加宽一倍时，每 lane 从 4 个 FP32 累加元素增加到 8 个。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_accumulator_tile_iterator",
+      "cutlass.numeric.array"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -28376,6 +28416,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.warp.fragment_iterator_simt_fragment",
+    "learned": false,
+    "title": "FragmentIteratorSimt::Fragment · 取得一次 SIMT 尾处理读取的片段类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FragmentIteratorSimt::Fragment": "取得一次 SIMT 尾处理读取的片段类型。"
+    },
+    "knowledge_points": [
+      "在 16×32 的 SIMT warp tile 中，单次读取返回 4 个 FP32 元素，每 lane 的完整累加器有 16 个元素。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.warp.fragment_iterator_simt",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.warp.fragment_iterator_tensor_op",
     "learned": false,
     "title": "FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段",
@@ -28392,6 +28452,26 @@
     "prerequisites": [
       "cutlass.numeric.array",
       "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.fragment_iterator_tensor_op_fragment",
+    "learned": false,
+    "title": "FragmentIteratorTensorOp::Fragment · 取得一次 TensorOp 尾处理读取的片段类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FragmentIteratorTensorOp::Fragment": "取得一次 TensorOp 尾处理读取的片段类型。"
+    },
+    "knowledge_points": [
+      "采用 8×8×4 FP64 指令时，32×32 warp tile 的单次读取返回 8 个 double，每 lane 的完整累加器有 32 个 double。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.warp.fragment_iterator_tensor_op",
+      "cutlass.gemm.v2.default_mma_tensor_op"
     ],
     "cuda_arch": "sm_90a"
   },

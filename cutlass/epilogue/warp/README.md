@@ -8,11 +8,23 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt.cu](../../gemm/warp/mma_simt.cu), [mma_simt_policy.cpp](../../gemm/warp/mma_simt_policy.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
 
+- [ ] [FragmentIteratorSimt::Fragment · 取得一次 SIMT 尾处理读取的片段类型](fragment_iterator_simt_fragment.cu)
+  - `FragmentIteratorSimt::Fragment` 取得一次 SIMT 尾处理读取的片段类型。
+  - 在 16×32 的 SIMT warp tile 中，单次读取返回 4 个 FP32 元素，每 lane 的完整累加器有 16 个元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fragment_iterator_simt.cu](fragment_iterator_simt.cu), [array.cpp](../../numeric/array.cpp)
+
 - [ ] [FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段](fragment_iterator_tensor_op.cu)
   - `FragmentIteratorTensorOp` 把 TensorOp 累加器切成逐次写回的行片段
   - 用一条 16×8×16 指令的四个累加元素检查两次读取分别取前两个和后两个值。
   - CUDA 目标架构 `sm_90a`
   - 先修 [array.cpp](../../numeric/array.cpp), [gemm_shape.cu](../../gemm/gemm_shape.cu)
+
+- [ ] [FragmentIteratorTensorOp::Fragment · 取得一次 TensorOp 尾处理读取的片段类型](fragment_iterator_tensor_op_fragment.cu)
+  - `FragmentIteratorTensorOp::Fragment` 取得一次 TensorOp 尾处理读取的片段类型。
+  - 采用 8×8×4 FP64 指令时，32×32 warp tile 的单次读取返回 8 个 double，每 lane 的完整累加器有 32 个 double。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fragment_iterator_tensor_op.cu](fragment_iterator_tensor_op.cu), [default_mma_tensor_op.cu](../../gemm/v2/default_mma_tensor_op.cu)
 
 - [ ] [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](tile_iterator_tensor_op_canonical.cu)
   - `TileIteratorTensorOpCanonical` 用 warp 将 TensorOp 的行片段写回普通行主序矩阵

@@ -8,6 +8,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_tensor_op.cu](../v2/default_mma_tensor_op.cu), [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [operand.cpp](../operand.cpp), [half_t.cpp](../../numeric/half_t.cpp)
 
+- [ ] [MmaTensorOpMultiplicandTileIterator::Fragment · 取得 TensorOp 输入迭代器的片段类型](mma_tensor_op_multiplicand_tile_iterator_fragment.cu)
+  - `MmaTensorOpMultiplicandTileIterator::Fragment` 取得 TensorOp 输入迭代器的片段类型。
+  - 对同一 FP16 warp MMA 核对 A、B 迭代器的片段类型，每 lane 的两个片段均有 16 个半精度元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_multiplicand_tile_iterator.cu](mma_tensor_op_multiplicand_tile_iterator.cu), [array.cpp](../../numeric/array.cpp)
+
 - [ ] [MmaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 warp 的乘数 tile](mma_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
   - `MmaTensorOpMultiplicandTileIterator::add_tile_offset` 移动 warp 的乘数 tile
   - 一个 warp 从 2×2 个 16×16 tile 中读取带不同标记的片段，验证列移动、行移动和逆向复位。
@@ -31,6 +37,12 @@
   - 用 16×8 指令 tile 验证每 lane 负责上下两个各含两个元素的区块，对输出逐元素核对。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp)
+
+- [ ] [MmaTensorOpAccumulatorTileIterator::Fragment · 取得 TensorOp 累加迭代器的片段类型](mma_tensor_op_accumulator_tile_iterator_fragment.cu)
+  - `MmaTensorOpAccumulatorTileIterator::Fragment` 取得 TensorOp 累加迭代器的片段类型。
+  - 核对 16×8 与 16×16 累加 tile 的片段容量。N 轴加宽一倍时，每 lane 从 4 个 FP32 累加元素增加到 8 个。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_accumulator_tile_iterator.cu](mma_tensor_op_accumulator_tile_iterator.cu), [array.cpp](../../numeric/array.cpp)
 
 - [ ] [MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标](mma_tensor_op_accumulator_tensor_coord.cu)
   - `MmaTensorOpAccumulatorTileIterator::TensorCoord` 读取 Tensor Core 累加片段的矩阵坐标

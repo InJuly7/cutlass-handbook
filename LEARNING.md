@@ -1,4 +1,4 @@
-# 学习进度 0/1419
+# 学习进度 0/1423
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1536,15 +1536,17 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/21</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/23</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
 - ⬜ [MmaTensorOpMultiplicandTileIterator · 从乘数角色和指令 tile 确定 warp 的输入迭代器](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator.cu)
+- ⬜ [MmaTensorOpMultiplicandTileIterator::Fragment · 取得 TensorOp 输入迭代器的片段类型](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_fragment.cu)
 - ⬜ [MmaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpMultiplicandTileAccessIterator · 按 warp 线程分工装入 A 的访问片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_access_iterator.cu)
 - ⬜ [MmaTensorOpMultiplicandTileAccessIterator::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator.cu)
+- ⬜ [MmaTensorOpAccumulatorTileIterator::Fragment · 取得 TensorOp 累加迭代器的片段类型](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator_fragment.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标](cutlass/gemm/warp/mma_tensor_op_accumulator_tensor_coord.cu)
 - ⬜ [MmaVoltaTensorOpAccumulatorTileIterator · 构造 Volta 累加片段迭代器](cutlass/gemm/warp/mma_volta_accumulator_tile_iterator.cu)
 - ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标](cutlass/gemm/warp/mma_volta_accumulator_tensor_coord.cu)
@@ -1572,12 +1574,14 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/7</summary>
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/9</summary>
 
 [主题说明](cutlass/epilogue/warp/README.md)
 
 - ⬜ [FragmentIteratorSimt · 按 epilogue 访问顺序从 SIMT 累加器读出切片](cutlass/epilogue/warp/fragment_iterator_simt.cu)
+- ⬜ [FragmentIteratorSimt::Fragment · 取得一次 SIMT 尾处理读取的片段类型](cutlass/epilogue/warp/fragment_iterator_simt_fragment.cu)
 - ⬜ [FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段](cutlass/epilogue/warp/fragment_iterator_tensor_op.cu)
+- ⬜ [FragmentIteratorTensorOp::Fragment · 取得一次 TensorOp 尾处理读取的片段类型](cutlass/epilogue/warp/fragment_iterator_tensor_op_fragment.cu)
 - ⬜ [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](cutlass/epilogue/warp/tile_iterator_tensor_op_canonical.cu)
 - ⬜ [TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵](cutlass/epilogue/warp/tile_iterator_simt_canonical.cu)
 - ⬜ [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.cu)

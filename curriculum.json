@@ -1539,10 +1539,12 @@
     "summary": "用经典 SIMT 和 TensorOp 访问乘数、累加器与片段。",
     "demos": [
       "mma_tensor_op_multiplicand_tile_iterator.cu",
+      "mma_tensor_op_multiplicand_tile_iterator_fragment.cu",
       "mma_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu",
       "mma_tensor_op_multiplicand_tile_access_iterator.cu",
       "mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu",
       "mma_tensor_op_accumulator_tile_iterator.cu",
+      "mma_tensor_op_accumulator_tile_iterator_fragment.cu",
       "mma_tensor_op_accumulator_tensor_coord.cu",
       "mma_volta_accumulator_tile_iterator.cu",
       "mma_volta_accumulator_tensor_coord.cu",
@@ -1575,7 +1577,9 @@
     "summary": "把寄存器中的累加片段映射回标准矩阵。",
     "demos": [
       "fragment_iterator_simt.cu",
+      "fragment_iterator_simt_fragment.cu",
       "fragment_iterator_tensor_op.cu",
+      "fragment_iterator_tensor_op_fragment.cu",
       "tile_iterator_tensor_op_canonical.cu",
       "tile_iterator_simt_canonical.cu",
       "fragment_iterator_complex_tensor_op.cu",
