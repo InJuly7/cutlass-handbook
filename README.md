@@ -46,7 +46,7 @@ g++ -std=c++17 -Ithird-party/cutlass/include -I"$CUDA_HOME/include" -I"$CUDA_HOM
 codex-output/demo
 ```
 
-断言通过时没有输出. `tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行全部实验. 设置 `CXX=clang++` 可切换主机编译器.
+除 [print](cute/atom/print.cpp) 和 [print_tensor](cute/tensor/print_tensor.cpp) 展示打印结果外, 实验默认用断言验证. `tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行全部实验. 设置 `CXX=clang++` 可切换主机编译器.
 
 ## 记录学习进度
 

@@ -16,6 +16,7 @@
   - `tile_to_shape` 将小布局按目标形状重复铺开, 可以保留独立的缓冲槽轴
   - tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage
   - cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B
+  - 扩展带 Swizzle 的布局时, 先扩展内层布局, 再对完整偏移做重排. 8×32 的第二个块从偏移 256 开始, 其首个逻辑元素映到 288.
   - 先修 [layout_k_sw128.cpp](layout_k_sw128.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [underscore.cpp](../tensor/underscore.cpp), [cosize.cpp](../layout/cosize.cpp)
 
 - [ ] [SRegisters · 一次复制的源操作数](s_registers.cu)
@@ -37,6 +38,15 @@
   - `cp_async_wait` 等到本线程最多剩指定数量的最近提交组未完成
   - 先提交一个空组. wait<1> 允许剩一组, wait<0> 要求全部完成. 实际数据检查见组合实验.
   - 先修 [cp_async_fence.cu](cp_async_fence.cu)
+
+- [ ] [SM80_CP_ASYNC_CACHEGLOBAL · 一次异步复制 16 字节](cp_async_cacheglobal.cu)
+  - `SM80_CP_ASYNC_CACHEGLOBAL` 以 .cg 缓存策略从全局内存异步搬到共享内存. 该操作要求单次访问为 16 字节.
+  - 每个线程复制一个 int4, 提交并等待自己的组后读回. 验证四个分量, 不测缓存命中率.
+  - 先修 [cp_async_wait.cu](cp_async_wait.cu), [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [组合 · 从位布局推导一次异步搬运的元素数](cacheglobal_atom.cpp)
+  - 一个线程的一次 .cg 访问有 128 位. Copy_Atom 将它解释为 8 个 half, 一个 warp 共搬运 512 字节. 这里只验证类型和布局.
+  - 先修 [cp_async_cacheglobal.cu](cp_async_cacheglobal.cu), [copy_atom.cpp](../atom/copy_atom.cpp), [uint128.cpp](../tensor/uint128.cpp)
 
 - [ ] [组合 · 跨线程读取两组异步复制的结果](cp_async.cu)
   - 每个线程各提交两组. 等第一组后同步读取相邻线程的数据, 再排空第二组并逐项核对.

@@ -136,3 +136,16 @@ class Learning(unittest.TestCase):
             check_lessons(demo)
         meta["warp_reason"] = "两个 warp 分别生产和消费同一块共享数据."
         check_lessons(demo)
+
+    def test_qualified_tile_type_has_its_own_entry(self):
+        for term in ("Tile", "cute::Tile"):
+            matches = list(find(self.root, term))
+            self.assertEqual(len(matches), 1)
+            self.assertIn("cute/tensor/tile.cpp", matches[0])
+
+    def test_data_member_requires_prior_lesson(self):
+        page = self.root / "cute/tensor/make_tensor.cpp"
+        sync(self.root, "check")
+        page.write_text(page.read_text().replace("view(1, 2) = 42;", "view.data()[5] = 42;"))
+        with self.assertRaisesRegex(ValueError, "missing prerequisites.*data"):
+            sync(self.root, "index")

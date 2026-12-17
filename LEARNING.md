@@ -1,12 +1,14 @@
-# 学习进度 0/147
+# 学习进度 0/168
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/16</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/18</summary>
 
 [主题说明](cute/layout/README.md)
 
 - ⬜ [Int · 编译期整数](cute/layout/int.cpp)
+- ⬜ [min · 限制预览范围](cute/layout/min.cpp)
+- ⬜ [max · 比较两段空间需求](cute/layout/max.cpp)
 - ⬜ [make_shape · 按轴排列长度](cute/layout/make_shape.cpp)
 - ⬜ [Shape · 显式写出形状类型](cute/layout/shape.cpp)
 - ⬜ [rank · 最外层有几个轴](cute/layout/rank.cpp)
@@ -36,18 +38,24 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/15</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/21</summary>
 
 [主题说明](cute/tensor/README.md)
 
 - ⬜ [make_tensor · 视图、自有存储和别名](cute/tensor/make_tensor.cpp)
+- ⬜ [Tensor · 由构造结果推导张量类型](cute/tensor/tensor.cpp)
+- ⬜ [value_type · 从张量类型取得元素类型](cute/tensor/value_type.cpp)
 - ⬜ [make_coord · 用一组下标定位元素](cute/tensor/make_coord.cpp)
 - ⬜ [_ · 切片时保留一轴](cute/tensor/underscore.cpp)
+- ⬜ [data · 取得切片的存储起点](cute/tensor/data.cpp)
 - ⬜ [make_identity_tensor · 用坐标追踪元素](cute/tensor/make_identity_tensor.cpp)
 - ⬜ [tiled_divide · 块内位置与块编号](cute/tensor/tiled_divide.cpp)
 - ⬜ [local_partition · 按线程编号选取元素](cute/tensor/local_partition.cpp)
 - ⬜ [make_tile · 组合各轴分块描述](cute/tensor/make_tile.cpp)
+- ⬜ [cute::Tile · 显式写出分块类型](cute/tensor/tile.cpp)
 - ⬜ [local_tile · 按块坐标选取元素](cute/tensor/local_tile.cpp)
+- ⬜ [group_modes · 把相邻轴合成一个可索引的轴](cute/tensor/group_modes.cpp)
+- ⬜ [print_tensor · 按逻辑坐标查看数值](cute/tensor/print_tensor.cpp)
 - ⬜ [select · 提取指定的轴](cute/tensor/select.cpp)
 - ⬜ [Step · 分块时忽略一个轴](cute/tensor/step.cpp)
 - ⬜ [uint128_t · 128 位访问单位](cute/tensor/uint128.cpp)
@@ -74,11 +82,12 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/27</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/38</summary>
 
 [主题说明](cute/atom/README.md)
 
 - ⬜ [UniversalCopy · 指定一次赋值的访问类型](cute/atom/universal_copy.cpp)
+- ⬜ [Copy_Traits · 查看一次复制的线程数和位布局](cute/atom/copy_traits.cpp)
 - ⬜ [Copy_Atom · 一次操作对应多少个值](cute/atom/copy_atom.cpp)
 - ⬜ [make_tiled_copy · 把线程布局和值布局组合为复制计划](cute/atom/make_tiled_copy.cpp)
 - ⬜ [get_slice · 选取编号对应的线程对象](cute/atom/get_slice.cpp)
@@ -97,18 +106,28 @@
 - ⬜ [MMA_Traits · 从操作类型读取矩阵形状](cute/atom/mma_traits.cpp)
 - ⬜ [MMA_Atom · 读取乘加原子需要的线程数](cute/atom/mma_atom.cpp)
 - ⬜ [make_tiled_mma · 从单个原子构造乘加计划](cute/atom/make_tiled_mma.cpp)
+- ⬜ [TiledMMA · 从返回值推导乘加计划类型](cute/atom/tiled_mma.cpp)
 - ⬜ [tile_size · 读取三个轴的覆盖范围](cute/atom/tile_size.cpp)
+- ⬜ [print · 查看乘加布局](cute/atom/print.cpp)
+- ⬜ [partition_A · 定位线程的左输入](cute/atom/partition_a.cpp)
+- ⬜ [partition_B · 定位线程的右输入](cute/atom/partition_b.cpp)
 - ⬜ [partition_C · 线程持有的输出视图](cute/atom/partition_c.cpp)
 - ⬜ [partition_fragment_C · 私有输出片段](cute/atom/partition_fragment_c.cpp)
 - ⬜ [组合 · 核对输出覆盖和片段大小](cute/atom/mma_coverage.cpp)
 - ⬜ [partition_fragment_A · 左输入的私有片段](cute/atom/partition_fragment_a.cpp)
+- ⬜ [partition_fragment_B · 右输入的私有片段](cute/atom/partition_fragment_b.cpp)
 - ⬜ [SM75_U32x4_LDSM_N · 共享内存加载的目标宽度](cute/atom/ldsm.cpp)
 - ⬜ [make_tiled_copy_A · 由乘加分工推导左输入加载计划](cute/atom/make_tiled_copy_a.cpp)
+- ⬜ [make_tiled_copy_B · 从 B 反推加载分工](cute/atom/make_tiled_copy_b.cpp)
+- ⬜ [make_tiled_copy_C · 从输出反推写回分工](cute/atom/make_tiled_copy_c.cpp)
 - ⬜ [retile_D · 重排片段视图](cute/atom/retile_d.cpp)
+- ⬜ [retile_S · 用复制源的索引查看寄存器](cute/atom/retile_s.cpp)
+- ⬜ [组合 · 合并源视图的两个重复轴](cute/atom/grouped_view.cpp)
+- ⬜ [组合 · 区分乘加的输入片段和输出片段](cute/atom/mma_accumulate.cu)
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/26</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/28</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -119,6 +138,8 @@
 - ⬜ [SM80_CP_ASYNC_CACHEALWAYS · 异步复制的访问宽度](cute/arch/cp_async_load.cu)
 - ⬜ [cp_async_fence · 提交当前组](cute/arch/cp_async_fence.cu)
 - ⬜ [cp_async_wait · 指定允许剩余的组数](cute/arch/cp_async_wait.cu)
+- ⬜ [SM80_CP_ASYNC_CACHEGLOBAL · 一次异步复制 16 字节](cute/arch/cp_async_cacheglobal.cu)
+- ⬜ [组合 · 从位布局推导一次异步搬运的元素数](cute/arch/cacheglobal_atom.cpp)
 - ⬜ [组合 · 跨线程读取两组异步复制的结果](cute/arch/cp_async.cu)
 - ⬜ [fence_barrier_init · 发布屏障初始化](cute/arch/fence_barrier_init.cu)
 - ⬜ [ClusterTransactionBarrier · 到达计数和事务字节数](cute/arch/transaction_barrier.cu)

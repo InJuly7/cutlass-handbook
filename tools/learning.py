@@ -24,11 +24,12 @@ def find(root, term):
             definitions = meta["primitives"]
             points = meta["knowledge_points"]
             fields = [meta["id"], meta["title"], *definitions, *definitions.values(), *points]
+            names = [api.removeprefix("cute::").removeprefix("cutlass::") for api in definitions]
             if any(query.casefold() in field.casefold() for field in fields):
                 matches = related
-                if query in definitions:
+                if query in names:
                     matches = exact
-                elif query.casefold() in map(str.casefold, definitions):
+                elif query.casefold() in map(str.casefold, names):
                     matches = folded
                 lines = [f"{key}  {value}" for key, value in definitions.items()]
                 matches.append(f"{path}  {meta['title']}\n  " + "\n  ".join(lines + points))
@@ -74,6 +75,9 @@ def check_lessons(lessons):
         code = re.sub(r'(?m)^#include.*|//.*|"(?:\\.|[^"\\])*"', "", code)
         code = re.sub(r"\bcutlass::gemm\b|\.(?:size|get)\(", "", code)
         used = set(pattern.findall(code))
+        # Only member calls refer to Tensor::data, not declarations like int data[4].
+        if not re.search(r"(?:\.|->)\s*data\s*\(", code):
+            used.discard("data")
         if not used.issuperset(meta["primitives"]):
             raise ValueError(f"{path}: example must use the declared primitive")
         missing = used - closure[meta["id"]]
