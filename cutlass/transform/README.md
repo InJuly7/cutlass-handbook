@@ -25,6 +25,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp), [aligned_array.cpp](../numeric/aligned_array.cpp)
 
+- [ ] [PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile](predicated_tile_access_iterator_add_tile_offset.cu)
+  - `PredicatedTileAccessIterator::add_tile_offset` 按逻辑 tile 坐标移动带谓词的访问迭代器
+  - 沿行主序矩阵的列推进。第一步越过先处理的 16 列余块，第二步跨越完整的 32 列。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [predicated_tile_access_iterator.cu](predicated_tile_access_iterator.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [row_major.cpp](../layout/row_major.cpp)
+
 - [ ] [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](tile_access_iterator_access_type.cu)
   - `PredicatedTileAccessIterator::AccessType` 读取一次向量访问的元素类型和对齐
   - 模板传入两个 int 的对齐访问类型。验证它占 8 字节，并可从四元素线程向量中拆成两次访问。

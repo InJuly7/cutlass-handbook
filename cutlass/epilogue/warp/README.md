@@ -37,3 +37,9 @@
   - 用一个 warp 写入间距为 16 的 8×8 逻辑 tile，再由不同 lane 读回。核对物理填充和读取值。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu)
+
+- [ ] [TileIteratorTensorOp::add_tile_offset · 按行列 tile 移动累加片段](tile_iterator_tensor_op_add_tile_offset.cu)
+  - `TileIteratorTensorOp::add_tile_offset` 按行列 tile 移动累加片段
+  - 一个 warp 在行距为 24 的共享内存中移动到第 8 行第 8 列，写入 8×8 tile，再倒退一步读回原点。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tile_iterator_tensor_op.cu](tile_iterator_tensor_op.cu), [row_major.cpp](../../layout/row_major.cpp)

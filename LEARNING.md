@@ -1,4 +1,4 @@
-# 学习进度 0/1254
+# 学习进度 0/1256
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -624,7 +624,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/13</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/14</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -632,6 +632,7 @@
 - ⬜ [PredicatedTileIterator · 用边界谓词加载和存回片段](cutlass/transform/predicated_tile_iterator.cu)
 - ⬜ [PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段](cutlass/transform/tile_iterator_fragment.cu)
 - ⬜ [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](cutlass/transform/predicated_tile_access_iterator.cu)
+- ⬜ [PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile](cutlass/transform/predicated_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](cutlass/transform/tile_access_iterator_access_type.cu)
 - ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
 - ⬜ [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](cutlass/transform/regular_tile_iterator.cu)
@@ -1401,7 +1402,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/6</summary>
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/7</summary>
 
 [主题说明](cutlass/epilogue/warp/README.md)
 
@@ -1411,6 +1412,7 @@
 - ⬜ [TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵](cutlass/epilogue/warp/tile_iterator_simt_canonical.cu)
 - ⬜ [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.cu)
 - ⬜ [TileIteratorTensorOp · 按 TensorOp 的线程分工读写带填充的共享内存 tile](cutlass/epilogue/warp/tile_iterator_tensor_op.cu)
+- ⬜ [TileIteratorTensorOp::add_tile_offset · 按行列 tile 移动累加片段](cutlass/epilogue/warp/tile_iterator_tensor_op_add_tile_offset.cu)
 
 </details>
 

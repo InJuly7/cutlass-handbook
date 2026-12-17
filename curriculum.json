@@ -630,6 +630,7 @@
       "predicated_tile_iterator.cu",
       "tile_iterator_fragment.cu",
       "predicated_tile_access_iterator.cu",
+      "predicated_tile_access_iterator_add_tile_offset.cu",
       "tile_access_iterator_access_type.cu",
       "pitch_linear_warp_raked_thread_map.cpp",
       "regular_tile_iterator.cu",
@@ -1408,7 +1409,8 @@
       "tile_iterator_tensor_op_canonical.cu",
       "tile_iterator_simt_canonical.cu",
       "fragment_iterator_complex_tensor_op.cu",
-      "tile_iterator_tensor_op.cu"
+      "tile_iterator_tensor_op.cu",
+      "tile_iterator_tensor_op_add_tile_offset.cu"
     ]
   },
   {
