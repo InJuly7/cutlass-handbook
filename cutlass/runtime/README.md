@@ -42,6 +42,13 @@
   - 一个 warp 中每个线程核对硬件 lane 编号，由 lane 0 写出 warp 共用的值.
   - 先修 无
 
+- [ ] [cutlass::arch::synclog_setup · 准备设备同步日志](synclog_setup.cu)
+  - `cutlass::arch::synclog_setup` 启用 CUTLASS_ENABLE_SYNCLOG 后为可见设备分配或清零同步日志缓冲区.
+  - 两次初始化保留同一缓冲地址. 模拟已写入一字后再次初始化, 核对写入计数清零.
+  - CUDA 目标架构 `sm_90a`
+  - NVCC 需要 `-rdc=true` 以链接设备变量.
+  - 先修 无
+
 - [ ] [launch_dependent_grids · 在生产者内发出依赖启动信号](launch_dependent_grids.cu)
   - `launch_dependent_grids` 给运行时发出允许后继网格提前启动的提示. 调度时机由运行时决定.
   - 生产者提前发出信号. 后继使用 CUDA 的依赖同步, 并逐个核对一个 warp 的输出.

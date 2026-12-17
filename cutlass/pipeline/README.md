@@ -149,3 +149,17 @@
   - `ClusterBarrier::try_wait` 对给定相位发起一次带有限等待的探测并返回是否完成.
   - 检查同一个屏障在唯一一次到达之前和之后返回不同结果.
   - 先修 [cluster_barrier.cu](cluster_barrier.cu), [fence_barrier_init.cu](../../cute/arch/fence_barrier_init.cu)
+
+- [ ] [cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件](synclog_named_barrier_arrive.cu)
+  - `cutlass::arch::synclog_emit_named_barrier_arrive` 在同步日志中写入命名屏障的到达记录. 实际同步由单独的屏障指令执行.
+  - 一个 warp 最终只写入一条日志. 核对事件类型、源位置、参与线程数和屏障编号.
+  - CUDA 目标架构 `sm_90a`
+  - NVCC 需要 `-rdc=true` 以链接设备变量.
+  - 先修 [synclog_setup.cu](../runtime/synclog_setup.cu)
+
+- [ ] [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](synclog_named_barrier_arrive_and_wait.cu)
+  - `cutlass::arch::synclog_emit_named_barrier_arrive_and_wait` 在同步日志中写入命名屏障的到达并等待记录. 实际同步由单独的屏障指令执行.
+  - 一个 warp 最终只写入一条日志. 核对事件类型、源位置、参与线程数和屏障编号.
+  - CUDA 目标架构 `sm_90a`
+  - NVCC 需要 `-rdc=true` 以链接设备变量.
+  - 先修 [synclog_setup.cu](../runtime/synclog_setup.cu)

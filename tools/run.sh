@@ -28,7 +28,12 @@ for src in cute/*/*.cpp cutlass/*/*.cpp cutlass/*/*.cu cute/*/*.cu; do
             echo "PTX $src"
             continue
         fi
-        "$nvcc" -std=c++17 --expt-relaxed-constexpr -arch="$arch" "${includes[@]}" "$src" -o "$bin"
+        cuda_link_flags=()
+        if grep -q '^  "cuda_rdc": true[, ]*$' "$src"; then
+            cuda_link_flags+=(-rdc=true)
+        fi
+        "$nvcc" -std=c++17 --expt-relaxed-constexpr -arch="$arch" "${includes[@]}" \
+            "${cuda_link_flags[@]}" "$src" -o "$bin"
         if [[ "$mode" == build ]]; then
             echo "BUILT $src"
             continue

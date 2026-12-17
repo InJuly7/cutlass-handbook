@@ -1,4 +1,4 @@
-# 学习进度 0/450
+# 学习进度 0/453
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -250,7 +250,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/11</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/12</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -262,6 +262,7 @@
 - ⬜ [BlockFillRandomUniform · 生成范围内的均匀随机元素](cutlass/runtime/block_fill_uniform.cu)
 - ⬜ [canonical_lane_idx · 取得 warp 内的 lane 编号](cutlass/runtime/canonical_lane_idx.cu)
 - ⬜ [cutlass::arch::LaneId · 读取 warp 内的硬件 lane 编号](cutlass/runtime/arch_lane_id.cu)
+- ⬜ [cutlass::arch::synclog_setup · 准备设备同步日志](cutlass/runtime/synclog_setup.cu)
 - ⬜ [launch_dependent_grids · 在生产者内发出依赖启动信号](cutlass/runtime/launch_dependent_grids.cu)
 - ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
 - ⬜ [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](cutlass/runtime/device_kernel.cu)
@@ -339,7 +340,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/28</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/30</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -371,6 +372,8 @@
 - ⬜ [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](cutlass/pipeline/reserved_named_barriers.cpp)
 - ⬜ [GenericBarrier · 选择 warp 内同步策略传递全局标志](cutlass/pipeline/generic_warp_barrier.cu)
 - ⬜ [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cutlass/pipeline/cluster_barrier_try_wait.cu)
+- ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件](cutlass/pipeline/synclog_named_barrier_arrive.cu)
+- ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](cutlass/pipeline/synclog_named_barrier_arrive_and_wait.cu)
 
 </details>
 

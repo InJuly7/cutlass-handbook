@@ -260,6 +260,7 @@
       "block_fill_uniform.cu",
       "canonical_lane_idx.cu",
       "arch_lane_id.cu",
+      "synclog_setup.cu",
       "launch_dependent_grids.cu",
       "wait_on_dependent_grids.cu",
       "device_kernel.cu"
@@ -368,7 +369,9 @@
       "canonical_warp_idx.cu",
       "reserved_named_barriers.cpp",
       "generic_warp_barrier.cu",
-      "cluster_barrier_try_wait.cu"
+      "cluster_barrier_try_wait.cu",
+      "synclog_named_barrier_arrive.cu",
+      "synclog_named_barrier_arrive_and_wait.cu"
     ]
   },
   {

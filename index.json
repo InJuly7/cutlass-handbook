@@ -4006,6 +4006,24 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.runtime.synclog_setup",
+    "learned": false,
+    "title": "cutlass::arch::synclog_setup · 准备设备同步日志",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "cuda_rdc": true,
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::synclog_setup": "启用 CUTLASS_ENABLE_SYNCLOG 后为可见设备分配或清零同步日志缓冲区."
+    },
+    "knowledge_points": [
+      "两次初始化保留同一缓冲地址. 模拟已写入一字后再次初始化, 核对写入计数清零."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.runtime.launch_dependent_grids",
     "learned": false,
     "title": "launch_dependent_grids · 在生产者内发出依赖启动信号",
@@ -5515,6 +5533,46 @@
     "prerequisites": [
       "cutlass.pipeline.cluster_barrier",
       "cute.arch.fence_barrier_init"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.synclog_named_barrier_arrive",
+    "learned": false,
+    "title": "cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "cuda_rdc": true,
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::synclog_emit_named_barrier_arrive": "在同步日志中写入命名屏障的到达记录. 实际同步由单独的屏障指令执行."
+    },
+    "knowledge_points": [
+      "一个 warp 最终只写入一条日志. 核对事件类型、源位置、参与线程数和屏障编号."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.synclog_setup"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.synclog_named_barrier_arrive_and_wait",
+    "learned": false,
+    "title": "cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "cuda_rdc": true,
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::synclog_emit_named_barrier_arrive_and_wait": "在同步日志中写入命名屏障的到达并等待记录. 实际同步由单独的屏障指令执行."
+    },
+    "knowledge_points": [
+      "一个 warp 最终只写入一条日志. 核对事件类型、源位置、参与线程数和屏障编号."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.synclog_setup"
     ]
   },
   {

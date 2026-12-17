@@ -126,9 +126,10 @@ def sync(root, action, targets=()):
                     meta["kind"] != "cuda"
                     or re.fullmatch(r"sm_\d+[af]?", str(meta["cuda_arch"])) is None
                 ))
-                or ("compile_only" in meta and (
-                    meta["kind"] != "cuda" or type(meta["compile_only"]) is not bool
-                ))
+                or any(
+                    flag in meta and (meta["kind"] != "cuda" or type(meta[flag]) is not bool)
+                    for flag in ("compile_only", "cuda_rdc")
+                )
                 or "lesson" not in meta
                 or not all(
                     meta[k]
@@ -181,6 +182,7 @@ def sync(root, action, targets=()):
                 *(["  - " + m["warp_reason"]] if m.get("warp_reason") else []),
                 *([f"  - CUDA 目标架构 `{m['cuda_arch']}`"] if m.get("cuda_arch") else []),
                 *(["  - 验证方式为编译生成 PTX."] if m.get("compile_only") else []),
+                *(["  - NVCC 需要 `-rdc=true` 以链接设备变量."] if m.get("cuda_rdc") else []),
                 "  - 先修 " + (links or "无"),
                 "",
             ]
