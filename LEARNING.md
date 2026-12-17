@@ -1,4 +1,4 @@
-# 学习进度 0/930
+# 学习进度 0/975
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -769,7 +769,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/57</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/66</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -830,10 +830,19 @@
 - ⬜ [sm90_partition_for_epilogue · 按尾处理子块和线程划分输出张量](cutlass/epilogue/sm90_partition_for_epilogue.cu)
 - ⬜ [Sm90AuxStore · 在返回片段的同时写一份辅助输出](cutlass/epilogue/sm90_aux_store.cu)
 - ⬜ [Sm90AuxArrayStore · 为指针数组的辅助输出选择存储节点](cutlass/epilogue/sm90_aux_array_store.cu)
+- ⬜ [TmaWarpSpecialized1Sm · SM100 单 SM 的 TMA 尾处理](cutlass/epilogue/tma_warp_specialized_1sm.cu)
+- ⬜ [TmaWarpSpecialized2Sm · SM100 双 SM 的 TMA 尾处理](cutlass/epilogue/tma_warp_specialized_2sm.cu)
+- ⬜ [NoSmemWarpSpecialized1Sm · SM100 单 SM 的无共享内存尾处理](cutlass/epilogue/no_smem_warp_specialized_1sm.cu)
+- ⬜ [NoSmemWarpSpecialized2Sm · SM100 双 SM 的无共享内存尾处理](cutlass/epilogue/no_smem_warp_specialized_2sm.cu)
+- ⬜ [PtrArrayTmaWarpSpecialized1Sm · 单 SM 指针数组 TMA 尾处理](cutlass/epilogue/ptr_array_tma_warp_specialized_1sm.cu)
+- ⬜ [PtrArrayTmaWarpSpecialized2Sm · 双 SM 指针数组 TMA 尾处理](cutlass/epilogue/ptr_array_tma_warp_specialized_2sm.cu)
+- ⬜ [PtrArrayNoSmemWarpSpecialized1Sm · 单 SM 指针数组无共享内存尾处理](cutlass/epilogue/ptr_array_no_smem_warp_specialized_1sm.cu)
+- ⬜ [PtrArrayNoSmemWarpSpecialized2Sm · 双 SM 指针数组无共享内存尾处理](cutlass/epilogue/ptr_array_no_smem_warp_specialized_2sm.cu)
+- ⬜ [FastF32NoSmemWarpSpecialized2Sm · 双 SM 的快速 FP32 尾处理](cutlass/epilogue/fast_f32no_smem_warp_specialized_2sm.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/136</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/172</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -973,6 +982,42 @@
 - ⬜ [CLCResponse · 读取动态调度响应的字节数](cutlass/gemm/scheduler_clc_response.cu)
 - ⬜ [IsDynamicPersistent · 区分静态与动态持久调度器](cutlass/gemm/scheduler_is_dynamic.cu)
 - ⬜ [ThrottlePipeline · 读取调度背压对应的流水线类型](cutlass/gemm/scheduler_throttle_pipeline.cu)
+- ⬜ [KernelCpAsyncWarpSpecialized · 为 cp.async 传输分配生产 warp](cutlass/gemm/cpasync_warp_specialized.cu)
+- ⬜ [KernelCpAsyncWarpSpecializedPingpong · 交替使用两个计算 warp group](cutlass/gemm/cpasync_pingpong.cu)
+- ⬜ [KernelCpAsyncWarpSpecializedCooperative · 让计算 warp group 协作处理一个 tile](cutlass/gemm/cpasync_cooperative.cu)
+- ⬜ [KernelTmaWarpSpecialized · 为 TMA 传输和 GMMA 分配不同角色](cutlass/gemm/kernel_tma_warp_specialized.cu)
+- ⬜ [KernelTmaWarpSpecializedFP8FastAccum · 选择快速 FP8 累加](cutlass/gemm/kernel_fp8_fast_accum.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedPingpong · 对指针数组执行交替计算](cutlass/gemm/kernel_ptr_array_pingpong.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedPingpongFP8FastAccum · 对指针数组选择快速 FP8 累加](cutlass/gemm/kernel_ptr_array_pingpong_fast_accum.cu)
+- ⬜ [MainloopSm80CpAsyncUnpredicated · SM80 的无谓词异步主循环](cutlass/gemm/sm80_unpredicated_dispatch.cu)
+- ⬜ [MainloopSm90TmaGmmaWarpSpecialized · SM90 TMA 与 GMMA 主循环](cutlass/gemm/sm90_ss_dispatch.cu)
+- ⬜ [MainloopSm90TmaGmmaRmemAWarpSpecialized · SM90 从寄存器读取 A 的主循环](cutlass/gemm/sm90_rs_dispatch.cu)
+- ⬜ [MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput · SM90 通过寄存器路径处理混合输入](cutlass/gemm/sm90_rs_mixed_dispatch.cu)
+- ⬜ [MainloopSm90TmaGmmaWarpSpecializedFP8 · SM90 单独描述 FP8 主循环](cutlass/gemm/sm90_fp8_dispatch.cu)
+- ⬜ [MainloopSm90ArrayTmaGmmaWarpSpecialized · SM90 指针数组主循环](cutlass/gemm/sm90_ptr_array_dispatch.cu)
+- ⬜ [MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput · SM90 指针数组的混合输入主循环](cutlass/gemm/sm90_ptr_array_mixed_dispatch.cu)
+- ⬜ [KernelScheduleSm100Blockwise · 区分按块缩放的 SM100 调度族](cutlass/gemm/sm100_blockwise_family.cu)
+- ⬜ [KernelScheduleSm120Blockwise · 区分按块缩放的 SM120 调度族](cutlass/gemm/sm120_blockwise_family.cu)
+- ⬜ [KernelScheduleSm100MixedInputGemm · 识别 SM100 混合输入调度族](cutlass/gemm/sm100_mixed_input_family.cu)
+- ⬜ [KernelScheduleSm100PtrArrayFastFP32Gemm · 识别 SM100 指针数组的快速 FP32 调度族](cutlass/gemm/sm100_ptr_array_fast_fp32_family.cu)
+- ⬜ [KernelTmaWarpSpecializedMixedInputSmemSm100 · 区分 SM100 共享内存混合输入调度族](cutlass/gemm/sm100_mixed_input_smem_family.cu)
+- ⬜ [KernelSchedule2Sm · 识别由两个 SM 协作的调度](cutlass/gemm/schedule_two_sm_family.cu)
+- ⬜ [KernelTmaWarpSpecializedCooperativeFP8Blockwise · 选择 Hopper 协作式 FP8 按块缩放](cutlass/gemm/hopper_blockwise_cooperative.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise · 选择指针数组协作式 FP8 按块缩放](cutlass/gemm/hopper_ptr_array_blockwise_cooperative.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedPingpongFP8Blockwise · 选择指针数组交替式 FP8 按块缩放](cutlass/gemm/hopper_ptr_array_blockwise_pingpong.cu)
+- ⬜ [KernelTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_fp4_vs16_1sm.cu)
+- ⬜ [KernelTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_fp4_vs16_2sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_ptr_array_fp4_vs16_1sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_ptr_array_fp4_vs16_2sm.cu)
+- ⬜ [is_input_fp8 · 识别两个 Hopper FP8 输入类型](cutlass/gemm/hopper_input_fp8.cu)
+- ⬜ [is_use_rmem_A · 判断 GMMA 的 A 是否走寄存器](cutlass/gemm/hopper_use_rmem_a.cu)
+- ⬜ [gmma_ss_tag_to_major_A · 将 A 布局转换为 GMMA 主维](cutlass/gemm/hopper_ss_major_a.cu)
+- ⬜ [gmma_ss_tag_to_major_B · 将 B 布局转换为 GMMA 主维](cutlass/gemm/hopper_ss_major_b.cu)
+- ⬜ [gmma_rs_tag_to_major_A · 将 RS 路径的 A 布局转换为 GMMA 主维](cutlass/gemm/hopper_rs_major_a.cu)
+- ⬜ [gmma_rs_tag_to_major_B · 将 RS 路径的 B 布局转换为 GMMA 主维](cutlass/gemm/hopper_rs_major_b.cu)
+- ⬜ [sm100_cluster_shape_to_tma_atom_B · 为 B 的 cluster 广播选择 TMA 指令](cutlass/gemm/sm100_tma_atom_b.cu)
+- ⬜ [StageCountAutoCarveoutEpi · 按 epilogue 的共享内存计算预留字节](cutlass/gemm/stage_auto_carveout_epi.cu)
+- ⬜ [SparseTmaWarpSpecializedCooperativeSm120 · SM120 稀疏 GEMM 的协作式尾处理](cutlass/gemm/sparse_tma_warp_specialized_cooperative_sm_120.cu)
 
 </details>
 

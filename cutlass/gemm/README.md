@@ -742,3 +742,219 @@
   - 对比 Hopper Stream-K 的零槽占位类型与 SM100 动态调度的两槽异步背压流水线.
   - CUDA 目标架构 `sm_90a`
   - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [sm100_scheduler_grid_shape.cu](sm100_scheduler_grid_shape.cu), [pipeline_empty.cu](../pipeline/pipeline_empty.cu), [pipeline_async.cu](../pipeline/pipeline_async.cu)
+
+- [ ] [KernelCpAsyncWarpSpecialized · 为 cp.async 传输分配生产 warp](cpasync_warp_specialized.cu)
+  - `KernelCpAsyncWarpSpecialized` 为 cp.async 传输分配生产 warp
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [KernelCpAsyncWarpSpecializedPingpong · 交替使用两个计算 warp group](cpasync_pingpong.cu)
+  - `KernelCpAsyncWarpSpecializedPingpong` 交替使用两个计算 warp group
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [KernelCpAsyncWarpSpecializedCooperative · 让计算 warp group 协作处理一个 tile](cpasync_cooperative.cu)
+  - `KernelCpAsyncWarpSpecializedCooperative` 让计算 warp group 协作处理一个 tile
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [KernelTmaWarpSpecialized · 为 TMA 传输和 GMMA 分配不同角色](kernel_tma_warp_specialized.cu)
+  - `KernelTmaWarpSpecialized` 为 TMA 传输和 GMMA 分配不同角色
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [KernelTmaWarpSpecializedFP8FastAccum · 选择快速 FP8 累加](kernel_fp8_fast_accum.cu)
+  - `KernelTmaWarpSpecializedFP8FastAccum` 选择快速 FP8 累加
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
+- [ ] [KernelPtrArrayTmaWarpSpecializedPingpong · 对指针数组执行交替计算](kernel_ptr_array_pingpong.cu)
+  - `KernelPtrArrayTmaWarpSpecializedPingpong` 对指针数组执行交替计算
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。 A、B 布局使用指针数组形式。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [KernelPtrArrayTmaWarpSpecializedPingpongFP8FastAccum · 对指针数组选择快速 FP8 累加](kernel_ptr_array_pingpong_fast_accum.cu)
+  - `KernelPtrArrayTmaWarpSpecializedPingpongFP8FastAccum` 对指针数组选择快速 FP8 累加
+  - 将调度标签传给 SM90 CollectiveBuilder，验证所构造的主循环采用该调度。 A、B 布局使用指针数组形式。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [shape.cpp](../../cute/layout/shape.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
+- [ ] [MainloopSm80CpAsyncUnpredicated · SM80 的无谓词异步主循环](sm80_unpredicated_dispatch.cu)
+  - `MainloopSm80CpAsyncUnpredicated` SM80 的无谓词异步主循环
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [sm80.cpp](sm80.cpp)
+
+- [ ] [MainloopSm90TmaGmmaWarpSpecialized · SM90 TMA 与 GMMA 主循环](sm90_ss_dispatch.cu)
+  - `MainloopSm90TmaGmmaWarpSpecialized` SM90 TMA 与 GMMA 主循环
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_cooperative.cu](kernel_cooperative.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [MainloopSm90TmaGmmaRmemAWarpSpecialized · SM90 从寄存器读取 A 的主循环](sm90_rs_dispatch.cu)
+  - `MainloopSm90TmaGmmaRmemAWarpSpecialized` SM90 从寄存器读取 A 的主循环
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput · SM90 通过寄存器路径处理混合输入](sm90_rs_mixed_dispatch.cu)
+  - `MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput` SM90 通过寄存器路径处理混合输入
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [MainloopSm90TmaGmmaWarpSpecializedFP8 · SM90 单独描述 FP8 主循环](sm90_fp8_dispatch.cu)
+  - `MainloopSm90TmaGmmaWarpSpecializedFP8` SM90 单独描述 FP8 主循环
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [MainloopSm90ArrayTmaGmmaWarpSpecialized · SM90 指针数组主循环](sm90_ptr_array_dispatch.cu)
+  - `MainloopSm90ArrayTmaGmmaWarpSpecialized` SM90 指针数组主循环
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。 指针数组策略的异步 MMA 级数固定为 1。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput · SM90 指针数组的混合输入主循环](sm90_ptr_array_mixed_dispatch.cu)
+  - `MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput` SM90 指针数组的混合输入主循环
+  - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_ptr_array_pingpong.cu](kernel_ptr_array_pingpong.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [KernelScheduleSm100Blockwise · 区分按块缩放的 SM100 调度族](sm100_blockwise_family.cu)
+  - `KernelScheduleSm100Blockwise` 区分按块缩放的 SM100 调度族
+  - 使用编译断言验证具体调度在构建器中所属的调度族。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_blockwise_1sm.cu](sm100_blockwise_1sm.cu)
+
+- [ ] [KernelScheduleSm120Blockwise · 区分按块缩放的 SM120 调度族](sm120_blockwise_family.cu)
+  - `KernelScheduleSm120Blockwise` 区分按块缩放的 SM120 调度族
+  - 使用编译断言验证具体调度在构建器中所属的调度族。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm120_blockwise_pingpong.cu](sm120_blockwise_pingpong.cu)
+
+- [ ] [KernelScheduleSm100MixedInputGemm · 识别 SM100 混合输入调度族](sm100_mixed_input_family.cu)
+  - `KernelScheduleSm100MixedInputGemm` 识别 SM100 混合输入调度族
+  - 使用编译断言验证具体调度在构建器中所属的调度族。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_mixed_input_1sm.cu](sm100_mixed_input_1sm.cu)
+
+- [ ] [KernelScheduleSm100PtrArrayFastFP32Gemm · 识别 SM100 指针数组的快速 FP32 调度族](sm100_ptr_array_fast_fp32_family.cu)
+  - `KernelScheduleSm100PtrArrayFastFP32Gemm` 识别 SM100 指针数组的快速 FP32 调度族
+  - 使用编译断言验证具体调度在构建器中所属的调度族。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 无
+
+- [ ] [KernelTmaWarpSpecializedMixedInputSmemSm100 · 区分 SM100 共享内存混合输入调度族](sm100_mixed_input_smem_family.cu)
+  - `KernelTmaWarpSpecializedMixedInputSmemSm100` 区分 SM100 共享内存混合输入调度族
+  - 使用编译断言验证具体调度在构建器中所属的调度族。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 无
+
+- [ ] [KernelSchedule2Sm · 识别由两个 SM 协作的调度](schedule_two_sm_family.cu)
+  - `KernelSchedule2Sm` 识别由两个 SM 协作的调度
+  - 使用编译断言验证具体调度在构建器中所属的调度族。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_dense_2sm.cu](sm100_dense_2sm.cu)
+
+- [ ] [KernelTmaWarpSpecializedCooperativeFP8Blockwise · 选择 Hopper 协作式 FP8 按块缩放](hopper_blockwise_cooperative.cu)
+  - `KernelTmaWarpSpecializedCooperativeFP8Blockwise` 选择 Hopper 协作式 FP8 按块缩放
+  - 验证 FP8 按块缩放标签继承同一工作分工的通用调度，同时保留独立类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_cooperative.cu](kernel_cooperative.cu)
+
+- [ ] [KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise · 选择指针数组协作式 FP8 按块缩放](hopper_ptr_array_blockwise_cooperative.cu)
+  - `KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise` 选择指针数组协作式 FP8 按块缩放
+  - 验证 FP8 按块缩放标签继承同一工作分工的通用调度，同时保留独立类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu)
+
+- [ ] [KernelPtrArrayTmaWarpSpecializedPingpongFP8Blockwise · 选择指针数组交替式 FP8 按块缩放](hopper_ptr_array_blockwise_pingpong.cu)
+  - `KernelPtrArrayTmaWarpSpecializedPingpongFP8Blockwise` 选择指针数组交替式 FP8 按块缩放
+  - 验证 FP8 按块缩放标签继承同一工作分工的通用调度，同时保留独立类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_ptr_array_pingpong.cu](kernel_ptr_array_pingpong.cu)
+
+- [ ] [KernelTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](sm103_fp4_vs16_1sm.cu)
+  - `KernelTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103` 选择 SM103 FP4 的向量长度 16 调度
+  - 用静态断言确认 1 SM 调度标签的默认预取策略为使用 TMA 预取。
+  - CUDA 目标架构 `sm_103a`
+  - 先修 无
+
+- [ ] [KernelTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](sm103_fp4_vs16_2sm.cu)
+  - `KernelTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103` 选择 SM103 FP4 的向量长度 16 调度
+  - 用静态断言确认 2 SM 调度标签的默认预取策略为使用 TMA 预取。
+  - CUDA 目标架构 `sm_103a`
+  - 先修 无
+
+- [ ] [KernelPtrArrayTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](sm103_ptr_array_fp4_vs16_1sm.cu)
+  - `KernelPtrArrayTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103` 选择 SM103 FP4 的向量长度 16 调度
+  - 用静态断言确认 1 SM 调度标签的默认预取策略为关闭。
+  - CUDA 目标架构 `sm_103a`
+  - 先修 无
+
+- [ ] [KernelPtrArrayTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](sm103_ptr_array_fp4_vs16_2sm.cu)
+  - `KernelPtrArrayTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103` 选择 SM103 FP4 的向量长度 16 调度
+  - 用静态断言确认 2 SM 调度标签的默认预取策略为关闭。
+  - CUDA 目标架构 `sm_103a`
+  - 先修 无
+
+- [ ] [is_input_fp8 · 识别两个 Hopper FP8 输入类型](hopper_input_fp8.cu)
+  - `is_input_fp8` 识别两个 Hopper FP8 输入类型
+  - 依据两组输入断言实际返回值。属于 CUTLASS 构建器的 detail 辅助接口。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [fp8_e5m2.cpp](../numeric/fp8_e5m2.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [is_use_rmem_A · 判断 GMMA 的 A 是否走寄存器](hopper_use_rmem_a.cu)
+  - `is_use_rmem_A` 判断 GMMA 的 A 是否走寄存器
+  - 依据两组输入断言实际返回值。属于 CUTLASS 构建器的 detail 辅助接口。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [gmma_ss_tag_to_major_A · 将 A 布局转换为 GMMA 主维](hopper_ss_major_a.cu)
+  - `gmma_ss_tag_to_major_A` 将 A 布局转换为 GMMA 主维
+  - 依据两组输入断言实际返回值。属于 CUTLASS 构建器的 detail 辅助接口。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [major.cpp](../../cute/gmma/major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [gmma_ss_tag_to_major_B · 将 B 布局转换为 GMMA 主维](hopper_ss_major_b.cu)
+  - `gmma_ss_tag_to_major_B` 将 B 布局转换为 GMMA 主维
+  - 依据两组输入断言实际返回值。属于 CUTLASS 构建器的 detail 辅助接口。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [major.cpp](../../cute/gmma/major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [gmma_rs_tag_to_major_A · 将 RS 路径的 A 布局转换为 GMMA 主维](hopper_rs_major_a.cu)
+  - `gmma_rs_tag_to_major_A` 将 RS 路径的 A 布局转换为 GMMA 主维
+  - 依据两组输入断言实际返回值。属于 CUTLASS 构建器的 detail 辅助接口。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [major.cpp](../../cute/gmma/major.cpp)
+
+- [ ] [gmma_rs_tag_to_major_B · 将 RS 路径的 B 布局转换为 GMMA 主维](hopper_rs_major_b.cu)
+  - `gmma_rs_tag_to_major_B` 将 RS 路径的 B 布局转换为 GMMA 主维
+  - 依据两组输入断言实际返回值。属于 CUTLASS 构建器的 detail 辅助接口。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [major.cpp](../../cute/gmma/major.cpp)
+
+- [ ] [sm100_cluster_shape_to_tma_atom_B · 为 B 的 cluster 广播选择 TMA 指令](sm100_tma_atom_b.cu)
+  - `sm100_cluster_shape_to_tma_atom_B` 为 B 的 cluster 广播选择 TMA 指令
+  - 在 2 SM MMA 中比较 cluster 的 M 维为 2 与 4 时，B 分别选用直接加载与 multicast。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_tma_2sm_load.cu](../../cute/tma/sm100_tma_2sm_load.cu), [sm100_tma_2sm_load_multicast.cu](../../cute/tma/sm100_tma_2sm_load_multicast.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [StageCountAutoCarveoutEpi · 按 epilogue 的共享内存计算预留字节](stage_auto_carveout_epi.cu)
+  - `StageCountAutoCarveoutEpi` 按 epilogue 的共享内存计算预留字节
+  - 分别将张量缓冲区按 128 字节、流水线缓冲区按 16 字节向上取整，再相加。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [stage_auto.cu](stage_auto.cu)
+
+- [ ] [SparseTmaWarpSpecializedCooperativeSm120 · SM120 稀疏 GEMM 的协作式尾处理](sparse_tma_warp_specialized_cooperative_sm_120.cu)
+  - `SparseTmaWarpSpecializedCooperativeSm120` SM120 稀疏 GEMM 的协作式尾处理
+  - 用两个编译断言验证它是基础调度的一个独立变体。
+  - CUDA 目标架构 `sm_120a`
+  - 先修 [epi_tma_cooperative.cu](epi_tma_cooperative.cu)

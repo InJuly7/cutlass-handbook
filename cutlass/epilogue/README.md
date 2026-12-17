@@ -315,3 +315,57 @@
   - 普通批处理给一个共同步长, 分组模式为每组提供独立步长. 核对两种类型的指针数组与步长参数.
   - CUDA 目标架构 `sm_90a`
   - 先修 [sm90_aux_store.cu](sm90_aux_store.cu), [make_layout.cpp](../../cute/layout/make_layout.cpp), [universal_copy.cpp](../../cute/atom/universal_copy.cpp)
+
+- [ ] [TmaWarpSpecialized1Sm · SM100 单 SM 的 TMA 尾处理](tma_warp_specialized_1sm.cu)
+  - `TmaWarpSpecialized1Sm` SM100 单 SM 的 TMA 尾处理
+  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 无
+
+- [ ] [TmaWarpSpecialized2Sm · SM100 双 SM 的 TMA 尾处理](tma_warp_specialized_2sm.cu)
+  - `TmaWarpSpecialized2Sm` SM100 双 SM 的 TMA 尾处理
+  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 无
+
+- [ ] [NoSmemWarpSpecialized1Sm · SM100 单 SM 的无共享内存尾处理](no_smem_warp_specialized_1sm.cu)
+  - `NoSmemWarpSpecialized1Sm` SM100 单 SM 的无共享内存尾处理
+  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 无
+
+- [ ] [NoSmemWarpSpecialized2Sm · SM100 双 SM 的无共享内存尾处理](no_smem_warp_specialized_2sm.cu)
+  - `NoSmemWarpSpecialized2Sm` SM100 双 SM 的无共享内存尾处理
+  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 无
+
+- [ ] [PtrArrayTmaWarpSpecialized1Sm · 单 SM 指针数组 TMA 尾处理](ptr_array_tma_warp_specialized_1sm.cu)
+  - `PtrArrayTmaWarpSpecialized1Sm` 单 SM 指针数组 TMA 尾处理
+  - 用两个编译断言验证它是基础调度的一个独立变体。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [tma_warp_specialized_1sm.cu](tma_warp_specialized_1sm.cu)
+
+- [ ] [PtrArrayTmaWarpSpecialized2Sm · 双 SM 指针数组 TMA 尾处理](ptr_array_tma_warp_specialized_2sm.cu)
+  - `PtrArrayTmaWarpSpecialized2Sm` 双 SM 指针数组 TMA 尾处理
+  - 用两个编译断言验证它是基础调度的一个独立变体。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [tma_warp_specialized_2sm.cu](tma_warp_specialized_2sm.cu)
+
+- [ ] [PtrArrayNoSmemWarpSpecialized1Sm · 单 SM 指针数组无共享内存尾处理](ptr_array_no_smem_warp_specialized_1sm.cu)
+  - `PtrArrayNoSmemWarpSpecialized1Sm` 单 SM 指针数组无共享内存尾处理
+  - 用两个编译断言验证它是基础调度的一个独立变体。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [no_smem_warp_specialized_1sm.cu](no_smem_warp_specialized_1sm.cu)
+
+- [ ] [PtrArrayNoSmemWarpSpecialized2Sm · 双 SM 指针数组无共享内存尾处理](ptr_array_no_smem_warp_specialized_2sm.cu)
+  - `PtrArrayNoSmemWarpSpecialized2Sm` 双 SM 指针数组无共享内存尾处理
+  - 用两个编译断言验证它是基础调度的一个独立变体。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [no_smem_warp_specialized_2sm.cu](no_smem_warp_specialized_2sm.cu)
+
+- [ ] [FastF32NoSmemWarpSpecialized2Sm · 双 SM 的快速 FP32 尾处理](fast_f32no_smem_warp_specialized_2sm.cu)
+  - `FastF32NoSmemWarpSpecialized2Sm` 双 SM 的快速 FP32 尾处理
+  - 用两个编译断言验证它是基础调度的一个独立变体。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [no_smem_warp_specialized_2sm.cu](no_smem_warp_specialized_2sm.cu)
