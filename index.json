@@ -24245,6 +24245,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.default_mma_core_warp_count",
+    "learned": false,
+    "title": "DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore::WarpCount": "读取经典 GEMM 配置的 MNK warp 数"
+    },
+    "knowledge_points": [
+      "用 128×64×64 CTA tile 和 32×64×32 warp tile 核对 (4,1,2) 及总线程数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.v2.default_mma",
     "learned": false,
     "title": "DefaultMma · 从架构、元素和访问对齐配置生成主循环",
@@ -24310,6 +24329,25 @@
       "cutlass.gemm.op_multiply_add",
       "cutlass.gemm.sm80",
       "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_base_warp_count",
+    "learned": false,
+    "title": "MmaBase::WarpCount · 读取主循环继承的 warp 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaBase::WarpCount": "读取主循环继承的 warp 分块"
+    },
+    "knowledge_points": [
+      "从三级主循环的基类取出 WarpCount，核对 4 个 M 分片、1 个 N 分片和 2 个 K 分片。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.mma_multistage"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -24875,6 +24913,25 @@
     "prerequisites": [
       "cutlass.gemm.gemm_shape",
       "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.epilogue_base_warp_count",
+    "learned": false,
+    "title": "EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueBase::WarpCount": "读取尾处理的输出 warp 网格与 K 分片数"
+    },
+    "knowledge_points": [
+      "核对尾处理从输出分块推导 M/N 两轴，并将两个 K 部分累加分片计入总 warp 数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_kernel"
     ],
     "cuda_arch": "sm_90a"
   },

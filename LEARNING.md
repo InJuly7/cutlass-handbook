@@ -1,4 +1,4 @@
-# 学习进度 0/1282
+# 学习进度 0/1285
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1303,7 +1303,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/54</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/56</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1338,9 +1338,11 @@
 - ⬜ [GemmGroupedProblemVisitor · 在设备端把全局 tile 序号映射到分组问题](cutlass/gemm/v2/grouped_problem_visitor.cu)
 - ⬜ [DefaultMmaTensorOp · 从指令 tile 选择整 warp 的 MMA 类型](cutlass/gemm/v2/default_mma_tensor_op.cu)
 - ⬜ [DefaultMmaCore · 由分块和操作数布局生成共享迭代器与 warp 策略](cutlass/gemm/v2/default_mma_core.cu)
+- ⬜ [DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数](cutlass/gemm/v2/default_mma_core_warp_count.cu)
 - ⬜ [DefaultMma · 从架构、元素和访问对齐配置生成主循环](cutlass/gemm/v2/default_mma.cu)
 - ⬜ [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](cutlass/gemm/v2/mma_pipelined.cu)
 - ⬜ [MmaMultistage · 组装 SM80 的三级异步 CTA 主循环](cutlass/gemm/v2/mma_multistage.cu)
+- ⬜ [MmaBase::WarpCount · 读取主循环继承的 warp 分块](cutlass/gemm/v2/mma_base_warp_count.cu)
 - ⬜ [VisitorCompute · 用可配置的逐元素函数合并尾处理片段](cutlass/gemm/v2/sm80_visitor_compute.cu)
 - ⬜ [VisitorScalarBroadcast · 向尾处理片段广播按批次选择的标量](cutlass/gemm/v2/sm80_visitor_scalar_broadcast.cu)
 - ⬜ [VisitorRowBroadcast · 沿 M 轴广播一个随 N 变化的行向量](cutlass/gemm/v2/sm80_visitor_row_broadcast.cu)
@@ -1364,7 +1366,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/16</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/17</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1373,6 +1375,7 @@
 - ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
 - ⬜ [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](cutlass/epilogue/threadblock/output_iterator_fragment.cu)
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
+- ⬜ [EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数](cutlass/epilogue/threadblock/epilogue_base_warp_count.cu)
 - ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
 - ⬜ [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](cutlass/epilogue/threadblock/epilogue_with_visitor_from_existing_epilogue.cu)
 - ⬜ [EpilogueWithVisitorCallbacks · 将 SM80 输出的 epilogue 数据交换接到回调树](cutlass/epilogue/threadblock/epilogue_with_visitor_callbacks.cu)

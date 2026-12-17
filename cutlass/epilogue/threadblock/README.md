@@ -32,6 +32,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu)
 
+- [ ] [EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数](epilogue_base_warp_count.cu)
+  - `EpilogueBase::WarpCount` 读取尾处理的输出 warp 网格与 K 分片数
+  - 核对尾处理从输出分块推导 M/N 两轴，并将两个 K 部分累加分片计入总 warp 数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_kernel.cu](../../gemm/v2/default_gemm_kernel.cu)
+
 - [ ] [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](epilogue_visitor_softmax.cu)
   - `EpilogueVisitorSoftmax` 在 epilogue 中同时写出 GEMM 值及行最大值和指数和
   - 单个 warp 调用 visitor 的行、步与片段回调，逐项验证 4×32 GEMM 片段，并独立核对每行最大值和指数和。

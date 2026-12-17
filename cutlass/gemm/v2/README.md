@@ -189,6 +189,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_tensor_op.cu](default_mma_tensor_op.cu), [tensor_op.cu](../tensor_op.cu)
 
+- [ ] [DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数](default_mma_core_warp_count.cu)
+  - `DefaultMmaCore::WarpCount` 读取经典 GEMM 配置的 MNK warp 数
+  - 用 128×64×64 CTA tile 和 32×64×32 warp tile 核对 (4,1,2) 及总线程数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu)
+
 - [ ] [DefaultMma · 从架构、元素和访问对齐配置生成主循环](default_mma.cu)
   - `DefaultMma` 从架构、元素和访问对齐配置生成主循环
   - 构造 SM80 的 FP16 双输入主循环，核对 A 的访问向量以及流水线级数。
@@ -206,6 +212,12 @@
   - 显式把全局和共享迭代器、缓存策略与调度级数接到主循环，核对三阶段配置等于构建器选出的类型。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma.cu](default_mma.cu), [gemm_shape.cu](../gemm_shape.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [MmaBase::WarpCount · 读取主循环继承的 warp 分块](mma_base_warp_count.cu)
+  - `MmaBase::WarpCount` 读取主循环继承的 warp 分块
+  - 从三级主循环的基类取出 WarpCount，核对 4 个 M 分片、1 个 N 分片和 2 个 K 分片。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_multistage.cu](mma_multistage.cu)
 
 - [ ] [VisitorCompute · 用可配置的逐元素函数合并尾处理片段](sm80_visitor_compute.cu)
   - `VisitorCompute` 用可配置的逐元素函数合并尾处理片段
