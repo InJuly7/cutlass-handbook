@@ -1,6 +1,6 @@
-# 主机张量参考工具
+# 张量参考工具
 
-通过小矩阵验证填值与结果比较.
+通过小张量核对主机端误差指标和设备端参考操作.
 
 - [ ] [TensorFill · 填充指定常量](tensor_fill.cu)
   - `TensorFill` 按 TensorView 的逻辑范围访问元素.
@@ -46,3 +46,25 @@
   - `Gemm3x` 用 CuTe 布局执行主循环与尾处理. B 按 N×K 读取, 末轴显式传入一个批次, 输出为 M×N×1.
   - 独立以标量循环核对每个结果, 包含非零 beta.
   - 先修 [gett_mainloop_params.cu](gett_mainloop_params.cu), [gett_epilogue_params.cu](gett_epilogue_params.cu)
+
+- [ ] [TensorNorm · 求逻辑张量的二范数](tensor_norm.cu)
+  - `TensorNorm` 在主机端累加视图中元素的模平方并开方. 布局决定哪些存储位置被纳入计算.
+  - 两行两列的视图只包含 3、4、0、-12, 跳过行尾填充后范数为 13.
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)
+
+- [ ] [TensorRelativeErrorMetric · 按参考张量范数归一化误差](tensor_relative_error_metric.cu)
+  - `TensorRelativeErrorMetric` 计算差值的二范数与参考张量二范数之比.
+  - 在参考范数非零时核对 1/5 的误差. 交换实参后分母改变, 验证参考张量的位置.
+  - 先修 [tensor_norm.cu](tensor_norm.cu)
+
+- [ ] [TensorReLu · 对设备张量原地应用阈值](tensor_relu.cu)
+  - `TensorReLu` 通过 TensorView 的逻辑坐标原地把低于阈值的元素提升到阈值.
+  - 分别使用默认阈值 0 和显式阈值 2. 核对未包含在视图范围的行尾元素不参与操作.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp), [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [BlockFillRandomGaussian · 用固定种子填充设备缓冲区](block_fill_random_gaussian.cu)
+  - `BlockFillRandomGaussian` 向连续设备元素写入由指定种子、均值和标准差控制的高斯样本.
+  - 重复使用相同种子得到相同序列. 标准差设为 0 时, 所有样本等于指定均值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [block_fill_uniform.cu](../runtime/block_fill_uniform.cu)

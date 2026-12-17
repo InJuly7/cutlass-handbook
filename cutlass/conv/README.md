@@ -51,3 +51,9 @@
   - `ImplicitGemmConvolution` 接收内核类型并提供参数检查与设备端执行入口.
   - 包装后保持 NHWC 输入和前向计算方向. 只验证类型.
   - 先修 [default_fprop.cu](default_fprop.cu)
+
+- [ ] [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](split_k_mode.cu)
+  - `cutlass::conv::SplitKMode` 串行模式依靠 semaphore 协调分片写回. 并行模式保存每个分片的局部累加结果, 供后续归约.
+  - 同一个两片卷积问题分别查询 workspace. 串行模式只需一个 semaphore, 并行模式保存两份输出累加器.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [implicit_conv.cu](implicit_conv.cu), [get_workspace_size.cu](../gemm/get_workspace_size.cu), [mode.cpp](mode.cpp)

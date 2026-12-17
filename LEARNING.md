@@ -1,4 +1,4 @@
-# 学习进度 0/453
+# 学习进度 0/461
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -48,12 +48,13 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/13</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/14</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
 - ⬜ [half_t · 半精度数值](cutlass/numeric/half_t.cpp)
 - ⬜ [Array · 固定长度数组](cutlass/numeric/array.cpp)
+- ⬜ [cutlass::make_Array · 从元素推导固定长度数组](cutlass/numeric/make_array.cpp)
 - ⬜ [AlignedArray · 对齐由类型保证](cutlass/numeric/aligned_array.cpp)
 - ⬜ [NumericArrayConverter · 批量转换元素类型](cutlass/numeric/numeric_array_converter.cu)
 - ⬜ [sizeof_bits · 按位计算访问宽度](cutlass/numeric/sizeof_bits.cpp)
@@ -250,7 +251,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/12</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/13</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -266,6 +267,7 @@
 - ⬜ [launch_dependent_grids · 在生产者内发出依赖启动信号](cutlass/runtime/launch_dependent_grids.cu)
 - ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
 - ⬜ [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](cutlass/runtime/device_kernel.cu)
+- ⬜ [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](cutlass/runtime/kernel_launch.cu)
 
 </details>
 
@@ -324,7 +326,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 主机张量参考工具 · 0/9</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/13</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -337,6 +339,10 @@
 - ⬜ [GettMainloopParams · 装配主机参考 GEMM 的输入视图](cutlass/reference/gett_mainloop_params.cu)
 - ⬜ [GettEpilogueParams · 装配参考 Gemm3x 的尾处理参数](cutlass/reference/gett_epilogue_params.cu)
 - ⬜ [Gemm3x · 在主机生成 CUTLASS 3.x 的 GEMM 参考值](cutlass/reference/gemm3x.cu)
+- ⬜ [TensorNorm · 求逻辑张量的二范数](cutlass/reference/tensor_norm.cu)
+- ⬜ [TensorRelativeErrorMetric · 按参考张量范数归一化误差](cutlass/reference/tensor_relative_error_metric.cu)
+- ⬜ [TensorReLu · 对设备张量原地应用阈值](cutlass/reference/tensor_relu.cu)
+- ⬜ [BlockFillRandomGaussian · 用固定种子填充设备缓冲区](cutlass/reference/block_fill_random_gaussian.cu)
 
 </details>
 
@@ -533,7 +539,7 @@
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/10</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/11</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -546,11 +552,12 @@
 - ⬜ [SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块](cute/cluster/tma_multicast_2d.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](cute/cluster/tma_multicast_3d.cu)
 - ⬜ [block_id_in_cluster · 读取集群内的三维块坐标](cute/cluster/block_id_in_cluster.cu)
+- ⬜ [cute::cluster_shape · 读取 cluster 各轴的 CTA 数](cute/cluster/cluster_shape.cu)
 - ⬜ [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](cute/cluster/tmem_allocator_2sm.cu)
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/10</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/11</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -564,5 +571,6 @@
 - ⬜ [GemmIdentityThreadblockSwizzle · 将网格映射到输出块](cutlass/conv/identity_swizzle.cu)
 - ⬜ [DefaultConv2dFprop · 生成前向卷积的内核类型](cutlass/conv/default_fprop.cu)
 - ⬜ [ImplicitGemmConvolution · 把卷积内核包装成设备调用接口](cutlass/conv/implicit_conv.cu)
+- ⬜ [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](cutlass/conv/split_k_mode.cu)
 
 </details>

@@ -63,3 +63,9 @@
   - `device_kernel` 把 Params 及动态共享内存传给可调用的 Operator.
   - 一个 warp 通过动态共享内存交换数据, 验证传进的 Params 和共享内存可用.
   - 先修 无
+
+- [ ] [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](kernel_launch.cu)
+  - `cutlass::kernel_launch` 以网格、线程块、动态共享内存和 stream 提交 device_kernel. 由参数决定是否启用程序化依赖启动.
+  - 在同一非默认 stream 分别运行两种启动方式. 核对 operator 收到的参数和动态共享内存均有效.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_kernel.cu](device_kernel.cu)

@@ -752,6 +752,24 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.numeric.make_array",
+    "learned": false,
+    "title": "cutlass::make_Array · 从元素推导固定长度数组",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::make_Array": "从同类型实参推导 Array 的元素类型与长度, 按实参顺序保存元素."
+    },
+    "knowledge_points": [
+      "核对单元素和四元素重载的返回类型. 四个元素的下标顺序与传入顺序一致."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ]
+  },
+  {
     "id": "cutlass.numeric.aligned_array",
     "learned": false,
     "title": "AlignedArray · 对齐由类型保证",
@@ -4074,6 +4092,25 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.runtime.kernel_launch",
+    "learned": false,
+    "title": "cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::kernel_launch": "以网格、线程块、动态共享内存和 stream 提交 device_kernel. 由参数决定是否启用程序化依赖启动."
+    },
+    "knowledge_points": [
+      "在同一非默认 stream 分别运行两种启动方式. 核对 operator 收到的参数和动态共享内存均有效."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_kernel"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.tma.make_tma_atom",
     "learned": false,
     "title": "make_tma_atom · 以单个块构造传输原子",
@@ -5019,6 +5056,81 @@
       "cutlass.reference.gett_mainloop_params",
       "cutlass.reference.gett_epilogue_params"
     ]
+  },
+  {
+    "id": "cutlass.reference.tensor_norm",
+    "learned": false,
+    "title": "TensorNorm · 求逻辑张量的二范数",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorNorm": "在主机端累加视图中元素的模平方并开方. 布局决定哪些存储位置被纳入计算."
+    },
+    "knowledge_points": [
+      "两行两列的视图只包含 3、4、0、-12, 跳过行尾填充后范数为 13."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view"
+    ]
+  },
+  {
+    "id": "cutlass.reference.tensor_relative_error_metric",
+    "learned": false,
+    "title": "TensorRelativeErrorMetric · 按参考张量范数归一化误差",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRelativeErrorMetric": "计算差值的二范数与参考张量二范数之比."
+    },
+    "knowledge_points": [
+      "在参考范数非零时核对 1/5 的误差. 交换实参后分母改变, 验证参考张量的位置."
+    ],
+    "prerequisites": [
+      "cutlass.reference.tensor_norm"
+    ]
+  },
+  {
+    "id": "cutlass.reference.tensor_relu",
+    "learned": false,
+    "title": "TensorReLu · 对设备张量原地应用阈值",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorReLu": "通过 TensorView 的逻辑坐标原地把低于阈值的元素提升到阈值."
+    },
+    "knowledge_points": [
+      "分别使用默认阈值 0 和显式阈值 2. 核对未包含在视图范围的行尾元素不参与操作."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view",
+      "cutlass.runtime.device_allocation"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.block_fill_random_gaussian",
+    "learned": false,
+    "title": "BlockFillRandomGaussian · 用固定种子填充设备缓冲区",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BlockFillRandomGaussian": "向连续设备元素写入由指定种子、均值和标准差控制的高斯样本."
+    },
+    "knowledge_points": [
+      "重复使用相同种子得到相同序列. 标准差设为 0 时, 所有样本等于指定均值."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.block_fill_uniform"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.pipeline.pipeline_state",
@@ -8357,6 +8469,25 @@
     ]
   },
   {
+    "id": "cute.cluster.cluster_shape",
+    "learned": false,
+    "title": "cute::cluster_shape · 读取 cluster 各轴的 CTA 数",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::cluster_shape": "从设备端读取当前 cluster 的三维形状."
+    },
+    "knowledge_points": [
+      "在相同网格里分别启动 2×2 和 1×2 两种 cluster, 核对每个 CTA 都能读回对应的局部形状."
+    ],
+    "prerequisites": [
+      "cute.cluster.block_id_in_cluster"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.tmem_allocator_2sm",
     "learned": false,
     "title": "Allocator2Sm · 分配和释放 2 SM 的 TMEM 列",
@@ -8561,5 +8692,26 @@
     "prerequisites": [
       "cutlass.conv.default_fprop"
     ]
+  },
+  {
+    "id": "cutlass.conv.split_k_mode",
+    "learned": false,
+    "title": "cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::conv::SplitKMode": "串行模式依靠 semaphore 协调分片写回. 并行模式保存每个分片的局部累加结果, 供后续归约."
+    },
+    "knowledge_points": [
+      "同一个两片卷积问题分别查询 workspace. 串行模式只需一个 semaphore, 并行模式保存两份输出累加器."
+    ],
+    "prerequisites": [
+      "cutlass.conv.implicit_conv",
+      "cutlass.gemm.get_workspace_size",
+      "cutlass.conv.mode"
+    ],
+    "cuda_arch": "sm_90a"
   }
 ]

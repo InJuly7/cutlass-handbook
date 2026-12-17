@@ -52,6 +52,7 @@
     "demos": [
       "half_t.cpp",
       "array.cpp",
+      "make_array.cpp",
       "aligned_array.cpp",
       "numeric_array_converter.cu",
       "sizeof_bits.cpp",
@@ -263,7 +264,8 @@
       "synclog_setup.cu",
       "launch_dependent_grids.cu",
       "wait_on_dependent_grids.cu",
-      "device_kernel.cu"
+      "device_kernel.cu",
+      "kernel_launch.cu"
     ]
   },
   {
@@ -323,8 +325,8 @@
   },
   {
     "path": "cutlass/reference",
-    "title": "主机张量参考工具",
-    "summary": "通过小矩阵验证填值与结果比较.",
+    "title": "张量参考工具",
+    "summary": "通过小张量核对主机端误差指标和设备端参考操作.",
     "demos": [
       "tensor_fill.cu",
       "tensor_fill_identity.cu",
@@ -334,7 +336,11 @@
       "relatively_equal.cpp",
       "gett_mainloop_params.cu",
       "gett_epilogue_params.cu",
-      "gemm3x.cu"
+      "gemm3x.cu",
+      "tensor_norm.cu",
+      "tensor_relative_error_metric.cu",
+      "tensor_relu.cu",
+      "block_fill_random_gaussian.cu"
     ]
   },
   {
@@ -544,6 +550,7 @@
       "tma_multicast_2d.cu",
       "tma_multicast_3d.cu",
       "block_id_in_cluster.cu",
+      "cluster_shape.cu",
       "tmem_allocator_2sm.cu"
     ]
   },
@@ -561,7 +568,8 @@
       "iterator_algorithm.cpp",
       "identity_swizzle.cu",
       "default_fprop.cu",
-      "implicit_conv.cu"
+      "implicit_conv.cu",
+      "split_k_mode.cu"
     ]
   }
 ]

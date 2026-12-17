@@ -12,6 +12,11 @@
   - 下标范围从 0 到 3. 最后一个元素的值为 9.
   - 先修 无
 
+- [ ] [cutlass::make_Array · 从元素推导固定长度数组](make_array.cpp)
+  - `cutlass::make_Array` 从同类型实参推导 Array 的元素类型与长度, 按实参顺序保存元素.
+  - 核对单元素和四元素重载的返回类型. 四个元素的下标顺序与传入顺序一致.
+  - 先修 [array.cpp](array.cpp)
+
 - [ ] [AlignedArray · 对齐由类型保证](aligned_array.cpp)
   - `AlignedArray` 固定元素数和对齐要求, 可作为一次向量访问的类型
   - 连续 4 个 float 共 16 字节, 本例类型的对齐要求也为 16 字节.
