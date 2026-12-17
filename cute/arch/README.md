@@ -259,3 +259,24 @@
   - `tile_to_mma_shape` 以 MMA 内部的两维坐标和外部重复数为输入, 展开原子布局后恢复同一层次.
   - 用两个 M 重复块和两个 K 重复块构造布局, 逐坐标核对分块视图的物理偏移.
   - 先修 [layout_k_sw128.cpp](layout_k_sw128.cpp), [tile_to_shape.cpp](tile_to_shape.cpp), [size.cpp](../layout/size.cpp), [shape_of.cpp](../layout/shape_of.cpp), [get.cpp](../layout/get.cpp), [local_tile.cpp](../tensor/local_tile.cpp)
+
+- [ ] [umma_arrive_multicast_no_elect · 提交单 CTA 的 UMMA 完成到达](umma_arrive_multicast_no_elect.cu)
+  - `umma_arrive_multicast_no_elect` 把一个 CTA 发出的 UMMA 完成信号多播到指定共享屏障。调用方负责选出唯一提交线程。
+  - 设备函数生成 cta_group::1 多播提交指令，调用点内部无需再次选举发起线程。
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [umma_arrive_multicast.cu](umma_arrive_multicast.cu)
+
+- [ ] [umma_arrive_multicast_2x1SM_no_elect · 提交双 CTA 的 UMMA 完成到达](umma_arrive_multicast_2x1sm_no_elect.cu)
+  - `umma_arrive_multicast_2x1SM_no_elect` 向指定掩码中的屏障提交双 CTA 乘加的完成信号。调用方负责选出唯一提交线程。
+  - 设备函数生成 cta_group::2 多播提交指令，保留调用方提供的 CTA 掩码。
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [umma_arrive_multicast_2x1sm.cu](umma_arrive_multicast_2x1sm.cu)
+
+- [ ] [umma_arrive_2x1SM_sm0 · 向双 CTA 组的偶数 rank 屏障报到](umma_arrive_2x1sm_sm0.cu)
+  - `umma_arrive_2x1SM_sm0` 把对共享屏障的到达通知定向到协作 CTA 对的第一个成员。
+  - 设备函数清除 peer 地址位并生成 mbarrier.arrive，消费者可借此通知第一个 CTA 回收阶段。
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [umma_arrive_multicast_2x1sm.cu](umma_arrive_multicast_2x1sm.cu)

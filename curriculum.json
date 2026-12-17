@@ -250,7 +250,10 @@
       "cutlass_cp_async_fence.cu",
       "cutlass_cp_async_wait.cu",
       "tmem_allocator_1sm.cu",
-      "tile_to_mma_shape.cpp"
+      "tile_to_mma_shape.cpp",
+      "umma_arrive_multicast_no_elect.cu",
+      "umma_arrive_multicast_2x1sm_no_elect.cu",
+      "umma_arrive_2x1sm_sm0.cu"
     ]
   },
   {
@@ -336,6 +339,14 @@
       "side_mode.cpp",
       "blas_mode.cpp",
       "diag_type.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/arch",
+    "title": "架构专用指令",
+    "summary": "通过 CUTLASS 的封装学习寄存器、共享内存和架构专用指令。",
+    "demos": [
+      "ldsm.cu"
     ]
   },
   {
@@ -580,7 +591,17 @@
       "sm100_sparse_nvf4_2sm.cu",
       "sm100_sparse_mxf8f6f4_2sm.cu",
       "sm120_sparse_mxf8f6f4_acc2x4.cu",
-      "sm120_sparse_nvf4.cu"
+      "sm120_sparse_nvf4.cu",
+      "sm120_blockwise_scale_config.cpp",
+      "sm100_cpasync_1sm.cu",
+      "sm100_block_scaled_1sm.cu",
+      "sm100_mixed_input_1sm.cu",
+      "sm100_fast_fp32_smem_2sm.cu",
+      "sm100_blockwise_1sm.cu",
+      "sm120_blockwise_pingpong.cu",
+      "sm120_nvf4.cu",
+      "sm100_epilogue_mxf8f6f4_1sm.cu",
+      "sm100_epilogue_nvf4_2sm.cu"
     ]
   },
   {

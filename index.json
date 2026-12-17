@@ -3975,6 +3975,66 @@
     ]
   },
   {
+    "id": "cute.arch.umma_arrive_multicast_no_elect",
+    "learned": false,
+    "title": "umma_arrive_multicast_no_elect · 提交单 CTA 的 UMMA 完成到达",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "compile_only": true,
+    "lesson": "primitive",
+    "primitives": {
+      "umma_arrive_multicast_no_elect": "把一个 CTA 发出的 UMMA 完成信号多播到指定共享屏障。调用方负责选出唯一提交线程。"
+    },
+    "knowledge_points": [
+      "设备函数生成 cta_group::1 多播提交指令，调用点内部无需再次选举发起线程。"
+    ],
+    "prerequisites": [
+      "cute.arch.umma_arrive_multicast"
+    ]
+  },
+  {
+    "id": "cute.arch.umma_arrive_multicast_2x1sm_no_elect",
+    "learned": false,
+    "title": "umma_arrive_multicast_2x1SM_no_elect · 提交双 CTA 的 UMMA 完成到达",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "compile_only": true,
+    "lesson": "primitive",
+    "primitives": {
+      "umma_arrive_multicast_2x1SM_no_elect": "向指定掩码中的屏障提交双 CTA 乘加的完成信号。调用方负责选出唯一提交线程。"
+    },
+    "knowledge_points": [
+      "设备函数生成 cta_group::2 多播提交指令，保留调用方提供的 CTA 掩码。"
+    ],
+    "prerequisites": [
+      "cute.arch.umma_arrive_multicast_2x1sm"
+    ]
+  },
+  {
+    "id": "cute.arch.umma_arrive_2x1sm_sm0",
+    "learned": false,
+    "title": "umma_arrive_2x1SM_sm0 · 向双 CTA 组的偶数 rank 屏障报到",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "compile_only": true,
+    "lesson": "primitive",
+    "primitives": {
+      "umma_arrive_2x1SM_sm0": "把对共享屏障的到达通知定向到协作 CTA 对的第一个成员。"
+    },
+    "knowledge_points": [
+      "设备函数清除 peer 地址位并生成 mbarrier.arrive，消费者可借此通知第一个 CTA 回收阶段。"
+    ],
+    "prerequisites": [
+      "cute.arch.umma_arrive_multicast_2x1sm"
+    ]
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -5153,6 +5213,27 @@
       "单位对角线直接取 1；普通对角线保留存储值。"
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.arch.ldsm",
+    "learned": false,
+    "title": "cutlass::arch::ldsm · 从共享内存加载 warp 矩阵片段",
+    "standard": "c++17",
+    "section": "cutlass/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::ldsm": "选择行主序或列主序和矩阵数，用一个 warp 将若干个 8×8 的 16 位矩阵加载到每线程的 32 位寄存器。"
+    },
+    "knowledge_points": [
+      "行主序 x1 路径中，lane 的输出为两个相邻的 16 位值。核对所有 32 个 lane 的打包值及顺序。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.layout.row_major",
+      "cutlass.runtime.device_allocation"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.reference.tensor_fill",
@@ -9222,6 +9303,241 @@
       "cutlass.numeric.float_e2m1_t"
     ],
     "cuda_arch": "sm_120a"
+  },
+  {
+    "id": "cutlass.gemm.sm120_blockwise_scale_config",
+    "learned": false,
+    "title": "Sm120BlockwiseScaleConfig · 构造 SM120 分组缩放坐标",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm120BlockwiseScaleConfig": "为 A 和 B 分别设置沿 M 或 N 的缩放粒度，两者共用 K 分组宽度。"
+    },
+    "knowledge_points": [
+      "使用 M 粒度 1、N 粒度 128、K 粒度 128，核对缩放地址在三个方向的复用及切换。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sm100_cpasync_1sm",
+    "learned": false,
+    "title": "KernelWarpSpecialized1SmSm100 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelWarpSpecialized1SmSm100": "为单 SM 的稠密主循环选择 cp.async 加载。"
+    },
+    "knowledge_points": [
+      "构建窄 N 的 FP8 tile，检查 MMA atom 的 CTA 数以及 A 操作数复制计划的参与线程。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cute.arch.float_e4m3",
+      "cute.layout.size",
+      "cute.atom.tiled_copy_type"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.gemm.sm100_block_scaled_1sm",
+    "learned": false,
+    "title": "KernelTmaWarpSpecialized1SmBlockScaledSm100 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecialized1SmBlockScaledSm100": "为单 SM 的分块缩放输入指定 TMA 主循环。"
+    },
+    "knowledge_points": [
+      "用 NVFP4 元素选择对应缩放布局和 MMA 类型，核对 atom 配合一个 CTA。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.float_e2m1_t",
+      "cute.layout.size"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.gemm.sm100_mixed_input_1sm",
+    "learned": false,
+    "title": "KernelTmaWarpSpecialized1SmMixedInputSm100 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecialized1SmMixedInputSm100": "在一个 SM 内装入混合精度输入并转换窄操作数后参与乘加。"
+    },
+    "knowledge_points": [
+      "核对 INT4 A 输入和 BF16 的 A 乘加类型，以及 MMA atom 的 CTA 数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.int4",
+      "cutlass.numeric.bf16",
+      "cutlass.epilogue.tuple",
+      "cute.layout.size"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.gemm.sm100_fast_fp32_smem_2sm",
+    "learned": false,
+    "title": "KernelTmaWarpSpecialized2SmFastFP32SmemSm100 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecialized2SmFastFP32SmemSm100": "指定 A 从共享内存读入的双 SM FastFP32 主循环，使用 BF16 Tensor Core 模拟 FP32 乘加。"
+    },
+    "knowledge_points": [
+      "构建浮点输入的 256×128×16 tile，核对单次 MMA 使用两 CTA。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cute.layout.size"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.gemm.sm100_blockwise_1sm",
+    "learned": false,
+    "title": "KernelTmaWarpSpecializedBlockwise1SmSm100 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecializedBlockwise1SmSm100": "给 FP8 GEMM 配置独立的分块缩放布局。使用单 SM TMA 主循环。"
+    },
+    "knowledge_points": [
+      "检查构建的主循环保留传入的 A、B 缩放布局。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.gemm.sm100_blockwise_scale_config",
+      "cute.arch.float_e4m3",
+      "cutlass.epilogue.tuple"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.gemm.sm120_blockwise_pingpong",
+    "learned": false,
+    "title": "KernelTmaWarpSpecializedBlockwisePingpongSm120 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecializedBlockwisePingpongSm120": "给 FP8 GEMM 配置独立的分块缩放布局。使用 SM120 Ping-Pong 调度。"
+    },
+    "knowledge_points": [
+      "检查构建的主循环保留传入的 A、B 缩放布局。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.gemm.sm120_blockwise_scale_config",
+      "cute.arch.float_e4m3",
+      "cutlass.epilogue.tuple"
+    ],
+    "cuda_arch": "sm_120a"
+  },
+  {
+    "id": "cutlass.gemm.sm120_nvf4",
+    "learned": false,
+    "title": "KernelTmaWarpSpecializedNvf4Sm120 · 构造矩阵乘主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecializedNvf4Sm120": "在 SM120 对稠密 NVFP4 权重使用 TMA 协作主循环。"
+    },
+    "knowledge_points": [
+      "核对构建结果的缩放因子类型与 NVFP4 声明匹配，并为加载分配流水线阶段。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.float_e2m1_t"
+    ],
+    "cuda_arch": "sm_120a"
+  },
+  {
+    "id": "cutlass.gemm.sm100_epilogue_mxf8f6f4_1sm",
+    "learned": false,
+    "title": "TmaWarpSpecialized1SmMxf8f6f4 · 配置 SM100 TMA 尾处理",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TmaWarpSpecialized1SmMxf8f6f4": "为对应的分块缩放路径选择 TMA 尾处理调度。"
+    },
+    "knowledge_points": [
+      "给定 M=128 的 tile，核对每 CTA 处理 M=128 并为输出写回分配流水线阶段。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.epilogue_tile",
+      "cute.layout.size",
+      "cutlass.layout.row_major",
+      "cutlass.numeric.bf16"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.gemm.sm100_epilogue_nvf4_2sm",
+    "learned": false,
+    "title": "TmaWarpSpecialized2SmNvf4 · 配置 SM100 TMA 尾处理",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TmaWarpSpecialized2SmNvf4": "为对应的分块缩放路径选择 TMA 尾处理调度。"
+    },
+    "knowledge_points": [
+      "给定 M=256 的 tile，核对每 CTA 处理 M=128 并为输出写回分配流水线阶段。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.epilogue_tile",
+      "cute.layout.size",
+      "cutlass.layout.row_major",
+      "cutlass.numeric.bf16"
+    ],
+    "cuda_arch": "sm_100a"
   },
   {
     "id": "cute.cluster.cluster_launch_params",

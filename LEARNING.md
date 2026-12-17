@@ -1,4 +1,4 @@
-# 学习进度 0/524
+# 学习进度 0/538
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -200,7 +200,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/49</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/52</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -253,6 +253,9 @@
 - ⬜ [cutlass::arch::cp_async_wait · 等待本线程的异步复制组](cute/arch/cutlass_cp_async_wait.cu)
 - ⬜ [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](cute/arch/tmem_allocator_1sm.cu)
 - ⬜ [tile_to_mma_shape · 由 UMMA 分片形状构造共享内存布局](cute/arch/tile_to_mma_shape.cpp)
+- ⬜ [umma_arrive_multicast_no_elect · 提交单 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_no_elect.cu)
+- ⬜ [umma_arrive_multicast_2x1SM_no_elect · 提交双 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_2x1sm_no_elect.cu)
+- ⬜ [umma_arrive_2x1SM_sm0 · 向双 CTA 组的偶数 rank 屏障报到](cute/arch/umma_arrive_2x1sm_sm0.cu)
 
 </details>
 
@@ -338,6 +341,14 @@
 - ⬜ [cutlass::SideMode · 指定三角矩阵位于乘积哪一侧](cutlass/layout/side_mode.cpp)
 - ⬜ [cutlass::BlasMode · 声明 BLAS 的矩阵结构](cutlass/layout/blas_mode.cpp)
 - ⬜ [cutlass::DiagType · 声明三角矩阵的对角线语义](cutlass/layout/diag_type.cpp)
+
+</details>
+
+<details><summary>cutlass/arch · 架构专用指令 · 0/1</summary>
+
+[主题说明](cutlass/arch/README.md)
+
+- ⬜ [cutlass::arch::ldsm · 从共享内存加载 warp 矩阵片段](cutlass/arch/ldsm.cu)
 
 </details>
 
@@ -482,7 +493,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/97</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/107</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -583,6 +594,16 @@
 - ⬜ [KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_mxf8f6f4_2sm.cu)
 - ⬜ [KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_mxf8f6f4_acc2x4.cu)
 - ⬜ [KernelSparseTmaWarpSpecializedNvf4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_nvf4.cu)
+- ⬜ [Sm120BlockwiseScaleConfig · 构造 SM120 分组缩放坐标](cutlass/gemm/sm120_blockwise_scale_config.cpp)
+- ⬜ [KernelWarpSpecialized1SmSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_cpasync_1sm.cu)
+- ⬜ [KernelTmaWarpSpecialized1SmBlockScaledSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_block_scaled_1sm.cu)
+- ⬜ [KernelTmaWarpSpecialized1SmMixedInputSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_mixed_input_1sm.cu)
+- ⬜ [KernelTmaWarpSpecialized2SmFastFP32SmemSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_fast_fp32_smem_2sm.cu)
+- ⬜ [KernelTmaWarpSpecializedBlockwise1SmSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_blockwise_1sm.cu)
+- ⬜ [KernelTmaWarpSpecializedBlockwisePingpongSm120 · 构造矩阵乘主循环](cutlass/gemm/sm120_blockwise_pingpong.cu)
+- ⬜ [KernelTmaWarpSpecializedNvf4Sm120 · 构造矩阵乘主循环](cutlass/gemm/sm120_nvf4.cu)
+- ⬜ [TmaWarpSpecialized1SmMxf8f6f4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_1sm.cu)
+- ⬜ [TmaWarpSpecialized2SmNvf4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_nvf4_2sm.cu)
 
 </details>
 
