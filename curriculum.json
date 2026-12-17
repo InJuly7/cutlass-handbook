@@ -106,7 +106,8 @@
       "online_attention.cpp",
       "attention_backward.cpp",
       "split_kv_combine.cpp",
-      "gemm_reduce_scatter.cpp"
+      "gemm_reduce_scatter.cpp",
+      "paged_mla.cpp"
     ]
   },
   {
@@ -157,7 +158,9 @@
       "get_layout_b_tv.cpp",
       "get_layout_c_tv.cpp",
       "sm80_mma_f16_f32.cu",
-      "sm80_mma_bf16_f32.cu"
+      "sm80_mma_bf16_f32.cu",
+      "ldsm_transpose_x4.cu",
+      "partition_shape_a.cpp"
     ]
   },
   {
@@ -199,7 +202,8 @@
       "layout_mn_inter_atom.cpp",
       "layout_mn_sw32_atom.cpp",
       "layout_mn_sw64_atom.cpp",
-      "cast_smem_ptr_to_uint.cu"
+      "cast_smem_ptr_to_uint.cu",
+      "cp_async_cacheglobal_zfill.cu"
     ]
   },
   {

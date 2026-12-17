@@ -1513,6 +1513,25 @@
     ]
   },
   {
+    "id": "cute.algorithm.paged_mla",
+    "learned": false,
+    "title": "组合 · 通过页表读取压缩 KV 并完成两次乘法",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "页表反转两个物理页的访问顺序, 最后一页只取一个 token.",
+      "内容分数与位置分数在同一累加片段相加. 归一化后对压缩 KV 做加权并与逐项参考对照."
+    ],
+    "prerequisites": [
+      "cute.algorithm.gemm",
+      "cute.algorithm.online_attention",
+      "cute.layout.make_stride"
+    ]
+  },
+  {
     "id": "cute.atom.universal_copy",
     "learned": false,
     "title": "UniversalCopy · 指定一次赋值的访问类型",
@@ -2352,6 +2371,49 @@
     ]
   },
   {
+    "id": "cute.atom.ldsm_transpose_x4",
+    "learned": false,
+    "title": "SM75_U16x8_LDSM_T · 按转置映射读取四块共享矩阵",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM75_U16x8_LDSM_T": "一个 warp 从共享内存加载四个 8×8 的 16 位矩阵, 转置 lane 和寄存器值之间的对应关系."
+    },
+    "knowledge_points": [
+      "给共享矩阵填入与行列有关的值. 通过寄存器分片写入另一种物理布局, 逐项检查逻辑坐标保持."
+    ],
+    "prerequisites": [
+      "cute.atom.ldsm",
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.algorithm.make_fragment_like",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_gmem_ptr"
+    ]
+  },
+  {
+    "id": "cute.atom.partition_shape_a",
+    "learned": false,
+    "title": "partition_shape_A · 预先计算 A 的线程分片形状",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "partition_shape_A": "只给定 TiledMMA 和 A 的逻辑形状, 计算每个线程的 A 子视图形状."
+    },
+    "knowledge_points": [
+      "比较带 3 个 stage 的三维 tile 与实际 partition_A. 逐线程核对形状, K 轴缩短时每线程分片变小."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_a",
+      "cute.tensor.make_tensor",
+      "cute.layout.shape_of"
+    ]
+  },
+  {
     "id": "cute.arch.layout_k_sw128",
     "learned": false,
     "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
@@ -2998,6 +3060,25 @@
     ],
     "prerequisites": [
       "cute.tensor.make_smem_ptr"
+    ]
+  },
+  {
+    "id": "cute.arch.cp_async_cacheglobal_zfill",
+    "learned": false,
+    "title": "SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM80_CP_ASYNC_CACHEGLOBAL_ZFILL": "用同一条 16 字节异步指令选择读取源向量或向共享内存写零."
+    },
+    "knowledge_points": [
+      "源数据始终非零, 共享目的预填哨兵. 等待异步组后, 偶数 lane 读到输入, 奇数 lane 读到四个零."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async",
+      "cute.arch.cp_async_cacheglobal"
     ]
   },
   {

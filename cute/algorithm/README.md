@@ -78,3 +78,8 @@
   - 把 K 分给两个逻辑 rank, 各用 gemm 产生完整的行列部分和.
   - 用 local_tile 取每个目的 rank 的行块, 将两个部分和相加并加一次按列偏置, 与完整 GEMM 核对. 本例用单机主机缓冲模拟 rank.
   - 先修 [gemm.cpp](gemm.cpp), [clear.cpp](clear.cpp), [local_tile.cpp](../tensor/local_tile.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)
+
+- [ ] [组合 · 通过页表读取压缩 KV 并完成两次乘法](paged_mla.cpp)
+  - 页表反转两个物理页的访问顺序, 最后一页只取一个 token.
+  - 内容分数与位置分数在同一累加片段相加. 归一化后对压缩 KV 做加权并与逐项参考对照.
+  - 先修 [gemm.cpp](gemm.cpp), [online_attention.cpp](online_attention.cpp), [make_stride.cpp](../layout/make_stride.cpp)
