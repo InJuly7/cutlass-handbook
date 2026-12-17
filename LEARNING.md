@@ -1,4 +1,4 @@
-# 学习进度 0/1199
+# 学习进度 0/1204
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -160,7 +160,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/50</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/51</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -195,6 +195,7 @@
 - ⬜ [domain_offset · 从共享缓冲区切到某条序列的起点](cute/tensor/domain_offset.cpp)
 - ⬜ [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cpp)
 - ⬜ [raw_pointer_cast · 从张量指针提取底层地址](cute/tensor/raw_pointer_cast.cpp)
+- ⬜ [recast_ptr · 更换指针所解释的元素类型](cute/tensor/recast_ptr.cpp)
 - ⬜ [make_tmem_ptr · 用字地址构造 TMEM 指针](cute/tensor/make_tmem_ptr.cpp)
 - ⬜ [aligned_struct · 为自定义缓冲区声明起始对齐](cute/tensor/aligned_struct.cpp)
 - ⬜ [is_rmem · 核对寄存器张量的地址空间标签](cute/tensor/is_rmem.cpp)
@@ -573,7 +574,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/36</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/39</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -588,7 +589,6 @@
 - ⬜ [product · 元素数与批间步长](cutlass/layout/coord_product.cpp)
 - ⬜ [MatrixShape · 在类型中保存行列维度](cutlass/layout/matrix_shape.cpp)
 - ⬜ [TensorView · 为矩阵引用加上逻辑范围](cutlass/layout/tensor_view.cpp)
-- ⬜ [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](cutlass/layout/is_trivial_permute.cu)
 - ⬜ [RowMajorInterleaved · 每两行交错存储](cutlass/layout/rowmajorinterleaved.cpp)
 - ⬜ [ColumnMajorInterleaved · 每两列交错存储](cutlass/layout/columnmajorinterleaved.cpp)
 - ⬜ [LayoutTranspose · 在类型层面切换行列布局](cutlass/layout/layout_transpose.cpp)
@@ -609,6 +609,10 @@
 - ⬜ [FastDivmodU64 · 预计算任意正除数的 64 位商和余数](cutlass/layout/fast_divmod_u64.cu)
 - ⬜ [FastDivmodU64Pow2 · 以移位和掩码计算 2 的幂除法](cutlass/layout/fast_divmod_u64_pow2.cu)
 - ⬜ [PitchLinearCoord · 用连续轴和跨步轴表示二维位置](cutlass/layout/pitch_linear_coord.cpp)
+- ⬜ [NoPermute · 用标记保留基础矩阵寻址](cutlass/layout/no_permute.cu)
+- ⬜ [Tensor4DPermute0213RowMajor · 交换四维分解的两个中间轴](cutlass/layout/tensor_4d_permute_0213_row_major.cu)
+- ⬜ [InversePermute · 由正向重排取得逆映射类型](cutlass/layout/inverse_permute.cu)
+- ⬜ [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](cutlass/layout/is_trivial_permute.cu)
 - ⬜ [PitchLinearShape · 在类型中固定连续宽度和跨步高度](cutlass/layout/pitch_linear_shape.cpp)
 - ⬜ [PitchLinear · 把连续坐标映射到带行间填充的地址](cutlass/layout/pitch_linear_layout.cpp)
 - ⬜ [ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射](cutlass/layout/column_major_tensor_op_congruous.cpp)
@@ -945,7 +949,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/199</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/200</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1148,6 +1152,7 @@
 - ⬜ [Operand · 按 A、B、C、D 标记 GEMM 的角色](cutlass/gemm/operand.cpp)
 - ⬜ [HostTensor::resize · 在已有容量内调整逻辑范围](cutlass/gemm/host_tensor_resize.cu)
 - ⬜ [HostTensor::reset · 重新建立张量形状和存储](cutlass/gemm/host_tensor_reset.cu)
+- ⬜ [MinWorkspaceAlignment · 对齐工作区内各段起点](cutlass/gemm/min_workspace_alignment.cu)
 
 </details>
 

@@ -193,6 +193,7 @@
       "domain_offset.cpp",
       "zipped_divide.cpp",
       "raw_pointer_cast.cpp",
+      "recast_ptr.cpp",
       "make_tmem_ptr.cpp",
       "aligned_struct.cpp",
       "is_rmem.cpp",
@@ -586,7 +587,6 @@
       "coord_product.cpp",
       "matrix_shape.cpp",
       "tensor_view.cpp",
-      "is_trivial_permute.cu",
       "rowmajorinterleaved.cpp",
       "columnmajorinterleaved.cpp",
       "layout_transpose.cpp",
@@ -607,6 +607,10 @@
       "fast_divmod_u64.cu",
       "fast_divmod_u64_pow2.cu",
       "pitch_linear_coord.cpp",
+      "no_permute.cu",
+      "tensor_4d_permute_0213_row_major.cu",
+      "inverse_permute.cu",
+      "is_trivial_permute.cu",
       "pitch_linear_shape.cpp",
       "pitch_linear_layout.cpp",
       "column_major_tensor_op_congruous.cpp",
@@ -1145,7 +1149,8 @@
       "op_class_simt.cu",
       "operand.cpp",
       "host_tensor_resize.cu",
-      "host_tensor_reset.cu"
+      "host_tensor_reset.cu",
+      "min_workspace_alignment.cu"
     ]
   },
   {

@@ -60,11 +60,6 @@
   - 两行三列的视图用行距 5, (1,2) 有效且写入偏移 7, (0,3) 越界.
   - 先修 [tensor_ref.cpp](tensor_ref.cpp), [matrix_coord.cpp](matrix_coord.cpp)
 
-- [ ] [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](is_trivial_permute.cu)
-  - `cutlass::layout::is_trivial_permute` 在编译期识别 NoPermute, 可据此跳过重排地址计算.
-  - 核对 NoPermute 为真，实际四维重排类型为假.
-  - 先修 无
-
 - [ ] [RowMajorInterleaved · 每两行交错存储](rowmajorinterleaved.cpp)
   - `RowMajorInterleaved` 按固定组宽将相邻行交错, 以组为单位推进主维步长.
   - 组宽为 2, (1,1) 的偏移为 3, 沿未交错轴推进 1 会跨 2 个元素.
@@ -166,6 +161,26 @@
   - `PitchLinearCoord` 用连续轴和跨步轴表示二维位置
   - 构造 (5, 2) 的位置，核对两轴的读写不会互相影响。
   - 先修 无
+
+- [ ] [NoPermute · 用标记保留基础矩阵寻址](no_permute.cu)
+  - `NoPermute` 用标记保留基础矩阵寻址
+  - 模板收到 NoPermute 时直接使用行主序步长。两处坐标按原始行距得到不同偏移。
+  - 先修 [row_major.cpp](row_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [Tensor4DPermute0213RowMajor · 交换四维分解的两个中间轴](tensor_4d_permute_0213_row_major.cu)
+  - `Tensor4DPermute0213RowMajor` 交换四维分解的两个中间轴
+  - 将 4×6 矩阵分解成 2×2×3×2，重排后按 6×4 行主序寻址。核对每个坐标及两种坐标接口。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [InversePermute · 由正向重排取得逆映射类型](inverse_permute.cu)
+  - `InversePermute` 由正向重排取得逆映射类型
+  - 对 NoPermute，逆类型仍为原类型。对 0213 行主序重排，按重排后的 6×4 形状构造逆映射并逐坐标往返。
+  - 先修 [no_permute.cu](no_permute.cu), [tensor_4d_permute_0213_row_major.cu](tensor_4d_permute_0213_row_major.cu)
+
+- [ ] [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](is_trivial_permute.cu)
+  - `cutlass::layout::is_trivial_permute` 在编译期识别 NoPermute, 可据此跳过重排地址计算.
+  - 核对 NoPermute 为真，实际四维重排类型为假.
+  - 先修 [no_permute.cu](no_permute.cu), [tensor_4d_permute_0213_row_major.cu](tensor_4d_permute_0213_row_major.cu)
 
 - [ ] [PitchLinearShape · 在类型中固定连续宽度和跨步高度](pitch_linear_shape.cpp)
   - `PitchLinearShape` 在类型中固定连续宽度和跨步高度

@@ -13,7 +13,10 @@
   "knowledge_points": [
     "核对 NoPermute 为真，实际四维重排类型为假."
   ],
-  "prerequisites": []
+  "prerequisites": [
+    "cutlass.layout.no_permute",
+    "cutlass.layout.tensor_4d_permute_0213_row_major"
+  ]
 }
 */
 #include <cutlass/layout/permute.h>

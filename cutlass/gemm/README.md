@@ -1114,3 +1114,8 @@
   - `HostTensor::reset` 重新建立张量形状和存储
   - 以显式行距建立存储，再重置为紧密布局并释放之前的逻辑容量。无参形式清空张量。
   - 先修 [host_tensor.cu](host_tensor.cu), [device_data.cu](device_data.cu)
+
+- [ ] [MinWorkspaceAlignment · 对齐工作区内各段起点](min_workspace_alignment.cu)
+  - `MinWorkspaceAlignment` 对齐工作区内各段起点
+  - 从已对齐的基地址逐段累加字节数并向上取整，验证每段起点、间隔和最终所需容量。
+  - 先修 [round_nearest.cpp](../layout/round_nearest.cpp)

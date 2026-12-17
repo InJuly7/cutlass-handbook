@@ -162,6 +162,11 @@
   - 张量切到第二行后取得其地址, 核对地址和切片位置相同.
   - 先修 [data.cpp](data.cpp), [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [underscore.cpp](underscore.cpp)
 
+- [ ] [recast_ptr · 更换指针所解释的元素类型](recast_ptr.cpp)
+  - `recast_ptr` 更换指针所解释的元素类型
+  - 普通指针保留 const，亚字节目标获得按半字节步进的迭代器，GMEM 和 SMEM 包装保留地址空间类型。
+  - 先修 [uint4.cpp](../../cutlass/numeric/uint4.cpp), [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [make_smem_ptr.cpp](make_smem_ptr.cpp), [raw_pointer_cast.cpp](raw_pointer_cast.cpp)
+
 - [ ] [make_tmem_ptr · 用字地址构造 TMEM 指针](make_tmem_ptr.cpp)
   - `make_tmem_ptr` 把 TMEM 的整数地址解释为指定元素类型的指针. 指针偏移按元素位宽换算成 TMEM 字地址.
   - 同一起始地址上, 4 个 float 和 8 个 half 的偏移都为 4 个 TMEM 字.
