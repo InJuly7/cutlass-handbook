@@ -402,6 +402,12 @@
   - 设备读到两个不同的 MNK. 主机镜像存在时可访问不同的专家形状, 省略镜像时可用状态接口判断.
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [get.cpp](../../cute/layout/get.cpp)
 
+- [ ] [MoEProblemShape · 按专家 token 数给出 GEMM 形状](moe_problem_shape.cu)
+  - `MoEProblemShape` 保存矩阵的最大形状和各专家的 token 数。每个专家以自己的 token 数替换 N。
+  - 核对两个专家的 N 值，清除主机 token 表后核对返回的最大形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [group_problem_shape.cu](group_problem_shape.cu)
+
 - [ ] [PersistentTileSchedulerSm90GroupParams · 保存分组 GEMM 的网格与预处理状态](sm90_group_scheduler_params.cu)
   - `PersistentTileSchedulerSm90GroupParams` 保存分组 GEMM 的网格与预处理状态
   - 同一份设备 problem shape 分别配有或缺少主机副本，初始化后的预处理标记随之改变。

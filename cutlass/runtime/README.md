@@ -12,6 +12,12 @@
   - 拆分 128x64x32 及 m=128,n=64,k。核对追加行为及末项缺少值时的空字符串。
   - 先修 [command_line.cpp](command_line.cpp)
 
+- [ ] [cute::device_init · 选择并检查 CUDA 设备](device_init.cu)
+  - `cute::device_init` 选择指定 CUDA 设备并查询显存与设备信息。quiet 参数控制设备信息输出。
+  - 选择最后一个可见设备并关闭打印，再读取当前设备编号核对。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
 - [ ] [DeviceAllocation · 持有可重置的设备存储](device_allocation.cu)
   - `DeviceAllocation` 设备内存的所有权随对象生存期管理. reset 可以替换或释放缓冲区.
   - 先分配 4 个元素, 重置为 8 个, 最后释放并核对空指针.
@@ -74,6 +80,12 @@
   - `device_kernel` 把 Params 及动态共享内存传给可调用的 Operator.
   - 一个 warp 通过动态共享内存交换数据, 验证传进的 Params 和共享内存可用.
   - 先修 无
+
+- [ ] [cutlass::Kernel · 将经典 CUTLASS Operator 包装成 CUDA 入口](classic_kernel.cu)
+  - `cutlass::Kernel` 以 Operator::Params 接收启动参数，并把动态共享内存交给 Operator 的调用运算符。
+  - 传入基值并分配一个 warp 的 SharedStorage，核对各 lane 经共享内存交换的 32 个结果。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_kernel.cu](device_kernel.cu)
 
 - [ ] [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](kernel_launch.cu)
   - `cutlass::kernel_launch` 以网格、线程块、动态共享内存和 stream 提交 device_kernel. 由参数决定是否启用程序化依赖启动.

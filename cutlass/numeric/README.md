@@ -164,6 +164,11 @@
   - 检查 (2+3i)×(4−i) 的实部 11 和虚部 10。
   - 先修 无
 
+- [ ] [RealType · 读取标量或复数的实分量类型](real_type.cpp)
+  - `RealType` 普通浮点数得到自身类型。CUTLASS 复数得到其分量类型。
+  - 用编译期断言核对 float、complex<float> 和 complex<double>。
+  - 先修 [complex_number.cpp](complex_number.cpp)
+
 - [ ] [cutlass::is_complex · 在编译期识别 CUTLASS 复数](cutlass_is_complex.cpp)
   - `cutlass::is_complex` 在编译期识别 CUTLASS 复数
   - 一个复数类型和一个实标量分别走不同的编译期分支。

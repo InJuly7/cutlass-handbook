@@ -34,6 +34,11 @@
   - 从架构标签读取最低 compute capability 编码 70，用于内核或指令选择。
   - 先修 无
 
+- [ ] [Sm50 · 标记 compute capability 5.0](sm50_arch_tag.cpp)
+  - `Sm50` 用架构类型标记经典模板的最低 compute capability。
+  - 在编译期核对该标签的最低 compute capability 是 50。
+  - 先修 无
+
 - [ ] [Sm89 · 标记 compute capability 8.9](sm89_arch_tag.cpp)
   - `Sm89` 标记 compute capability 8.9
   - 从架构标签读取最低 compute capability 编码 89，用于内核或指令选择。

@@ -1,4 +1,4 @@
-# 学习进度 0/1481
+# 学习进度 0/1486
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -109,7 +109,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/48</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/49</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -145,6 +145,7 @@
 - ⬜ [uint1b_t · 用一个逻辑位存储 0 或 1](cutlass/numeric/uint1.cpp)
 - ⬜ [cutlass::is_subbyte · 按逻辑位宽区分小于字节的元素](cutlass/numeric/cutlass_is_subbyte.cpp)
 - ⬜ [cutlass::complex · 表示实部和虚部并执行复数乘法](cutlass/numeric/complex_number.cpp)
+- ⬜ [RealType · 读取标量或复数的实分量类型](cutlass/numeric/real_type.cpp)
 - ⬜ [cutlass::is_complex · 在编译期识别 CUTLASS 复数](cutlass/numeric/cutlass_is_complex.cpp)
 - ⬜ [Quaternion · 验证四元数的分量顺序和非交换乘法](cutlass/numeric/quaternion.cpp)
 - ⬜ [NumericConverterClamp · 转换前将数值限制到目标类型的值域](cutlass/numeric/numeric_converter_clamp.cu)
@@ -517,12 +518,13 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/24</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/26</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
 - ⬜ [CommandLine · 读取命令行参数](cutlass/runtime/command_line.cpp)
 - ⬜ [CommandLine::tokenize · 以指定分隔符拆分参数字符串](cutlass/runtime/command_line_tokenize.cpp)
+- ⬜ [cute::device_init · 选择并检查 CUDA 设备](cutlass/runtime/device_init.cu)
 - ⬜ [DeviceAllocation · 持有可重置的设备存储](cutlass/runtime/device_allocation.cu)
 - ⬜ [cutlass::device_memory::copy_device_to_device · 按元素数复制设备缓冲区](cutlass/runtime/copy_device_to_device.cu)
 - ⬜ [KernelHardwareInfo · 读取设备的 SM 数量](cutlass/runtime/kernel_info.cu)
@@ -535,6 +537,7 @@
 - ⬜ [launch_dependent_grids · 在生产者内发出依赖启动信号](cutlass/runtime/launch_dependent_grids.cu)
 - ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
 - ⬜ [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](cutlass/runtime/device_kernel.cu)
+- ⬜ [cutlass::Kernel · 将经典 CUTLASS Operator 包装成 CUDA 入口](cutlass/runtime/classic_kernel.cu)
 - ⬜ [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](cutlass/runtime/kernel_launch.cu)
 - ⬜ [cutlass::debug::dump_fragment · 打印选定线程的寄存器片段](cutlass/runtime/dump_fragment.cu)
 - ⬜ [cutlass::debug::dump_shmem · 按步长打印共享内存](cutlass/runtime/dump_shmem.cu)
@@ -726,7 +729,7 @@
 
 </details>
 
-<details><summary>cutlass/arch · 架构专用指令 · 0/8</summary>
+<details><summary>cutlass/arch · 架构专用指令 · 0/9</summary>
 
 [主题说明](cutlass/arch/README.md)
 
@@ -736,6 +739,7 @@
 - ⬜ [BlockStripedReduce · 对全局数组执行条带式原子累加](cutlass/arch/block_striped_reduce.cu)
 - ⬜ [Sm60 · 标记 compute capability 6.0](cutlass/arch/sm60_arch_tag.cpp)
 - ⬜ [Sm70 · 标记 compute capability 7.0](cutlass/arch/sm70_arch_tag.cpp)
+- ⬜ [Sm50 · 标记 compute capability 5.0](cutlass/arch/sm50_arch_tag.cpp)
 - ⬜ [Sm89 · 标记 compute capability 8.9](cutlass/arch/sm89_arch_tag.cpp)
 - ⬜ [Sm107 · 标记 compute capability 10.7](cutlass/arch/sm107_arch_tag.cpp)
 
@@ -1065,7 +1069,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/267</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/268</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1146,6 +1150,7 @@
 - ⬜ [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_cooperative.cu)
 - ⬜ [NoSmemWarpSpecialized · 选择尾处理调度标签](cutlass/gemm/no_smem_warp_specialized.cu)
 - ⬜ [GroupProblemShape · 传递每个专家各自的 GEMM 形状](cutlass/gemm/group_problem_shape.cu)
+- ⬜ [MoEProblemShape · 按专家 token 数给出 GEMM 形状](cutlass/gemm/moe_problem_shape.cu)
 - ⬜ [PersistentTileSchedulerSm90GroupParams · 保存分组 GEMM 的网格与预处理状态](cutlass/gemm/sm90_group_scheduler_params.cu)
 - ⬜ [KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环](cutlass/gemm/kernel_pingpong.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperative · 为异形问题选择指针数组主循环](cutlass/gemm/kernel_ptr_array_cooperative.cu)

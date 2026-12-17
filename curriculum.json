@@ -143,6 +143,7 @@
       "uint1.cpp",
       "cutlass_is_subbyte.cpp",
       "complex_number.cpp",
+      "real_type.cpp",
       "cutlass_is_complex.cpp",
       "quaternion.cpp",
       "numeric_converter_clamp.cu",
@@ -521,6 +522,7 @@
     "demos": [
       "command_line.cpp",
       "command_line_tokenize.cpp",
+      "device_init.cu",
       "device_allocation.cu",
       "copy_device_to_device.cu",
       "kernel_info.cu",
@@ -533,6 +535,7 @@
       "launch_dependent_grids.cu",
       "wait_on_dependent_grids.cu",
       "device_kernel.cu",
+      "classic_kernel.cu",
       "kernel_launch.cu",
       "dump_fragment.cu",
       "dump_shmem.cu",
@@ -734,6 +737,7 @@
       "block_striped_reduce.cu",
       "sm60_arch_tag.cpp",
       "sm70_arch_tag.cpp",
+      "sm50_arch_tag.cpp",
       "sm89_arch_tag.cpp",
       "sm107_arch_tag.cpp"
     ]
@@ -1144,6 +1148,7 @@
       "ptr_array_tma_warp_specialized_cooperative.cu",
       "no_smem_warp_specialized.cu",
       "group_problem_shape.cu",
+      "moe_problem_shape.cu",
       "sm90_group_scheduler_params.cu",
       "kernel_pingpong.cu",
       "kernel_ptr_array_cooperative.cu",
