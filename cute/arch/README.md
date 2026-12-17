@@ -607,6 +607,12 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
   - 验证方式为编译生成 PTX.
   - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp), [float_ue4m3_t.cpp](../../cutlass/numeric/float_ue4m3_t.cpp)
 
+- [ ] [MMA_Traits::SFVecSize · 读取块缩放乘加的尺度粒度](mma_traits_sf_vec_size.cu)
+  - `MMA_Traits::SFVecSize` 读取乘加指令在 K 轴上由一个尺度因子覆盖的输入元素数。
+  - 核对 SM120 NVFP4 的 16 和 MXFP4 的 32。分别读 traits 的成员和乘加计划继承的同一成员。
+  - CUDA 目标架构 `sm_120a`
+  - 先修 [sm120_16x8x64_tn_vs.cu](sm120_16x8x64_tn_vs.cu), [mma_traits.cpp](../atom/mma_traits.cpp), [mma_atom.cpp](../atom/mma_atom.cpp), [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp)
+
 - [ ] [SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA](sm120_sparse_16x8x128_tn_vs.cu)
   - `SM120_SPARSE_16x8x128_TN_VS` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 块缩放 16×8×128 MMA.
   - 编译 16×8×128 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.

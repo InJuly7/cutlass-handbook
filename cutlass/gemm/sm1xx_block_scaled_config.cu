@@ -19,7 +19,6 @@
   "cuda_arch": "sm_90a"
 }
 */
-#include <cassert>
 #include <cute/tensor.hpp>
 #include <cutlass/detail/sm100_blockscaled_layout.hpp>
 
@@ -27,8 +26,8 @@ using Sm1xxBlockScaledConfig = cutlass::detail::Sm1xxBlockScaledConfig<16>;
 
 int main() {
     using Wider = cutlass::detail::Sm1xxBlockScaledConfig<32>;
-    static_assert(Sm1xxBlockScaledConfig::SFVecSize == 16);
-    static_assert(Wider::SFVecSize == 32);
     static_assert(int(Sm1xxBlockScaledConfig::Blk_MN{}) == 128);
     static_assert(int(Sm1xxBlockScaledConfig::Blk_SF{}) == 4);
+    static_assert(int(Wider::Blk_MN{}) == 128);
+    static_assert(int(Wider::Blk_SF{}) == 4);
 }

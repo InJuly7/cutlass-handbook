@@ -1248,6 +1248,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
 
+- [ ] [Sm1xxBlockScaledConfig::SFVecSize · 读取布局配置的尺度粒度](sm1xx_block_scaled_config_sf_vec_size.cu)
+  - `Sm1xxBlockScaledConfig::SFVecSize` 取得布局配置中一个尺度因子覆盖的 K 轴元素数。
+  - 对相同的 K=192 计算每行的逻辑尺度数。16 元素一组需要 12 个尺度，32 元素一组需要 6 个尺度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm1xx_block_scaled_config.cu](sm1xx_block_scaled_config.cu)
+
 - [ ] [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA · 生成 A 的尺度坐标布局](sm1xx_block_scaled_tile_sfa.cu)
   - `Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA` 生成 A 的尺度坐标布局
   - 用不对称的 M/N 和两个批次核对偏移。A 的外轴取 M，K 每 16 个值共享一个尺度，批次间距为 3072 个尺度。

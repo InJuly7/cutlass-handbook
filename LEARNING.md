@@ -1,4 +1,4 @@
-# 学习进度 0/1417
+# 学习进度 0/1419
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -382,7 +382,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/122</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/123</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -485,6 +485,7 @@
 - ⬜ [SM120_16x8x32_TN · 密集 16×8×32 MMA](cute/arch/sm120_16x8x32_tn.cu)
 - ⬜ [SM120_16x8x32_TN_VS · 密集 块缩放 16×8×32 MMA](cute/arch/sm120_16x8x32_tn_vs.cu)
 - ⬜ [SM120_16x8x64_TN_VS · 密集 块缩放 16×8×64 MMA](cute/arch/sm120_16x8x64_tn_vs.cu)
+- ⬜ [MMA_Traits::SFVecSize · 读取块缩放乘加的尺度粒度](cute/arch/mma_traits_sf_vec_size.cu)
 - ⬜ [SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA](cute/arch/sm120_sparse_16x8x128_tn_vs.cu)
 - ⬜ [SM120_SPARSE_16x8x64_TN · 结构化稀疏 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn.cu)
 - ⬜ [SM120_SPARSE_16x8x64_TN_VS · 结构化稀疏 块缩放 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn_vs.cu)
@@ -1030,7 +1031,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/263</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/264</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1257,6 +1258,7 @@
 - ⬜ [LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数](cutlass/gemm/linear_combination_element_scalar.cu)
 - ⬜ [组合 · 对照两种 Blackwell 尾处理的输出类型](cutlass/gemm/sm100_epilogue_output_routes.cu)
 - ⬜ [Sm1xxBlockScaledConfig · 配置 NVFP4 的尺度布局](cutlass/gemm/sm1xx_block_scaled_config.cu)
+- ⬜ [Sm1xxBlockScaledConfig::SFVecSize · 读取布局配置的尺度粒度](cutlass/gemm/sm1xx_block_scaled_config_sf_vec_size.cu)
 - ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA · 生成 A 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfa.cu)
 - ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFB · 生成 B 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfb.cu)
 - ⬜ [CollectiveMma::Sm1xxBlkScaledConfig · 从 NVFP4 主循环取得尺度配置](cutlass/gemm/collective_mma_sm1xx_block_scaled_config.cu)
