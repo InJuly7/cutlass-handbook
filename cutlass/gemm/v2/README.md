@@ -255,11 +255,35 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_core.cu](default_mma_core.cu)
 
+- [ ] [DefaultMmaCore::SmemIteratorA · 取得共享内存写入的 A 迭代器](default_mma_core_smem_iterator_a.cu)
+  - `DefaultMmaCore::SmemIteratorA` 取得共享内存写入的 A 迭代器
+  - 核对两级和三级配置中 A 迭代器的元素类型、共享内存布局和 M×K 分块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu)
+
+- [ ] [DefaultMmaCore::IteratorThreadMapA · 读取 A 操作数的线程映射](default_mma_core_iterator_thread_map_a.cu)
+  - `DefaultMmaCore::IteratorThreadMapA` 读取 A 操作数的线程映射
+  - 两级和三级 FP16 配置的 A 分块在连续方向覆盖 K，在另一方向覆盖 M。检查每次访问的八个元素及 CTA 的向量总数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu), [default_mma_core_threads.cu](default_mma_core_threads.cu), [default_mma_core_smem_iterator_a.cu](default_mma_core_smem_iterator_a.cu)
+
+- [ ] [DefaultMmaCore::IteratorThreadMapB · 读取 B 操作数的线程映射](default_mma_core_iterator_thread_map_b.cu)
+  - `DefaultMmaCore::IteratorThreadMapB` 读取 B 操作数的线程映射
+  - 两级和三级 FP16 配置的 B 分块在连续方向覆盖 K，在另一方向覆盖 N。检查每次访问的八个元素及 CTA 的向量总数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu), [default_mma_core_threads.cu](default_mma_core_threads.cu), [default_mma_core_smem_iterator_b.cu](default_mma_core_smem_iterator_b.cu)
+
 - [ ] [DefaultMma · 从架构、元素和访问对齐配置生成主循环](default_mma.cu)
   - `DefaultMma` 从架构、元素和访问对齐配置生成主循环
   - 构造 SM80 的 FP16 双输入主循环，核对 A 的访问向量以及流水线级数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_core.cu](default_mma_core.cu), [predicated_tile_access_iterator.cu](../../transform/predicated_tile_access_iterator.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp)
+
+- [ ] [DefaultMma::MmaCore · 取得设备流水线的经典 MMA 配置](default_mma_mma_core.cu)
+  - `DefaultMma::MmaCore` 取得设备流水线的经典 MMA 配置
+  - 对比 16 字节和 8 字节的 A 访问，核对公开的 DefaultMmaCore 分别使用 Global 和 Always 缓存策略。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma.cu](default_mma.cu), [cache_operation.cpp](../../../cute/arch/cache_operation.cpp)
 
 - [ ] [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](mma_pipelined.cu)
   - `MmaPipelined` 组装两级双缓冲的经典 CTA 主循环
@@ -278,6 +302,12 @@
   - 使用默认 SM80 FP16 配置实例化三级主循环，验证公开的迭代器类型与配置指定的类型相同。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_core_smem_iterator_b.cu](default_mma_core_smem_iterator_b.cu), [mma_multistage.cu](mma_multistage.cu)
+
+- [ ] [MmaMultistage::SmemIteratorA · 取得多阶段流水线的共享 A 迭代器](mma_multistage_smem_iterator_a.cu)
+  - `MmaMultistage::SmemIteratorA` 取得多阶段流水线的共享 A 迭代器
+  - 验证三级主循环保留配置传入的共享 A 写入迭代器，且分块仍覆盖 M×K。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_mma_core.cu](default_mma_mma_core.cu), [default_mma_core_smem_iterator_a.cu](default_mma_core_smem_iterator_a.cu), [mma_multistage.cu](mma_multistage.cu)
 
 - [ ] [MmaBase::WarpCount · 读取主循环继承的 warp 分块](mma_base_warp_count.cu)
   - `MmaBase::WarpCount` 读取主循环继承的 warp 分块

@@ -1,4 +1,4 @@
-# 学习进度 0/1449
+# 学习进度 0/1454
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1437,7 +1437,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/67</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/72</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1483,10 +1483,15 @@
 - ⬜ [DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数](cutlass/gemm/v2/default_mma_core_warp_count.cu)
 - ⬜ [DefaultMmaCore::MmaPolicy · 取出经典主循环的 warp 策略](cutlass/gemm/v2/default_mma_core_mma_policy.cu)
 - ⬜ [DefaultMmaCore::SmemIteratorB · 取出写入共享内存的 B 迭代器](cutlass/gemm/v2/default_mma_core_smem_iterator_b.cu)
+- ⬜ [DefaultMmaCore::SmemIteratorA · 取得共享内存写入的 A 迭代器](cutlass/gemm/v2/default_mma_core_smem_iterator_a.cu)
+- ⬜ [DefaultMmaCore::IteratorThreadMapA · 读取 A 操作数的线程映射](cutlass/gemm/v2/default_mma_core_iterator_thread_map_a.cu)
+- ⬜ [DefaultMmaCore::IteratorThreadMapB · 读取 B 操作数的线程映射](cutlass/gemm/v2/default_mma_core_iterator_thread_map_b.cu)
 - ⬜ [DefaultMma · 从架构、元素和访问对齐配置生成主循环](cutlass/gemm/v2/default_mma.cu)
+- ⬜ [DefaultMma::MmaCore · 取得设备流水线的经典 MMA 配置](cutlass/gemm/v2/default_mma_mma_core.cu)
 - ⬜ [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](cutlass/gemm/v2/mma_pipelined.cu)
 - ⬜ [MmaMultistage · 组装 SM80 的三级异步 CTA 主循环](cutlass/gemm/v2/mma_multistage.cu)
 - ⬜ [MmaMultistage::SmemIteratorB · 读取三级主循环公开的 B 迭代器](cutlass/gemm/v2/mma_multistage_smem_iterator_b.cu)
+- ⬜ [MmaMultistage::SmemIteratorA · 取得多阶段流水线的共享 A 迭代器](cutlass/gemm/v2/mma_multistage_smem_iterator_a.cu)
 - ⬜ [MmaBase::WarpCount · 读取主循环继承的 warp 分块](cutlass/gemm/v2/mma_base_warp_count.cu)
 - ⬜ [VisitorCompute · 用可配置的逐元素函数合并尾处理片段](cutlass/gemm/v2/sm80_visitor_compute.cu)
 - ⬜ [VisitorScalarBroadcast · 向尾处理片段广播按批次选择的标量](cutlass/gemm/v2/sm80_visitor_scalar_broadcast.cu)
