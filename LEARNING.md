@@ -1,4 +1,4 @@
-# 学习进度 0/901
+# 学习进度 0/930
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -769,7 +769,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/28</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/57</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -801,6 +801,35 @@
 - ⬜ [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](cutlass/epilogue/sm90_tma_dispatch.cu)
 - ⬜ [Sm90RowBroadcast · 沿 M 轴复用同一行参数](cutlass/epilogue/row_broadcast.cu)
 - ⬜ [LinearCombinationSilu · 对线性组合应用 SiLU 激活](cutlass/epilogue/linear_combination_silu.cu)
+- ⬜ [FusionOperation · 描述尾处理运算能力的默认值](cutlass/epilogue/fusion_operation.cu)
+- ⬜ [FusionCallbacks · 按调度策略选出回调和形参结构](cutlass/epilogue/fusion_callbacks.cu)
+- ⬜ [FusionCallbacksTraits · 提取融合回调对应的操作和 tile](cutlass/epilogue/fusion_callbacks_traits.cu)
+- ⬜ [PlainAcc · 直接输出累加器](cutlass/epilogue/plain_acc.cu)
+- ⬜ [ScaledAcc · 给累加器乘上输出系数](cutlass/epilogue/scaled_acc.cu)
+- ⬜ [LinCombEltAct · 在线性组合后应用激活](cutlass/epilogue/lin_comb_elt_act.cu)
+- ⬜ [LinCombPerRowBias · 为每个输出行设置独立偏置](cutlass/epilogue/lin_comb_per_row_bias.cu)
+- ⬜ [LinCombPerColBias · 为每个输出列设置独立偏置](cutlass/epilogue/lin_comb_per_col_bias.cu)
+- ⬜ [LinCombTopKSoftmaxCol · 将 Top-K Softmax 绑定到线性组合尾处理](cutlass/epilogue/lin_comb_topk_softmax_col.cu)
+- ⬜ [LinCombBlockScaleFactor · 指定块缩放尾处理的缩放因子格式](cutlass/epilogue/lin_comb_block_scale_factor.cu)
+- ⬜ [LinCombEltActBlockScaleFactor · 为激活输出选择块缩放配置](cutlass/epilogue/lin_comb_elt_act_block_scale_factor.cu)
+- ⬜ [LinCombPerColBiasEltActBlockScaleFactor · 为按列偏置的激活输出配置块缩放](cutlass/epilogue/lin_comb_col_bias_block_scale.cu)
+- ⬜ [ScaledLinCombPerRowBiasEltActAmaxAux · 描述带激活前辅助输出和最大绝对值的尾处理](cutlass/epilogue/scaled_lin_comb_row_bias_amax_aux.cu)
+- ⬜ [get_element_aux_t · 查询融合操作的辅助输出元素类型](cutlass/epilogue/get_element_aux.cu)
+- ⬜ [ProducerLoadArgs · 传递尾处理加载侧的 tile 上下文](cutlass/epilogue/producer_load_args.cu)
+- ⬜ [ConsumerStoreArgs · 传递尾处理消费者所见的坐标和 C 分片](cutlass/epilogue/consumer_store_args.cu)
+- ⬜ [EmptyProducerLoadCallbacks · 为无需额外读取的访客提供空实现](cutlass/epilogue/empty_producer_load_callbacks.cu)
+- ⬜ [EmptyConsumerStoreCallbacks · 为消费者生命周期提供空实现](cutlass/epilogue/empty_consumer_store_callbacks.cu)
+- ⬜ [is_C_load_needed · 判断尾处理是否需要源矩阵 C](cutlass/epilogue/ev_is_c_load_needed.cu)
+- ⬜ [is_producer_load_needed · 判断访客是否需要生产者加载阶段](cutlass/epilogue/ev_is_producer_load_needed.cu)
+- ⬜ [get_producer_load_callbacks · 生成针对当前 tile 的加载回调](cutlass/epilogue/ev_get_producer_load_callbacks.cu)
+- ⬜ [get_consumer_store_callbacks · 生成绑定当前 C 分片的消费回调](cutlass/epilogue/ev_get_consumer_store_callbacks.cu)
+- ⬜ [visit · 把累加器片段和 C 片段交给消费回调](cutlass/epilogue/ev_visit.cu)
+- ⬜ [begin_sync_needed · 合并消费回调的开始同步需求](cutlass/epilogue/ev_begin_sync_needed.cu)
+- ⬜ [Sm90LinearCombination · 用访客树计算 alpha × acc + beta × C](cutlass/epilogue/sm90_linear_combination.cu)
+- ⬜ [Sm90ScalarBroadcastPtrArray · 通过指针数组为各组读取标量](cutlass/epilogue/scalar_broadcast_ptr_array.cu)
+- ⬜ [sm90_partition_for_epilogue · 按尾处理子块和线程划分输出张量](cutlass/epilogue/sm90_partition_for_epilogue.cu)
+- ⬜ [Sm90AuxStore · 在返回片段的同时写一份辅助输出](cutlass/epilogue/sm90_aux_store.cu)
+- ⬜ [Sm90AuxArrayStore · 为指针数组的辅助输出选择存储节点](cutlass/epilogue/sm90_aux_array_store.cu)
 
 </details>
 

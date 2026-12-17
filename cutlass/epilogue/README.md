@@ -141,3 +141,177 @@
   - `LinearCombinationSilu` 先计算 alpha 乘累加片段加 beta 乘源片段, 再逐元素应用 SiLU.
   - 同一向量同时包含负、零、正的线性组合结果. 用独立的 sigmoid 表达式核对每项输出.
   - 先修 [silu.cu](silu.cu), [array.cpp](../numeric/array.cpp)
+
+- [ ] [FusionOperation · 描述尾处理运算能力的默认值](fusion_operation.cu)
+  - `FusionOperation` 描述尾处理运算能力的默认值
+  - 验证默认元数据没有 C、辅助输出或缩放因子. 验证线性组合开启了 C 输入.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_linear_combination.cu](fusion_linear_combination.cu)
+
+- [ ] [FusionCallbacks · 按调度策略选出回调和形参结构](fusion_callbacks.cu)
+  - `FusionCallbacks` 按调度策略选出回调和形参结构
+  - 使用相同的线性组合标签, 实例化两个不同 fragment 宽度的 SM90 调度回调, 检查各自的初始 alpha 和 beta.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_linear_combination.cu](fusion_linear_combination.cu), [sm90_tma_dispatch.cu](sm90_tma_dispatch.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [FusionCallbacksTraits · 提取融合回调对应的操作和 tile](fusion_callbacks_traits.cu)
+  - `FusionCallbacksTraits` 提取融合回调对应的操作和 tile
+  - 有标签的回调能提取原始运算和 CTA tile. 直接给出的自定义叶节点回退到通用 FusionOperation 元数据.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_operation.cu](fusion_operation.cu), [fusion_callbacks.cu](fusion_callbacks.cu), [acc_fetch.cu](acc_fetch.cu)
+
+- [ ] [PlainAcc · 直接输出累加器](plain_acc.cu)
+  - `PlainAcc` 直接输出累加器
+  - SM90 的 PlainAcc 参数结构为空. 以静态断言核对没有缩放与 C 输入, 输出类型按标签确定.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks.cu](fusion_callbacks.cu), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ScaledAcc · 给累加器乘上输出系数](scaled_acc.cu)
+  - `ScaledAcc` 给累加器乘上输出系数
+  - 检查 alpha 默认值为 1, 验证可传入外部缩放值, 且该标签关闭了 C 输入.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks.cu](fusion_callbacks.cu)
+
+- [ ] [LinCombEltAct · 在线性组合后应用激活](lin_comb_elt_act.cu)
+  - `LinCombEltAct` 在线性组合后应用激活
+  - 从 ReLU 融合标签选出回调. 用 CPU 比较所得激活类型对负输入和正输入的作用.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks.cu](fusion_callbacks.cu), [relu.cu](relu.cu)
+
+- [ ] [LinCombPerRowBias · 为每个输出行设置独立偏置](lin_comb_per_row_bias.cu)
+  - `LinCombPerRowBias` 为每个输出行设置独立偏置
+  - M 步长为 1, N 步长为 0. 读同一行的两列得到相同偏置, 换行后读到不同值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks.cu](fusion_callbacks.cu), [col_broadcast.cu](col_broadcast.cu)
+
+- [ ] [LinCombPerColBias · 为每个输出列设置独立偏置](lin_comb_per_col_bias.cu)
+  - `LinCombPerColBias` 为每个输出列设置独立偏置
+  - N 步长为 1, M 步长为 0. 同一列跨行复用偏置, 换列后读到不同值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks.cu](fusion_callbacks.cu), [row_broadcast.cu](row_broadcast.cu)
+
+- [ ] [LinCombTopKSoftmaxCol · 将 Top-K Softmax 绑定到线性组合尾处理](lin_comb_topk_softmax_col.cu)
+  - `LinCombTopKSoftmaxCol` 将 Top-K Softmax 绑定到线性组合尾处理
+  - 实例化 Top-2 与 Top-4 的 SM90 回调, 验证 K 改变回调类型且 alpha、beta 的接口保持一致.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks.cu](fusion_callbacks.cu)
+
+- [ ] [LinCombBlockScaleFactor · 指定块缩放尾处理的缩放因子格式](lin_comb_block_scale_factor.cu)
+  - `LinCombBlockScaleFactor` 指定块缩放尾处理的缩放因子格式
+  - 核对每 32 个元素共用一个缩放因子. 缩放因子为 UE8M0, 按行主序存放.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_linear_combination.cu](fusion_linear_combination.cu), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../numeric/float_ue8m0_t.cpp), [row_major.cpp](../layout/row_major.cpp)
+
+- [ ] [LinCombEltActBlockScaleFactor · 为激活输出选择块缩放配置](lin_comb_elt_act_block_scale_factor.cu)
+  - `LinCombEltActBlockScaleFactor` 为激活输出选择块缩放配置
+  - 同时核对 ReLU 与块缩放两个能力位, 以及每 16 个输出一组的缩放向量宽度.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [lin_comb_elt_act.cu](lin_comb_elt_act.cu), [lin_comb_block_scale_factor.cu](lin_comb_block_scale_factor.cu), [float_ue4m3_t.cpp](../numeric/float_ue4m3_t.cpp)
+
+- [ ] [LinCombPerColBiasEltActBlockScaleFactor · 为按列偏置的激活输出配置块缩放](lin_comb_col_bias_block_scale.cu)
+  - `LinCombPerColBiasEltActBlockScaleFactor` 为按列偏置的激活输出配置块缩放
+  - 验证按列偏置、ReLU 和块缩放能力都生效. 偏置维持 FP32, 输出使用 E2M1.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [lin_comb_elt_act_block_scale_factor.cu](lin_comb_elt_act_block_scale_factor.cu), [lin_comb_per_col_bias.cu](lin_comb_per_col_bias.cu)
+
+- [ ] [ScaledLinCombPerRowBiasEltActAmaxAux · 描述带激活前辅助输出和最大绝对值的尾处理](scaled_lin_comb_row_bias_amax_aux.cu)
+  - `ScaledLinCombPerRowBiasEltActAmaxAux` 描述带激活前辅助输出和最大绝对值的尾处理
+  - 核对辅助结果、最大绝对值和按行偏置的能力位. 主输出、辅助输出和 amax 可以采用不同类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [lin_comb_elt_act.cu](lin_comb_elt_act.cu), [lin_comb_per_row_bias.cu](lin_comb_per_row_bias.cu), [half_t.cpp](../numeric/half_t.cpp), [bf16.cpp](../numeric/bf16.cpp), [column_major.cpp](../layout/column_major.cpp)
+
+- [ ] [get_element_aux_t · 查询融合操作的辅助输出元素类型](get_element_aux.cu)
+  - `get_element_aux_t` 查询融合操作的辅助输出元素类型
+  - 对普通线性组合返回 void. 带辅助输出的融合标签返回其配置的 BF16 类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scaled_lin_comb_row_bias_amax_aux.cu](scaled_lin_comb_row_bias_amax_aux.cu)
+
+- [ ] [ProducerLoadArgs · 传递尾处理加载侧的 tile 上下文](producer_load_args.cu)
+  - `ProducerLoadArgs` 传递尾处理加载侧的 tile 上下文
+  - 对每个 lane 检查线程编号、K 块索引与批次索引, 生产者工厂可以据此选择分批参数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [make_coord.cpp](../../cute/tensor/make_coord.cpp), [make_tuple.cpp](../../cute/layout/make_tuple.cpp)
+
+- [ ] [ConsumerStoreArgs · 传递尾处理消费者所见的坐标和 C 分片](consumer_store_args.cu)
+  - `ConsumerStoreArgs` 传递尾处理消费者所见的坐标和 C 分片
+  - 核对 tile 内坐标与 lane 对应. 通过参数绑定的 tCrC 写寄存器视图, 原分片随之改变.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [make_tensor.cpp](../../cute/tensor/make_tensor.cpp), [shape.cpp](../../cute/layout/shape.cpp), [make_coord.cpp](../../cute/tensor/make_coord.cpp), [make_tuple.cpp](../../cute/layout/make_tuple.cpp)
+
+- [ ] [EmptyProducerLoadCallbacks · 为无需额外读取的访客提供空实现](empty_producer_load_callbacks.cu)
+  - `EmptyProducerLoadCallbacks` 为无需额外读取的访客提供空实现
+  - 调用默认的加载阶段接口, 并检查返回对象使用零个子回调. 实验不发出额外内存事务.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [EmptyConsumerStoreCallbacks · 为消费者生命周期提供空实现](empty_consumer_store_callbacks.cu)
+  - `EmptyConsumerStoreCallbacks` 为消费者生命周期提供空实现
+  - 派生一个只携带输出标记的回调对象. 继承的循环钩子可以调用, 标记保持原值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [is_C_load_needed · 判断尾处理是否需要源矩阵 C](ev_is_c_load_needed.cu)
+  - `is_C_load_needed` 判断尾处理是否需要源矩阵 C
+  - 用同一访客的 float 与 void 实例对比, 验证 C 存在时返回真、缺省时返回假.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [src_fetch.cu](src_fetch.cu)
+
+- [ ] [is_producer_load_needed · 判断访客是否需要生产者加载阶段](ev_is_producer_load_needed.cu)
+  - `is_producer_load_needed` 判断访客是否需要生产者加载阶段
+  - 对比仅使用累加器的叶节点和读取 C 的叶节点. 源矩阵缺省时也无需生产者加载.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [acc_fetch.cu](acc_fetch.cu), [ev_is_c_load_needed.cu](ev_is_c_load_needed.cu)
+
+- [ ] [get_producer_load_callbacks · 生成针对当前 tile 的加载回调](ev_get_producer_load_callbacks.cu)
+  - `get_producer_load_callbacks` 生成针对当前 tile 的加载回调
+  - 先构造累加器叶节点的加载参数, 再取回调. 校验它采用无需额外拷贝的空实现.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [producer_load_args.cu](producer_load_args.cu), [empty_producer_load_callbacks.cu](empty_producer_load_callbacks.cu), [acc_fetch.cu](acc_fetch.cu)
+
+- [ ] [get_consumer_store_callbacks · 生成绑定当前 C 分片的消费回调](ev_get_consumer_store_callbacks.cu)
+  - `get_consumer_store_callbacks` 生成绑定当前 C 分片的消费回调
+  - 消费者工厂保存原源分片的引用. 修改该分片后, 回调仍观察到修改后的值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [consumer_store_args.cu](consumer_store_args.cu), [src_fetch.cu](src_fetch.cu), [empty_consumer_store_callbacks.cu](empty_consumer_store_callbacks.cu)
+
+- [ ] [visit · 把累加器片段和 C 片段交给消费回调](ev_visit.cu)
+  - `visit` 把累加器片段和 C 片段交给消费回调
+  - 同一份累加器片段分别送入两个叶节点. 累加器叶返回原值, C 叶返回由 consumer 参数绑定的 C 片段.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ev_get_consumer_store_callbacks.cu](ev_get_consumer_store_callbacks.cu), [acc_fetch.cu](acc_fetch.cu), [array.cpp](../numeric/array.cpp)
+
+- [ ] [begin_sync_needed · 合并消费回调的开始同步需求](ev_begin_sync_needed.cu)
+  - `begin_sync_needed` 合并消费回调的开始同步需求
+  - 两个子回调都无需同步时整体返回假. 任一个请求开始后同步时, 组合回调返回真.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [empty_consumer_store_callbacks.cu](empty_consumer_store_callbacks.cu), [make_tuple.cpp](../../cute/layout/make_tuple.cpp)
+
+- [ ] [Sm90LinearCombination · 用访客树计算 alpha × acc + beta × C](sm90_linear_combination.cu)
+  - `Sm90LinearCombination` 用访客树计算 alpha × acc + beta × C
+  - 累加器两项为 4 和 10, C 片段按 lane 变化. 令 alpha=0.5、beta=3, 核对两个输出.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ev_visit.cu](ev_visit.cu), [sm90_evt.cu](sm90_evt.cu), [scalar_broadcast.cu](scalar_broadcast.cu), [underlying.cu](underlying.cu)
+
+- [ ] [Sm90ScalarBroadcastPtrArray · 通过指针数组为各组读取标量](scalar_broadcast_ptr_array.cu)
+  - `Sm90ScalarBroadcastPtrArray` 通过指针数组为各组读取标量
+  - 批次 0 和 1 对应不同的标量指针, 每个线程的消费回调把对应标量广播到整个寄存器片段.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ev_visit.cu](ev_visit.cu), [scalar_broadcast.cu](scalar_broadcast.cu)
+
+- [ ] [sm90_partition_for_epilogue · 按尾处理子块和线程划分输出张量](sm90_partition_for_epilogue.cu)
+  - `sm90_partition_for_epilogue` 按尾处理子块和线程划分输出张量
+  - 把 8×8 张量拆成两个 8×4 尾处理子块. 每个 lane 在第二子块的元素比第一个大 32. 同时核对源分片与目的分片.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [make_tiled_copy.cpp](../../cute/atom/make_tiled_copy.cpp), [universal_copy.cpp](../../cute/atom/universal_copy.cpp), [partition_s.cpp](../../cute/atom/partition_s.cpp), [partition_d.cpp](../../cute/atom/partition_d.cpp), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp)
+
+- [ ] [Sm90AuxStore · 在返回片段的同时写一份辅助输出](sm90_aux_store.cu)
+  - `Sm90AuxStore` 在返回片段的同时写一份辅助输出
+  - 零 stage 的辅助存储节点直接走寄存器到全局内存. 每个 lane 的原输入继续向下传递, 同时写入独立的全局辅助数组.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ev_visit.cu](ev_visit.cu), [sm90_partition_for_epilogue.cu](sm90_partition_for_epilogue.cu), [round_style.cu](round_style.cu), [stride_type.cpp](../../cute/layout/stride_type.cpp)
+
+- [ ] [Sm90AuxArrayStore · 为指针数组的辅助输出选择存储节点](sm90_aux_array_store.cu)
+  - `Sm90AuxArrayStore` 为指针数组的辅助输出选择存储节点
+  - 普通批处理给一个共同步长, 分组模式为每组提供独立步长. 核对两种类型的指针数组与步长参数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm90_aux_store.cu](sm90_aux_store.cu), [make_layout.cpp](../../cute/layout/make_layout.cpp), [universal_copy.cpp](../../cute/atom/universal_copy.cpp)
