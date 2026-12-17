@@ -1,13 +1,49 @@
-# 把 tile 搬进寄存器再计算
+# 赋值、复制与乘加
 
-NVIDIA 教程先拆线程和值布局, 再用 gemm 完成归约, 最后把累加器写回输出. 这里用普通标量验证同一坐标约定.
+从改变目标张量的单个操作开始. 组合实验只使用已经介绍的接口.
 
-- [ ] [每个线程复制两个元素](tiled_copy.cpp)
-  - make_tiled_copy 分别描述线程网格和每线程的值布局
-  - partition_S 与 partition_D 配对, make_fragment_like 分配临时片段
-  - 先修 [tail.cpp](../copy/tail.cpp), [retile.cpp](../atom/retile.cpp) · [源码 1](https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L101-L120) [源码 2](https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/tiled_copy.cu#L196-L210)
+- [ ] [fill · 写入同一个值](fill.cpp)
+  - `fill` 将每个元素写成指定值
+  - 每个位置都变为 7.
+  - 先修 [make_tensor.cpp](../tensor/make_tensor.cpp)
 
-- [ ] [验证 CuTe 的 B(N,K) 和写回公式](sgemm.cpp)
-  - gemm 对 A 与 B 的第二维做内积, 累加到已清零的片段
-  - axpby 计算 alpha * acc + beta * C, 用非零 beta 检查旧值
-  - 先修 [k_tiles.cpp](../atom/k_tiles.cpp), [tiled_copy.cpp](tiled_copy.cpp) · [源码 1](https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/sgemm_1.cu#L210-L244)
+- [ ] [clear · 将所有位置清零](clear.cpp)
+  - `clear` 将每个元素清零
+  - 先写入 7, 再清零, 三个位置都变为 0.
+  - 先修 [fill.cpp](fill.cpp)
+
+- [ ] [make_fragment_like · 创建独立片段](make_fragment_like.cpp)
+  - `make_fragment_like` 按输入张量的形状和元素类型创建独立片段, 不自动复制值
+  - 形状相同, 存储独立. 新片段不会自动复制原值.
+  - 先修 [make_tensor.cpp](../tensor/make_tensor.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [copy · 分配片段与复制数据](copy.cpp)
+  - `copy` 把源张量的元素写入目标张量
+  - copy 之后清空源, 目标仍为 5. 这和指针视图共享写入的行为不同.
+  - 先修 [clear.cpp](clear.cpp), [make_fragment_like.cpp](make_fragment_like.cpp)
+
+- [ ] [copy_if · 逐元素控制写入](copy_if.cpp)
+  - `copy_if` 只在谓词为真时复制对应元素, 其余目标位置保持原值
+  - 目标初值为 -1. 中间的谓词为假, 对应位置仍是 -1, 不会自动补零.
+  - 先修 [copy.cpp](copy.cpp)
+
+- [ ] [组合 · 用原坐标过滤分片](copy_partition.cpp)
+  - tiled_divide 和 local_partition 让线程 t 负责 t 与 t+2
+  - make_identity_tensor 提供元素坐标, get<0> 取出下标生成谓词, copy_if 保持越界位置的哨兵值
+  - 先修 [copy_if.cpp](copy_if.cpp), [tiled_divide.cpp](../tensor/tiled_divide.cpp), [local_partition.cpp](../tensor/local_partition.cpp)
+
+- [ ] [make_tensor_like · 为带空位的视图创建紧凑副本](make_tensor_like.cpp)
+  - `make_tensor_like` 按已有张量的形状和布局特征创建独立的紧凑存储
+  - 原视图有 6 个元素但跨度为 7. 新张量有 6 个元素, 跨度也是 6. 复制后清空源不会影响目标.
+  - 先修 [copy.cpp](copy.cpp), [cosize.cpp](../layout/cosize.cpp)
+
+- [ ] [axpby · 缩放相加与条件写回](axpby.cpp)
+  - `axpby` 对每个位置计算 alpha × x + beta × y, 结果写回 y
+  - beta 为 -1 时得到 2×3 - 5 = 1. beta 为 0 时直接覆盖旧值.
+  - 第五个参数是谓词. 中间一项为假, 目标保持 -1.
+  - 先修 [fill.cpp](fill.cpp)
+
+- [ ] [gemm · 沿共同轴累加](gemm.cpp)
+  - `gemm` 对二维输入 A(M,K) 与 B(N,K) 沿 K 计算内积并加到 C(M,N)
+  - B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加.
+  - 先修 [fill.cpp](fill.cpp)

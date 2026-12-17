@@ -14,6 +14,79 @@ def read(path):
     return path.read_text() if path.exists() else ""
 
 
+def find(root, term):
+    exact, folded, related = [], [], []
+    query = term.strip().removeprefix("cute::").removeprefix("cutlass::")
+    for section in json.loads((root / "curriculum.json").read_text()):
+        for name in section["demos"]:
+            path = Path(section["path"]) / name
+            meta = json.loads(META.match(read(root / path))[1])
+            definitions = meta["primitives"]
+            points = meta["knowledge_points"]
+            fields = [meta["id"], meta["title"], *definitions, *definitions.values(), *points]
+            if any(query.casefold() in field.casefold() for field in fields):
+                matches = related
+                if query in definitions:
+                    matches = exact
+                elif query.casefold() in map(str.casefold, definitions):
+                    matches = folded
+                lines = [f"{key}  {value}" for key, value in definitions.items()]
+                matches.append(f"{path}  {meta['title']}\n  " + "\n  ".join(lines + points))
+    yield from exact or folded or related
+
+
+def check_lessons(lessons):
+    """Check declared concepts and direct spellings of catalogued APIs."""
+    owners = {}
+    closure = {}
+    for meta, path, source in lessons:
+        key = meta["id"]
+        deps = meta["prerequisites"]
+        known = set().union(*(closure[d] for d in deps))
+        definitions = meta["primitives"]
+        previous = meta.get("continuation_of")
+        if meta["lesson"] == "primitive":
+            if len(definitions) != 1 or len(source.splitlines()) > 100:
+                raise ValueError(f"{path}: one primitive, at most 100 lines")
+            name = next(iter(definitions))
+            if name in owners:
+                if previous != owners[name] or previous not in deps:
+                    raise ValueError(f"{path}: extend {owners[name]} first")
+            elif previous is not None:
+                raise ValueError(f"{path}: unknown continuation")
+            owners[name] = key
+            known.add(name)
+        elif meta["lesson"] == "combination":
+            if definitions or previous or len(known) < 2:
+                raise ValueError(f"{path}: combinations require prior primitives")
+            name = "组合"
+        else:
+            raise ValueError(f"{path}: unknown lesson type")
+        if not meta["title"].startswith(name + " · "):
+            raise ValueError(f"{path}: title must start with {name}")
+        closure[key] = known
+
+    # Match direct names only. Aliases and overloads still need manual review.
+    names = "|".join(map(re.escape, sorted(owners, key=len, reverse=True)))
+    pattern = re.compile(r"\b(?:" + names + r")\b")
+    for meta, path, source in lessons:
+        code = META.sub("", source, count=1)
+        code = re.sub(r'(?m)^#include.*|//.*|"(?:\\.|[^"\\])*"', "", code)
+        code = re.sub(r"\bcutlass::gemm\b|\.(?:size|get)\(", "", code)
+        used = set(pattern.findall(code))
+        if not used.issuperset(meta["primitives"]):
+            raise ValueError(f"{path}: example must use the declared primitive")
+        missing = used - closure[meta["id"]]
+        if missing:
+            raise ValueError(f"{path}: missing prerequisites {sorted(missing)}")
+        if meta["lesson"] == "combination" and len(used) < 2:
+            raise ValueError(f"{path}: expected multiple learned primitives")
+        for threads in re.findall(r"<<<[^,]+,\s*(\d+)\s*(?=,|>>>)", code):
+            width = int(threads)
+            if width < 32 or width % 32 or (width > 32 and not meta.get("warp_reason")):
+                raise ValueError(f"{path}: use one warp or explain multi-warp cooperation")
+
+
 def sync(root, action, targets=()):
     course = json.loads((root / "curriculum.json").read_text())
     cache = root / "codex-output/learning/progress.json"
@@ -23,6 +96,7 @@ def sync(root, action, targets=()):
     files = {}
     groups = {}
     pending = set(targets)
+    lessons = []
     for section in course:
         folder = root / section["path"]
         page = folder / "README.md"
@@ -41,19 +115,24 @@ def sync(root, action, targets=()):
                 or meta["section"] != section["path"]
                 or key != os.path.splitext(rel)[0].replace("/", ".")
                 or type(meta["learned"]) != bool
+                or not isinstance(meta.get("primitives"), dict)
+                or not all(k.strip() and v.strip() for k, v in meta["primitives"].items())
+                or "references" in meta
+                or "lesson" not in meta
                 or not all(
                     meta[k]
                     for k in (
                         "title",
                         "standard",
                         "kind",
-                        "tags",
                         "knowledge_points",
-                        "references",
                     )
                 )
             ):
                 raise ValueError(rel)
+            if not set(meta["prerequisites"]).issubset(seen):
+                raise ValueError(f"{rel}: prerequisites must precede this lesson")
+            lessons.append((meta, path, src))
             deps = [seen[d] for d in meta["prerequisites"]]
             seen[key] = path
             reset = set(targets) & {key, rel, str(path)}
@@ -83,16 +162,17 @@ def sync(root, action, targets=()):
         rows = [f"# {section['title']}", "", section["summary"], ""]
         for m, path, deps in entries:
             links = ", ".join(f"[{d.name}]({os.path.relpath(d, folder)})" for d in deps)
-            refs = " ".join(
-                f"[源码 {i}]({url})" for i, url in enumerate(m["references"], 1)
-            )
+
             rows += [
                 f"- [{'x' if m['learned'] else ' '}] [{m['title']}]({path.name})",
+                *[f"  - `{api}` {meaning}" for api, meaning in m["primitives"].items()],
                 *["  - " + point for point in m["knowledge_points"]],
-                "  - 先修 " + (links or "无") + " · " + refs,
+                *(["  - " + m["warp_reason"]] if m.get("warp_reason") else []),
+                "  - 先修 " + (links or "无"),
                 "",
             ]
         files[page] = "\n".join(rows)
+    check_lessons(lessons)
     actual = {
         p
         for top in ("cute", "cutlass")
@@ -108,30 +188,25 @@ def sync(root, action, targets=()):
     rows = [
         "# 学习进度 " + count(sum(groups.values(), [])),
         "",
-        "✅ 已学 · ⬜ 未学",
+        "✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.",
         "",
     ]
-    for top in dict.fromkeys(k.split("/")[0] for k in groups):
-        sections = {k: v for k, v in groups.items() if k.startswith(top + "/")}
+    for topic in course:
+        section = topic["path"]
+        entries = groups[section]
         rows += [
-            f"<details open><summary>{top} · {count(sum(sections.values(), []))}</summary>",
+            f"<details><summary>{section} · {topic['title']} · {count(entries)}</summary>",
+            "",
+            f"[主题说明]({section}/README.md)",
             "",
         ]
-        for section, entries in sections.items():
-            rows += [
-                f"<details><summary>{section} · {count(entries)}</summary>",
-                "",
-                f"[主题说明]({section}/README.md)",
-                "",
-            ]
-            for m, path, _ in entries:
-                icon = "✅" if m["learned"] else "⬜"
-                stamp = times.get(m["id"], "")
-                rows.append(
-                    f"- {icon} [{m['title']}]({path.relative_to(root)}) {stamp}".rstrip()
-                )
-            rows += ["", "</details>", ""]
-        rows += ["</details>", ""]
+        for m, path, _ in entries:
+            icon = "✅" if m["learned"] else "⬜"
+            stamp = times.get(m["id"], "")
+            rows.append(
+                f"- {icon} [{m['title']}]({path.relative_to(root)}) {stamp}".rstrip()
+            )
+        rows += ["", "</details>", ""]
     files[tree] = "\n".join(rows)
     files[root / "index.json"] = (
         json.dumps(
@@ -152,9 +227,16 @@ def sync(root, action, targets=()):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["progress", "reset", "index", "check"])
+    parser.add_argument("action", choices=["progress", "reset", "index", "check", "find"])
     parser.add_argument("targets", nargs="*")
     args = parser.parse_args()
-    if bool(args.targets) != (args.action == "reset"):
+    root = Path(__file__).resolve().parents[1]
+    if args.action == "find":
+        if len(args.targets) != 1 or not args.targets[0].strip():
+            parser.error("find requires one search term")
+        for result in find(root, args.targets[0]):
+            print(result)
+    elif bool(args.targets) != (args.action == "reset"):
         parser.error("only reset takes one or more IDs or paths")
-    sync(Path(__file__).resolve().parents[1], args.action, args.targets)
+    else:
+        sync(root, args.action, args.targets)

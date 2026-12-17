@@ -1,62 +1,55 @@
-# CUTLASS 接口手册
+# CuTe / CUTLASS 原语手册
 
-从 [学习目录](LEARNING.md) 进入主题. 每个 demo 都能独立运行. 先预测断言结果, 再用主题 README 的源码链接对照真实 kernel.
+从 [形状、步长与偏移](cute/layout/README.md) 开始. [学习目录](LEARNING.md) 按接口名列出实验. 每个主题先解释原语的含义, 再给出能用断言验证的结果和先修链接.
+
+## 怎么读一个实验
+
+- **基础实验**只引入一个新原语. 同一接口的多种用法在同一文件分段验证, 含元数据和空行最多 100 行. 超长时才拆成有先修关系的后篇.
+- **组合实验**复用已学接口, 不限行数. 例如先读 [make_tiled_copy](cute/atom/make_tiled_copy.cpp)、[partition_S](cute/atom/partition_s.cpp) 和 [partition_D](cute/atom/partition_d.cpp), 再看 [按线程复制](cute/atom/tiled_copy.cpp).
+- **CUDA 实验**默认每个手写线程块使用一个 warp (32 个线程). 单线程发起的操作只由指定线程提交. 调用设备算子时, 线程分工由库配置决定.
+
+## 第一个问题 · 坐标 (2,3) 为什么对应偏移 13?
+
+约定用 (行,列) 表示坐标, 从 0 计数. 一个元素占一格, 行末可以留空位.
+
+| 原语 | 它回答什么问题 | 这个例子的结果 |
+|---|---|---|
+| [make_shape](cute/layout/make_shape.cpp) | 每个轴有多长? | (3,4) 表示 3 行 4 列 |
+| [make_stride](cute/layout/make_stride.cpp) | 沿各轴走一步, 偏移增加多少? | (5,1) 表示向下一行加 5, 向右一列加 1 |
+| [make_layout](cute/layout/make_layout.cpp) | 给定形状和步长, 怎样把坐标映射到偏移? | layout(2,3) = 2 × 5 + 3 × 1 = 13 |
+| [size](cute/layout/size.cpp) | 有多少个逻辑位置? | 3 × 4 = 12 |
+| [cosize](cute/layout/cosize.cpp) | 这些偏移共跨多少格? | 从 0 到 13, 包括两个空位, 共 14 格 |
+
+下表每格是元素偏移. 第三行的末尾无需再留空位.
+
+| 行 | 第 0 列 | 第 1 列 | 第 2 列 | 第 3 列 | 行间空位 |
+|---|---:|---:|---:|---:|---:|
+| 0 | 0 | 1 | 2 | 3 | 4 |
+| 1 | 5 | 6 | 7 | 8 | 9 |
+| 2 | 10 | 11 | 12 | 13 | 无 |
+
+试着把行步长从 5 改成 0. 三行会指向同样的四格. 先预测 size 和 cosize, 再读 [cosize.cpp](cute/layout/cosize.cpp) 的三组断言. 接下来用 [make_tensor](cute/tensor/make_tensor.cpp) 把布局和实际数据关联起来.
+
+## 查一个接口
+
+`python3 tools/learning.py find make_layout` 直接从 demo-meta 读取定义和验证结果. 优先匹配完整接口名, 找不到再搜索标题、描述和知识点. 也可在 [结构化索引](index.json) 查询 primitives.
 
 ## 运行
 
-需要 C++17 编译器和 CUDA Toolkit 头文件 (含 CCCL). 主机实验无需 GPU, 不测吞吐或设备同步.
+主机实验使用 C++17、CUDA Toolkit 头文件和 CCCL, 无需 GPU. 在仓库根目录运行第一个布局实验.
 
 ```sh
 git submodule update --init
 export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
 mkdir -p codex-output
-g++ -std=c++17 -Ithird-party/cutlass/include -Ithird-party/cutlass/tools/util/include -I"$CUDA_HOME/include" -I"$CUDA_HOME/include/cccl" cute/layout/transpose.cpp -o codex-output/demo
+g++ -std=c++17 -Ithird-party/cutlass/include -I"$CUDA_HOME/include" -I"$CUDA_HOME/include/cccl" cute/layout/make_layout.cpp -o codex-output/demo
 codex-output/demo
 ```
 
-CUDA 示例 (.cu) 改用 `nvcc --expt-relaxed-constexpr -std=c++17 -arch=sm_90a -Ithird-party/cutlass/include -Ithird-party/cutlass/tools/util/include cutlass/pipeline/state.cu -o codex-output/state`. 运行设备代码需要兼容的 GPU.
+断言通过时没有输出. `tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行全部实验. 设置 `CXX=clang++` 可切换主机编译器.
 
-批量验证用 `tools/run.sh host` 跑所有 .cpp. `tools/run.sh build` 还会编译 .cu. 在 H20 节点用 `tools/run.sh h20` 编译并运行全部断言. 默认 g++, 可设置 CXX=clang++.
-本地复测使用 CUDA 13.0.88 和 glibc 2.41. 如果 CUDA 12.9 报 sinpi 或 cospi 的 noexcept 声明冲突, 可改用兼容的工具链并将 CUDA_HOME 指向对应目录.
+## 记录学习进度
 
-## 学习与扩展
+修改 demo-meta 的 learned、主题 README 的勾选框或 LEARNING.md 的图标, 运行 `python3 tools/learning.py progress`. 任一处标为已学即同步到其余两处. 用 `python3 tools/learning.py reset cute.layout.cosize` 清除单项记录.
 
-在源码 demo-meta 改 learned, 在主题 README 勾选, 或在 LEARNING.md 改图标. 任一处已学即合并为已学. 执行 `python3 tools/learning.py progress` 同步并记录本地时间. 用 `python3 tools/learning.py reset cute.layout.transpose` 清除单项记录.
-
-[维护步骤](.agents/skills/cutlass-handbook-maintainer/SKILL.md) · [结构化索引](index.json) · [源码扫描](sources/)
-
-扫描在上游干净检出目录运行, 对 Git 跟踪的 C++ 和 CUDA 文件做词法筛选. 以 H20 (SM90) 为上限, 按路径和代码行剔除标明更新架构的候选, 混合分发文件仍需人工核对. 只把高频候选汇总提交到 sources, 全部匹配行保留在本地 codex-output/scan. 主题中的例子按固定版本源码手写缩小, 不要求上游工程可构建.
-
-## 先按问题选接口
-
-| 要回答的问题 | 先读 | 自测 |
-|---|---|---|
-| 一个逻辑坐标落在哪个元素? | [转置](cute/layout/transpose.cpp) → [地址重排](cute/layout/swizzle.cpp) → [偏置广播](cutlass/scatter/bias.cpp) | 把偏置的行步长改成 N, 原来长度为 N 的数组还够吗? |
-| 一个线程搬哪些元素? | [尾块](cute/copy/tail.cpp) → [线程复制](cute/algorithm/tiled_copy.cpp) → [Q 的谓词](cute/attention/head_mask.cpp) | 有效列从 5 改成 3, 4 行里应该保留几个元素? |
-| MMA 如何解释同一组寄存器? | [输出分片](cute/atom/mma.cpp) → [加载视图](cute/atom/retile.cpp) → [按行归约](cute/attention/rows.cpp) | 先画出 lane 0 的四个输出位置, 再看哪个索引位控制列. |
-| 怎样调用现成的矩阵乘? | [Gemm](cutlass/gemm/basic.cu) → [构建器](cutlass/gemm/builder.cu) → [变长分组](cutlass/grouped/grouped.cu) | 分清编译时的 tile shape 和运行时的 problem shape. 改 K 后哪些步长也要变? |
-| Hopper 怎么重叠搬运与计算? | [事务字节数](cutlass/pipeline/bytes.cpp) → [流水线游标](cutlass/pipeline/state.cu) → [GMMA 描述符](cute/gmma/descriptor.cpp) | stage 从 2 增到 3, 哪些量会变? 单次搬运的字节数呢? |
-
-### 在 H20 上追一遍调用链
-
-以 NVIDIA 的 [wgmma_tma_sm90.cu](https://github.com/NVIDIA/cutlass/blob/2e1c24eaf13927ff97cd991d1fbdd6bf242da36a/examples/cute/tutorial/hopper/wgmma_tma_sm90.cu#L116-L306) 为例, 顺序按执行阶段排列.
-
-1. 主机端用 `make_tma_atom` 绑定全局张量和单槽共享内存布局. 在设备端用 `tma_partition` 得到源和目标分片.
-2. 生产者用 `arrive_and_expect_tx` 登记本轮 A 和 B 的总字节数. 两次 `copy` 共享同一个 barrier.
-3. 消费者按 `read_state.index()` 选择槽位, 按 `phase()` 等待对应轮次. `warpgroup_arrive` 后执行 `gemm`, 用 `warpgroup_commit_batch` 提交.
-4. 教程用 `warpgroup_wait<0>` 等待全部已提交的组, 再通知生产者可以覆盖这个槽. 只递增 PipelineState 无法替代这一步.
-
-## 项目与入口
-
-| 上游 | 从这里读 | 复现扫描 (传入上游目录) |
-|---|---|---|
-| [CUTLASS-Examples](sources/CUTLASS-Examples.md) | [转置与地址重排](cute/layout/README.md) | `python3 tools/scan.py REPO CUTLASS-Examples` |
-| [cute-gemm](sources/cute-gemm.md) | [线程分工与寄存器视图](cute/atom/README.md) | `python3 tools/scan.py REPO cute-gemm` |
-| [cfx-article-src](sources/cfx-article-src.md) | [TMA、流水线与融合](cutlass/pipeline/README.md) | `python3 tools/scan.py REPO cfx-article-src` |
-| [cute-tutorial](sources/cute-tutorial.md) | [线程复制与矩阵乘加](cute/algorithm/README.md) | `python3 tools/scan.py REPO cute-tutorial --scope examples/cute/tutorial` |
-| [cutlass-examples](sources/cutlass-examples.md) | [设备算子与构建器](cutlass/gemm/README.md) | `python3 tools/scan.py REPO cutlass-examples --scope examples --exclude examples/cute/tutorial/` |
-| [DeepGEMM](sources/DeepGEMM.md) | [FP8 指令与描述符](cute/gmma/README.md) | `python3 tools/scan.py REPO DeepGEMM` |
-| [flash-attention](sources/flash-attention.md) | [累加器布局与尾列保护](cute/attention/README.md) | `python3 tools/scan.py REPO flash-attention` |
-| [flux](sources/flux.md) | [偏置广播与 CTA 调度](cutlass/scatter/README.md) | `python3 tools/scan.py REPO flux` |
-| [flashinfer](sources/flashinfer.md) | [MLA 的向量化和两阶段 MMA](cute/mla/README.md) | `python3 tools/scan.py REPO flashinfer` |
-| [TensorRT-LLM](sources/TensorRT-LLM.md) | [分组 GEMM 与对齐](cutlass/grouped/README.md) | `python3 tools/scan.py REPO TensorRT-LLM` |
+[维护规则](.agents/skills/cutlass-handbook-maintainer/SKILL.md)

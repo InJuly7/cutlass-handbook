@@ -31,6 +31,8 @@ def scan(repo, scope, exclude, name):
     def git(*args):
         return subprocess.check_output(["git", "-C", repo, *args]).decode().strip()
 
+    if name in ("", ".", "..") or Path(name).name != name:
+        raise ValueError("Expected a project name, not a path")
     sha = git("rev-parse", "HEAD")
     remote = git("remote", "get-url", "origin").removesuffix(".git")
     if git("status", "--porcelain", "--untracked-files=no", "--", scope):
@@ -82,6 +84,8 @@ def scan(repo, scope, exclude, name):
         "",
         f"扫描 {count} 个源码文件, 其中 {matched} 个含 CUTLASS 或 CuTe 标识且通过架构筛选. 以下按命中文件数列出前 25 个候选符号, 含声明与同名项. 点击查看首次命中.",
         "",
+    ]
+    rows += [
         "| 符号 | 文件数 | 首处 |",
         "|---|---:|---|",
     ]
@@ -92,8 +96,7 @@ def scan(repo, scope, exclude, name):
         rows.append(
             f"| `{key}` | {len(files)} | [{Path(file).name}:{i}]({base}{file}#L{i}) |"
         )
-    Path("sources").mkdir(exist_ok=True)
-    Path(f"sources/{name}.md").write_text("\n".join(rows) + "\n")
+    (out / f"{name}.md").write_text("\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":

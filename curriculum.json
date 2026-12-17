@@ -1,104 +1,219 @@
 [
   {
     "path": "cute/layout",
-    "title": "从逻辑坐标到物理地址",
-    "summary": "Lei Mao 的转置让两个视图共享存储. 先算地址, 再看线程如何分工.",
+    "title": "形状、步长与偏移",
+    "summary": "形状决定坐标范围, 步长决定沿各轴移动一步增加的偏移. 坐标从 0 开始, 偏移以元素为单位.",
     "demos": [
-      "transpose.cpp",
-      "swizzle.cpp"
+      "int.cpp",
+      "make_shape.cpp",
+      "shape.cpp",
+      "rank.cpp",
+      "get.cpp",
+      "make_stride.cpp",
+      "stride_type.cpp",
+      "make_layout.cpp",
+      "size.cpp",
+      "cosize.cpp",
+      "stride.cpp",
+      "gen_row_major.cpp",
+      "gen_col_major.cpp",
+      "composition.cpp",
+      "swizzle.cpp",
+      "logical_divide.cpp"
     ]
   },
   {
-    "path": "cute/copy",
-    "title": "分块与尾部保护",
-    "summary": "把向量复制的线程块缩成 4 个元素, 在 CPU 上依次模拟两个线程.",
+    "path": "cutlass/numeric",
+    "title": "元素与数组",
+    "summary": "先看单个元素的宽度, 再看数组、对齐和数值转换.",
     "demos": [
-      "tail.cpp"
+      "half_t.cpp",
+      "array.cpp",
+      "aligned_array.cpp",
+      "numeric_array_converter.cu"
     ]
   },
   {
-    "path": "cute/atom",
-    "title": "把 GEMM 分到线程",
-    "summary": "cute-gemm 的 simple 版本直接划分矩阵, multi-stage 版本还要让搬运指令和 MMA 共用寄存器片段.",
+    "path": "cute/tensor",
+    "title": "张量、坐标与切片",
+    "summary": "先区分拥有存储的张量和借用指针的视图. 再观察切片、分块如何保留原来的坐标.",
     "demos": [
-      "k_tiles.cpp",
-      "mma.cpp",
-      "retile.cpp"
-    ]
-  },
-  {
-    "path": "cutlass/pipeline",
-    "title": "Hopper 的生产者与消费者",
-    "summary": "Colfax 用两组 barrier 保护同一批共享内存. TMA 写完才能读, MMA 用完才能覆盖. 分开验证事务大小和槽位状态.",
-    "demos": [
-      "bytes.cpp",
-      "state.cu",
-      "evt.cu"
+      "make_tensor.cpp",
+      "make_coord.cpp",
+      "underscore.cpp",
+      "make_identity_tensor.cpp",
+      "tiled_divide.cpp",
+      "local_partition.cpp",
+      "make_tile.cpp",
+      "local_tile.cpp",
+      "select.cpp",
+      "step.cpp",
+      "uint128.cpp",
+      "recast.cpp",
+      "make_gmem_ptr.cpp",
+      "make_smem_ptr.cpp",
+      "make_rmem_ptr.cpp"
     ]
   },
   {
     "path": "cute/algorithm",
-    "title": "把 tile 搬进寄存器再计算",
-    "summary": "NVIDIA 教程先拆线程和值布局, 再用 gemm 完成归约, 最后把累加器写回输出. 这里用普通标量验证同一坐标约定.",
+    "title": "赋值、复制与乘加",
+    "summary": "从改变目标张量的单个操作开始. 组合实验只使用已经介绍的接口.",
     "demos": [
+      "fill.cpp",
+      "clear.cpp",
+      "make_fragment_like.cpp",
+      "copy.cpp",
+      "copy_if.cpp",
+      "copy_partition.cpp",
+      "make_tensor_like.cpp",
+      "axpby.cpp",
+      "gemm.cpp"
+    ]
+  },
+  {
+    "path": "cute/atom",
+    "title": "复制与乘加原子",
+    "summary": "先看单次操作, 再把它组织成线程布局. 组合实验只复用已有原语.",
+    "demos": [
+      "universal_copy.cpp",
+      "copy_atom.cpp",
+      "make_tiled_copy.cpp",
+      "get_slice.cpp",
+      "get_thread_slice.cpp",
+      "partition_s.cpp",
+      "partition_d.cpp",
       "tiled_copy.cpp",
-      "sgemm.cpp"
+      "partition_coords.cpp",
+      "vector_copy.cpp",
+      "sm80_mma.cpp",
+      "a_registers.cpp",
+      "b_registers.cpp",
+      "c_registers.cpp",
+      "d_registers.cpp",
+      "registers.cpp",
+      "mma_traits.cpp",
+      "mma_atom.cpp",
+      "make_tiled_mma.cpp",
+      "tile_size.cpp",
+      "partition_c.cpp",
+      "partition_fragment_c.cpp",
+      "mma_coverage.cpp",
+      "partition_fragment_a.cpp",
+      "ldsm.cpp",
+      "make_tiled_copy_a.cpp",
+      "retile_d.cpp"
+    ]
+  },
+  {
+    "path": "cute/arch",
+    "title": "内存指令与描述符",
+    "summary": "先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.",
+    "demos": [
+      "layout_k_sw128.cpp",
+      "layout_mn_sw128.cpp",
+      "tile_to_shape.cpp",
+      "s_registers.cu",
+      "cp_async_load.cu",
+      "cp_async_fence.cu",
+      "cp_async_wait.cu",
+      "cp_async.cu",
+      "fence_barrier_init.cu",
+      "transaction_barrier.cu",
+      "fence_view_async_shared.cu",
+      "sm90_tma_load.cu",
+      "sm90_tma_store.cu",
+      "make_tma_copy.cu",
+      "get_tma_tensor.cu",
+      "tma_store_arrive.cu",
+      "tma_store_wait.cu",
+      "with.cu",
+      "tma_roundtrip.cu",
+      "scale_out.cpp",
+      "gmma_n8.cpp",
+      "gmma_n64.cpp",
+      "gmma_fma.cpp",
+      "float_e4m3.cpp",
+      "layout_type.cpp",
+      "gmma_descriptor.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/layout",
+    "title": "矩阵布局与维度",
+    "summary": "先看紧凑布局沿连续轴前进的规则, 再检查主维步长和地址对齐.",
+    "demos": [
+      "gemm_coord.cpp",
+      "row_major.cpp",
+      "column_major.cpp",
+      "packed.cpp",
+      "make_cute_packed_stride.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/pipeline",
+    "title": "流水线状态",
+    "summary": "一个 warp 中每个线程独立推进自己的游标.",
+    "demos": [
+      "pipeline_state.cu"
+    ]
+  },
+  {
+    "path": "cutlass/epilogue",
+    "title": "尾处理表达式",
+    "summary": "先区分输入来源和计算节点, 再把节点装配成参数树.",
+    "demos": [
+      "scalar_broadcast.cu",
+      "acc_fetch.cu",
+      "src_fetch.cu",
+      "round_style.cu",
+      "multiplies.cpp",
+      "sm90_compute.cu",
+      "multiply_add.cpp",
+      "sm90_evt.cu"
     ]
   },
   {
     "path": "cutlass/gemm",
-    "title": "从设备算子到 CollectiveBuilder",
-    "summary": "对照官方例 00 和 49. 前者用指针和主维步长描述矩阵, 后者把主循环和尾处理组合成共享一个参数入口的算子.",
+    "title": "设备接口参数",
+    "summary": "每次只改变调用中的一个环节. 实际设备算子的线程数量由库配置决定.",
     "demos": [
-      "basic.cu",
-      "builder.cu"
-    ]
-  },
-  {
-    "path": "cute/gmma",
-    "title": "DeepGEMM 的 SM90 FP8 路径",
-    "summary": "从 FP8MMASelector 跟到 wgmma. 先看指令要几个输出寄存器, 再看共享内存描述符如何记录输入位置. 不执行异步指令.",
-    "demos": [
-      "fp8.cpp",
-      "descriptor.cpp"
-    ]
-  },
-  {
-    "path": "cute/attention",
-    "title": "FlashAttention 的线程内数据",
-    "summary": "从 flash_fwd_kernel.h 到 utils.h. 先把分数片段解释成行列视图以便按行归约, 再把浮点片段转换成下一次乘法需要的输入类型.",
-    "demos": [
-      "rows.cpp",
-      "convert.cu",
-      "head_mask.cpp"
-    ]
-  },
-  {
-    "path": "cutlass/scatter",
-    "title": "Flux 的 GEMM 与 ReduceScatter",
-    "summary": "Flux 在尾处理里广播偏置, 再调整输出 tile 的处理顺序以配合通信. 以下只复现单进程的地址和调度, 不启动跨卡通信.",
-    "demos": [
-      "bias.cpp",
-      "segment.cpp"
-    ]
-  },
-  {
-    "path": "cute/mla",
-    "title": "FlashInfer 的 MLA 解码",
-    "summary": "SM80 解码路径把 Q 和压缩 KV 按向量搬运. 算完注意力分数后, 同一块 KV 存储要换方向参与输出乘法.",
-    "demos": [
-      "vector.cpp",
-      "stages.cpp",
-      "phases.cpp"
-    ]
-  },
-  {
-    "path": "cutlass/grouped",
-    "title": "TensorRT-LLM 的变长矩阵组",
-    "summary": "groupGemm.cu 把每组形状、指针和步长整理成数组, 一次提交多组矩阵乘. 先检查对齐要求, 再运行两个不同尺寸的任务.",
-    "demos": [
-      "strides.cpp",
-      "grouped.cu"
+      "device_gemm.cu",
+      "gemm_arguments.cu",
+      "status.cpp",
+      "can_implement.cu",
+      "get_workspace_size.cu",
+      "allocation.cu",
+      "initialize.cu",
+      "run.cu",
+      "universal_mode.cpp",
+      "gemm_universal.cu",
+      "universal_call.cu",
+      "stage_count.cu",
+      "sm80.cpp",
+      "sm90.cpp",
+      "tensor_op.cu",
+      "epilogue_tile.cu",
+      "epilogue_schedule.cu",
+      "kernel_schedule.cu",
+      "collective_builder.cu",
+      "kernel_universal.cu",
+      "universal_adapter.cu",
+      "host_tensor.cu",
+      "host_data.cu",
+      "device_data.cu",
+      "sync_device.cu",
+      "sync_host.cu",
+      "adapter_call.cu",
+      "gemm_shape.cu",
+      "linear_combination.cu",
+      "group_schedule.cu",
+      "batched_swizzle.cu",
+      "complex_transform.cpp",
+      "default_gemm_grouped.cu",
+      "device_grouped.cu",
+      "sufficient.cu",
+      "grouped_call.cu"
     ]
   }
 ]
