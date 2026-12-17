@@ -92,3 +92,13 @@
   - `round_nearest` 给定非负值和正的对齐单位, 返回不小于输入的最小倍数.
   - 以 16 为单位核对零、整倍数和刚超出边界的输入.
   - 先修 无
+
+- [ ] [cutlass::make_TensorRef · 推导指针和布局对应的 TensorRef](make_tensor_ref.cpp)
+  - `cutlass::make_TensorRef` 根据带元素类型的指针和布局值构造非拥有的 TensorRef.
+  - 同一指针绑定行主序和列主序布局. 验证同一逻辑坐标落在两个不同的地址上.
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [row_major.cpp](row_major.cpp), [column_major.cpp](column_major.cpp)
+
+- [ ] [cutlass::reorder_column · 重排交错 GEMM 的 B 矩阵列](reorder_column.cu)
+  - `cutlass::reorder_column` 用交错宽度分组重排列坐标, 保留每个元素原来的归约行.
+  - 核对交错宽度 16 的整组固定置换, 并证明两行独立采用同一置换.
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [gemm_coord.cpp](gemm_coord.cpp), [row_major.cpp](row_major.cpp)

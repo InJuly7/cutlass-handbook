@@ -64,7 +64,8 @@
       "fast_sqrt.cpp",
       "sizeof_bits_v.cpp",
       "float_e2m1_t.cpp",
-      "float_ue8m0_t.cpp"
+      "float_ue8m0_t.cpp",
+      "platform_bit_cast.cu"
     ]
   },
   {
@@ -322,7 +323,9 @@
       "tag_stride_a.cpp",
       "tag_stride_b.cpp",
       "tag_stride_c.cpp",
-      "round_nearest.cpp"
+      "round_nearest.cpp",
+      "make_tensor_ref.cpp",
+      "reorder_column.cu"
     ]
   },
   {
@@ -345,7 +348,12 @@
       "block_fill_random_gaussian.cu",
       "distribution.cpp",
       "block_fill_random.cu",
-      "dequantize.cu"
+      "dequantize.cu",
+      "tensor_mse.cpp",
+      "tensor_greatest_error.cpp",
+      "tensor_mre.cpp",
+      "tensor_relatively_equals.cpp",
+      "compute_memory_reordering_atom.cu"
     ]
   },
   {
@@ -580,7 +588,10 @@
       "default_fprop.cu",
       "implicit_conv.cu",
       "split_k_mode.cu",
-      "reference_conv2d.cu"
+      "reference_conv2d.cu",
+      "tensor_cxrskx.cpp",
+      "reorder_conv_k.cu",
+      "reference_host_conv2d_fprop.cu"
     ]
   }
 ]

@@ -982,6 +982,22 @@
     ]
   },
   {
+    "id": "cutlass.numeric.platform_bit_cast",
+    "learned": false,
+    "title": "cutlass::platform::bit_cast · 按同位宽类型解释存储位",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::platform::bit_cast": "以目标类型解释同等宽度的输入位. 此处展示 CUDA 设备端使用方式."
+    },
+    "knowledge_points": [
+      "在设备上取得 1.0f 的 IEEE 754 位模式，再按 float 解释后得到 1.0f."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cute.tensor.make_tensor",
     "learned": false,
     "title": "make_tensor · 视图、自有存储和别名",
@@ -4927,6 +4943,46 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.layout.make_tensor_ref",
+    "learned": false,
+    "title": "cutlass::make_TensorRef · 推导指针和布局对应的 TensorRef",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::make_TensorRef": "根据带元素类型的指针和布局值构造非拥有的 TensorRef."
+    },
+    "knowledge_points": [
+      "同一指针绑定行主序和列主序布局. 验证同一逻辑坐标落在两个不同的地址上."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.reorder_column",
+    "learned": false,
+    "title": "cutlass::reorder_column · 重排交错 GEMM 的 B 矩阵列",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reorder_column": "用交错宽度分组重排列坐标, 保留每个元素原来的归约行."
+    },
+    "knowledge_points": [
+      "核对交错宽度 16 的整组固定置换, 并证明两行独立采用同一置换."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.gemm_coord",
+      "cutlass.layout.row_major"
+    ]
+  },
+  {
     "id": "cutlass.reference.tensor_fill",
     "learned": false,
     "title": "TensorFill · 填充指定常量",
@@ -5223,6 +5279,101 @@
       "cutlass.runtime.device_allocation"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.tensor_mse",
+    "learned": false,
+    "title": "TensorMSE · 计算平均平方误差",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorMSE": "按两份逻辑视图的相同坐标计算差值平方, 对全部元素取平均."
+    },
+    "knowledge_points": [
+      "相同值的误差为零. 核对差值为 2 和 3 时的平均平方误差, 以及形状不符的返回值."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view"
+    ]
+  },
+  {
+    "id": "cutlass.reference.tensor_greatest_error",
+    "learned": false,
+    "title": "TensorGreatestError · 读取最大绝对误差",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorGreatestError": "在相同范围的两个视图中搜索最大的逐元素绝对误差."
+    },
+    "knowledge_points": [
+      "验证两个方向上最大绝对误差均为 3, 并检查形状不符的返回值."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view"
+    ]
+  },
+  {
+    "id": "cutlass.reference.tensor_mre",
+    "learned": false,
+    "title": "TensorMRE · 核对固定版本的逐元素误差",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorMRE": "手册锁定的 CUTLASS 按 abs(lhs - rhs / (rhs + 1e-6)) 计算各元素项, 再取平均."
+    },
+    "knowledge_points": [
+      "用同一份非零张量调用, 观察该版本的结果可大于零. 检查不同形状时返回 -1."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view"
+    ]
+  },
+  {
+    "id": "cutlass.reference.tensor_relatively_equals",
+    "learned": false,
+    "title": "TensorRelativelyEquals · 逐元素验证相对误差容差",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRelativelyEquals": "两个主机视图的范围一致时, 对每个坐标应用相对容差和近零阈值."
+    },
+    "knowledge_points": [
+      "相同范围在宽松容差下通过. 缩小容差或改变视图范围后失败."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view",
+      "cutlass.reference.relatively_equal"
+    ]
+  },
+  {
+    "id": "cutlass.reference.compute_memory_reordering_atom",
+    "learned": false,
+    "title": "cutlass::compute_memory_reordering_atom · 按 MMA 线程布局计算存储重排",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::compute_memory_reordering_atom": "为混合精度矩阵乘构造 warp 粒度的重排 atom, 以便同一线程连续读取其元素."
+    },
+    "knowledge_points": [
+      "核对重排 atom 的地址没有重复或空洞. 沿 K 合并两个 atom 后验证 K 范围加倍."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.bf16",
+      "cute.layout.make_layout",
+      "cute.layout.cosize",
+      "cute.layout.size",
+      "cute.layout.make_shape"
+    ]
   },
   {
     "id": "cutlass.pipeline.pipeline_state",
@@ -8947,5 +9098,61 @@
       "cutlass.gemm.status"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.tensor_cxrskx",
+    "learned": false,
+    "title": "TensorCxRSKx · 交错存储卷积滤波器的输入通道",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorCxRSKx": "将滤波器输入通道拆成分组坐标和组内坐标. 同一输出通道的组内输入通道相邻."
+    },
+    "knowledge_points": [
+      "在 16 通道一组的 1×1 滤波器中核对组内、输出通道及跨组地址差."
+    ],
+    "prerequisites": [
+      "cutlass.conv.tensor4d_coord"
+    ]
+  },
+  {
+    "id": "cutlass.conv.reorder_conv_k",
+    "learned": false,
+    "title": "cutlass::reorder_convK · 重排交错滤波器的输出通道",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reorder_convK": "把卷积滤波器引用映射为交错矩阵, 对映射后的输出通道执行列重排."
+    },
+    "knowledge_points": [
+      "1×1 滤波器使用交错宽度 16, 对每个输入通道核对同一组输出通道置换."
+    ],
+    "prerequisites": [
+      "cutlass.conv.tensor_cxrskx",
+      "cutlass.layout.reorder_column"
+    ]
+  },
+  {
+    "id": "cutlass.conv.reference_host_conv2d_fprop",
+    "learned": false,
+    "title": "cutlass::reference::host::Conv2dFprop · 在主机端生成前向卷积参考结果",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::host::Conv2dFprop": "以输入、滤波器和逻辑卷积问题为参数生成参考输出, 并按 alpha、beta 合并已有输出."
+    },
+    "knowledge_points": [
+      "用 1×1 滤波器验证每个位置的缩放与累加, 主机参考调用不需要启动设备 kernel."
+    ],
+    "prerequisites": [
+      "cutlass.conv.reference_conv2d",
+      "cutlass.layout.make_tensor_ref"
+    ]
   }
 ]

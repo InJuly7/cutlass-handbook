@@ -1,4 +1,4 @@
-# 学习进度 0/472
+# 学习进度 0/483
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -48,7 +48,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/15</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/16</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -67,6 +67,7 @@
 - ⬜ [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](cutlass/numeric/sizeof_bits_v.cpp)
 - ⬜ [float_e2m1_t · 表示有符号的四位浮点输入](cutlass/numeric/float_e2m1_t.cpp)
 - ⬜ [float_ue8m0_t · 用八位指数表示正的缩放因子](cutlass/numeric/float_ue8m0_t.cpp)
+- ⬜ [cutlass::platform::bit_cast · 按同位宽类型解释存储位](cutlass/numeric/platform_bit_cast.cu)
 
 </details>
 
@@ -303,7 +304,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/18</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/20</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -325,10 +326,12 @@
 - ⬜ [TagToStrideB_t · B 的行主序步长](cutlass/layout/tag_stride_b.cpp)
 - ⬜ [TagToStrideC_t · C 的行主序步长](cutlass/layout/tag_stride_c.cpp)
 - ⬜ [round_nearest · 向上补齐到指定倍数](cutlass/layout/round_nearest.cpp)
+- ⬜ [cutlass::make_TensorRef · 推导指针和布局对应的 TensorRef](cutlass/layout/make_tensor_ref.cpp)
+- ⬜ [cutlass::reorder_column · 重排交错 GEMM 的 B 矩阵列](cutlass/layout/reorder_column.cu)
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/16</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/21</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -348,6 +351,11 @@
 - ⬜ [cutlass::Distribution · 配置参考数据的分布](cutlass/reference/distribution.cpp)
 - ⬜ [BlockFillRandom · 按分布配置选择设备填充方式](cutlass/reference/block_fill_random.cu)
 - ⬜ [cutlass::dequantize · 按分组 scale 和零偏反量化](cutlass/reference/dequantize.cu)
+- ⬜ [TensorMSE · 计算平均平方误差](cutlass/reference/tensor_mse.cpp)
+- ⬜ [TensorGreatestError · 读取最大绝对误差](cutlass/reference/tensor_greatest_error.cpp)
+- ⬜ [TensorMRE · 核对固定版本的逐元素误差](cutlass/reference/tensor_mre.cpp)
+- ⬜ [TensorRelativelyEquals · 逐元素验证相对误差容差](cutlass/reference/tensor_relatively_equals.cpp)
+- ⬜ [cutlass::compute_memory_reordering_atom · 按 MMA 线程布局计算存储重排](cutlass/reference/compute_memory_reordering_atom.cu)
 
 </details>
 
@@ -567,7 +575,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/12</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/15</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -583,5 +591,8 @@
 - ⬜ [ImplicitGemmConvolution · 把卷积内核包装成设备调用接口](cutlass/conv/implicit_conv.cu)
 - ⬜ [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](cutlass/conv/split_k_mode.cu)
 - ⬜ [cutlass::reference::device::Conv2d · 运行可核对的二维卷积](cutlass/conv/reference_conv2d.cu)
+- ⬜ [TensorCxRSKx · 交错存储卷积滤波器的输入通道](cutlass/conv/tensor_cxrskx.cpp)
+- ⬜ [cutlass::reorder_convK · 重排交错滤波器的输出通道](cutlass/conv/reorder_conv_k.cu)
+- ⬜ [cutlass::reference::host::Conv2dFprop · 在主机端生成前向卷积参考结果](cutlass/conv/reference_host_conv2d_fprop.cu)
 
 </details>

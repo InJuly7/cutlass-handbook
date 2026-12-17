@@ -85,3 +85,28 @@
   - 两个输入行各含两个 K 分组. 检查 INT4 值、跨列的组广播和每行不同的 scale 与零偏.
   - CUDA 目标架构 `sm_90a`
   - 先修 [int4.cpp](../numeric/int4.cpp), [array.cpp](../numeric/array.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_stride.cpp](../../cute/layout/make_stride.cpp), [data.cpp](../../cute/tensor/data.cpp), [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [TensorMSE · 计算平均平方误差](tensor_mse.cpp)
+  - `TensorMSE` 按两份逻辑视图的相同坐标计算差值平方, 对全部元素取平均.
+  - 相同值的误差为零. 核对差值为 2 和 3 时的平均平方误差, 以及形状不符的返回值.
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)
+
+- [ ] [TensorGreatestError · 读取最大绝对误差](tensor_greatest_error.cpp)
+  - `TensorGreatestError` 在相同范围的两个视图中搜索最大的逐元素绝对误差.
+  - 验证两个方向上最大绝对误差均为 3, 并检查形状不符的返回值.
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)
+
+- [ ] [TensorMRE · 核对固定版本的逐元素误差](tensor_mre.cpp)
+  - `TensorMRE` 手册锁定的 CUTLASS 按 abs(lhs - rhs / (rhs + 1e-6)) 计算各元素项, 再取平均.
+  - 用同一份非零张量调用, 观察该版本的结果可大于零. 检查不同形状时返回 -1.
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)
+
+- [ ] [TensorRelativelyEquals · 逐元素验证相对误差容差](tensor_relatively_equals.cpp)
+  - `TensorRelativelyEquals` 两个主机视图的范围一致时, 对每个坐标应用相对容差和近零阈值.
+  - 相同范围在宽松容差下通过. 缩小容差或改变视图范围后失败.
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp), [relatively_equal.cpp](relatively_equal.cpp)
+
+- [ ] [cutlass::compute_memory_reordering_atom · 按 MMA 线程布局计算存储重排](compute_memory_reordering_atom.cu)
+  - `cutlass::compute_memory_reordering_atom` 为混合精度矩阵乘构造 warp 粒度的重排 atom, 以便同一线程连续读取其元素.
+  - 核对重排 atom 的地址没有重复或空洞. 沿 K 合并两个 atom 后验证 K 范围加倍.
+  - 先修 [bf16.cpp](../numeric/bf16.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [cosize.cpp](../../cute/layout/cosize.cpp), [size.cpp](../../cute/layout/size.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp)

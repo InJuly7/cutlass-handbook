@@ -76,3 +76,8 @@
   - `float_ue8m0_t` UE8M0 没有符号位和尾数位, 精确表示二的幂, 适用于块缩放因子.
   - 检查 1/2、1 和 8 的往返转换及逻辑存储位宽.
   - 先修 [sizeof_bits.cpp](sizeof_bits.cpp)
+
+- [ ] [cutlass::platform::bit_cast · 按同位宽类型解释存储位](platform_bit_cast.cu)
+  - `cutlass::platform::bit_cast` 以目标类型解释同等宽度的输入位. 此处展示 CUDA 设备端使用方式.
+  - 在设备上取得 1.0f 的 IEEE 754 位模式，再按 float 解释后得到 1.0f.
+  - 先修 无

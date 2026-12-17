@@ -63,3 +63,18 @@
   - 对同一个非对称滤波器比较互相关和翻转卷积的输出, 同时验证 alpha 与 beta.
   - CUDA 目标架构 `sm_90a`
   - 先修 [conv2d_size.cpp](conv2d_size.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)
+
+- [ ] [TensorCxRSKx · 交错存储卷积滤波器的输入通道](tensor_cxrskx.cpp)
+  - `TensorCxRSKx` 将滤波器输入通道拆成分组坐标和组内坐标. 同一输出通道的组内输入通道相邻.
+  - 在 16 通道一组的 1×1 滤波器中核对组内、输出通道及跨组地址差.
+  - 先修 [tensor4d_coord.cpp](tensor4d_coord.cpp)
+
+- [ ] [cutlass::reorder_convK · 重排交错滤波器的输出通道](reorder_conv_k.cu)
+  - `cutlass::reorder_convK` 把卷积滤波器引用映射为交错矩阵, 对映射后的输出通道执行列重排.
+  - 1×1 滤波器使用交错宽度 16, 对每个输入通道核对同一组输出通道置换.
+  - 先修 [tensor_cxrskx.cpp](tensor_cxrskx.cpp), [reorder_column.cu](../layout/reorder_column.cu)
+
+- [ ] [cutlass::reference::host::Conv2dFprop · 在主机端生成前向卷积参考结果](reference_host_conv2d_fprop.cu)
+  - `cutlass::reference::host::Conv2dFprop` 以输入、滤波器和逻辑卷积问题为参数生成参考输出, 并按 alpha、beta 合并已有输出.
+  - 用 1×1 滤波器验证每个位置的缩放与累加, 主机参考调用不需要启动设备 kernel.
+  - 先修 [reference_conv2d.cu](reference_conv2d.cu), [make_tensor_ref.cpp](../layout/make_tensor_ref.cpp)
