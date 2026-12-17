@@ -18,9 +18,9 @@
   - 先修 无
 
 - [ ] [FloatRoundStyle · 数值转换中的舍入方向](round_style.cu)
-  - `FloatRoundStyle` 选择舍入到最近值、朝零或其他方向.
-  - 最近值和朝零是不同的策略, 这里检查策略选择.
-  - 先修 无
+  - `FloatRoundStyle` 选择舍入方向, 并可要求超出表示范围的数值饱和到有限边界.
+  - 区分最近值和朝零. 在设备端把两个有限 FP32 极值转换为 BF16, 比较普通舍入与有限饱和.
+  - 先修 [numeric_array_converter.cu](../numeric/numeric_array_converter.cu), [bf16.cpp](../numeric/bf16.cpp)
 
 - [ ] [multiplies · 两个同类型值相乘](multiplies.cpp)
   - `multiplies` 提供可作为模板参数传递的乘法函数对象.

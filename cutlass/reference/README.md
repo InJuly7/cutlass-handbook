@@ -68,3 +68,20 @@
   - 重复使用相同种子得到相同序列. 标准差设为 0 时, 所有样本等于指定均值.
   - CUDA 目标架构 `sm_90a`
   - 先修 [block_fill_uniform.cu](../runtime/block_fill_uniform.cu)
+
+- [ ] [cutlass::Distribution · 配置参考数据的分布](distribution.cpp)
+  - `cutlass::Distribution` 用带标签的配置保存分布及量化设置. 切换标签后读取相应的参数.
+  - 分别核对均匀分布的范围和高斯分布的均值、标准差.
+  - 先修 无
+
+- [ ] [BlockFillRandom · 按分布配置选择设备填充方式](block_fill_random.cu)
+  - `BlockFillRandom` 通过 Distribution 的标签把同一缓冲区填充入口分发到不同的生成器.
+  - 对同一缓冲区切换均匀分布和高斯分布. 用退化的分布核对两次写入的值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [distribution.cpp](distribution.cpp), [block_fill_random_gaussian.cu](block_fill_random_gaussian.cu)
+
+- [ ] [cutlass::dequantize · 按分组 scale 和零偏反量化](dequantize.cu)
+  - `cutlass::dequantize` 沿 K 轴按组广播 scale 与零偏, 对每个元素计算量化值乘 scale 再加零偏.
+  - 两个输入行各含两个 K 分组. 检查 INT4 值、跨列的组广播和每行不同的 scale 与零偏.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [array.cpp](../numeric/array.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_stride.cpp](../../cute/layout/make_stride.cpp), [data.cpp](../../cute/tensor/data.cpp), [device_allocation.cu](../runtime/device_allocation.cu)

@@ -57,3 +57,9 @@
   - 同一个两片卷积问题分别查询 workspace. 串行模式只需一个 semaphore, 并行模式保存两份输出累加器.
   - CUDA 目标架构 `sm_90a`
   - 先修 [implicit_conv.cu](implicit_conv.cu), [get_workspace_size.cu](../gemm/get_workspace_size.cu), [mode.cpp](mode.cpp)
+
+- [ ] [cutlass::reference::device::Conv2d · 运行可核对的二维卷积](reference_conv2d.cu)
+  - `cutlass::reference::device::Conv2d` 按卷积算子选择设备参考实现, 接收输入、滤波器和两个输出引用及缩放因子.
+  - 对同一个非对称滤波器比较互相关和翻转卷积的输出, 同时验证 alpha 与 beta.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)

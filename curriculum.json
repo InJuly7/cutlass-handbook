@@ -61,6 +61,7 @@
       "int4.cpp",
       "uint4.cpp",
       "fast_max.cpp",
+      "fast_sqrt.cpp",
       "sizeof_bits_v.cpp",
       "float_e2m1_t.cpp",
       "float_ue8m0_t.cpp"
@@ -314,6 +315,7 @@
       "matrix_coord.cpp",
       "matrix_shape.cpp",
       "tensor_view.cpp",
+      "is_trivial_permute.cu",
       "rowmajorinterleaved.cpp",
       "columnmajorinterleaved.cpp",
       "layout_transpose.cpp",
@@ -340,7 +342,10 @@
       "tensor_norm.cu",
       "tensor_relative_error_metric.cu",
       "tensor_relu.cu",
-      "block_fill_random_gaussian.cu"
+      "block_fill_random_gaussian.cu",
+      "distribution.cpp",
+      "block_fill_random.cu",
+      "dequantize.cu"
     ]
   },
   {
@@ -377,7 +382,8 @@
       "generic_warp_barrier.cu",
       "cluster_barrier_try_wait.cu",
       "synclog_named_barrier_arrive.cu",
-      "synclog_named_barrier_arrive_and_wait.cu"
+      "synclog_named_barrier_arrive_and_wait.cu",
+      "mcast_direction.cu"
     ]
   },
   {
@@ -569,7 +575,8 @@
       "identity_swizzle.cu",
       "default_fprop.cu",
       "implicit_conv.cu",
-      "split_k_mode.cu"
+      "split_k_mode.cu",
+      "reference_conv2d.cu"
     ]
   }
 ]

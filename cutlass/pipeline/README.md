@@ -163,3 +163,9 @@
   - CUDA 目标架构 `sm_90a`
   - NVCC 需要 `-rdc=true` 以链接设备变量.
   - 先修 [synclog_setup.cu](../runtime/synclog_setup.cu)
+
+- [ ] [cutlass::McastDirection · 选择参与同步的行和列](mcast_direction.cu)
+  - `cutlass::McastDirection` 用行、列或二者的并集选择 TMA 多播的同步范围.
+  - 对相同的 cluster 和 CTA 核对行、列及并集对应的到达位掩码, 确认交叉位置只占一位.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)

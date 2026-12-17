@@ -53,6 +53,11 @@
   - 两行三列的视图用行距 5, (1,2) 有效且写入偏移 7, (0,3) 越界.
   - 先修 [tensor_ref.cpp](tensor_ref.cpp), [matrix_coord.cpp](matrix_coord.cpp)
 
+- [ ] [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](is_trivial_permute.cu)
+  - `cutlass::layout::is_trivial_permute` 在编译期识别 NoPermute, 可据此跳过重排地址计算.
+  - 核对 NoPermute 为真，实际四维重排类型为假.
+  - 先修 无
+
 - [ ] [RowMajorInterleaved · 每两行交错存储](rowmajorinterleaved.cpp)
   - `RowMajorInterleaved` 按固定组宽将相邻行交错, 以组为单位推进主维步长.
   - 组宽为 2, (1,1) 的偏移为 3, 沿未交错轴推进 1 会跨 2 个元素.

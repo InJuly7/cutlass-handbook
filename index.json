@@ -911,6 +911,22 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.numeric.fast_sqrt",
+    "learned": false,
+    "title": "cutlass::fast_sqrt · 取非负数的平方根",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::fast_sqrt": "以相同接口在主机和设备计算浮点平方根. float 和 double 保留各自的返回类型."
+    },
+    "knowledge_points": [
+      "核对 float、double 两种重载的返回类型及零和完全平方数的结果."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.numeric.sizeof_bits_v",
     "learned": false,
     "title": "cute::sizeof_bits_v · 按逻辑位宽计算打包字节数",
@@ -4767,6 +4783,22 @@
     ]
   },
   {
+    "id": "cutlass.layout.is_trivial_permute",
+    "learned": false,
+    "title": "cutlass::layout::is_trivial_permute · 识别占位的无重排类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::layout::is_trivial_permute": "在编译期识别 NoPermute, 可据此跳过重排地址计算."
+    },
+    "knowledge_points": [
+      "核对 NoPermute 为真，实际四维重排类型为假."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.layout.rowmajorinterleaved",
     "learned": false,
     "title": "RowMajorInterleaved · 每两行交错存储",
@@ -5129,6 +5161,66 @@
     ],
     "prerequisites": [
       "cutlass.runtime.block_fill_uniform"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.distribution",
+    "learned": false,
+    "title": "cutlass::Distribution · 配置参考数据的分布",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::Distribution": "用带标签的配置保存分布及量化设置. 切换标签后读取相应的参数."
+    },
+    "knowledge_points": [
+      "分别核对均匀分布的范围和高斯分布的均值、标准差."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.reference.block_fill_random",
+    "learned": false,
+    "title": "BlockFillRandom · 按分布配置选择设备填充方式",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BlockFillRandom": "通过 Distribution 的标签把同一缓冲区填充入口分发到不同的生成器."
+    },
+    "knowledge_points": [
+      "对同一缓冲区切换均匀分布和高斯分布. 用退化的分布核对两次写入的值."
+    ],
+    "prerequisites": [
+      "cutlass.reference.distribution",
+      "cutlass.reference.block_fill_random_gaussian"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.dequantize",
+    "learned": false,
+    "title": "cutlass::dequantize · 按分组 scale 和零偏反量化",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::dequantize": "沿 K 轴按组广播 scale 与零偏, 对每个元素计算量化值乘 scale 再加零偏."
+    },
+    "knowledge_points": [
+      "两个输入行各含两个 K 分组. 检查 INT4 值、跨列的组广播和每行不同的 scale 与零偏."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.int4",
+      "cutlass.numeric.array",
+      "cute.layout.make_layout",
+      "cute.layout.make_stride",
+      "cute.tensor.data",
+      "cutlass.runtime.device_allocation"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -5688,6 +5780,25 @@
     ]
   },
   {
+    "id": "cutlass.pipeline.mcast_direction",
+    "learned": false,
+    "title": "cutlass::McastDirection · 选择参与同步的行和列",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::McastDirection": "用行、列或二者的并集选择 TMA 多播的同步范围."
+    },
+    "knowledge_points": [
+      "对相同的 cluster 和 CTA 核对行、列及并集对应的到达位掩码, 确认交叉位置只占一位."
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.gmma.major",
     "learned": false,
     "title": "GMMA::Major · 选择输入连续方向",
@@ -6202,12 +6313,15 @@
     "kind": "cuda",
     "lesson": "primitive",
     "primitives": {
-      "FloatRoundStyle": "选择舍入到最近值、朝零或其他方向."
+      "FloatRoundStyle": "选择舍入方向, 并可要求超出表示范围的数值饱和到有限边界."
     },
     "knowledge_points": [
-      "最近值和朝零是不同的策略, 这里检查策略选择."
+      "区分最近值和朝零. 在设备端把两个有限 FP32 极值转换为 BF16, 比较普通舍入与有限饱和."
     ],
-    "prerequisites": []
+    "prerequisites": [
+      "cutlass.numeric.numeric_array_converter",
+      "cutlass.numeric.bf16"
+    ]
   },
   {
     "id": "cutlass.epilogue.multiplies",
@@ -8711,6 +8825,30 @@
       "cutlass.conv.implicit_conv",
       "cutlass.gemm.get_workspace_size",
       "cutlass.conv.mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.reference_conv2d",
+    "learned": false,
+    "title": "cutlass::reference::device::Conv2d · 运行可核对的二维卷积",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::Conv2d": "按卷积算子选择设备参考实现, 接收输入、滤波器和两个输出引用及缩放因子."
+    },
+    "knowledge_points": [
+      "对同一个非对称滤波器比较互相关和翻转卷积的输出, 同时验证 alpha 与 beta."
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.operator",
+      "cutlass.runtime.device_allocation",
+      "cutlass.layout.tensor_ref",
+      "cutlass.gemm.status"
     ],
     "cuda_arch": "sm_90a"
   }

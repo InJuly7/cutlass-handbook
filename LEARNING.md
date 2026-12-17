@@ -1,4 +1,4 @@
-# 学习进度 0/461
+# 学习进度 0/468
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -48,7 +48,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/14</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/15</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -63,6 +63,7 @@
 - ⬜ [int4b_t · 用 4 位表示量化权重](cutlass/numeric/int4.cpp)
 - ⬜ [uint4b_t · 用 4 位表示量化权重](cutlass/numeric/uint4.cpp)
 - ⬜ [cutlass::fast_max · 取较大值](cutlass/numeric/fast_max.cpp)
+- ⬜ [cutlass::fast_sqrt · 取非负数的平方根](cutlass/numeric/fast_sqrt.cpp)
 - ⬜ [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](cutlass/numeric/sizeof_bits_v.cpp)
 - ⬜ [float_e2m1_t · 表示有符号的四位浮点输入](cutlass/numeric/float_e2m1_t.cpp)
 - ⬜ [float_ue8m0_t · 用八位指数表示正的缩放因子](cutlass/numeric/float_ue8m0_t.cpp)
@@ -302,7 +303,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/17</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/18</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -316,6 +317,7 @@
 - ⬜ [MatrixCoord · 保存矩阵的行列坐标](cutlass/layout/matrix_coord.cpp)
 - ⬜ [MatrixShape · 在类型中保存行列维度](cutlass/layout/matrix_shape.cpp)
 - ⬜ [TensorView · 为矩阵引用加上逻辑范围](cutlass/layout/tensor_view.cpp)
+- ⬜ [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](cutlass/layout/is_trivial_permute.cu)
 - ⬜ [RowMajorInterleaved · 每两行交错存储](cutlass/layout/rowmajorinterleaved.cpp)
 - ⬜ [ColumnMajorInterleaved · 每两列交错存储](cutlass/layout/columnmajorinterleaved.cpp)
 - ⬜ [LayoutTranspose · 在类型层面切换行列布局](cutlass/layout/layout_transpose.cpp)
@@ -326,7 +328,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/13</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/16</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -343,10 +345,13 @@
 - ⬜ [TensorRelativeErrorMetric · 按参考张量范数归一化误差](cutlass/reference/tensor_relative_error_metric.cu)
 - ⬜ [TensorReLu · 对设备张量原地应用阈值](cutlass/reference/tensor_relu.cu)
 - ⬜ [BlockFillRandomGaussian · 用固定种子填充设备缓冲区](cutlass/reference/block_fill_random_gaussian.cu)
+- ⬜ [cutlass::Distribution · 配置参考数据的分布](cutlass/reference/distribution.cpp)
+- ⬜ [BlockFillRandom · 按分布配置选择设备填充方式](cutlass/reference/block_fill_random.cu)
+- ⬜ [cutlass::dequantize · 按分组 scale 和零偏反量化](cutlass/reference/dequantize.cu)
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/30</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/31</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -380,6 +385,7 @@
 - ⬜ [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cutlass/pipeline/cluster_barrier_try_wait.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件](cutlass/pipeline/synclog_named_barrier_arrive.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](cutlass/pipeline/synclog_named_barrier_arrive_and_wait.cu)
+- ⬜ [cutlass::McastDirection · 选择参与同步的行和列](cutlass/pipeline/mcast_direction.cu)
 
 </details>
 
@@ -557,7 +563,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/11</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/12</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -572,5 +578,6 @@
 - ⬜ [DefaultConv2dFprop · 生成前向卷积的内核类型](cutlass/conv/default_fprop.cu)
 - ⬜ [ImplicitGemmConvolution · 把卷积内核包装成设备调用接口](cutlass/conv/implicit_conv.cu)
 - ⬜ [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](cutlass/conv/split_k_mode.cu)
+- ⬜ [cutlass::reference::device::Conv2d · 运行可核对的二维卷积](cutlass/conv/reference_conv2d.cu)
 
 </details>

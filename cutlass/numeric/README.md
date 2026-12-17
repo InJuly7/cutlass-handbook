@@ -57,6 +57,11 @@
   - 验证整数和浮点上界. float 的一个输入为 NaN 时返回另一个数.
   - 先修 无
 
+- [ ] [cutlass::fast_sqrt · 取非负数的平方根](fast_sqrt.cpp)
+  - `cutlass::fast_sqrt` 以相同接口在主机和设备计算浮点平方根. float 和 double 保留各自的返回类型.
+  - 核对 float、double 两种重载的返回类型及零和完全平方数的结果.
+  - 先修 无
+
 - [ ] [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](sizeof_bits_v.cpp)
   - `cute::sizeof_bits_v` 查询 CUTLASS 元素类型的逻辑位宽, 可用于计算打包数据或事务的字节数.
   - 16 个 int4 元素打包后占 8 字节. 16 个 half 元素占 32 字节.
