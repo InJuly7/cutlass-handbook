@@ -1,4 +1,4 @@
-# 学习进度 0/1287
+# 学习进度 0/1291
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -979,7 +979,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/225</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/229</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1208,6 +1208,10 @@
 - ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
 - ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
 - ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
+- ⬜ [deduce_mixed_width_dtype_t · 提取操作数、尺度和零点类型](cutlass/gemm/deduce_mixed_width_dtype.cu)
+- ⬜ [sm10x_block_scale_runtime_input_t · 选择运行期块缩放格式类型](cutlass/gemm/sm10x_block_scale_runtime_input.cu)
+- ⬜ [is_sm100_mma_f8f6f4 · 识别 SM100 的 F8/F6/F4 MMA](cutlass/gemm/is_sm100_mma_f8f6f4.cu)
+- ⬜ [is_sm120_f8f6f4 · 识别 SM120 的 F8/F6/F4 MMA](cutlass/gemm/is_sm120_f8f6f4.cu)
 
 </details>
 

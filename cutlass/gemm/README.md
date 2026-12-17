@@ -1272,3 +1272,29 @@
   - Blackwell 2 SM 主循环用 (INT4)、(INT4, BF16) 和 (INT4, BF16, BF16) 依次选择直接转换、乘尺度、乘尺度后加零点。
   - CUDA 目标架构 `sm_90a`
   - 先修 [mixed_input_conversion_mode.cu](mixed_input_conversion_mode.cu), [collective_builder.cu](collective_builder.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [sm100_mixed_input_2sm.cu](sm100_mixed_input_2sm.cu), [tensor_op.cu](tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [deduce_mixed_width_dtype_t · 提取操作数、尺度和零点类型](deduce_mixed_width_dtype.cu)
+  - `deduce_mixed_width_dtype_t` 按索引 0、1、2 分别读取混合输入配置中的操作数、尺度和零点类型。
+  - 单个操作数类型只占第 0 项，第 1、2 项为 void。
+  - 含尺度的二元组第 2 项为 void，含零点的三元组第 2 项保留零点类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [half_t.cpp](../numeric/half_t.cpp), [tuple.cpp](../epilogue/tuple.cpp)
+
+- [ ] [sm10x_block_scale_runtime_input_t · 选择运行期块缩放格式类型](sm10x_block_scale_runtime_input.cu)
+  - `sm10x_block_scale_runtime_input_t` 按输入元素类型和运行期格式标志公开硬件数据格式参数类型。
+  - 运行期格式开启时，E4M3 选择 MXF8F6F4Format，E2M1 选择 MXF4Format。
+  - 关闭运行期格式时，两种元素类型均得到 void*。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp)
+
+- [ ] [is_sm100_mma_f8f6f4 · 识别 SM100 的 F8/F6/F4 MMA](is_sm100_mma_f8f6f4.cu)
+  - `is_sm100_mma_f8f6f4` 根据 MMA 归约轴长度和两个输入元素类型判断是否走 F8/F6/F4 路径。
+  - 实际 K=32 MMA 和支持的两个输入类型通过检查。替换一个输入类型为 FP16，或单独将归约轴改为 16，均返回 false。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm100_mma_f8f6f4_ss.cu](../../cute/arch/sm100_mma_f8f6f4_ss.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [make_tiled_mma.cpp](../../cute/atom/make_tiled_mma.cpp), [half_t.cpp](../numeric/half_t.cpp), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [is_sm120_f8f6f4 · 识别 SM120 的 F8/F6/F4 MMA](is_sm120_f8f6f4.cu)
+  - `is_sm120_f8f6f4` 根据 MMA 归约轴长度和两个输入元素类型判断是否走 F8/F6/F4 路径。
+  - 实际 K=32 MMA 和支持的两个输入类型通过检查。替换一个输入类型为 FP16，或单独将归约轴改为 16，均返回 false。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm120_16x8x32_tn.cu](../../cute/arch/sm120_16x8x32_tn.cu), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [make_tiled_mma.cpp](../../cute/atom/make_tiled_mma.cpp), [half_t.cpp](../numeric/half_t.cpp), [shape.cpp](../../cute/layout/shape.cpp)

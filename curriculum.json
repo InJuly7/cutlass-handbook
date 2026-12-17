@@ -1205,7 +1205,11 @@
       "device_grouped_gemm_kernel.cu",
       "collective_mma_tile_shape.cu",
       "mixed_input_conversion_mode.cu",
-      "collective_mma_kernel_conversion_mode.cu"
+      "collective_mma_kernel_conversion_mode.cu",
+      "deduce_mixed_width_dtype.cu",
+      "sm10x_block_scale_runtime_input.cu",
+      "is_sm100_mma_f8f6f4.cu",
+      "is_sm120_f8f6f4.cu"
     ]
   },
   {
