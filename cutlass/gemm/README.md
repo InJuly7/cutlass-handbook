@@ -1299,6 +1299,18 @@
   - CUDA 目标架构 `sm_100a`
   - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [block_scaled_arguments_layout_sfb.cu](block_scaled_arguments_layout_sfb.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
 
+- [ ] [GemmBlockwise · 构造 Ada FP8 块缩放 GEMM](device_gemm_blockwise.cu)
+  - `GemmBlockwise` 在设备级 GEMM 类型中同时配置矩阵和块尺度参数
+  - 实例化 SM89 FP8 输入和 BF16 输出的 128 元素块缩放配置，构造公开的参数对象。
+  - CUDA 目标架构 `sm_89`
+  - 先修 [sm89_arch_tag.cpp](../arch/sm89_arch_tag.cpp), [gemm_shape.cu](gemm_shape.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [bf16.cpp](../numeric/bf16.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [tensor_op.cu](tensor_op.cu), [gemm_arguments.cu](gemm_arguments.cu)
+
+- [ ] [GemmBlockwise::LayoutScale · 读取 Ada GEMM 的尺度布局](device_gemm_blockwise_layout_scale.cu)
+  - `GemmBlockwise::LayoutScale` 取得设备级块缩放 GEMM 公开的尺度布局类型
+  - 此例的尺度数据按行存储。布局宽度为 2 时，第二行的第一个尺度位于偏移 2。
+  - CUDA 目标架构 `sm_89`
+  - 先修 [sm89_arch_tag.cpp](../arch/sm89_arch_tag.cpp), [gemm_shape.cu](gemm_shape.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [bf16.cpp](../numeric/bf16.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [device_gemm_blockwise.cu](device_gemm_blockwise.cu), [tensor_op.cu](tensor_op.cu)
+
 - [ ] [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](sm103_block_scaled_config.cu)
   - `Sm103BlockScaledConfig` 读取 SM103 Ultra 的尺度存储块
   - 每组仍共享 16 个 K 元素。SM103 将 128 个 M/N 位置拆为 8×4×4，核对第 8 和第 32 个位置的尺度偏移。

@@ -22748,6 +22748,58 @@
     ]
   },
   {
+    "id": "cutlass.gemm.device_gemm_blockwise",
+    "learned": false,
+    "title": "GemmBlockwise · 构造 Ada FP8 块缩放 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_89",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmBlockwise": "在设备级 GEMM 类型中同时配置矩阵和块尺度参数"
+    },
+    "knowledge_points": [
+      "实例化 SM89 FP8 输入和 BF16 输出的 128 元素块缩放配置，构造公开的参数对象。"
+    ],
+    "prerequisites": [
+      "cutlass.arch.sm89_arch_tag",
+      "cutlass.gemm.gemm_shape",
+      "cute.arch.float_e4m3",
+      "cutlass.numeric.bf16",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.gemm_arguments"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.device_gemm_blockwise_layout_scale",
+    "learned": false,
+    "title": "GemmBlockwise::LayoutScale · 读取 Ada GEMM 的尺度布局",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_89",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmBlockwise::LayoutScale": "取得设备级块缩放 GEMM 公开的尺度布局类型"
+    },
+    "knowledge_points": [
+      "此例的尺度数据按行存储。布局宽度为 2 时，第二行的第一个尺度位于偏移 2。"
+    ],
+    "prerequisites": [
+      "cutlass.arch.sm89_arch_tag",
+      "cutlass.gemm.gemm_shape",
+      "cute.arch.float_e4m3",
+      "cutlass.numeric.bf16",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.gemm.device_gemm_blockwise",
+      "cutlass.gemm.tensor_op"
+    ]
+  },
+  {
     "id": "cutlass.gemm.sm103_block_scaled_config",
     "learned": false,
     "title": "Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块",
