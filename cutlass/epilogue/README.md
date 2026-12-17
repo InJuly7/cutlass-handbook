@@ -126,3 +126,13 @@
   - `NumericConverter` 以目标类型、源类型、舍入模式实例化单元素转换.
   - 同一个非整数 1.75 朝零得到 1, 舍入到最近整数得到 2.
   - 先修 [round_style.cu](round_style.cu)
+
+- [ ] [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](sm90_tma_dispatch.cu)
+  - `Sm90TmaWarpSpecialized` 以类型参数指定尾处理阶段数、片段宽度、共享存储复用及写回时机.
+  - 把 D 从两级改为一级. 对比两种策略暴露的阶段数以及保持相同的片段宽度.
+  - 先修 无
+
+- [ ] [Sm90RowBroadcast · 沿 M 轴复用同一行参数](row_broadcast.cu)
+  - `Sm90RowBroadcast` 每列读取 N 对应的参数, 可通过指针为空时的默认标量处理缺省输入.
+  - 由默认 stride 构造参数视图. 核对跨行取同一元素、跨列取不同值, 以及默认为零时节点标记为零.
+  - 先修 [col_broadcast.cu](col_broadcast.cu), [underlying.cu](underlying.cu), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp)

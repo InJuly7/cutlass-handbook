@@ -1,8 +1,8 @@
-# 学习进度 0/342
+# 学习进度 0/359
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/30</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/31</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -36,6 +36,7 @@
 - ⬜ [LayoutRight · 末轴连续的紧凑布局](cute/layout/layout_right.cpp)
 - ⬜ [LayoutLeft · 首轴连续的紧凑布局](cute/layout/layout_left.cpp)
 - ⬜ [get_nonswizzle_portion · 取出重排之前的布局](cute/layout/get_nonswizzle_portion.cpp)
+- ⬜ [coalesce · 合并可线性表达的相邻模式](cute/layout/coalesce.cpp)
 
 </details>
 
@@ -89,7 +90,7 @@
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/14</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/15</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -107,6 +108,7 @@
 - ⬜ [组合 · 分块计算注意力并重标定旧输出](cute/algorithm/online_attention.cpp)
 - ⬜ [组合 · 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cpp)
 - ⬜ [组合 · 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cpp)
+- ⬜ [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](cute/algorithm/gemm_reduce_scatter.cpp)
 
 </details>
 
@@ -276,7 +278,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/20</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/23</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -300,6 +302,9 @@
 - ⬜ [PipelineAsync · 用两组屏障管理普通共享内存槽](cutlass/pipeline/pipeline_async.cu)
 - ⬜ [producer_commit · 向消费者发布当前槽](cutlass/pipeline/producer_commit.cu)
 - ⬜ [consumer_try_wait · 取得槽位等待令牌](cutlass/pipeline/consumer_try_wait.cu)
+- ⬜ [cutlass::Barrier · 用全局计数器交接已就绪的数据](cutlass/pipeline/global_barrier.cu)
+- ⬜ [OrderedSequenceBarrier · 让两个 warp 按顺序交接同一个槽](cutlass/pipeline/ordered_sequence_barrier.cu)
+- ⬜ [wait_eq_reset · 消费到达计数并清零](cutlass/pipeline/global_barrier_wait_eq_reset.cu)
 
 </details>
 
@@ -332,7 +337,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/25</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/27</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -361,10 +366,12 @@
 - ⬜ [LinearCombinationRelu · 在线性组合后应用阈值](cutlass/epilogue/linear_relu.cu)
 - ⬜ [SiLu · 对输入乘上其 sigmoid](cutlass/epilogue/silu.cu)
 - ⬜ [NumericConverter · 转换一个元素并选择舍入方式](cutlass/epilogue/numeric_converter.cu)
+- ⬜ [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](cutlass/epilogue/sm90_tma_dispatch.cu)
+- ⬜ [Sm90RowBroadcast · 沿 M 轴复用同一行参数](cutlass/epilogue/row_broadcast.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/53</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/63</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -421,6 +428,16 @@
 - ⬜ [PtrArrayTmaWarpSpecializedPingpong · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_pingpong.cu)
 - ⬜ [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_cooperative.cu)
 - ⬜ [NoSmemWarpSpecialized · 选择尾处理调度标签](cutlass/gemm/no_smem_warp_specialized.cu)
+- ⬜ [GroupProblemShape · 传递每个专家各自的 GEMM 形状](cutlass/gemm/group_problem_shape.cu)
+- ⬜ [KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环](cutlass/gemm/kernel_pingpong.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedCooperative · 为异形问题选择指针数组主循环](cutlass/gemm/kernel_ptr_array_cooperative.cu)
+- ⬜ [组合 · 跟踪持久化 GEMM 的 tile 分派](cutlass/gemm/persistent_tiles.cu)
+- ⬜ [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](cutlass/gemm/row_col_scaled_gemm.cu)
+- ⬜ [组合 · 用指针数组一次运行两个不同形状的 GEMM](cutlass/gemm/adapter_grouped_call.cu)
+- ⬜ [StageCount · 固定主循环的流水线深度](cutlass/gemm/stage_count_fixed.cu)
+- ⬜ [KernelTmaWarpSpecializedCooperativeFP8FastAccum · 为 FP8 GEMM 选择 fast accumulation 调度](cutlass/gemm/kernel_cooperative_fp8_fast_accum.cu)
+- ⬜ [KernelTmaWarpSpecializedPingpongFP8FastAccum · 选择 FP8 ping-pong 主循环](cutlass/gemm/kernel_pingpong_fp8_fast_accum.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环](cutlass/gemm/kernel_ptr_array_fp8_fast_accum.cu)
 
 </details>
 

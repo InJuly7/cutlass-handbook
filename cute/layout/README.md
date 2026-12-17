@@ -157,3 +157,8 @@
   - `get_nonswizzle_portion` 从带 Swizzle 的组合布局里取出底层坐标到偏移的映射. 普通布局原样返回.
   - 同一坐标在重排前后的偏移不同. 取出底层布局后, 对所有偏移恢复原有的计算结果.
   - 先修 [swizzle.cpp](swizzle.cpp)
+
+- [ ] [coalesce · 合并可线性表达的相邻模式](coalesce.cpp)
+  - `coalesce` 简化布局层次, 保持按逻辑线性索引访问时的偏移.
+  - 紧凑的 4×2 视图合成一轴. 第二轴带填充时保留两轴, 每个逻辑索引仍映射到原地址.
+  - 先修 [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp), [make_stride.cpp](make_stride.cpp)

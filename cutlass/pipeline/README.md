@@ -104,3 +104,21 @@
   - `consumer_try_wait` 尝试等待当前读槽, 把令牌传给 consumer_wait 以保证最终可读.
   - 提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接.
   - 先修 [producer_commit.cu](producer_commit.cu)
+
+- [ ] [cutlass::Barrier · 用全局计数器交接已就绪的数据](global_barrier.cu)
+  - `cutlass::Barrier` 用设备全局内存中的标志在两个 CTA 之间发布和等待数据.
+  - 生产块写入 32 个元素后递增标志. 消费块等待标志到达再逐项读取. 每块只使用一个 warp.
+  - 发布与等待分别由两个 CTA 执行. 每个 CTA 只用一个 warp.
+  - 先修 无
+
+- [ ] [OrderedSequenceBarrier · 让两个 warp 按顺序交接同一个槽](ordered_sequence_barrier.cu)
+  - `OrderedSequenceBarrier` 按 group id 在参与组之间传递当前阶段的执行权. wait 等本组, arrive 释放下一组并推进阶段.
+  - 一个共享槽连续复用三轮. warp 0 发出数据后 warp 1 才读并回写, warp 0 在下一轮看到对应回执.
+  - 需要两个 warp 分别模拟前后两个参与组, 才能验证交接与循环复用.
+  - 先修 [cluster_barrier.cu](cluster_barrier.cu), [pipeline_state.cu](pipeline_state.cu)
+
+- [ ] [wait_eq_reset · 消费到达计数并清零](global_barrier_wait_eq_reset.cu)
+  - `wait_eq_reset` CUTLASS 通用 CTA 标志在达到期望计数时原子地消费该计数, 将标志复位为 0.
+  - 两个 CTA 交接两轮. 第一轮计数为 1, 第二轮计数为 2. 等待结束后两个标志都回到初始值.
+  - 两个 CTA 交接独立的到达计数, 每个 CTA 一个 warp.
+  - 先修 [global_barrier.cu](global_barrier.cu)
