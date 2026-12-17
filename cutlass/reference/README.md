@@ -167,3 +167,9 @@
   - INT4 使用 -8 至 -1 对应的查找表。检查 0.5 和 2.0 两个缩放因子的全部条目。
   - CUDA 目标架构 `sm_90a`
   - 先修 [int4.cpp](../numeric/int4.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [array.cpp](../numeric/array.cpp), [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [cutlass::reference::host::compute_gemm · 以独立 C 和 D 计算主机参考矩阵乘](compute_gemm.cu)
+  - `cutlass::reference::host::compute_gemm` 在主机按矩阵布局执行点积，可指定初始累加值，并将 alpha 乘积与 beta 残差写入独立输出。示例使用 NVCC 编译固定版本的头文件。
+  - 2×2 矩阵用非零初始累加值，核对四个结果，并检查残差矩阵保持原值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [row_major.cpp](../layout/row_major.cpp), [tensor_ref.cpp](../layout/tensor_ref.cpp), [gemm_coord.cpp](../layout/gemm_coord.cpp)

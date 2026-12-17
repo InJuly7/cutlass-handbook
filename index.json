@@ -5748,6 +5748,27 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.reference.compute_gemm",
+    "learned": false,
+    "title": "cutlass::reference::host::compute_gemm · 以独立 C 和 D 计算主机参考矩阵乘",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::host::compute_gemm": "在主机按矩阵布局执行点积，可指定初始累加值，并将 alpha 乘积与 beta 残差写入独立输出。示例使用 NVCC 编译固定版本的头文件。"
+    },
+    "knowledge_points": [
+      "2×2 矩阵用非零初始累加值，核对四个结果，并检查残差矩阵保持原值。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major",
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.gemm_coord"
+    ]
+  },
+  {
     "id": "cutlass.pipeline.pipeline_state",
     "learned": false,
     "title": "PipelineState · 区分槽号与轮次",
@@ -9414,6 +9435,29 @@
     ]
   },
   {
+    "id": "cute.cluster.set_block_rank",
+    "learned": false,
+    "title": "cute::set_block_rank · 映射到集群内指定 CTA 的共享地址",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::set_block_rank": "把共享内存偏移映射到同一 cluster 内给定线性 rank 的 CTA。"
+    },
+    "knowledge_points": [
+      "两个 CTA 各写一个共享值，再用对方的 rank 映射同一偏移并读回。两个块必须等到远程读取完成后才能退出。"
+    ],
+    "prerequisites": [
+      "cute.arch.cast_smem_ptr_to_uint",
+      "cute.cluster.cluster_rank",
+      "cute.cluster.cluster_sync",
+      "cute.cluster.cluster_launch",
+      "cutlass.runtime.device_allocation"
+    ]
+  },
+  {
     "id": "cutlass.conv.tensor4d_coord",
     "learned": false,
     "title": "Tensor4DCoord · 用名称读取 NHWC 坐标",
@@ -9748,5 +9792,170 @@
       "通过模板区分是否允许调用方在运行时决定步长。"
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.conv.tensor5d_coord",
+    "learned": false,
+    "title": "Tensor5DCoord · 表示 NDHWC 坐标",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor5DCoord": "依次存储批次、深度、高度、宽度和通道，允许通过命名访问器读取或更新各维。"
+    },
+    "knowledge_points": [
+      "改变深度后核对其位于第 2 个坐标分量，其余维度保持原值。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.conv.tensor_ndhwc",
+    "learned": false,
+    "title": "TensorNDHWC · 将五维坐标映射到线性地址",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorNDHWC": "通道连续布局，深度步长跨过一个高度、宽度与通道构成的平面。"
+    },
+    "knowledge_points": [
+      "用 2×3×4×5×6 计算连续布局，核对深度和批次步长以及任意坐标的偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.tensor5d_coord"
+    ]
+  },
+  {
+    "id": "cutlass.conv.make_coord",
+    "learned": false,
+    "title": "cutlass::make_Coord · 按参数数量生成坐标",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::make_Coord": "保持分量顺序，并按参数个数推导坐标的维数。"
+    },
+    "knowledge_points": [
+      "构造三个分量的坐标，按输入顺序核对深度、高度和宽度。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.conv.conv3d_size",
+    "learned": false,
+    "title": "Conv3dProblemSize · 绑定三维卷积尺寸",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv3dProblemSize": "使用 NDHWC 输入、KTRSC 滤波器和 NZPQK 输出定义三维卷积，深度具有单独的填充、步幅和膨胀。"
+    },
+    "knowledge_points": [
+      "核对输入深度 5、滤波器深度 3、深度填充 1、深度步幅 2 对应输出深度 3。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.tensor5d_coord",
+      "cutlass.conv.make_coord",
+      "cutlass.conv.conv2d_size"
+    ]
+  },
+  {
+    "id": "cutlass.conv.reference_conv2d_wgrad",
+    "learned": false,
+    "title": "cutlass::reference::device::Conv2dWgrad · 运行参考二维梯度卷积",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::Conv2dWgrad": "以输出梯度和输入激活计算二维滤波器梯度。"
+    },
+    "knowledge_points": [
+      "使用 2×3 输入和 1×2 滤波器，验证两个权重梯度的独立点积及 alpha/beta。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.runtime.device_allocation",
+      "cutlass.layout.tensor_ref",
+      "cutlass.gemm.status"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.reference_conv3d_fprop",
+    "learned": false,
+    "title": "cutlass::reference::device::Conv3dFprop · 运行参考三维前向卷积",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::Conv3dFprop": "对输入体积与滤波器作三维前向卷积。"
+    },
+    "knowledge_points": [
+      "用深度为 2 的滤波器加权两个输入平面，并核对 alpha/beta 对四个输出元素的作用。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv3d_size",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.make_coord",
+      "cutlass.runtime.device_allocation",
+      "cutlass.layout.tensor_ref",
+      "cutlass.gemm.status"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.reference_conv3d_dgrad",
+    "learned": false,
+    "title": "cutlass::reference::device::Conv3dDgrad · 运行参考三维梯度卷积",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::Conv3dDgrad": "用输出梯度和滤波器反推输入体素的梯度。"
+    },
+    "knowledge_points": [
+      "将四个输出梯度按不同权重分配到两个输入平面，验证两个平面的结果与 alpha/beta。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv3d_size",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.make_coord",
+      "cutlass.runtime.device_allocation",
+      "cutlass.layout.tensor_ref",
+      "cutlass.gemm.status"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.reference_conv3d_wgrad",
+    "learned": false,
+    "title": "cutlass::reference::device::Conv3dWgrad · 运行参考三维梯度卷积",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::Conv3dWgrad": "将输出梯度和输入体素的乘积在批次与输出空间上归约，得到滤波器梯度。"
+    },
+    "knowledge_points": [
+      "分别核对前后两个深度切片的滤波器梯度与 alpha/beta。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv3d_size",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.make_coord",
+      "cutlass.runtime.device_allocation",
+      "cutlass.layout.tensor_ref",
+      "cutlass.gemm.status"
+    ],
+    "cuda_arch": "sm_90a"
   }
 ]

@@ -93,3 +93,47 @@
   - `cutlass::conv::StrideSupport` 将任意步长、单位步长或固定步长交给对应的卷积特化。
   - 通过模板区分是否允许调用方在运行时决定步长。
   - 先修 无
+
+- [ ] [Tensor5DCoord · 表示 NDHWC 坐标](tensor5d_coord.cpp)
+  - `Tensor5DCoord` 依次存储批次、深度、高度、宽度和通道，允许通过命名访问器读取或更新各维。
+  - 改变深度后核对其位于第 2 个坐标分量，其余维度保持原值。
+  - 先修 无
+
+- [ ] [TensorNDHWC · 将五维坐标映射到线性地址](tensor_ndhwc.cpp)
+  - `TensorNDHWC` 通道连续布局，深度步长跨过一个高度、宽度与通道构成的平面。
+  - 用 2×3×4×5×6 计算连续布局，核对深度和批次步长以及任意坐标的偏移。
+  - 先修 [tensor5d_coord.cpp](tensor5d_coord.cpp)
+
+- [ ] [cutlass::make_Coord · 按参数数量生成坐标](make_coord.cpp)
+  - `cutlass::make_Coord` 保持分量顺序，并按参数个数推导坐标的维数。
+  - 构造三个分量的坐标，按输入顺序核对深度、高度和宽度。
+  - 先修 无
+
+- [ ] [Conv3dProblemSize · 绑定三维卷积尺寸](conv3d_size.cpp)
+  - `Conv3dProblemSize` 使用 NDHWC 输入、KTRSC 滤波器和 NZPQK 输出定义三维卷积，深度具有单独的填充、步幅和膨胀。
+  - 核对输入深度 5、滤波器深度 3、深度填充 1、深度步幅 2 对应输出深度 3。
+  - 先修 [tensor5d_coord.cpp](tensor5d_coord.cpp), [make_coord.cpp](make_coord.cpp), [conv2d_size.cpp](conv2d_size.cpp)
+
+- [ ] [cutlass::reference::device::Conv2dWgrad · 运行参考二维梯度卷积](reference_conv2d_wgrad.cu)
+  - `cutlass::reference::device::Conv2dWgrad` 以输出梯度和输入激活计算二维滤波器梯度。
+  - 使用 2×3 输入和 1×2 滤波器，验证两个权重梯度的独立点积及 alpha/beta。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)
+
+- [ ] [cutlass::reference::device::Conv3dFprop · 运行参考三维前向卷积](reference_conv3d_fprop.cu)
+  - `cutlass::reference::device::Conv3dFprop` 对输入体积与滤波器作三维前向卷积。
+  - 用深度为 2 的滤波器加权两个输入平面，并核对 alpha/beta 对四个输出元素的作用。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv3d_size.cpp](conv3d_size.cpp), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [make_coord.cpp](make_coord.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)
+
+- [ ] [cutlass::reference::device::Conv3dDgrad · 运行参考三维梯度卷积](reference_conv3d_dgrad.cu)
+  - `cutlass::reference::device::Conv3dDgrad` 用输出梯度和滤波器反推输入体素的梯度。
+  - 将四个输出梯度按不同权重分配到两个输入平面，验证两个平面的结果与 alpha/beta。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv3d_size.cpp](conv3d_size.cpp), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [make_coord.cpp](make_coord.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)
+
+- [ ] [cutlass::reference::device::Conv3dWgrad · 运行参考三维梯度卷积](reference_conv3d_wgrad.cu)
+  - `cutlass::reference::device::Conv3dWgrad` 将输出梯度和输入体素的乘积在批次与输出空间上归约，得到滤波器梯度。
+  - 分别核对前后两个深度切片的滤波器梯度与 alpha/beta。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv3d_size.cpp](conv3d_size.cpp), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [make_coord.cpp](make_coord.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)

@@ -1,4 +1,4 @@
-# 学习进度 0/514
+# 学习进度 0/524
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -341,7 +341,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/31</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/32</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -376,6 +376,7 @@
 - ⬜ [cutlass::uncompress_ell_block_sparse · 将 ELL 块散布到稠密矩阵](cutlass/reference/uncompress_ell_block_sparse.cu)
 - ⬜ [cutlass::unified_encode_int4b · 重编码打包的 INT4 权重](cutlass/reference/unified_encode_int4b.cu)
 - ⬜ [cutlass::pack_scale_fp8 · 生成 INT4 反量化的 FP8 查表值](cutlass/reference/pack_scale_fp8.cu)
+- ⬜ [cutlass::reference::host::compute_gemm · 以独立 C 和 D 计算主机参考矩阵乘](cutlass/reference/compute_gemm.cu)
 
 </details>
 
@@ -585,7 +586,7 @@
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/11</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/12</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -600,10 +601,11 @@
 - ⬜ [block_id_in_cluster · 读取集群内的三维块坐标](cute/cluster/block_id_in_cluster.cu)
 - ⬜ [cute::cluster_shape · 读取 cluster 各轴的 CTA 数](cute/cluster/cluster_shape.cu)
 - ⬜ [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](cute/cluster/tmem_allocator_2sm.cu)
+- ⬜ [cute::set_block_rank · 映射到集群内指定 CTA 的共享地址](cute/cluster/set_block_rank.cu)
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/18</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/26</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -625,5 +627,13 @@
 - ⬜ [implicit_gemm_tensor_c_size · 按卷积方向确定 GEMM 输出大小](cutlass/conv/implicit_gemm_tensor_c_size.cpp)
 - ⬜ [cutlass::conv::GroupMode · 标识 CTA 如何覆盖卷积分组](cutlass/conv/group_mode.cpp)
 - ⬜ [cutlass::conv::StrideSupport · 选择支持的卷积步长模式](cutlass/conv/stride_support.cpp)
+- ⬜ [Tensor5DCoord · 表示 NDHWC 坐标](cutlass/conv/tensor5d_coord.cpp)
+- ⬜ [TensorNDHWC · 将五维坐标映射到线性地址](cutlass/conv/tensor_ndhwc.cpp)
+- ⬜ [cutlass::make_Coord · 按参数数量生成坐标](cutlass/conv/make_coord.cpp)
+- ⬜ [Conv3dProblemSize · 绑定三维卷积尺寸](cutlass/conv/conv3d_size.cpp)
+- ⬜ [cutlass::reference::device::Conv2dWgrad · 运行参考二维梯度卷积](cutlass/conv/reference_conv2d_wgrad.cu)
+- ⬜ [cutlass::reference::device::Conv3dFprop · 运行参考三维前向卷积](cutlass/conv/reference_conv3d_fprop.cu)
+- ⬜ [cutlass::reference::device::Conv3dDgrad · 运行参考三维梯度卷积](cutlass/conv/reference_conv3d_dgrad.cu)
+- ⬜ [cutlass::reference::device::Conv3dWgrad · 运行参考三维梯度卷积](cutlass/conv/reference_conv3d_wgrad.cu)
 
 </details>

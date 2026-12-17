@@ -373,7 +373,8 @@
       "tensor_fill_random_ell_idx.cpp",
       "uncompress_ell_block_sparse.cu",
       "unified_encode_int4b.cu",
-      "pack_scale_fp8.cu"
+      "pack_scale_fp8.cu",
+      "compute_gemm.cu"
     ]
   },
   {
@@ -597,7 +598,8 @@
       "tma_multicast_3d.cu",
       "block_id_in_cluster.cu",
       "cluster_shape.cu",
-      "tmem_allocator_2sm.cu"
+      "tmem_allocator_2sm.cu",
+      "set_block_rank.cu"
     ]
   },
   {
@@ -622,7 +624,15 @@
       "reference_host_conv2d_fprop.cu",
       "implicit_gemm_tensor_c_size.cpp",
       "group_mode.cpp",
-      "stride_support.cpp"
+      "stride_support.cpp",
+      "tensor5d_coord.cpp",
+      "tensor_ndhwc.cpp",
+      "make_coord.cpp",
+      "conv3d_size.cpp",
+      "reference_conv2d_wgrad.cu",
+      "reference_conv3d_fprop.cu",
+      "reference_conv3d_dgrad.cu",
+      "reference_conv3d_wgrad.cu"
     ]
   }
 ]

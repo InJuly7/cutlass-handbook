@@ -60,3 +60,9 @@
   - 分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列.
   - CUDA 目标架构 `sm_100a`
   - 先修 [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp), [tmem_allocator_1sm.cu](../arch/tmem_allocator_1sm.cu), [cluster_sync.cu](cluster_sync.cu), [cluster_launch.cu](cluster_launch.cu)
+
+- [ ] [cute::set_block_rank · 映射到集群内指定 CTA 的共享地址](set_block_rank.cu)
+  - `cute::set_block_rank` 把共享内存偏移映射到同一 cluster 内给定线性 rank 的 CTA。
+  - 两个 CTA 各写一个共享值，再用对方的 rank 映射同一偏移并读回。两个块必须等到远程读取完成后才能退出。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [cast_smem_ptr_to_uint.cu](../arch/cast_smem_ptr_to_uint.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [cluster_launch.cu](cluster_launch.cu), [device_allocation.cu](../../cutlass/runtime/device_allocation.cu)
