@@ -17104,6 +17104,26 @@
     ]
   },
   {
+    "id": "cutlass.epilogue.linear_relu_element_compute",
+    "learned": false,
+    "title": "LinearCombinationRelu::ElementCompute · 取得 ReLU 尾处理计算类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombinationRelu::ElementCompute": "公开线性组合和阈值比较的计算元素类型."
+    },
+    "knowledge_points": [
+      "将 FP16 输出、FP32 累加与两种计算类型组合, 验证缩放和阈值由计算类型决定."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.linear_relu",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_80"
+  },
+  {
     "id": "cutlass.epilogue.silu",
     "learned": false,
     "title": "SiLu · 对输入乘上其 sigmoid",
@@ -23940,6 +23960,26 @@
     "prerequisites": [
       "cutlass.conv.default_fprop"
     ]
+  },
+  {
+    "id": "cutlass.conv.implicit_conv_element_compute",
+    "learned": false,
+    "title": "ImplicitGemmConvolution::ElementCompute · 读取前向卷积的尾处理计算类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ImplicitGemmConvolution::ElementCompute": "设备卷积包装器转发内核的尾处理计算类型."
+    },
+    "knowledge_points": [
+      "固定卷积输入和输出格式, 分别选择 FP16 和 FP32 尾处理计算, 验证设备包装器暴露对应类型."
+    ],
+    "prerequisites": [
+      "cutlass.conv.implicit_conv",
+      "cutlass.epilogue.linear_relu_element_compute"
+    ],
+    "cuda_arch": "sm_80"
   },
   {
     "id": "cutlass.conv.split_k_mode",

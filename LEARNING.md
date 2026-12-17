@@ -1,4 +1,4 @@
-# 学习进度 0/1390
+# 学习进度 0/1392
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -938,7 +938,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/77</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/78</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -965,6 +965,7 @@
 - ⬜ [fusion::LinearCombination · 指定融合尾处理的线性组合](cutlass/epilogue/fusion_linear_combination.cu)
 - ⬜ [ReLu · 应用可配置的下界](cutlass/epilogue/relu.cu)
 - ⬜ [LinearCombinationRelu · 在线性组合后应用阈值](cutlass/epilogue/linear_relu.cu)
+- ⬜ [LinearCombinationRelu::ElementCompute · 取得 ReLU 尾处理计算类型](cutlass/epilogue/linear_relu_element_compute.cu)
 - ⬜ [SiLu · 对输入乘上其 sigmoid](cutlass/epilogue/silu.cu)
 - ⬜ [NumericConverter · 转换一个元素并选择舍入方式](cutlass/epilogue/numeric_converter.cu)
 - ⬜ [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](cutlass/epilogue/sm90_tma_dispatch.cu)
@@ -1306,7 +1307,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/57</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/58</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1320,6 +1321,7 @@
 - ⬜ [GemmIdentityThreadblockSwizzle · 将网格映射到输出块](cutlass/conv/identity_swizzle.cu)
 - ⬜ [DefaultConv2dFprop · 生成前向卷积的内核类型](cutlass/conv/default_fprop.cu)
 - ⬜ [ImplicitGemmConvolution · 把卷积内核包装成设备调用接口](cutlass/conv/implicit_conv.cu)
+- ⬜ [ImplicitGemmConvolution::ElementCompute · 读取前向卷积的尾处理计算类型](cutlass/conv/implicit_conv_element_compute.cu)
 - ⬜ [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](cutlass/conv/split_k_mode.cu)
 - ⬜ [cutlass::reference::device::Conv2d · 运行可核对的二维卷积](cutlass/conv/reference_conv2d.cu)
 - ⬜ [TensorCxRSKx · 交错存储卷积滤波器的输入通道](cutlass/conv/tensor_cxrskx.cpp)

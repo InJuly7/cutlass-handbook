@@ -117,6 +117,12 @@
   - 两元素的线性组合分别是 -2 和 8. 阈值为 0, 最终得到 0 和 8.
   - 先修 [relu.cu](relu.cu), [array.cpp](../numeric/array.cpp)
 
+- [ ] [LinearCombinationRelu::ElementCompute · 取得 ReLU 尾处理计算类型](linear_relu_element_compute.cu)
+  - `LinearCombinationRelu::ElementCompute` 公开线性组合和阈值比较的计算元素类型.
+  - 将 FP16 输出、FP32 累加与两种计算类型组合, 验证缩放和阈值由计算类型决定.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [linear_relu.cu](linear_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
+
 - [ ] [SiLu · 对输入乘上其 sigmoid](silu.cu)
   - `SiLu` 以 x×sigmoid(x) 计算平滑激活.
   - 输入 0 得到 0, 输入 1 的结果等于 sigmoid(1).

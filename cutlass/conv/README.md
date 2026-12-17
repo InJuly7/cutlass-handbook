@@ -52,6 +52,12 @@
   - 包装后保持 NHWC 输入和前向计算方向. 只验证类型.
   - 先修 [default_fprop.cu](default_fprop.cu)
 
+- [ ] [ImplicitGemmConvolution::ElementCompute · 读取前向卷积的尾处理计算类型](implicit_conv_element_compute.cu)
+  - `ImplicitGemmConvolution::ElementCompute` 设备卷积包装器转发内核的尾处理计算类型.
+  - 固定卷积输入和输出格式, 分别选择 FP16 和 FP32 尾处理计算, 验证设备包装器暴露对应类型.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [implicit_conv.cu](implicit_conv.cu), [linear_relu_element_compute.cu](../epilogue/linear_relu_element_compute.cu)
+
 - [ ] [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](split_k_mode.cu)
   - `cutlass::conv::SplitKMode` 串行模式依靠 semaphore 协调分片写回. 并行模式保存每个分片的局部累加结果, 供后续归约.
   - 同一个两片卷积问题分别查询 workspace. 串行模式只需一个 semaphore, 并行模式保存两份输出累加器.
