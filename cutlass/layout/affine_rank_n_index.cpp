@@ -14,7 +14,8 @@
     "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
   ],
   "prerequisites": [
-    "cutlass.layout.affine_rank_n"
+    "cutlass.layout.affine_rank_n",
+    "cutlass.layout.affine_rank_n_tensor_coord"
   ]
 }
 */

@@ -278,11 +278,6 @@
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [pitch_linear_layout.cpp](pitch_linear_layout.cpp)
 
-- [ ] [AffineRankN::Index · 读取布局的逻辑坐标类型](affine_rank_n_index.cpp)
-  - `AffineRankN::Index` 读取布局的逻辑坐标类型
-  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
-  - 先修 [affine_rank_n.cpp](affine_rank_n.cpp)
-
 - [ ] [AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型](affine_rank_2_column_major_index.cpp)
   - `AffineRank2ColumnMajor::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
@@ -302,3 +297,63 @@
   - `ColumnMajorInterleaved::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [columnmajorinterleaved.cpp](columnmajorinterleaved.cpp)
+
+- [ ] [RowMajor::TensorCoord · 读取逻辑坐标类型](row_major_tensor_coord.cpp)
+  - `RowMajor::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 RowMajor 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [row_major.cpp](row_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [ColumnMajor::TensorCoord · 读取逻辑坐标类型](column_major_tensor_coord.cpp)
+  - `ColumnMajor::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 ColumnMajor 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [column_major.cpp](column_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [PitchLinear::TensorCoord · 读取逻辑坐标类型](pitch_linear_tensor_coord.cpp)
+  - `PitchLinear::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 PitchLinear 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [pitch_linear_layout.cpp](pitch_linear_layout.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [AffineRankN::TensorCoord · 读取逻辑坐标类型](affine_rank_n_tensor_coord.cpp)
+  - `AffineRankN::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 AffineRankN<2> 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [affine_rank_n.cpp](affine_rank_n.cpp)
+
+- [ ] [AffineRankN::Index · 读取布局的逻辑坐标类型](affine_rank_n_index.cpp)
+  - `AffineRankN::Index` 读取布局的逻辑坐标类型
+  - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
+  - 先修 [affine_rank_n.cpp](affine_rank_n.cpp), [affine_rank_n_tensor_coord.cpp](affine_rank_n_tensor_coord.cpp)
+
+- [ ] [AffineRank2ColumnMajor::TensorCoord · 读取逻辑坐标类型](affine_rank_2_column_major_tensor_coord.cpp)
+  - `AffineRank2ColumnMajor::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 AffineRank2ColumnMajor 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [affine_rank_2_column_major.cpp](affine_rank_2_column_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [AffineRank2RowMajor::TensorCoord · 读取逻辑坐标类型](affine_rank_2_row_major_tensor_coord.cpp)
+  - `AffineRank2RowMajor::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 AffineRank2RowMajor 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [affine_rank_2_row_major.cpp](affine_rank_2_row_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [RowMajorInterleaved::TensorCoord · 读取逻辑坐标类型](row_major_interleaved_tensor_coord.cpp)
+  - `RowMajorInterleaved::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 RowMajorInterleaved<2> 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [rowmajorinterleaved.cpp](rowmajorinterleaved.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [ColumnMajorInterleaved::TensorCoord · 读取逻辑坐标类型](column_major_interleaved_tensor_coord.cpp)
+  - `ColumnMajorInterleaved::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 ColumnMajorInterleaved<2> 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [columnmajorinterleaved.cpp](columnmajorinterleaved.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [PackedVectorLayout::TensorCoord · 读取逻辑坐标类型](packed_vector_layout_tensor_coord.cpp)
+  - `PackedVectorLayout::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 静态核对 PackedVectorLayout 的 TensorCoord 与其公开的坐标类型一致。
+  - 先修 [packed_vector_layout.cpp](packed_vector_layout.cpp)
+
+- [ ] [TensorRef::TensorCoord · 读取逻辑坐标类型](tensor_ref_tensor_coord.cpp)
+  - `TensorRef::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 以行主序和 PitchLinear 分别构造引用，验证坐标类型由布局决定。
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [row_major_tensor_coord.cpp](row_major_tensor_coord.cpp), [pitch_linear_tensor_coord.cpp](pitch_linear_tensor_coord.cpp)
+
+- [ ] [TensorView::TensorCoord · 读取逻辑坐标类型](tensor_view_tensor_coord.cpp)
+  - `TensorView::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 按列主序构造 2×3 视图，用 TensorCoord 指定范围和位置，核对 (1, 2) 写入偏移 5。
+  - 先修 [tensor_view.cpp](tensor_view.cpp), [tensor_ref_tensor_coord.cpp](tensor_ref_tensor_coord.cpp), [column_major_tensor_coord.cpp](column_major_tensor_coord.cpp)

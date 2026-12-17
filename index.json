@@ -11135,24 +11135,6 @@
     ]
   },
   {
-    "id": "cutlass.layout.affine_rank_n_index",
-    "learned": false,
-    "title": "AffineRankN::Index · 读取布局的逻辑坐标类型",
-    "standard": "c++17",
-    "section": "cutlass/layout",
-    "kind": "host",
-    "lesson": "primitive",
-    "primitives": {
-      "AffineRankN::Index": "读取布局的逻辑坐标类型"
-    },
-    "knowledge_points": [
-      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
-    ],
-    "prerequisites": [
-      "cutlass.layout.affine_rank_n"
-    ]
-  },
-  {
     "id": "cutlass.layout.affine_rank_2_column_major_index",
     "learned": false,
     "title": "AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型",
@@ -11225,6 +11207,234 @@
     ]
   },
   {
+    "id": "cutlass.layout.row_major_tensor_coord",
+    "learned": false,
+    "title": "RowMajor::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RowMajor::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 RowMajor 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.column_major_tensor_coord",
+    "learned": false,
+    "title": "ColumnMajor::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajor::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 ColumnMajor 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.column_major",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.pitch_linear_tensor_coord",
+    "learned": false,
+    "title": "PitchLinear::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinear::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 PitchLinear 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_n_tensor_coord",
+    "learned": false,
+    "title": "AffineRankN::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRankN::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 AffineRankN<2> 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_n"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_n_index",
+    "learned": false,
+    "title": "AffineRankN::Index · 读取布局的逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRankN::Index": "读取布局的逻辑坐标类型"
+    },
+    "knowledge_points": [
+      "两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_n",
+      "cutlass.layout.affine_rank_n_tensor_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_column_major_tensor_coord",
+    "learned": false,
+    "title": "AffineRank2ColumnMajor::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2ColumnMajor::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 AffineRank2ColumnMajor 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_column_major",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_row_major_tensor_coord",
+    "learned": false,
+    "title": "AffineRank2RowMajor::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2RowMajor::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 AffineRank2RowMajor 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_row_major",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.row_major_interleaved_tensor_coord",
+    "learned": false,
+    "title": "RowMajorInterleaved::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RowMajorInterleaved::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 RowMajorInterleaved<2> 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.rowmajorinterleaved",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.column_major_interleaved_tensor_coord",
+    "learned": false,
+    "title": "ColumnMajorInterleaved::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajorInterleaved::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 ColumnMajorInterleaved<2> 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.columnmajorinterleaved",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.packed_vector_layout_tensor_coord",
+    "learned": false,
+    "title": "PackedVectorLayout::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "PackedVectorLayout::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "静态核对 PackedVectorLayout 的 TensorCoord 与其公开的坐标类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.packed_vector_layout"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_ref_tensor_coord",
+    "learned": false,
+    "title": "TensorRef::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRef::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "以行主序和 PitchLinear 分别构造引用，验证坐标类型由布局决定。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.row_major_tensor_coord",
+      "cutlass.layout.pitch_linear_tensor_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_view_tensor_coord",
+    "learned": false,
+    "title": "TensorView::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorView::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "按列主序构造 2×3 视图，用 TensorCoord 指定范围和位置，核对 (1, 2) 写入偏移 5。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view",
+      "cutlass.layout.tensor_ref_tensor_coord",
+      "cutlass.layout.column_major_tensor_coord"
+    ]
+  },
+  {
     "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
     "learned": false,
     "title": "PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问",
@@ -11260,6 +11470,28 @@
       "cutlass.layout.pitch_linear_layout",
       "cutlass.layout.pitch_linear_shape",
       "cutlass.transform.pitch_linear_stripmined_thread_map"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.predicated_tile_iterator_tensor_coord",
+    "learned": false,
+    "title": "PredicatedTileIterator::TensorCoord · 读取输入迭代器的坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileIterator::TensorCoord": "取得迭代器的逻辑范围和分块偏移所用的坐标类型。"
+    },
+    "knowledge_points": [
+      "同一个 1×32 输入 tile 使用行主序布局时，迭代器公开的坐标类型是 MatrixCoord。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.predicated_tile_iterator",
+      "cutlass.layout.row_major_tensor_coord",
+      "cutlass.layout.matrix_coord",
+      "cutlass.layout.matrix_shape"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -23041,6 +23273,44 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.conv.tensor_nhwc_tensor_coord",
+    "learned": false,
+    "title": "TensorNHWC::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorNHWC::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "核对布局提供 4 维张量坐标类型。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.tensor4d_coord"
+    ]
+  },
+  {
+    "id": "cutlass.conv.tensor_ndhwc_tensor_coord",
+    "learned": false,
+    "title": "TensorNDHWC::TensorCoord · 读取逻辑坐标类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorNDHWC::TensorCoord": "取得该布局或张量视图使用的逻辑坐标类型。"
+    },
+    "knowledge_points": [
+      "核对布局提供 5 维张量坐标类型。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.tensor5d_coord"
+    ]
+  },
+  {
     "id": "cutlass.conv.strided_dgrad_swizzle",
     "learned": false,
     "title": "StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA",
@@ -25115,6 +25385,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.output_predicated_tile_iterator_tensor_coord",
+    "learned": false,
+    "title": "OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileIterator::TensorCoord": "读取输出迭代器接收的矩阵坐标"
+    },
+    "knowledge_points": [
+      "用静态断言核对构造后的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.epilogue.threadblock.output_predicated_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.output_iterator_fragment",
     "learned": false,
     "title": "OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型",
@@ -25620,6 +25910,66 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.warp.mma_tensor_op_accumulator_tensor_coord",
+    "learned": false,
+    "title": "MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpAccumulatorTileIterator::TensorCoord": "读取 Tensor Core 累加片段的矩阵坐标"
+    },
+    "knowledge_points": [
+      "用静态断言核对构造后的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.gemm.warp.mma_tensor_op_accumulator_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_accumulator_tile_iterator",
+    "learned": false,
+    "title": "MmaVoltaTensorOpAccumulatorTileIterator · 构造 Volta 累加片段迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOpAccumulatorTileIterator": "构造 Volta 累加片段迭代器"
+    },
+    "knowledge_points": [
+      "用静态断言核对构造后的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_shape",
+      "cutlass.layout.row_major"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_accumulator_tensor_coord",
+    "learned": false,
+    "title": "MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord": "读取 Volta 累加片段的矩阵坐标"
+    },
+    "knowledge_points": [
+      "用静态断言核对构造后的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.gemm.warp.mma_volta_accumulator_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.warp.mma_simt_policy",
     "learned": false,
     "title": "MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格",
@@ -25763,6 +26113,26 @@
       "cutlass.gemm.warp.mma_simt_policy",
       "cutlass.gemm.operand",
       "cutlass.layout.rowmajorinterleaved"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_tile_iterator_tensor_coord",
+    "learned": false,
+    "title": "MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtTileIterator::TensorCoord": "读取 SIMT 累加片段的矩阵坐标"
+    },
+    "knowledge_points": [
+      "用静态断言核对构造后的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.gemm.warp.mma_simt_tile_iterator"
     ],
     "cuda_arch": "sm_90a"
   },

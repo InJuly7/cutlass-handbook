@@ -1,4 +1,4 @@
-# 学习进度 0/1296
+# 学习进度 0/1315
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -575,7 +575,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/59</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/70</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -633,20 +633,32 @@
 - ⬜ [RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_index.cpp)
 - ⬜ [ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_index.cpp)
 - ⬜ [PitchLinear::Index · 读取布局的逻辑坐标类型](cutlass/layout/pitch_linear_index.cpp)
-- ⬜ [AffineRankN::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_n_index.cpp)
 - ⬜ [AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_2_column_major_index.cpp)
 - ⬜ [AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_2_row_major_index.cpp)
 - ⬜ [RowMajorInterleaved::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_interleaved_index.cpp)
 - ⬜ [ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_interleaved_index.cpp)
+- ⬜ [RowMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/row_major_tensor_coord.cpp)
+- ⬜ [ColumnMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/column_major_tensor_coord.cpp)
+- ⬜ [PitchLinear::TensorCoord · 读取逻辑坐标类型](cutlass/layout/pitch_linear_tensor_coord.cpp)
+- ⬜ [AffineRankN::TensorCoord · 读取逻辑坐标类型](cutlass/layout/affine_rank_n_tensor_coord.cpp)
+- ⬜ [AffineRankN::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_n_index.cpp)
+- ⬜ [AffineRank2ColumnMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/affine_rank_2_column_major_tensor_coord.cpp)
+- ⬜ [AffineRank2RowMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/affine_rank_2_row_major_tensor_coord.cpp)
+- ⬜ [RowMajorInterleaved::TensorCoord · 读取逻辑坐标类型](cutlass/layout/row_major_interleaved_tensor_coord.cpp)
+- ⬜ [ColumnMajorInterleaved::TensorCoord · 读取逻辑坐标类型](cutlass/layout/column_major_interleaved_tensor_coord.cpp)
+- ⬜ [PackedVectorLayout::TensorCoord · 读取逻辑坐标类型](cutlass/layout/packed_vector_layout_tensor_coord.cpp)
+- ⬜ [TensorRef::TensorCoord · 读取逻辑坐标类型](cutlass/layout/tensor_ref_tensor_coord.cpp)
+- ⬜ [TensorView::TensorCoord · 读取逻辑坐标类型](cutlass/layout/tensor_view_tensor_coord.cpp)
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/17</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/18</summary>
 
 [主题说明](cutlass/transform/README.md)
 
 - ⬜ [PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问](cutlass/transform/pitch_linear_stripmined_thread_map.cpp)
 - ⬜ [PredicatedTileIterator · 用边界谓词加载和存回片段](cutlass/transform/predicated_tile_iterator.cu)
+- ⬜ [PredicatedTileIterator::TensorCoord · 读取输入迭代器的坐标类型](cutlass/transform/predicated_tile_iterator_tensor_coord.cu)
 - ⬜ [PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段](cutlass/transform/tile_iterator_fragment.cu)
 - ⬜ [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](cutlass/transform/predicated_tile_access_iterator.cu)
 - ⬜ [PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile](cutlass/transform/predicated_tile_access_iterator_add_tile_offset.cu)
@@ -1242,7 +1254,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/51</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/53</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1278,6 +1290,8 @@
 - ⬜ [size_C · 读取正向卷积输出 NPQK的存储跨度](cutlass/conv/conv_size_c.cpp)
 - ⬜ [RankT · 从空间维度得到卷积操作数的张量秩](cutlass/conv/conv_tensor_rank.cpp)
 - ⬜ [TensorNHWCShape · 在编译期记录 N、H、W、C 各轴大小](cutlass/conv/tensor_nhwc_shape.cpp)
+- ⬜ [TensorNHWC::TensorCoord · 读取逻辑坐标类型](cutlass/conv/tensor_nhwc_tensor_coord.cpp)
+- ⬜ [TensorNDHWC::TensorCoord · 读取逻辑坐标类型](cutlass/conv/tensor_ndhwc_tensor_coord.cpp)
 - ⬜ [StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA](cutlass/conv/strided_dgrad_swizzle.cu)
 - ⬜ [DepthwiseDirect2dConvIdentityThreadblockSwizzle · 按深度卷积的通道分组安排 CTA](cutlass/conv/depthwise_direct_swizzle.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic · 激活解析迭代器的适用条件](cutlass/conv/activation_iterator_analytic.cu)
@@ -1377,13 +1391,14 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/17</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/18</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
 - ⬜ [make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述](cutlass/epilogue/threadblock/make_output_tile_thread_map_desc.cu)
 - ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
 - ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
+- ⬜ [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](cutlass/epilogue/threadblock/output_predicated_tile_iterator_tensor_coord.cu)
 - ⬜ [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](cutlass/epilogue/threadblock/output_iterator_fragment.cu)
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
 - ⬜ [EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数](cutlass/epilogue/threadblock/epilogue_base_warp_count.cu)
@@ -1413,7 +1428,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/14</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/18</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1422,6 +1437,9 @@
 - ⬜ [MmaTensorOpMultiplicandTileAccessIterator · 按 warp 线程分工装入 A 的访问片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_access_iterator.cu)
 - ⬜ [MmaTensorOpMultiplicandTileAccessIterator::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator.cu)
+- ⬜ [MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标](cutlass/gemm/warp/mma_tensor_op_accumulator_tensor_coord.cu)
+- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator · 构造 Volta 累加片段迭代器](cutlass/gemm/warp/mma_volta_accumulator_tile_iterator.cu)
+- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标](cutlass/gemm/warp/mma_volta_accumulator_tensor_coord.cu)
 - ⬜ [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](cutlass/gemm/warp/mma_simt_policy.cpp)
 - ⬜ [MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算](cutlass/gemm/warp/mma_simt.cu)
 - ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical · 从标准行主序矩阵装入 TensorOp 的 A 片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical.cu)
@@ -1429,6 +1447,7 @@
 - ⬜ [MmaVoltaTensorOpMultiplicandTileIterator · 从 Volta 布局装入 warp 乘数片段](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator.cu)
 - ⬜ [MmaVoltaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 Volta 乘数的交错 tile](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](cutlass/gemm/warp/mma_simt_tile_iterator.cu)
+- ⬜ [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](cutlass/gemm/warp/mma_simt_tile_iterator_tensor_coord.cu)
 - ⬜ [MmaSimtTileIterator::add_tile_offset · 以逻辑 tile 坐标移动 SIMT 乘数](cutlass/gemm/warp/mma_simt_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](cutlass/gemm/warp/mma_tensor_op_fragment_iterator.cu)
 

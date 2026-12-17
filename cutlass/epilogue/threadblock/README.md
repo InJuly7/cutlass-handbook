@@ -20,6 +20,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu)
 
+- [ ] [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](output_predicated_tile_iterator_tensor_coord.cu)
+  - `OutputTileIterator::TensorCoord` 读取输出迭代器接收的矩阵坐标
+  - 用静态断言核对构造后的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_coord.cpp](../../layout/matrix_coord.cpp), [output_predicated_tile_iterator.cu](output_predicated_tile_iterator.cu)
+
 - [ ] [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](output_iterator_fragment.cu)
   - `OutputTileIterator::Fragment` 读取尾处理线程图决定的输出片段类型
   - 每个线程的输出片段包含列、行、组和簇迭代的全部元素。逐项核对片段容量与线程图一致。

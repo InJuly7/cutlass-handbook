@@ -631,11 +631,22 @@
       "row_major_index.cpp",
       "column_major_index.cpp",
       "pitch_linear_index.cpp",
-      "affine_rank_n_index.cpp",
       "affine_rank_2_column_major_index.cpp",
       "affine_rank_2_row_major_index.cpp",
       "row_major_interleaved_index.cpp",
-      "column_major_interleaved_index.cpp"
+      "column_major_interleaved_index.cpp",
+      "row_major_tensor_coord.cpp",
+      "column_major_tensor_coord.cpp",
+      "pitch_linear_tensor_coord.cpp",
+      "affine_rank_n_tensor_coord.cpp",
+      "affine_rank_n_index.cpp",
+      "affine_rank_2_column_major_tensor_coord.cpp",
+      "affine_rank_2_row_major_tensor_coord.cpp",
+      "row_major_interleaved_tensor_coord.cpp",
+      "column_major_interleaved_tensor_coord.cpp",
+      "packed_vector_layout_tensor_coord.cpp",
+      "tensor_ref_tensor_coord.cpp",
+      "tensor_view_tensor_coord.cpp"
     ]
   },
   {
@@ -645,6 +656,7 @@
     "demos": [
       "pitch_linear_stripmined_thread_map.cpp",
       "predicated_tile_iterator.cu",
+      "predicated_tile_iterator_tensor_coord.cu",
       "tile_iterator_fragment.cu",
       "predicated_tile_access_iterator.cu",
       "predicated_tile_access_iterator_add_tile_offset.cu",
@@ -1276,6 +1288,8 @@
       "conv_size_c.cpp",
       "conv_tensor_rank.cpp",
       "tensor_nhwc_shape.cpp",
+      "tensor_nhwc_tensor_coord.cpp",
+      "tensor_ndhwc_tensor_coord.cpp",
       "strided_dgrad_swizzle.cu",
       "depthwise_direct_swizzle.cu",
       "activation_iterator_analytic.cu",
@@ -1382,6 +1396,7 @@
       "make_output_tile_thread_map_desc.cu",
       "predicated_tile_iterator_params.cu",
       "output_predicated_tile_iterator.cu",
+      "output_predicated_tile_iterator_tensor_coord.cu",
       "output_iterator_fragment.cu",
       "shared_load_iterator.cu",
       "epilogue_base_warp_count.cu",
@@ -1420,6 +1435,9 @@
       "mma_tensor_op_multiplicand_tile_access_iterator.cu",
       "mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu",
       "mma_tensor_op_accumulator_tile_iterator.cu",
+      "mma_tensor_op_accumulator_tensor_coord.cu",
+      "mma_volta_accumulator_tile_iterator.cu",
+      "mma_volta_accumulator_tensor_coord.cu",
       "mma_simt_policy.cpp",
       "mma_simt.cu",
       "mma_tensor_op_multiplicand_tile_iterator_canonical.cu",
@@ -1427,6 +1445,7 @@
       "mma_volta_tensor_op_multiplicand_tile_iterator.cu",
       "mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu",
       "mma_simt_tile_iterator.cu",
+      "mma_simt_tile_iterator_tensor_coord.cu",
       "mma_simt_tile_iterator_add_tile_offset.cu",
       "mma_tensor_op_fragment_iterator.cu"
     ]

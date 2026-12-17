@@ -13,6 +13,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)
 
+- [ ] [PredicatedTileIterator::TensorCoord · 读取输入迭代器的坐标类型](predicated_tile_iterator_tensor_coord.cu)
+  - `PredicatedTileIterator::TensorCoord` 取得迭代器的逻辑范围和分块偏移所用的坐标类型。
+  - 同一个 1×32 输入 tile 使用行主序布局时，迭代器公开的坐标类型是 MatrixCoord。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [predicated_tile_iterator.cu](predicated_tile_iterator.cu), [row_major_tensor_coord.cpp](../layout/row_major_tensor_coord.cpp), [matrix_coord.cpp](../layout/matrix_coord.cpp), [matrix_shape.cpp](../layout/matrix_shape.cpp)
+
 - [ ] [PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段](tile_iterator_fragment.cu)
   - `PredicatedTileIterator::Fragment` 保存一次迭代中线程读取的完整片段
   - 一个 warp 传输四行。每个线程的 Fragment 保存四次双元素读取，边界外的行和列保持哨兵值。

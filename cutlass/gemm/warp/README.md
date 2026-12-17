@@ -32,6 +32,24 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp)
 
+- [ ] [MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标](mma_tensor_op_accumulator_tensor_coord.cu)
+  - `MmaTensorOpAccumulatorTileIterator::TensorCoord` 读取 Tensor Core 累加片段的矩阵坐标
+  - 用静态断言核对构造后的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_coord.cpp](../../layout/matrix_coord.cpp), [mma_tensor_op_accumulator_tile_iterator.cu](mma_tensor_op_accumulator_tile_iterator.cu)
+
+- [ ] [MmaVoltaTensorOpAccumulatorTileIterator · 构造 Volta 累加片段迭代器](mma_volta_accumulator_tile_iterator.cu)
+  - `MmaVoltaTensorOpAccumulatorTileIterator` 构造 Volta 累加片段迭代器
+  - 用静态断言核对构造后的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_shape.cpp](../../layout/matrix_shape.cpp), [row_major.cpp](../../layout/row_major.cpp)
+
+- [ ] [MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标](mma_volta_accumulator_tensor_coord.cu)
+  - `MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord` 读取 Volta 累加片段的矩阵坐标
+  - 用静态断言核对构造后的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_coord.cpp](../../layout/matrix_coord.cpp), [mma_volta_accumulator_tile_iterator.cu](mma_volta_accumulator_tile_iterator.cu)
+
 - [ ] [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](mma_simt_policy.cpp)
   - `MmaSimtPolicy` 给 warp 内的 SIMT 运算配置 lane 网格
   - 把 32 个 lane 安排成 4×8 并采用两行交错，核对代表坐标的 lane 编号。
@@ -72,6 +90,12 @@
   - 在 16×32 输入上逐项核对每 lane 的 4×4 累加块，列轴 lane 按两行交错。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt_policy.cpp](mma_simt_policy.cpp), [operand.cpp](../operand.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
+
+- [ ] [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](mma_simt_tile_iterator_tensor_coord.cu)
+  - `MmaSimtTileIterator::TensorCoord` 读取 SIMT 累加片段的矩阵坐标
+  - 用静态断言核对构造后的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_coord.cpp](../../layout/matrix_coord.cpp), [mma_simt_tile_iterator.cu](mma_simt_tile_iterator.cu)
 
 - [ ] [MmaSimtTileIterator::add_tile_offset · 以逻辑 tile 坐标移动 SIMT 乘数](mma_simt_tile_iterator_add_tile_offset.cu)
   - `MmaSimtTileIterator::add_tile_offset` 以逻辑 tile 坐标移动 SIMT 乘数

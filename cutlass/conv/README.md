@@ -168,6 +168,16 @@
   - 核对 N×H×W 共有 24 个位置，每个位置含 8 个通道，总共 192 个元素。
   - 先修 无
 
+- [ ] [TensorNHWC::TensorCoord · 读取逻辑坐标类型](tensor_nhwc_tensor_coord.cpp)
+  - `TensorNHWC::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 核对布局提供 4 维张量坐标类型。
+  - 先修 [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor4d_coord.cpp](tensor4d_coord.cpp)
+
+- [ ] [TensorNDHWC::TensorCoord · 读取逻辑坐标类型](tensor_ndhwc_tensor_coord.cpp)
+  - `TensorNDHWC::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
+  - 核对布局提供 5 维张量坐标类型。
+  - 先修 [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [tensor5d_coord.cpp](tensor5d_coord.cpp)
+
 - [ ] [StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA](strided_dgrad_swizzle.cu)
   - `StridedDgradIdentityThreadblockSwizzle` 按步幅余类安排输入梯度的 CTA
   - 对 7×9 输入和 2×2 步幅，四个起点余类各占两个 M tile。N 轴按输入通道分块。
