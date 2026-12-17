@@ -10281,6 +10281,63 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.layout.row_major_long_index",
+    "learned": false,
+    "title": "RowMajor::LongIndex · 用宽整数保存行主序线性偏移",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RowMajor::LongIndex": "用宽整数保存行主序线性偏移"
+    },
+    "knowledge_points": [
+      "行和列可以各用 32 位整数，线性元素偏移可超过 32 位。验证带填充行距下的偏移计算。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.coord_long_index",
+    "learned": false,
+    "title": "Coord::LongIndex · 从 stride 坐标取得宽偏移类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Coord::LongIndex": "从 stride 坐标取得宽偏移类型"
+    },
+    "knowledge_points": [
+      "RowMajor 的 Stride 是 Coord。以超过 32 位范围的行距验证 Stride 元素和 LongIndex 均可保留原值。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major_long_index",
+      "cute.layout.stride_type"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_ref_long_index",
+    "learned": false,
+    "title": "TensorRef::LongIndex · 从张量引用读取布局的宽偏移类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRef::LongIndex": "从张量引用读取布局的宽偏移类型"
+    },
+    "knowledge_points": [
+      "TensorRef 的 LongIndex 由行主序布局传入。只计算逻辑偏移，用极大行距验证类型传递。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.row_major_long_index"
+    ]
+  },
+  {
     "id": "cutlass.layout.coord_product",
     "learned": false,
     "title": "product · 元素数与批间步长",
@@ -10875,6 +10932,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.transform.tile_iterator_fragment",
+    "learned": false,
+    "title": "PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileIterator::Fragment": "保存一次迭代中线程读取的完整片段"
+    },
+    "knowledge_points": [
+      "一个 warp 传输四行。每个线程的 Fragment 保存四次双元素读取，边界外的行和列保持哨兵值。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.predicated_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.transform.predicated_tile_access_iterator",
     "learned": false,
     "title": "PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量",
@@ -10893,6 +10969,25 @@
       "cutlass.layout.pitch_linear_shape",
       "cutlass.transform.pitch_linear_stripmined_thread_map",
       "cutlass.numeric.aligned_array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.tile_access_iterator_access_type",
+    "learned": false,
+    "title": "PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileAccessIterator::AccessType": "读取一次向量访问的元素类型和对齐"
+    },
+    "knowledge_points": [
+      "模板传入两个 int 的对齐访问类型。验证它占 8 字节，并可从四元素线程向量中拆成两次访问。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.predicated_tile_access_iterator"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -23750,6 +23845,25 @@
     "prerequisites": [
       "cutlass.gemm.gemm_shape",
       "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.output_iterator_fragment",
+    "learned": false,
+    "title": "OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileIterator::Fragment": "读取尾处理线程图决定的输出片段类型"
+    },
+    "knowledge_points": [
+      "每个线程的输出片段包含列、行、组和簇迭代的全部元素。逐项核对片段容量与线程图一致。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.output_predicated_tile_iterator"
     ],
     "cuda_arch": "sm_90a"
   },

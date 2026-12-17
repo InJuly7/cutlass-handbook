@@ -13,11 +13,23 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)
 
+- [ ] [PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段](tile_iterator_fragment.cu)
+  - `PredicatedTileIterator::Fragment` 保存一次迭代中线程读取的完整片段
+  - 一个 warp 传输四行。每个线程的 Fragment 保存四次双元素读取，边界外的行和列保持哨兵值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [predicated_tile_iterator.cu](predicated_tile_iterator.cu)
+
 - [ ] [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](predicated_tile_access_iterator.cu)
   - `PredicatedTileAccessIterator` 按有效谓词取地址并访问连续向量
   - 单 warp 逐 lane 检查谓词后读取向量地址，只允许 19 个有效访问写出结果。
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp), [aligned_array.cpp](../numeric/aligned_array.cpp)
+
+- [ ] [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](tile_access_iterator_access_type.cu)
+  - `PredicatedTileAccessIterator::AccessType` 读取一次向量访问的元素类型和对齐
+  - 模板传入两个 int 的对齐访问类型。验证它占 8 字节，并可从四元素线程向量中拆成两次访问。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [predicated_tile_access_iterator.cu](predicated_tile_access_iterator.cu)
 
 - [ ] [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](pitch_linear_warp_raked_thread_map.cpp)
   - `PitchLinearWarpRakedThreadMap` 用二维 lane 网格分配向量访问

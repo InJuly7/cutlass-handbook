@@ -45,6 +45,21 @@
   - 行号为 2, 列号为 5. 坐标本身不表示线性偏移.
   - 先修 无
 
+- [ ] [RowMajor::LongIndex · 用宽整数保存行主序线性偏移](row_major_long_index.cpp)
+  - `RowMajor::LongIndex` 用宽整数保存行主序线性偏移
+  - 行和列可以各用 32 位整数，线性元素偏移可超过 32 位。验证带填充行距下的偏移计算。
+  - 先修 [row_major.cpp](row_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [Coord::LongIndex · 从 stride 坐标取得宽偏移类型](coord_long_index.cpp)
+  - `Coord::LongIndex` 从 stride 坐标取得宽偏移类型
+  - RowMajor 的 Stride 是 Coord。以超过 32 位范围的行距验证 Stride 元素和 LongIndex 均可保留原值。
+  - 先修 [row_major_long_index.cpp](row_major_long_index.cpp), [stride_type.cpp](../../cute/layout/stride_type.cpp)
+
+- [ ] [TensorRef::LongIndex · 从张量引用读取布局的宽偏移类型](tensor_ref_long_index.cpp)
+  - `TensorRef::LongIndex` 从张量引用读取布局的宽偏移类型
+  - TensorRef 的 LongIndex 由行主序布局传入。只计算逻辑偏移，用极大行距验证类型传递。
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [row_major_long_index.cpp](row_major_long_index.cpp)
+
 - [ ] [product · 元素数与批间步长](coord_product.cpp)
   - `product` 相乘 CUTLASS 坐标对象的分量。可用于尺寸坐标，也可沿用到 GemmCoord 返回的二维视图。
   - 核对 GEMM 的三个尺寸分量的乘积，并用 m、n 两轴求一个紧凑矩阵的批间步长。

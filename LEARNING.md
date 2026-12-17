@@ -1,4 +1,4 @@
-# 学习进度 0/1204
+# 学习进度 0/1210
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -574,7 +574,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/39</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/42</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -586,6 +586,9 @@
 - ⬜ [FastDivmod · 把线性编号拆成商和余数](cutlass/layout/fast_divmod.cpp)
 - ⬜ [TensorRef · 把指针与矩阵布局一起传递](cutlass/layout/tensor_ref.cpp)
 - ⬜ [MatrixCoord · 保存矩阵的行列坐标](cutlass/layout/matrix_coord.cpp)
+- ⬜ [RowMajor::LongIndex · 用宽整数保存行主序线性偏移](cutlass/layout/row_major_long_index.cpp)
+- ⬜ [Coord::LongIndex · 从 stride 坐标取得宽偏移类型](cutlass/layout/coord_long_index.cpp)
+- ⬜ [TensorRef::LongIndex · 从张量引用读取布局的宽偏移类型](cutlass/layout/tensor_ref_long_index.cpp)
 - ⬜ [product · 元素数与批间步长](cutlass/layout/coord_product.cpp)
 - ⬜ [MatrixShape · 在类型中保存行列维度](cutlass/layout/matrix_shape.cpp)
 - ⬜ [TensorView · 为矩阵引用加上逻辑范围](cutlass/layout/tensor_view.cpp)
@@ -620,13 +623,15 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/11</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/13</summary>
 
 [主题说明](cutlass/transform/README.md)
 
 - ⬜ [PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问](cutlass/transform/pitch_linear_stripmined_thread_map.cpp)
 - ⬜ [PredicatedTileIterator · 用边界谓词加载和存回片段](cutlass/transform/predicated_tile_iterator.cu)
+- ⬜ [PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段](cutlass/transform/tile_iterator_fragment.cu)
 - ⬜ [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](cutlass/transform/predicated_tile_access_iterator.cu)
+- ⬜ [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](cutlass/transform/tile_access_iterator_access_type.cu)
 - ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
 - ⬜ [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](cutlass/transform/regular_tile_iterator.cu)
 - ⬜ [PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状](cutlass/transform/predicated_tile_access_iterator_desc.cpp)
@@ -1308,13 +1313,14 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/7</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/8</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
 - ⬜ [make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述](cutlass/epilogue/threadblock/make_output_tile_thread_map_desc.cu)
 - ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
 - ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
+- ⬜ [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](cutlass/epilogue/threadblock/output_iterator_fragment.cu)
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
 - ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
 - ⬜ [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](cutlass/epilogue/threadblock/epilogue_with_visitor_from_existing_epilogue.cu)

@@ -20,6 +20,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu)
 
+- [ ] [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](output_iterator_fragment.cu)
+  - `OutputTileIterator::Fragment` 读取尾处理线程图决定的输出片段类型
+  - 每个线程的输出片段包含列、行、组和簇迭代的全部元素。逐项核对片段容量与线程图一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [output_predicated_tile_iterator.cu](output_predicated_tile_iterator.cu)
+
 - [ ] [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](shared_load_iterator.cu)
   - `SharedLoadIterator` 依输出线程映射读取 epilogue 的共享内存片段
   - 将紧凑输出映射所需的共享 tile 写入已知值，逐 lane 比较片段在共享内存中的坐标和值。
