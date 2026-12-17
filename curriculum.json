@@ -1278,6 +1278,8 @@
       "device_gemm_blockwise_kernel.cu",
       "device_gemm_universal_kernel.cu",
       "device_grouped_gemm_kernel.cu",
+      "is_cutlass_3_gemm_kernel.cu",
+      "kernel_tile_scheduler.cu",
       "ell_gemm.cu",
       "ell_gemm_kernel.cu",
       "default_gemm_grouped_per_group_scale.cu",

@@ -1387,6 +1387,18 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [device_grouped.cu](device_grouped.cu)
 
+- [ ] [IsCutlass3GemmKernel · 判断 GEMM 内核是否公开 ProblemShape](is_cutlass_3_gemm_kernel.cu)
+  - `IsCutlass3GemmKernel` 用内核是否存在 ProblemShape 类型来选择 CUTLASS 3.x 适配路径.
+  - 从 Hopper 通用设备适配器和经典 SIMT 设备包装器分别取得内核，核对 trait 的真值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [adapter_gemm_kernel.cu](adapter_gemm_kernel.cu), [device_gemm_kernel.cu](device_gemm_kernel.cu)
+
+- [ ] [GemmUniversal::TileScheduler · 读取分组 GEMM 选择的调度器](kernel_tile_scheduler.cu)
+  - `GemmUniversal::TileScheduler` 公开由 GEMM 内核选择的 tile 调度器类型.
+  - 在 Hopper 指针数组分组 GEMM 中核对调度器的 Arguments 与内核参数里的 scheduler 类型一致.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [adapter_gemm_kernel.cu](adapter_gemm_kernel.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [streamk_arguments.cu](streamk_arguments.cu), [gemm_universal_arguments.cu](gemm_universal_arguments.cu)
+
 - [ ] [EllGemm · 执行 Blocked-ELL 稀疏矩阵乘法](ell_gemm.cu)
   - `EllGemm` 用稀疏 A 的压缩数值与块索引访问稠密 B.
   - 将 A 的每个块行只指向 K 的第二块, 断言 FP16 输出使用 B 后半段的值.

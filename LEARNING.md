@@ -1,4 +1,4 @@
-# 学习进度 0/1407
+# 学习进度 0/1409
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1030,7 +1030,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/258</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/260</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1280,6 +1280,8 @@
 - ⬜ [GemmBlockwise::GemmKernel · 读取设备包装器选定的内核](cutlass/gemm/device_gemm_blockwise_kernel.cu)
 - ⬜ [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](cutlass/gemm/device_gemm_universal_kernel.cu)
 - ⬜ [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](cutlass/gemm/device_grouped_gemm_kernel.cu)
+- ⬜ [IsCutlass3GemmKernel · 判断 GEMM 内核是否公开 ProblemShape](cutlass/gemm/is_cutlass_3_gemm_kernel.cu)
+- ⬜ [GemmUniversal::TileScheduler · 读取分组 GEMM 选择的调度器](cutlass/gemm/kernel_tile_scheduler.cu)
 - ⬜ [EllGemm · 执行 Blocked-ELL 稀疏矩阵乘法](cutlass/gemm/ell_gemm.cu)
 - ⬜ [EllGemm::GemmKernel · 读取 Blocked-ELL 内核类型](cutlass/gemm/ell_gemm_kernel.cu)
 - ⬜ [DefaultGemmGroupedPerGroupScale · 配置 Ada 按组缩放的分组 GEMM](cutlass/gemm/default_gemm_grouped_per_group_scale.cu)
