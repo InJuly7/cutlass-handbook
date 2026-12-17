@@ -1,4 +1,4 @@
-# 学习进度 0/1392
+# 学习进度 0/1398
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -938,7 +938,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/78</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/83</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -966,11 +966,16 @@
 - ⬜ [ReLu · 应用可配置的下界](cutlass/epilogue/relu.cu)
 - ⬜ [LinearCombinationRelu · 在线性组合后应用阈值](cutlass/epilogue/linear_relu.cu)
 - ⬜ [LinearCombinationRelu::ElementCompute · 取得 ReLU 尾处理计算类型](cutlass/epilogue/linear_relu_element_compute.cu)
+- ⬜ [LinearCombinationLeakyRelu · 在线性组合后保留负半轴斜率](cutlass/epilogue/linear_leaky_relu.cu)
+- ⬜ [LinearCombinationLeakyRelu::ElementOutput · 取得 Leaky ReLU 尾处理输出类型](cutlass/epilogue/linear_leaky_relu_element_output.cu)
 - ⬜ [SiLu · 对输入乘上其 sigmoid](cutlass/epilogue/silu.cu)
 - ⬜ [NumericConverter · 转换一个元素并选择舍入方式](cutlass/epilogue/numeric_converter.cu)
 - ⬜ [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](cutlass/epilogue/sm90_tma_dispatch.cu)
 - ⬜ [Sm90RowBroadcast · 沿 M 轴复用同一行参数](cutlass/epilogue/row_broadcast.cu)
 - ⬜ [LinearCombinationSilu · 对线性组合应用 SiLU 激活](cutlass/epilogue/linear_combination_silu.cu)
+- ⬜ [LinearCombinationGeneric · 为线性组合选择通用激活](cutlass/epilogue/linear_generic.cu)
+- ⬜ [LinearCombinationGeneric::ElementOutput · 取得通用激活尾处理的输出类型](cutlass/epilogue/linear_generic_element_output.cu)
+- ⬜ [LinearCombinationRelu::ElementOutput · 取得 ReLU 尾处理的输出类型](cutlass/epilogue/linear_relu_element_output.cu)
 - ⬜ [FusionOperation · 描述尾处理运算能力的默认值](cutlass/epilogue/fusion_operation.cu)
 - ⬜ [FusionCallbacks · 按调度策略选出回调和形参结构](cutlass/epilogue/fusion_callbacks.cu)
 - ⬜ [FusionCallbacksTraits · 提取融合回调对应的操作和 tile](cutlass/epilogue/fusion_callbacks_traits.cu)
@@ -1023,7 +1028,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/252</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/253</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1248,6 +1253,7 @@
 - ⬜ [LinearCombination::ElementOutput · 确认输出片段的存储类型](cutlass/gemm/linear_combination_element_output.cu)
 - ⬜ [LinearCombination::ElementCompute · 读取缩放与加法使用的精度](cutlass/gemm/linear_combination_element_compute.cu)
 - ⬜ [LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数](cutlass/gemm/linear_combination_element_scalar.cu)
+- ⬜ [组合 · 对照两种 Blackwell 尾处理的输出类型](cutlass/gemm/sm100_epilogue_output_routes.cu)
 - ⬜ [Sm1xxBlockScaledConfig · 配置 NVFP4 的尺度布局](cutlass/gemm/sm1xx_block_scaled_config.cu)
 - ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA · 生成 A 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfa.cu)
 - ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFB · 生成 B 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfb.cu)

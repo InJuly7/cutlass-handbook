@@ -123,6 +123,18 @@
   - CUDA 目标架构 `sm_80`
   - 先修 [linear_relu.cu](linear_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
+- [ ] [LinearCombinationLeakyRelu · 在线性组合后保留负半轴斜率](linear_leaky_relu.cu)
+  - `LinearCombinationLeakyRelu` 在线性组合后对负值乘以参数 leaky_alpha, 正值直接通过.
+  - 让线性组合生成 -4 和 4, 负半轴斜率设为 0.25, 检查最终值为 -1 和 4.
+  - CUDA 目标架构 `sm_75`
+  - 先修 [linear_relu.cu](linear_relu.cu)
+
+- [ ] [LinearCombinationLeakyRelu::ElementOutput · 取得 Leaky ReLU 尾处理输出类型](linear_leaky_relu_element_output.cu)
+  - `LinearCombinationLeakyRelu::ElementOutput` 公开激活完成并转换后写入的元素类型.
+  - 检查两个生成阶段分别处理 64 和 32 个元素时, FP32 运算都以 FP16 写出.
+  - CUDA 目标架构 `sm_75`
+  - 先修 [linear_leaky_relu.cu](linear_leaky_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
+
 - [ ] [SiLu · 对输入乘上其 sigmoid](silu.cu)
   - `SiLu` 以 x×sigmoid(x) 计算平滑激活.
   - 输入 0 得到 0, 输入 1 的结果等于 sigmoid(1).
@@ -147,6 +159,24 @@
   - `LinearCombinationSilu` 先计算 alpha 乘累加片段加 beta 乘源片段, 再逐元素应用 SiLU.
   - 同一向量同时包含负、零、正的线性组合结果. 用独立的 sigmoid 表达式核对每项输出.
   - 先修 [silu.cu](silu.cu), [array.cpp](../numeric/array.cpp)
+
+- [ ] [LinearCombinationGeneric · 为线性组合选择通用激活](linear_generic.cu)
+  - `LinearCombinationGeneric` 将激活函数模板应用于缩放后的累加值和源值.
+  - 使用恒等激活核对两个线性组合的结果, 保留负值与正值.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [linear_relu.cu](linear_relu.cu), [identity_activation.cu](../numeric/identity_activation.cu)
+
+- [ ] [LinearCombinationGeneric::ElementOutput · 取得通用激活尾处理的输出类型](linear_generic_element_output.cu)
+  - `LinearCombinationGeneric::ElementOutput` 公开缩放和激活完成后写入的元素类型.
+  - 选择 FP32 计算与 FP16 输出, 核对通用激活和 SiLU 别名都暴露 FP16 输出类型.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [linear_generic.cu](linear_generic.cu), [linear_combination_silu.cu](linear_combination_silu.cu), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [LinearCombinationRelu::ElementOutput · 取得 ReLU 尾处理的输出类型](linear_relu_element_output.cu)
+  - `LinearCombinationRelu::ElementOutput` 公开线性组合与 ReLU 完成后写入的元素类型.
+  - 选择 FP32 累加和计算, 检查尾处理的输出元素仍采用配置的 FP16.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [linear_relu.cu](linear_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [FusionOperation · 描述尾处理运算能力的默认值](fusion_operation.cu)
   - `FusionOperation` 描述尾处理运算能力的默认值

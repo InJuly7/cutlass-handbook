@@ -1237,6 +1237,11 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [linear_combination.cu](linear_combination.cu)
 
+- [ ] [组合 · 对照两种 Blackwell 尾处理的输出类型](sm100_epilogue_output_routes.cu)
+  - FP16 TMA GEMM 的设备适配器公开融合线性组合。BF16x9 FastFP32 无共享内存配置公开经典线程线性组合，向量计数为 1。两者写入的输出元素均为 float。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [adapter_epilogue_output_op.cu](adapter_epilogue_output_op.cu), [linear_combination_element_output.cu](linear_combination_element_output.cu), [scaled_acc_element_output.cu](../epilogue/scaled_acc_element_output.cu), [fast_f32no_smem_warp_specialized_2sm.cu](../epilogue/fast_f32no_smem_warp_specialized_2sm.cu), [sm100_fast_fp32_smem_2sm.cu](sm100_fast_fp32_smem_2sm.cu), [sizeof_bits.cpp](../numeric/sizeof_bits.cpp)
+
 - [ ] [Sm1xxBlockScaledConfig · 配置 NVFP4 的尺度布局](sm1xx_block_scaled_config.cu)
   - `Sm1xxBlockScaledConfig` 配置 NVFP4 的尺度布局
   - 用 16 个输入共享一个尺度，与 32 元素版本比较。两种配置都按每 128 个 M 或 N 位置、每四个 K 尺度组成基本存储块。
