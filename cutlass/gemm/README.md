@@ -42,9 +42,9 @@
   - 同步后检查 8 个输出. beta 为 -1, 因此每个输出都减去原值 5.
   - 先修 [initialize.cu](initialize.cu)
 
-- [ ] [GemmUniversalMode · 单次与批量调用模式](universal_mode.cpp)
+- [ ] [GemmUniversalMode · 选择单次、批量或分组调用](universal_mode.cpp)
   - `GemmUniversalMode` 控制设备算子如何解释问题数量和批次跨度.
-  - kGemm 表示单次调用, kBatched 表示固定跨度的批量调用.
+  - kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状.
   - 先修 无
 
 - [ ] [device::GemmUniversal · 配置通用调用模式](gemm_universal.cu)

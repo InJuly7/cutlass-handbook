@@ -233,3 +233,19 @@
   - CUDA 目标架构 `sm_100a`
   - 验证方式为编译生成 PTX.
   - 先修 无
+
+- [ ] [cutlass::arch::cp_async_fence · 提交本线程发出的异步复制](cutlass_cp_async_fence.cu)
+  - `cutlass::arch::cp_async_fence` CUTLASS arch 接口发出 commit_group, 将此前发送的复制纳入当前组.
+  - 一个 warp 每个 lane 发出一次向量复制, 等待后核对共享内存数据.
+  - 先修 [cp_async_load.cu](cp_async_load.cu), [cp_async_wait.cu](cp_async_wait.cu)
+
+- [ ] [cutlass::arch::cp_async_wait · 等待本线程的异步复制组](cutlass_cp_async_wait.cu)
+  - `cutlass::arch::cp_async_wait` 零参数的模板特化等待全部复制. 正参数允许保留指定数量的最新组.
+  - 一个 warp 每个 lane 发出一次向量复制, 等待后核对共享内存数据.
+  - 先修 [cp_async_load.cu](cp_async_load.cu), [cutlass_cp_async_fence.cu](cutlass_cp_async_fence.cu)
+
+- [ ] [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](tmem_allocator_1sm.cu)
+  - `Allocator1Sm` 由一个完整 warp 执行单 CTA 的 TMEM 分配.
+  - 分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列.
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp)

@@ -3570,6 +3570,63 @@
     "prerequisites": []
   },
   {
+    "id": "cute.arch.cutlass_cp_async_fence",
+    "learned": false,
+    "title": "cutlass::arch::cp_async_fence · 提交本线程发出的异步复制",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::cp_async_fence": "CUTLASS arch 接口发出 commit_group, 将此前发送的复制纳入当前组."
+    },
+    "knowledge_points": [
+      "一个 warp 每个 lane 发出一次向量复制, 等待后核对共享内存数据."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_load",
+      "cute.arch.cp_async_wait"
+    ]
+  },
+  {
+    "id": "cute.arch.cutlass_cp_async_wait",
+    "learned": false,
+    "title": "cutlass::arch::cp_async_wait · 等待本线程的异步复制组",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::cp_async_wait": "零参数的模板特化等待全部复制. 正参数允许保留指定数量的最新组."
+    },
+    "knowledge_points": [
+      "一个 warp 每个 lane 发出一次向量复制, 等待后核对共享内存数据."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_load",
+      "cute.arch.cutlass_cp_async_fence"
+    ]
+  },
+  {
+    "id": "cute.arch.tmem_allocator_1sm",
+    "learned": false,
+    "title": "Allocator1Sm · 分配和释放 1 SM 的 TMEM 列",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "lesson": "primitive",
+    "primitives": {
+      "Allocator1Sm": "由一个完整 warp 执行单 CTA 的 TMEM 分配."
+    },
+    "knowledge_points": [
+      "分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tmem_ptr"
+    ]
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -5104,6 +5161,24 @@
     ]
   },
   {
+    "id": "cutlass.pipeline.generic_warp_barrier",
+    "learned": false,
+    "title": "GenericBarrier · 选择 warp 内同步策略传递全局标志",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GenericBarrier": "全局标志的原子发布与读取保持不变. Sync 策略指定 CTA 内由哪些线程同步."
+    },
+    "knowledge_points": [
+      "两个 CTA 各用一个 warp. 生产 warp 写入后发布标志, 消费 warp 等待并逐项核对."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.global_barrier"
+    ]
+  },
+  {
     "id": "cute.gmma.major",
     "learned": false,
     "title": "GMMA::Major · 选择输入连续方向",
@@ -6208,7 +6283,7 @@
   {
     "id": "cutlass.gemm.universal_mode",
     "learned": false,
-    "title": "GemmUniversalMode · 单次与批量调用模式",
+    "title": "GemmUniversalMode · 选择单次、批量或分组调用",
     "standard": "c++17",
     "section": "cutlass/gemm",
     "kind": "host",
@@ -6217,7 +6292,7 @@
       "GemmUniversalMode": "控制设备算子如何解释问题数量和批次跨度."
     },
     "knowledge_points": [
-      "kGemm 表示单次调用, kBatched 表示固定跨度的批量调用."
+      "kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状."
     ],
     "prerequisites": []
   },
@@ -7611,6 +7686,28 @@
     ],
     "prerequisites": [
       "cute.cluster.cluster_rank"
+    ]
+  },
+  {
+    "id": "cute.cluster.tmem_allocator_2sm",
+    "learned": false,
+    "title": "Allocator2Sm · 分配和释放 2 SM 的 TMEM 列",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "lesson": "primitive",
+    "primitives": {
+      "Allocator2Sm": "由相邻两个 CTA 中编号相同的 warp 配对分配 TMEM."
+    },
+    "knowledge_points": [
+      "分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tmem_ptr",
+      "cute.arch.tmem_allocator_1sm",
+      "cute.cluster.cluster_sync",
+      "cute.cluster.cluster_launch"
     ]
   },
   {

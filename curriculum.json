@@ -228,7 +228,10 @@
       "umma_arrive_multicast.cu",
       "umma_arrive_multicast_2x1sm.cu",
       "fence_view_async_tmem_load.cu",
-      "fence_view_async_tmem_store.cu"
+      "fence_view_async_tmem_store.cu",
+      "cutlass_cp_async_fence.cu",
+      "cutlass_cp_async_wait.cu",
+      "tmem_allocator_1sm.cu"
     ]
   },
   {
@@ -346,7 +349,8 @@
       "global_barrier_wait_eq_reset.cu",
       "named_barrier_arrive.cu",
       "canonical_warp_idx.cu",
-      "reserved_named_barriers.cpp"
+      "reserved_named_barriers.cpp",
+      "generic_warp_barrier.cu"
     ]
   },
   {
@@ -506,7 +510,8 @@
       "cluster_arrive_relaxed.cu",
       "tma_multicast_2d.cu",
       "tma_multicast_3d.cu",
-      "block_id_in_cluster.cu"
+      "block_id_in_cluster.cu",
+      "tmem_allocator_2sm.cu"
     ]
   },
   {

@@ -2,7 +2,7 @@
 {
   "id": "cutlass.gemm.universal_mode",
   "learned": false,
-  "title": "GemmUniversalMode · 单次与批量调用模式",
+  "title": "GemmUniversalMode · 选择单次、批量或分组调用",
   "standard": "c++17",
   "section": "cutlass/gemm",
   "kind": "host",
@@ -11,7 +11,7 @@
     "GemmUniversalMode": "控制设备算子如何解释问题数量和批次跨度."
   },
   "knowledge_points": [
-    "kGemm 表示单次调用, kBatched 表示固定跨度的批量调用."
+    "kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状."
   ],
   "prerequisites": []
 }
@@ -23,4 +23,6 @@
 int main() {
     using Mode = cutlass::gemm::GemmUniversalMode;
     static_assert(Mode::kGemm != Mode::kBatched);
+    static_assert(Mode::kBatched != Mode::kArray);
+    static_assert(Mode::kArray != Mode::kGrouped);
 }

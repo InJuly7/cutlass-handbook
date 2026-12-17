@@ -48,3 +48,9 @@
   - `block_id_in_cluster` 以 dim3 返回当前 CTA 在所属 cluster 内的相对坐标.
   - 4×2 网格分成两个 2×2 集群, 验证坐标在每个集群内从零重新开始.
   - 先修 [cluster_rank.cu](cluster_rank.cu)
+
+- [ ] [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](tmem_allocator_2sm.cu)
+  - `Allocator2Sm` 由相邻两个 CTA 中编号相同的 warp 配对分配 TMEM.
+  - 分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列.
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp), [tmem_allocator_1sm.cu](../arch/tmem_allocator_1sm.cu), [cluster_sync.cu](cluster_sync.cu), [cluster_launch.cu](cluster_launch.cu)

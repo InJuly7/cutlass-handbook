@@ -1,4 +1,4 @@
-# 学习进度 0/415
+# 学习进度 0/420
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -183,7 +183,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/44</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/47</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -231,6 +231,9 @@
 - ⬜ [umma_arrive_multicast_2x1SM · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive_multicast_2x1sm.cu)
 - ⬜ [fence_view_async_tmem_load · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_load.cu)
 - ⬜ [fence_view_async_tmem_store · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_store.cu)
+- ⬜ [cutlass::arch::cp_async_fence · 提交本线程发出的异步复制](cute/arch/cutlass_cp_async_fence.cu)
+- ⬜ [cutlass::arch::cp_async_wait · 等待本线程的异步复制组](cute/arch/cutlass_cp_async_wait.cu)
+- ⬜ [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](cute/arch/tmem_allocator_1sm.cu)
 
 </details>
 
@@ -319,7 +322,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/26</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/27</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -349,6 +352,7 @@
 - ⬜ [NamedBarrier::arrive · 让生产 warp 到达后继续](cutlass/pipeline/named_barrier_arrive.cu)
 - ⬜ [canonical_warp_idx · 分支中读取块内的 warp 编号](cutlass/pipeline/canonical_warp_idx.cu)
 - ⬜ [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](cutlass/pipeline/reserved_named_barriers.cpp)
+- ⬜ [GenericBarrier · 选择 warp 内同步策略传递全局标志](cutlass/pipeline/generic_warp_barrier.cu)
 
 </details>
 
@@ -428,7 +432,7 @@
 - ⬜ [device_memory::allocation · 按元素数量申请设备存储](cutlass/gemm/allocation.cu)
 - ⬜ [initialize · 准备设备端参数](cutlass/gemm/initialize.cu)
 - ⬜ [run · 提交已经初始化的操作](cutlass/gemm/run.cu)
-- ⬜ [GemmUniversalMode · 单次与批量调用模式](cutlass/gemm/universal_mode.cpp)
+- ⬜ [GemmUniversalMode · 选择单次、批量或分组调用](cutlass/gemm/universal_mode.cpp)
 - ⬜ [device::GemmUniversal · 配置通用调用模式](cutlass/gemm/gemm_universal.cu)
 - ⬜ [组合 · 验证矩阵跨度与行步长](cutlass/gemm/universal_call.cu)
 - ⬜ [StageCountAutoCarveout · 预留共享存储容量](cutlass/gemm/stage_count.cu)
@@ -496,7 +500,7 @@
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/9</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/10</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -509,6 +513,7 @@
 - ⬜ [SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块](cute/cluster/tma_multicast_2d.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](cute/cluster/tma_multicast_3d.cu)
 - ⬜ [block_id_in_cluster · 读取集群内的三维块坐标](cute/cluster/block_id_in_cluster.cu)
+- ⬜ [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](cute/cluster/tmem_allocator_2sm.cu)
 
 </details>
 

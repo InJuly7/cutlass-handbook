@@ -139,3 +139,8 @@
   - `ReservedNamedBarriers` 枚举列出 CUTLASS 各子系统使用的命名屏障以及用户编号的起点.
   - 核对 TMEM 分配和尾处理选择不同保留编号, 两者都在用户起点之前.
   - 先修 [named_barrier.cu](named_barrier.cu)
+
+- [ ] [GenericBarrier · 选择 warp 内同步策略传递全局标志](generic_warp_barrier.cu)
+  - `GenericBarrier` 全局标志的原子发布与读取保持不变. Sync 策略指定 CTA 内由哪些线程同步.
+  - 两个 CTA 各用一个 warp. 生产 warp 写入后发布标志, 消费 warp 等待并逐项核对.
+  - 先修 [global_barrier.cu](global_barrier.cu)
