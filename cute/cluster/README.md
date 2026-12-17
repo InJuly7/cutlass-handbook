@@ -66,3 +66,8 @@
   - 两个 CTA 各写一个共享值，再用对方的 rank 映射同一偏移并读回。两个块必须等到远程读取完成后才能退出。
   - CUDA 目标架构 `sm_90a`
   - 先修 [cast_smem_ptr_to_uint.cu](../arch/cast_smem_ptr_to_uint.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [cluster_launch.cu](cluster_launch.cu), [device_allocation.cu](../../cutlass/runtime/device_allocation.cu)
+
+- [ ] [cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数](cluster_launcher_launch.cu)
+  - `cutlass::ClusterLauncher::launch` 用宿主端参数地址数组提交 CUDA kernel, 并指定 grid、block、cluster 与流.
+  - 由包含两个 block 的集群写出参数与 block 编号, 核对传入的标量与指针.
+  - 先修 [cluster_launch.cu](cluster_launch.cu), [device_allocation.cu](../../cutlass/runtime/device_allocation.cu)

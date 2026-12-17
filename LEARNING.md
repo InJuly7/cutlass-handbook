@@ -1,8 +1,8 @@
-# 学习进度 0/617
+# 学习进度 0/625
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/58</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/60</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -64,6 +64,8 @@
 - ⬜ [layout_b · 从复合布局取出内层映射](cute/layout/composed_layout_b.cpp)
 - ⬜ [is_static_v · 区分布局中的静态和动态参数](cute/layout/is_static_v.cpp)
 - ⬜ [is_tuple · 识别支持元组协议的类型](cute/layout/is_tuple.cpp)
+- ⬜ [cute::group · 把相邻布局模式收进一个坐标](cute/layout/group.cpp)
+- ⬜ [upcast · 把布局转换为宽元素单位](cute/layout/upcast.cpp)
 
 </details>
 
@@ -298,7 +300,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/16</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/17</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -318,6 +320,7 @@
 - ⬜ [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](cutlass/runtime/kernel_launch.cu)
 - ⬜ [cutlass::debug::dump_fragment · 打印选定线程的寄存器片段](cutlass/runtime/dump_fragment.cu)
 - ⬜ [cutlass::debug::dump_shmem · 按步长打印共享内存](cutlass/runtime/dump_shmem.cu)
+- ⬜ [cutlass::Kernel2 · 调用算子的静态设备入口](cutlass/runtime/kernel2.cu)
 
 </details>
 
@@ -352,7 +355,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/28</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/29</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -384,6 +387,7 @@
 - ⬜ [TensorOpMultiplicandCongruous · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_congruous.cpp)
 - ⬜ [TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_crosswise.cpp)
 - ⬜ [PackedVectorLayout · 表示紧凑的一维向量](cutlass/layout/packed_vector_layout.cpp)
+- ⬜ [cutlass::TensorViewWrite · 按逻辑坐标导出张量](cutlass/layout/tensor_view_write.cpp)
 
 </details>
 
@@ -681,7 +685,7 @@
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/12</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/13</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -697,6 +701,7 @@
 - ⬜ [cute::cluster_shape · 读取 cluster 各轴的 CTA 数](cute/cluster/cluster_shape.cu)
 - ⬜ [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](cute/cluster/tmem_allocator_2sm.cu)
 - ⬜ [cute::set_block_rank · 映射到集群内指定 CTA 的共享地址](cute/cluster/set_block_rank.cu)
+- ⬜ [cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数](cute/cluster/cluster_launcher_launch.cu)
 
 </details>
 
@@ -742,5 +747,15 @@
 - ⬜ [thread0 · 只让整个网格的首线程执行](cute/util/thread0.cu)
 - ⬜ [cute::identity · 传回输入并保留引用属性](cute/util/identity.cpp)
 - ⬜ [cute::for_each · 将同一操作应用到元组的各轴](cute/util/for_each.cpp)
+
+</details>
+
+<details><summary>cutlass/library · CUTLASS Library 操作发现与运行期描述 · 0/3</summary>
+
+[主题说明](cutlass/library/README.md)
+
+- ⬜ [cutlass::library::NumericTypeID · 用运行期值描述元素类型](cutlass/library/numeric_type_id.cpp)
+- ⬜ [cutlass::library::LayoutTypeID · 用运行期值描述矩阵布局](cutlass/library/layout_type_id.cpp)
+- ⬜ [cutlass::library::ComplexTransform · 指定库操作数的共轭标记](cutlass/library/complex_transform.cpp)
 
 </details>

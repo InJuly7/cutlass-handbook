@@ -144,3 +144,8 @@
   - `PackedVectorLayout` 一维坐标直接映射为元素偏移，跨度固定为 1。
   - 用长度 7 的向量核对元素偏移、跨度和所需元素数。
   - 先修 [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [cutlass::TensorViewWrite · 按逻辑坐标导出张量](tensor_view_write.cpp)
+  - `cutlass::TensorViewWrite` 将 TensorView 的逻辑元素按各轴分隔写入流, 可配合宿主机张量导出调试数据.
+  - 两行的实际跨度为 3, 验证输出只包含每行的两个有效元素.
+  - 先修 [tensor_view.cpp](tensor_view.cpp), [row_major.cpp](row_major.cpp)

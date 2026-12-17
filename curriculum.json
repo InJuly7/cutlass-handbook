@@ -61,7 +61,9 @@
       "composed_layout_a.cpp",
       "composed_layout_b.cpp",
       "is_static_v.cpp",
-      "is_tuple.cpp"
+      "is_tuple.cpp",
+      "group.cpp",
+      "upcast.cpp"
     ]
   },
   {
@@ -315,7 +317,8 @@
       "device_kernel.cu",
       "kernel_launch.cu",
       "dump_fragment.cu",
-      "dump_shmem.cu"
+      "dump_shmem.cu",
+      "kernel2.cu"
     ]
   },
   {
@@ -381,7 +384,8 @@
       "diag_type.cpp",
       "tensorop_multiplicand_congruous.cpp",
       "tensorop_multiplicand_crosswise.cpp",
-      "packed_vector_layout.cpp"
+      "packed_vector_layout.cpp",
+      "tensor_view_write.cpp"
     ]
   },
   {
@@ -694,7 +698,8 @@
       "block_id_in_cluster.cu",
       "cluster_shape.cu",
       "tmem_allocator_2sm.cu",
-      "set_block_rank.cu"
+      "set_block_rank.cu",
+      "cluster_launcher_launch.cu"
     ]
   },
   {
@@ -741,5 +746,15 @@
       "identity.cpp",
       "for_each.cpp"
     ]
+  },
+  {
+    "path": "cutlass/library",
+    "title": "CUTLASS Library 操作发现与运行期描述",
+    "demos": [
+      "numeric_type_id.cpp",
+      "layout_type_id.cpp",
+      "complex_transform.cpp"
+    ],
+    "summary": "运行期类型和布局描述用于选择已注册的操作. 本组主机示例需增加 third-party/cutlass/tools/library/include 头文件目录."
   }
 ]

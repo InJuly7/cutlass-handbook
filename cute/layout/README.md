@@ -297,3 +297,13 @@
   - `is_tuple` 编译期检测参数类型是否具有元组结构, 可区分单个整数和装有整数的元组.
   - 无元素和单元素元组均成立, 编译期整数和运行期整数均不成立.
   - 先修 [make_tuple.cpp](make_tuple.cpp)
+
+- [ ] [cute::group · 把相邻布局模式收进一个坐标](group.cpp)
+  - `cute::group` 将半开区间 [B,E) 的模式组合成一个顶层模式, 同时保留对应形状和步长.
+  - 把原布局头两轴合成嵌套坐标, 核对 rank 变化与相同物理地址.
+  - 先修 [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp), [make_tuple.cpp](make_tuple.cpp)
+
+- [ ] [upcast · 把布局转换为宽元素单位](upcast.cpp)
+  - `upcast` 按元素宽度比调整布局, 压缩连续轴并以新元素字节宽度表示其他轴的步长.
+  - 连续轴的长度除以 2, 跨行步长按新单位除以 2, 广播步长保持 0.
+  - 先修 [make_layout.cpp](make_layout.cpp), [size.cpp](size.cpp), [stride.cpp](stride.cpp)

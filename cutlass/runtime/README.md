@@ -87,3 +87,9 @@
   - 一个 warp 写入 32 个整数。打印日志按步长 2 显示 1 到 31 之间的奇数。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [cutlass::Kernel2 · 调用算子的静态设备入口](kernel2.cu)
+  - `cutlass::Kernel2` 将启动参数和动态共享内存包装成算子的 Params 与 SharedStorage, 再调用静态 invoke.
+  - 用一个 warp 写共享内存, 同步后按相邻 lane 读取, 核对静态 invoke 收到的参数与共享存储.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_kernel.cu](device_kernel.cu)
