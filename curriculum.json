@@ -1457,6 +1457,11 @@
     "demos": [
       "vectorized_epilogue.cu",
       "collective_epilogue.cu",
+      "sm90_tma_adapter.cu",
+      "epilogue_get_load_pipe_increment.cu",
+      "epilogue_get_store_pipe_increment.cu",
+      "adapter_get_load_pipe_increment.cu",
+      "adapter_get_store_pipe_increment.cu",
       "collective_epilogue_stride_c.cu",
       "collective_epilogue_stride_d.cu",
       "vectorized_epilogue_element_output.cu",

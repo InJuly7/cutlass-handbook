@@ -1,4 +1,4 @@
-# 学习进度 0/1486
+# 学习进度 0/1491
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1453,12 +1453,17 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/6</summary>
+<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/11</summary>
 
 [主题说明](cutlass/epilogue/collective/README.md)
 
 - ⬜ [collective::Epilogue · 构造逐线程向量化尾处理](cutlass/epilogue/collective/vectorized_epilogue.cu)
 - ⬜ [collective::CollectiveEpilogue · 从调度策略和布局组成 CTA 尾处理](cutlass/epilogue/collective/collective_epilogue.cu)
+- ⬜ [Sm90TmaWarpSpecializedAdapter · 把普通尾处理接入 Hopper TMA 内核](cutlass/epilogue/collective/sm90_tma_adapter.cu)
+- ⬜ [CollectiveEpilogue::get_load_pipe_increment · 按尾处理子块数推进读入 C流水线](cutlass/epilogue/collective/epilogue_get_load_pipe_increment.cu)
+- ⬜ [CollectiveEpilogue::get_store_pipe_increment · 按尾处理子块数推进写回 D流水线](cutlass/epilogue/collective/epilogue_get_store_pipe_increment.cu)
+- ⬜ [Sm90TmaWarpSpecializedAdapter::get_load_pipe_increment · 读取 Hopper 适配器的读入步进](cutlass/epilogue/collective/adapter_get_load_pipe_increment.cu)
+- ⬜ [Sm90TmaWarpSpecializedAdapter::get_store_pipe_increment · 读取 Hopper 适配器的写回步进](cutlass/epilogue/collective/adapter_get_store_pipe_increment.cu)
 - ⬜ [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_c.cu)
 - ⬜ [CollectiveEpilogue::StrideD · 读取尾处理 D 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_d.cu)
 - ⬜ [Epilogue::ElementOutput · 取得向量化尾处理的输出类型](cutlass/epilogue/collective/vectorized_epilogue_element_output.cu)

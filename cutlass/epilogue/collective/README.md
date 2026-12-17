@@ -14,6 +14,36 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [kernel_collective_epilogue.cu](../../gemm/kernel_collective_epilogue.cu), [epi_tma.cu](../../gemm/epi_tma.cu)
 
+- [ ] [Sm90TmaWarpSpecializedAdapter · 把普通尾处理接入 Hopper TMA 内核](sm90_tma_adapter.cu)
+  - `Sm90TmaWarpSpecializedAdapter` 继承普通尾处理并补齐 TMA 内核要求的类型和接口，复用原来的共享存储类型。
+  - 在编译期核对继承关系、TensorStorage 类型以及无需登记事务字节数的标志。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_epilogue.cu](collective_epilogue.cu)
+
+- [ ] [CollectiveEpilogue::get_load_pipe_increment · 按尾处理子块数推进读入 C流水线](epilogue_get_load_pipe_increment.cu)
+  - `CollectiveEpilogue::get_load_pipe_increment` 返回一个 CTA 的 M、N 面分成的尾处理子块数，供读入 C流水线按块推进。
+  - 用 64×32 的尾处理子块，对照 128×64 和 64×64 两个 CTA 形状。普通与指针数组尾处理分别得到 4 和 2。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_epilogue.cu](collective_epilogue.cu), [ptr_array_tma_warp_specialized_pingpong.cu](../../gemm/ptr_array_tma_warp_specialized_pingpong.cu)
+
+- [ ] [CollectiveEpilogue::get_store_pipe_increment · 按尾处理子块数推进写回 D流水线](epilogue_get_store_pipe_increment.cu)
+  - `CollectiveEpilogue::get_store_pipe_increment` 返回一个 CTA 的 M、N 面分成的尾处理子块数，供写回 D流水线按块推进。
+  - 用 64×32 的尾处理子块，对照 128×64 和 64×64 两个 CTA 形状。普通与指针数组尾处理分别得到 4 和 2。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_epilogue.cu](collective_epilogue.cu), [ptr_array_tma_warp_specialized_pingpong.cu](../../gemm/ptr_array_tma_warp_specialized_pingpong.cu)
+
+- [ ] [Sm90TmaWarpSpecializedAdapter::get_load_pipe_increment · 读取 Hopper 适配器的读入步进](adapter_get_load_pipe_increment.cu)
+  - `Sm90TmaWarpSpecializedAdapter::get_load_pipe_increment` 适配器的占位流水线接口对任意 CTA 形状返回固定步进 1。
+  - 在编译期核对两个不同 CTA 形状的返回值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm90_tma_adapter.cu](sm90_tma_adapter.cu), [shape.cpp](../../../cute/layout/shape.cpp)
+
+- [ ] [Sm90TmaWarpSpecializedAdapter::get_store_pipe_increment · 读取 Hopper 适配器的写回步进](adapter_get_store_pipe_increment.cu)
+  - `Sm90TmaWarpSpecializedAdapter::get_store_pipe_increment` 适配器的占位流水线接口对任意 CTA 形状返回固定步进 1。
+  - 在编译期核对两个不同 CTA 形状的返回值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm90_tma_adapter.cu](sm90_tma_adapter.cu), [shape.cpp](../../../cute/layout/shape.cpp)
+
 - [ ] [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](collective_epilogue_stride_c.cu)
   - `CollectiveEpilogue::StrideC` 公开尾处理访问 C 时所用的坐标步长类型.
   - 配置 C 为行主序、D 为列主序，核对尾处理公开的 C 步长保留自身布局.
