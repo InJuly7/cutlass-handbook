@@ -1,4 +1,4 @@
-# 学习进度 0/1021
+# 学习进度 0/1046
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1092,7 +1092,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/26</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/51</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1122,6 +1122,31 @@
 - ⬜ [cutlass::reference::device::Conv3dFprop · 运行参考三维前向卷积](cutlass/conv/reference_conv3d_fprop.cu)
 - ⬜ [cutlass::reference::device::Conv3dDgrad · 运行参考三维梯度卷积](cutlass/conv/reference_conv3d_dgrad.cu)
 - ⬜ [cutlass::reference::device::Conv3dWgrad · 运行参考三维梯度卷积](cutlass/conv/reference_conv3d_wgrad.cu)
+- ⬜ [ConvProblemShape · 描述任意空间秩的卷积并计算张量边界](cutlass/conv/conv_problem_shape.cpp)
+- ⬜ [size_A · 读取正向卷积输入激活 NHWC的存储跨度](cutlass/conv/conv_size_a.cpp)
+- ⬜ [size_B · 读取正向卷积滤波器 KRSC的存储跨度](cutlass/conv/conv_size_b.cpp)
+- ⬜ [size_C · 读取正向卷积输出 NPQK的存储跨度](cutlass/conv/conv_size_c.cpp)
+- ⬜ [RankT · 从空间维度得到卷积操作数的张量秩](cutlass/conv/conv_tensor_rank.cpp)
+- ⬜ [TensorNHWCShape · 在编译期记录 N、H、W、C 各轴大小](cutlass/conv/tensor_nhwc_shape.cpp)
+- ⬜ [StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA](cutlass/conv/strided_dgrad_swizzle.cu)
+- ⬜ [DepthwiseDirect2dConvIdentityThreadblockSwizzle · 按深度卷积的通道分组安排 CTA](cutlass/conv/depthwise_direct_swizzle.cu)
+- ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic · 激活解析迭代器的适用条件](cutlass/conv/activation_iterator_analytic.cu)
+- ⬜ [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](cutlass/conv/activation_iterator_optimized.cu)
+- ⬜ [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](cutlass/conv/filter_iterator_analytic.cu)
+- ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](cutlass/conv/filter_iterator_optimized.cu)
+- ⬜ [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](cutlass/conv/conv_tile_iterator.cu)
+- ⬜ [DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核](cutlass/conv/default_dgrad.cu)
+- ⬜ [DefaultConv2dWgrad · 为二维滤波器梯度选择卷积内核](cutlass/conv/default_wgrad.cu)
+- ⬜ [DefaultConv2dGroupFprop · 区分单组和多组的正向卷积内核](cutlass/conv/default_group_fprop.cu)
+- ⬜ [DefaultConv2dFpropFusion · 实例化二维卷积的融合主循环](cutlass/conv/default_fprop_fusion.cu)
+- ⬜ [DefaultConv2dWgradFusion · 实例化二维卷积的融合主循环](cutlass/conv/default_wgrad_fusion.cu)
+- ⬜ [DefaultConv3dFpropFusion · 实例化三维卷积的融合主循环](cutlass/conv/default_conv3d_fprop_fusion.cu)
+- ⬜ [ImplicitGemmConvolutionFusion · 包装带主循环融合的卷积设备接口](cutlass/conv/implicit_gemm_conv_fusion.cu)
+- ⬜ [DefaultDepthwiseDirect2dConvFprop · 选择固定步幅和膨胀的直接深度卷积内核](cutlass/conv/default_depthwise_direct_fprop.cu)
+- ⬜ [DirectConvolution · 构造直接卷积的设备侧适配类型](cutlass/conv/direct_convolution.cu)
+- ⬜ [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环](cutlass/conv/conv_collective_builder.cu)
+- ⬜ [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](cutlass/conv/conv_universal.cu)
+- ⬜ [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](cutlass/conv/conv_universal_adapter.cu)
 
 </details>
 

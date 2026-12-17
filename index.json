@@ -20138,6 +20138,638 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.conv.conv_problem_shape",
+    "learned": false,
+    "title": "ConvProblemShape · 描述任意空间秩的卷积并计算张量边界",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ConvProblemShape": "描述任意空间秩的卷积并计算张量边界"
+    },
+    "knowledge_points": [
+      "二维输入为 N=2、H=7、W=9，使用两轴步幅 2。检查输出张量的 P=4、Q=5 和 K=16。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.mode",
+      "cutlass.conv.operator"
+    ]
+  },
+  {
+    "id": "cutlass.conv.conv_size_a",
+    "learned": false,
+    "title": "size_A · 读取正向卷积输入激活 NHWC的存储跨度",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "size_A": "读取正向卷积输入激活 NHWC的存储跨度"
+    },
+    "knowledge_points": [
+      "使用紧凑布局构造问题，核对该卷积操作数的存储跨度等于各轴长度乘积。分配单位为元素。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_problem_shape",
+      "cutlass.conv.mode",
+      "cutlass.conv.operator"
+    ]
+  },
+  {
+    "id": "cutlass.conv.conv_size_b",
+    "learned": false,
+    "title": "size_B · 读取正向卷积滤波器 KRSC的存储跨度",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "size_B": "读取正向卷积滤波器 KRSC的存储跨度"
+    },
+    "knowledge_points": [
+      "使用紧凑布局构造问题，核对该卷积操作数的存储跨度等于各轴长度乘积。分配单位为元素。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_problem_shape",
+      "cutlass.conv.mode",
+      "cutlass.conv.operator"
+    ]
+  },
+  {
+    "id": "cutlass.conv.conv_size_c",
+    "learned": false,
+    "title": "size_C · 读取正向卷积输出 NPQK的存储跨度",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "size_C": "读取正向卷积输出 NPQK的存储跨度"
+    },
+    "knowledge_points": [
+      "使用紧凑布局构造问题，核对该卷积操作数的存储跨度等于各轴长度乘积。分配单位为元素。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_problem_shape",
+      "cutlass.conv.mode",
+      "cutlass.conv.operator"
+    ]
+  },
+  {
+    "id": "cutlass.conv.conv_tensor_rank",
+    "learned": false,
+    "title": "RankT · 从空间维度得到卷积操作数的张量秩",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RankT": "从空间维度得到卷积操作数的张量秩"
+    },
+    "knowledge_points": [
+      "二维卷积张量秩为 4，三维卷积张量秩为 5。两者都包含 batch 或输出通道，以及输入通道维度。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_problem_shape",
+      "cutlass.conv.operator"
+    ]
+  },
+  {
+    "id": "cutlass.conv.tensor_nhwc_shape",
+    "learned": false,
+    "title": "TensorNHWCShape · 在编译期记录 N、H、W、C 各轴大小",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorNHWCShape": "在编译期记录 N、H、W、C 各轴大小"
+    },
+    "knowledge_points": [
+      "核对 N×H×W 共有 24 个位置，每个位置含 8 个通道，总共 192 个元素。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.conv.strided_dgrad_swizzle",
+    "learned": false,
+    "title": "StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "StridedDgradIdentityThreadblockSwizzle": "按步幅余类安排输入梯度的 CTA"
+    },
+    "knowledge_points": [
+      "对 7×9 输入和 2×2 步幅，四个起点余类各占两个 M tile。N 轴按输入通道分块。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.conv.mode",
+      "cutlass.conv.operator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.depthwise_direct_swizzle",
+    "learned": false,
+    "title": "DepthwiseDirect2dConvIdentityThreadblockSwizzle · 按深度卷积的通道分组安排 CTA",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DepthwiseDirect2dConvIdentityThreadblockSwizzle": "按深度卷积的通道分组安排 CTA"
+    },
+    "knowledge_points": [
+      "直接卷积 swizzle 将 M 轴网格固定为 1。32 个输出通道以每块 8 个切成 4 块。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.conv.mode",
+      "cutlass.conv.operator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.activation_iterator_analytic",
+    "learned": false,
+    "title": "Conv2dFpropActivationTileAccessIteratorAnalytic · 激活解析迭代器的适用条件",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropActivationTileAccessIteratorAnalytic": "激活解析迭代器的适用条件"
+    },
+    "knowledge_points": [
+      "检查 8 元素向量访问要求输入通道可整除 8。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.status",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.gemm.can_implement",
+      "cutlass.conv.mode",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.activation_iterator_optimized",
+    "learned": false,
+    "title": "Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropActivationTileAccessIteratorOptimized": "激活预计算迭代器的适用条件"
+    },
+    "knowledge_points": [
+      "检查 8 元素向量访问要求输入通道可整除 8。优化迭代器限制滤波器两轴均不超过 32。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.status",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.gemm.can_implement",
+      "cutlass.conv.mode",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.filter_iterator_analytic",
+    "learned": false,
+    "title": "Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropFilterTileAccessIteratorAnalytic": "滤波器解析迭代器的适用条件"
+    },
+    "knowledge_points": [
+      "检查滤波器的连续通道维度满足 8 元素向量访问。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.status",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.gemm.can_implement",
+      "cutlass.conv.mode",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.filter_iterator_optimized",
+    "learned": false,
+    "title": "Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropFilterTileAccessIteratorOptimized": "滤波器预计算迭代器的适用条件"
+    },
+    "knowledge_points": [
+      "检查滤波器的连续通道维度满足 8 元素向量访问。优化路径对滤波器 NHWC 布局执行同样的向量对齐检查。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.status",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.gemm.can_implement",
+      "cutlass.conv.mode",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.conv_tile_iterator",
+    "learned": false,
+    "title": "cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::conv::threadblock::TileIterator": "将访问迭代器封装成线程片段迭代器"
+    },
+    "knowledge_points": [
+      "从 NHWC 激活访问迭代器生成 TileIterator。其片段元素数等于线程图的迭代次数乘向量宽度。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.activation_iterator_analytic",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_dgrad",
+    "learned": false,
+    "title": "DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultConv2dDgrad": "为有步幅的二维输入梯度选择卷积内核"
+    },
+    "knowledge_points": [
+      "用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Dgrad 运算方向。令步幅支持为 kStrided，并使用对应的 CTA 映射。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.strided_dgrad_swizzle",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.operator",
+      "cutlass.conv.stride_support",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_wgrad",
+    "learned": false,
+    "title": "DefaultConv2dWgrad · 为二维滤波器梯度选择卷积内核",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultConv2dWgrad": "为二维滤波器梯度选择卷积内核"
+    },
+    "knowledge_points": [
+      "用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Wgrad 运算方向。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_group_fprop",
+    "learned": false,
+    "title": "DefaultConv2dGroupFprop · 区分单组和多组的正向卷积内核",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultConv2dGroupFprop": "区分单组和多组的正向卷积内核"
+    },
+    "knowledge_points": [
+      "用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Fprop 运算方向。检查单组和多组调度产生不同内核类型。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.group_mode",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_fprop_fusion",
+    "learned": false,
+    "title": "DefaultConv2dFpropFusion · 实例化二维卷积的融合主循环",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultConv2dFpropFusion": "实例化二维卷积的融合主循环"
+    },
+    "knowledge_points": [
+      "用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Fprop 运算方向。在主循环中携带单独的缩放及偏置布局。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_wgrad_fusion",
+    "learned": false,
+    "title": "DefaultConv2dWgradFusion · 实例化二维卷积的融合主循环",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultConv2dWgradFusion": "实例化二维卷积的融合主循环"
+    },
+    "knowledge_points": [
+      "用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Wgrad 运算方向。在主循环中携带单独的缩放及偏置布局。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_conv3d_fprop_fusion",
+    "learned": false,
+    "title": "DefaultConv3dFpropFusion · 实例化三维卷积的融合主循环",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultConv3dFpropFusion": "实例化三维卷积的融合主循环"
+    },
+    "knowledge_points": [
+      "用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Fprop 运算方向。在主循环中携带单独的缩放及偏置布局。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.implicit_gemm_conv_fusion",
+    "learned": false,
+    "title": "ImplicitGemmConvolutionFusion · 包装带主循环融合的卷积设备接口",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ImplicitGemmConvolutionFusion": "包装带主循环融合的卷积设备接口"
+    },
+    "knowledge_points": [
+      "由滤波器梯度卷积内核构造设备适配层。核对适配层报告的运算方向及内核 Arguments 类型。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.default_wgrad_fusion",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.default_depthwise_direct_fprop",
+    "learned": false,
+    "title": "DefaultDepthwiseDirect2dConvFprop · 选择固定步幅和膨胀的直接深度卷积内核",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultDepthwiseDirect2dConvFprop": "选择固定步幅和膨胀的直接深度卷积内核"
+    },
+    "knowledge_points": [
+      "以 3×3 滤波器、步幅与膨胀均为 1 实例化 SIMT 内核。验证 8×8 的输出 tile 需要 10×10 的输入覆盖。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.depthwise_direct_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.scale_type",
+      "cutlass.arch.sm60_arch_tag",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.tensor_nhwc_shape",
+      "cutlass.conv.operator",
+      "cutlass.conv.stride_support",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.direct_convolution",
+    "learned": false,
+    "title": "DirectConvolution · 构造直接卷积的设备侧适配类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DirectConvolution": "构造直接卷积的设备侧适配类型"
+    },
+    "knowledge_points": [
+      "将具体的深度卷积内核交给 DirectConvolution，核对适配层的内核类型保持一致。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.default_depthwise_direct_fprop",
+      "cutlass.conv.depthwise_direct_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.conv.iterator_algorithm",
+      "cutlass.gemm.linear_combination",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.scale_type",
+      "cutlass.arch.sm60_arch_tag",
+      "cutlass.conv.tensor_nhwc",
+      "cutlass.conv.tensor_nhwc_shape",
+      "cutlass.conv.stride_support",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.conv_collective_builder",
+    "learned": false,
+    "title": "conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "conv::collective::CollectiveBuilder": "由卷积方向和布局生成 SM100 集体主循环"
+    },
+    "knowledge_points": [
+      "传入 NDHWC、三维输入梯度和 tile 形状，将尾处理共享内存作为自动级数计算的预留空间。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.epilogue_schedule",
+      "cutlass.gemm.epilogue_tile",
+      "cutlass.gemm.kernel_schedule",
+      "cutlass.gemm.tensor_op",
+      "cute.layout.shape",
+      "cutlass.gemm.stage_count",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.conv.conv_universal",
+    "learned": false,
+    "title": "ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ConvUniversal": "组装三维输入梯度的 CUTLASS 3.x 卷积内核"
+    },
+    "knowledge_points": [
+      "组合问题形状、主循环和尾处理，检查 Kernel 的 Arguments 类型可以实例化。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.conv.conv_problem_shape",
+      "cutlass.gemm.epilogue_schedule",
+      "cutlass.gemm.epilogue_tile",
+      "cutlass.gemm.kernel_schedule",
+      "cutlass.gemm.tensor_op",
+      "cute.layout.shape",
+      "cutlass.gemm.stage_count",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.conv_collective_builder",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.conv.conv_universal_adapter",
+    "learned": false,
+    "title": "ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ConvUniversalAdapter": "为 CUTLASS 3.x 卷积内核生成设备调用入口"
+    },
+    "knowledge_points": [
+      "在模板中核对适配的内核类型和 Dgrad 方向。内核与适配层均使用同一组卷积参数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.conv.conv_problem_shape",
+      "cutlass.conv.conv_universal",
+      "cutlass.gemm.epilogue_schedule",
+      "cutlass.gemm.epilogue_tile",
+      "cutlass.gemm.kernel_schedule",
+      "cutlass.gemm.tensor_op",
+      "cute.layout.shape",
+      "cutlass.gemm.stage_count",
+      "cutlass.conv.tensor_ndhwc",
+      "cutlass.conv.conv_collective_builder",
+      "cutlass.conv.operator",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
     "id": "cute.util.forward",
     "learned": false,
     "title": "cute::forward · 保留转发参数的值类别",

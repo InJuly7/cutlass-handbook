@@ -137,3 +137,147 @@
   - 分别核对前后两个深度切片的滤波器梯度与 alpha/beta。
   - CUDA 目标架构 `sm_90a`
   - 先修 [conv3d_size.cpp](conv3d_size.cpp), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [make_coord.cpp](make_coord.cpp), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp), [status.cpp](../gemm/status.cpp)
+
+- [ ] [ConvProblemShape · 描述任意空间秩的卷积并计算张量边界](conv_problem_shape.cpp)
+  - `ConvProblemShape` 描述任意空间秩的卷积并计算张量边界
+  - 二维输入为 N=2、H=7、W=9，使用两轴步幅 2。检查输出张量的 P=4、Q=5 和 K=16。
+  - 先修 [mode.cpp](mode.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [size_A · 读取正向卷积输入激活 NHWC的存储跨度](conv_size_a.cpp)
+  - `size_A` 读取正向卷积输入激活 NHWC的存储跨度
+  - 使用紧凑布局构造问题，核对该卷积操作数的存储跨度等于各轴长度乘积。分配单位为元素。
+  - 先修 [conv_problem_shape.cpp](conv_problem_shape.cpp), [mode.cpp](mode.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [size_B · 读取正向卷积滤波器 KRSC的存储跨度](conv_size_b.cpp)
+  - `size_B` 读取正向卷积滤波器 KRSC的存储跨度
+  - 使用紧凑布局构造问题，核对该卷积操作数的存储跨度等于各轴长度乘积。分配单位为元素。
+  - 先修 [conv_problem_shape.cpp](conv_problem_shape.cpp), [mode.cpp](mode.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [size_C · 读取正向卷积输出 NPQK的存储跨度](conv_size_c.cpp)
+  - `size_C` 读取正向卷积输出 NPQK的存储跨度
+  - 使用紧凑布局构造问题，核对该卷积操作数的存储跨度等于各轴长度乘积。分配单位为元素。
+  - 先修 [conv_problem_shape.cpp](conv_problem_shape.cpp), [mode.cpp](mode.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [RankT · 从空间维度得到卷积操作数的张量秩](conv_tensor_rank.cpp)
+  - `RankT` 从空间维度得到卷积操作数的张量秩
+  - 二维卷积张量秩为 4，三维卷积张量秩为 5。两者都包含 batch 或输出通道，以及输入通道维度。
+  - 先修 [conv_problem_shape.cpp](conv_problem_shape.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [TensorNHWCShape · 在编译期记录 N、H、W、C 各轴大小](tensor_nhwc_shape.cpp)
+  - `TensorNHWCShape` 在编译期记录 N、H、W、C 各轴大小
+  - 核对 N×H×W 共有 24 个位置，每个位置含 8 个通道，总共 192 个元素。
+  - 先修 无
+
+- [ ] [StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA](strided_dgrad_swizzle.cu)
+  - `StridedDgradIdentityThreadblockSwizzle` 按步幅余类安排输入梯度的 CTA
+  - 对 7×9 输入和 2×2 步幅，四个起点余类各占两个 M tile。N 轴按输入通道分块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [mode.cpp](mode.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [DepthwiseDirect2dConvIdentityThreadblockSwizzle · 按深度卷积的通道分组安排 CTA](depthwise_direct_swizzle.cu)
+  - `DepthwiseDirect2dConvIdentityThreadblockSwizzle` 按深度卷积的通道分组安排 CTA
+  - 直接卷积 swizzle 将 M 轴网格固定为 1。32 个输出通道以每块 8 个切成 4 块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [mode.cpp](mode.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [Conv2dFpropActivationTileAccessIteratorAnalytic · 激活解析迭代器的适用条件](activation_iterator_analytic.cu)
+  - `Conv2dFpropActivationTileAccessIteratorAnalytic` 激活解析迭代器的适用条件
+  - 检查 8 元素向量访问要求输入通道可整除 8。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](activation_iterator_optimized.cu)
+  - `Conv2dFpropActivationTileAccessIteratorOptimized` 激活预计算迭代器的适用条件
+  - 检查 8 元素向量访问要求输入通道可整除 8。优化迭代器限制滤波器两轴均不超过 32。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](filter_iterator_analytic.cu)
+  - `Conv2dFpropFilterTileAccessIteratorAnalytic` 滤波器解析迭代器的适用条件
+  - 检查滤波器的连续通道维度满足 8 元素向量访问。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](filter_iterator_optimized.cu)
+  - `Conv2dFpropFilterTileAccessIteratorOptimized` 滤波器预计算迭代器的适用条件
+  - 检查滤波器的连续通道维度满足 8 元素向量访问。优化路径对滤波器 NHWC 布局执行同样的向量对齐检查。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](conv_tile_iterator.cu)
+  - `cutlass::conv::threadblock::TileIterator` 将访问迭代器封装成线程片段迭代器
+  - 从 NHWC 激活访问迭代器生成 TileIterator。其片段元素数等于线程图的迭代次数乘向量宽度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [activation_iterator_analytic.cu](activation_iterator_analytic.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [tensor_nhwc.cpp](tensor_nhwc.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核](default_dgrad.cu)
+  - `DefaultConv2dDgrad` 为有步幅的二维输入梯度选择卷积内核
+  - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Dgrad 运算方向。令步幅支持为 kStrided，并使用对应的 CTA 映射。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [strided_dgrad_swizzle.cu](strided_dgrad_swizzle.cu), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultConv2dWgrad · 为二维滤波器梯度选择卷积内核](default_wgrad.cu)
+  - `DefaultConv2dWgrad` 为二维滤波器梯度选择卷积内核
+  - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Wgrad 运算方向。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultConv2dGroupFprop · 区分单组和多组的正向卷积内核](default_group_fprop.cu)
+  - `DefaultConv2dGroupFprop` 区分单组和多组的正向卷积内核
+  - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Fprop 运算方向。检查单组和多组调度产生不同内核类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [group_mode.cpp](group_mode.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultConv2dFpropFusion · 实例化二维卷积的融合主循环](default_fprop_fusion.cu)
+  - `DefaultConv2dFpropFusion` 实例化二维卷积的融合主循环
+  - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Fprop 运算方向。在主循环中携带单独的缩放及偏置布局。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultConv2dWgradFusion · 实例化二维卷积的融合主循环](default_wgrad_fusion.cu)
+  - `DefaultConv2dWgradFusion` 实例化二维卷积的融合主循环
+  - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Wgrad 运算方向。在主循环中携带单独的缩放及偏置布局。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultConv3dFpropFusion · 实例化三维卷积的融合主循环](default_conv3d_fprop_fusion.cu)
+  - `DefaultConv3dFpropFusion` 实例化三维卷积的融合主循环
+  - 用 FP16 输入和 FP32 累加配置实例化卷积内核，静态检查生成结果的 Fprop 运算方向。在主循环中携带单独的缩放及偏置布局。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ImplicitGemmConvolutionFusion · 包装带主循环融合的卷积设备接口](implicit_gemm_conv_fusion.cu)
+  - `ImplicitGemmConvolutionFusion` 包装带主循环融合的卷积设备接口
+  - 由滤波器梯度卷积内核构造设备适配层。核对适配层报告的运算方向及内核 Arguments 类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_wgrad_fusion.cu](default_wgrad_fusion.cu), [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DefaultDepthwiseDirect2dConvFprop · 选择固定步幅和膨胀的直接深度卷积内核](default_depthwise_direct_fprop.cu)
+  - `DefaultDepthwiseDirect2dConvFprop` 选择固定步幅和膨胀的直接深度卷积内核
+  - 以 3×3 滤波器、步幅与膨胀均为 1 实例化 SIMT 内核。验证 8×8 的输出 tile 需要 10×10 的输入覆盖。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [depthwise_direct_swizzle.cu](depthwise_direct_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [scale_type.cu](../gemm/scale_type.cu), [sm60_arch_tag.cpp](../arch/sm60_arch_tag.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor_nhwc_shape.cpp](tensor_nhwc_shape.cpp), [operator.cpp](operator.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [DirectConvolution · 构造直接卷积的设备侧适配类型](direct_convolution.cu)
+  - `DirectConvolution` 构造直接卷积的设备侧适配类型
+  - 将具体的深度卷积内核交给 DirectConvolution，核对适配层的内核类型保持一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_depthwise_direct_fprop.cu](default_depthwise_direct_fprop.cu), [depthwise_direct_swizzle.cu](depthwise_direct_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [scale_type.cu](../gemm/scale_type.cu), [sm60_arch_tag.cpp](../arch/sm60_arch_tag.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor_nhwc_shape.cpp](tensor_nhwc_shape.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环](conv_collective_builder.cu)
+  - `conv::collective::CollectiveBuilder` 由卷积方向和布局生成 SM100 集体主循环
+  - 传入 NDHWC、三维输入梯度和 tile 形状，将尾处理共享内存作为自动级数计算的预留空间。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](conv_universal.cu)
+  - `ConvUniversal` 组装三维输入梯度的 CUTLASS 3.x 卷积内核
+  - 组合问题形状、主循环和尾处理，检查 Kernel 的 Arguments 类型可以实例化。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](conv_universal_adapter.cu)
+  - `ConvUniversalAdapter` 为 CUTLASS 3.x 卷积内核生成设备调用入口
+  - 在模板中核对适配的内核类型和 Dgrad 方向。内核与适配层均使用同一组卷积参数。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [conv_universal.cu](conv_universal.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
