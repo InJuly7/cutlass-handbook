@@ -23943,6 +23943,46 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.rank_2k_epilogue_output_op",
+    "learned": false,
+    "title": "Rank2K::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Rank2K::EpilogueOutputOp": "读取对称秩 2K 更新的输出算子"
+    },
+    "knowledge_points": [
+      "Rank2K 直接公开模板传入的 FP64 线性组合。用 Params 绑定 alpha 和 beta，并检查两者的值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.rank_2k",
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.rank_2k_grouped_epilogue_output_op",
+    "learned": false,
+    "title": "Rank2KGrouped::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Rank2KGrouped::EpilogueOutputOp": "读取对称秩 2K 更新的输出算子"
+    },
+    "knowledge_points": [
+      "Rank2KGrouped 经 BaseGrouped 转发内核的尾处理算子。核对它与配置中指定的 FP64 线性组合一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.rank_2k_grouped_device",
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
     "learned": false,
     "title": "make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述",
@@ -24129,6 +24169,259 @@
       "cutlass.gemm.v2.sm80_visitor_acc_fetch",
       "cutlass.gemm.v2.sm80_visitor_aux_store",
       "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor · 为 FP4 输出配置逐组缩放",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor": "为 FP4 输出配置逐组缩放"
+    },
+    "knowledge_points": [
+      "16 个输出元素共享一个缩放因子。尾处理固定使用 16 行 × 8 列的线程布局，为每行保留一个 FP32 中间值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.float_e2m1_t",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_scaling_params",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::Params · 绑定 FP4 输出、缩放和批次步距",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::Params": "绑定 FP4 输出、缩放和批次步距"
+    },
+    "knowledge_points": [
+      "对两个批次分别写回 16 个 FP4。两批的输出尺度分别为 4 和 8，量化值都交替为 3 和 6。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "库尾处理固定要求 8 × 16 个线程。四个 warp 必须经过同一个线程块屏障，交换 16 行的累加值。"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_layoutoutput",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::LayoutOutput · 读取 FP4 输出视图的布局",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::LayoutOutput": "读取 FP4 输出视图的布局"
+    },
+    "knowledge_points": [
+      "输出是 M×1 的列向量。检查该别名保留传入的列主序布局。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_layoutsfd",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::LayoutSFD · 读取输出缩放视图的布局",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::LayoutSFD": "读取输出缩放视图的布局"
+    },
+    "knowledge_points": [
+      "当前特化要求 D 和输出缩放均为列主序。核对输出缩放布局与模板实参一致。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_elementsfd",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::ElementSFD · 读取输出缩放的存储元素",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::ElementSFD": "读取输出缩放的存储元素"
+    },
+    "knowledge_points": [
+      "FP4 结果的缩放因子采用 FP8 E4M3。检查尺度类型与配置一致。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_elementcompute",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::ElementCompute · 读取输出缩放的计算精度",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::ElementCompute": "读取输出缩放的计算精度"
+    },
+    "knowledge_points": [
+      "输出倍率以及最大值相关计算在 FP32 中进行，检查计算类型。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_elementd",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::ElementD · 读取量化结果的元素类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::ElementD": "读取量化结果的元素类型"
+    },
+    "knowledge_points": [
+      "D 用 FP4 E2M1 写回。核对输出别名保留模板传入的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.gemv_epilogue_vector_size",
+    "learned": false,
+    "title": "GemvEpilogueWithScalingFactor::kVectorSize · 读取每个输出尺度覆盖的元素数",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvEpilogueWithScalingFactor::kVectorSize": "读取每个输出尺度覆盖的元素数"
+    },
+    "knowledge_points": [
+      "每个尺度对应 16 个 FP4 输出，等于协作计算的行数。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.gemv.kernel_gemv_block_scaled",
+    "learned": false,
+    "title": "kernel::GemvBlockScaled · 为输入 FP4 元素配对 E4M3 尺度",
+    "standard": "c++17",
+    "section": "cutlass/gemm/gemv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "kernel::GemvBlockScaled": "为输入 FP4 元素配对 E4M3 尺度"
+    },
+    "knowledge_points": [
+      "每次向量访问读取 32 个 FP4，覆盖两个各含 16 个元素的缩放组。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.gemv_epilogue_with_scaling_factor",
+      "cutlass.layout.row_major",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.gemv.device_gemv_block_scaled",
+    "learned": false,
+    "title": "device::GemvBlockScaled · 把块缩放内核绑定到设备包装器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/gemv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "device::GemvBlockScaled": "把块缩放内核绑定到设备包装器"
+    },
+    "knowledge_points": [
+      "设备包装器接收内核定义的 Arguments，行主序 A 使用 8×16 的线程块。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemv.kernel_gemv_block_scaled"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.gemv.device_gemv_epilogue_output_op",
+    "learned": false,
+    "title": "GemvBlockScaled::EpilogueOutputOp · 从设备侧取得块缩放输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm/gemv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvBlockScaled::EpilogueOutputOp": "从设备侧取得块缩放输出算子"
+    },
+    "knowledge_points": [
+      "设备包装器转发内核配置的输出算子，调用方据此选择输出、尺度布局及参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemv.device_gemv_block_scaled"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.gemv.device_gemv_element_sfa",
+    "learned": false,
+    "title": "GemvBlockScaled::ElementSFA · 读取输入 A 的尺度元素",
+    "standard": "c++17",
+    "section": "cutlass/gemm/gemv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvBlockScaled::ElementSFA": "读取输入 A 的尺度元素"
+    },
+    "knowledge_points": [
+      "输入 A 的 E2M1 数值共享 E4M3 尺度。设备包装器公开内核的尺度类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemv.device_gemv_block_scaled"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.gemv.device_gemv_element_sfb",
+    "learned": false,
+    "title": "GemvBlockScaled::ElementSFB · 读取输入 B 的尺度元素",
+    "standard": "c++17",
+    "section": "cutlass/gemm/gemv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemvBlockScaled::ElementSFB": "读取输入 B 的尺度元素"
+    },
+    "knowledge_points": [
+      "输入 B 的 E2M1 数值共享 E4M3 尺度。设备包装器公开内核的尺度类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemv.device_gemv_block_scaled"
     ],
     "cuda_arch": "sm_90a"
   },

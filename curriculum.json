@@ -1315,7 +1315,9 @@
       "rank_2k_grouped_offset_helper.cu",
       "rank_2k_grouped_size_helper.cu",
       "rank_2k_grouped_problem_visitor.cu",
-      "default_gemm_configuration_output_op.cu"
+      "default_gemm_configuration_output_op.cu",
+      "rank_2k_epilogue_output_op.cu",
+      "rank_2k_grouped_epilogue_output_op.cu"
     ]
   },
   {
@@ -1330,7 +1332,27 @@
       "shared_load_iterator.cu",
       "epilogue_visitor_softmax.cu",
       "epilogue_with_visitor_from_existing_epilogue.cu",
-      "epilogue_with_visitor_callbacks.cu"
+      "epilogue_with_visitor_callbacks.cu",
+      "gemv_epilogue_with_scaling_factor.cu",
+      "gemv_epilogue_scaling_params.cu",
+      "gemv_epilogue_layoutoutput.cu",
+      "gemv_epilogue_layoutsfd.cu",
+      "gemv_epilogue_elementsfd.cu",
+      "gemv_epilogue_elementcompute.cu",
+      "gemv_epilogue_elementd.cu",
+      "gemv_epilogue_vector_size.cu"
+    ]
+  },
+  {
+    "path": "cutlass/gemm/gemv",
+    "title": "块缩放 GEMV",
+    "summary": "从 FP4 向量与缩放因子组成内核，再接到设备接口。",
+    "demos": [
+      "kernel_gemv_block_scaled.cu",
+      "device_gemv_block_scaled.cu",
+      "device_gemv_epilogue_output_op.cu",
+      "device_gemv_element_sfa.cu",
+      "device_gemv_element_sfb.cu"
     ]
   },
   {

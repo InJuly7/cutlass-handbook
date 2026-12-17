@@ -1,4 +1,4 @@
-# 学习进度 0/1218
+# 学习进度 0/1233
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1262,7 +1262,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/52</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/54</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1318,10 +1318,12 @@
 - ⬜ [Rank2KGroupedProblemSizeHelper · 统计含三角宏 tile 和补齐位置的工作量](cutlass/gemm/v2/rank_2k_grouped_size_helper.cu)
 - ⬜ [Rank2KGroupedProblemVisitor · 为同一个 tile 序号分别计算上三角和下三角地址](cutlass/gemm/v2/rank_2k_grouped_problem_visitor.cu)
 - ⬜ [DefaultGemmConfiguration::EpilogueOutputOp · 读取架构的默认输出算子](cutlass/gemm/v2/default_gemm_configuration_output_op.cu)
+- ⬜ [Rank2K::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](cutlass/gemm/v2/rank_2k_epilogue_output_op.cu)
+- ⬜ [Rank2KGrouped::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](cutlass/gemm/v2/rank_2k_grouped_epilogue_output_op.cu)
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/8</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/16</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1333,6 +1335,26 @@
 - ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
 - ⬜ [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](cutlass/epilogue/threadblock/epilogue_with_visitor_from_existing_epilogue.cu)
 - ⬜ [EpilogueWithVisitorCallbacks · 将 SM80 输出的 epilogue 数据交换接到回调树](cutlass/epilogue/threadblock/epilogue_with_visitor_callbacks.cu)
+- ⬜ [GemvEpilogueWithScalingFactor · 为 FP4 输出配置逐组缩放](cutlass/epilogue/threadblock/gemv_epilogue_with_scaling_factor.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::Params · 绑定 FP4 输出、缩放和批次步距](cutlass/epilogue/threadblock/gemv_epilogue_scaling_params.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::LayoutOutput · 读取 FP4 输出视图的布局](cutlass/epilogue/threadblock/gemv_epilogue_layoutoutput.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::LayoutSFD · 读取输出缩放视图的布局](cutlass/epilogue/threadblock/gemv_epilogue_layoutsfd.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::ElementSFD · 读取输出缩放的存储元素](cutlass/epilogue/threadblock/gemv_epilogue_elementsfd.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::ElementCompute · 读取输出缩放的计算精度](cutlass/epilogue/threadblock/gemv_epilogue_elementcompute.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::ElementD · 读取量化结果的元素类型](cutlass/epilogue/threadblock/gemv_epilogue_elementd.cu)
+- ⬜ [GemvEpilogueWithScalingFactor::kVectorSize · 读取每个输出尺度覆盖的元素数](cutlass/epilogue/threadblock/gemv_epilogue_vector_size.cu)
+
+</details>
+
+<details><summary>cutlass/gemm/gemv · 块缩放 GEMV · 0/5</summary>
+
+[主题说明](cutlass/gemm/gemv/README.md)
+
+- ⬜ [kernel::GemvBlockScaled · 为输入 FP4 元素配对 E4M3 尺度](cutlass/gemm/gemv/kernel_gemv_block_scaled.cu)
+- ⬜ [device::GemvBlockScaled · 把块缩放内核绑定到设备包装器](cutlass/gemm/gemv/device_gemv_block_scaled.cu)
+- ⬜ [GemvBlockScaled::EpilogueOutputOp · 从设备侧取得块缩放输出算子](cutlass/gemm/gemv/device_gemv_epilogue_output_op.cu)
+- ⬜ [GemvBlockScaled::ElementSFA · 读取输入 A 的尺度元素](cutlass/gemm/gemv/device_gemv_element_sfa.cu)
+- ⬜ [GemvBlockScaled::ElementSFB · 读取输入 B 的尺度元素](cutlass/gemm/gemv/device_gemv_element_sfb.cu)
 
 </details>
 

@@ -49,3 +49,52 @@
   - 复用默认 TensorOp epilogue 的 warp 交换并挂接累加器到辅助输出回调，核对两级缓冲的类型与参数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_gemm_kernel.cu](../../gemm/v2/default_gemm_kernel.cu), [round_style.cu](../round_style.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../../gemm/gemm_shape.cu), [linear_combination.cu](../../gemm/linear_combination.cu), [tensor_op.cu](../../gemm/tensor_op.cu), [op_multiply_add.cu](../../gemm/op_multiply_add.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu), [sm80.cpp](../../gemm/sm80.cpp), [sm80_evt_tree.cu](../../gemm/v2/sm80_evt_tree.cu), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [sm80_visitor_acc_fetch.cu](../../gemm/v2/sm80_visitor_acc_fetch.cu), [sm80_visitor_aux_store.cu](../../gemm/v2/sm80_visitor_aux_store.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [GemvEpilogueWithScalingFactor · 为 FP4 输出配置逐组缩放](gemv_epilogue_with_scaling_factor.cu)
+  - `GemvEpilogueWithScalingFactor` 为 FP4 输出配置逐组缩放
+  - 16 个输出元素共享一个缩放因子。尾处理固定使用 16 行 × 8 列的线程布局，为每行保留一个 FP32 中间值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [column_major.cpp](../../layout/column_major.cpp), [float_e2m1_t.cpp](../../numeric/float_e2m1_t.cpp), [float_e4m3.cpp](../../../cute/arch/float_e4m3.cpp)
+
+- [ ] [GemvEpilogueWithScalingFactor::Params · 绑定 FP4 输出、缩放和批次步距](gemv_epilogue_scaling_params.cu)
+  - `GemvEpilogueWithScalingFactor::Params` 绑定 FP4 输出、缩放和批次步距
+  - 对两个批次分别写回 16 个 FP4。两批的输出尺度分别为 4 和 8，量化值都交替为 3 和 6。
+  - 库尾处理固定要求 8 × 16 个线程。四个 warp 必须经过同一个线程块屏障，交换 16 行的累加值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [GemvEpilogueWithScalingFactor::LayoutOutput · 读取 FP4 输出视图的布局](gemv_epilogue_layoutoutput.cu)
+  - `GemvEpilogueWithScalingFactor::LayoutOutput` 读取 FP4 输出视图的布局
+  - 输出是 M×1 的列向量。检查该别名保留传入的列主序布局。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [GemvEpilogueWithScalingFactor::LayoutSFD · 读取输出缩放视图的布局](gemv_epilogue_layoutsfd.cu)
+  - `GemvEpilogueWithScalingFactor::LayoutSFD` 读取输出缩放视图的布局
+  - 当前特化要求 D 和输出缩放均为列主序。核对输出缩放布局与模板实参一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [GemvEpilogueWithScalingFactor::ElementSFD · 读取输出缩放的存储元素](gemv_epilogue_elementsfd.cu)
+  - `GemvEpilogueWithScalingFactor::ElementSFD` 读取输出缩放的存储元素
+  - FP4 结果的缩放因子采用 FP8 E4M3。检查尺度类型与配置一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [GemvEpilogueWithScalingFactor::ElementCompute · 读取输出缩放的计算精度](gemv_epilogue_elementcompute.cu)
+  - `GemvEpilogueWithScalingFactor::ElementCompute` 读取输出缩放的计算精度
+  - 输出倍率以及最大值相关计算在 FP32 中进行，检查计算类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [GemvEpilogueWithScalingFactor::ElementD · 读取量化结果的元素类型](gemv_epilogue_elementd.cu)
+  - `GemvEpilogueWithScalingFactor::ElementD` 读取量化结果的元素类型
+  - D 用 FP4 E2M1 写回。核对输出别名保留模板传入的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [GemvEpilogueWithScalingFactor::kVectorSize · 读取每个输出尺度覆盖的元素数](gemv_epilogue_vector_size.cu)
+  - `GemvEpilogueWithScalingFactor::kVectorSize` 读取每个输出尺度覆盖的元素数
+  - 每个尺度对应 16 个 FP4 输出，等于协作计算的行数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)

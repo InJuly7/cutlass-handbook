@@ -314,3 +314,15 @@
   - SM80 FP16 TensorOp 且输出为 FP32 时，默认输出算子每次处理四个元素，使用 FP32 累加并计算缩放。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_gemm_configuration.cu](default_gemm_configuration.cu), [linear_combination.cu](../linear_combination.cu)
+
+- [ ] [Rank2K::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](rank_2k_epilogue_output_op.cu)
+  - `Rank2K::EpilogueOutputOp` 读取对称秩 2K 更新的输出算子
+  - Rank2K 直接公开模板传入的 FP64 线性组合。用 Params 绑定 alpha 和 beta，并检查两者的值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [rank_2k.cu](rank_2k.cu), [linear_combination.cu](../linear_combination.cu)
+
+- [ ] [Rank2KGrouped::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](rank_2k_grouped_epilogue_output_op.cu)
+  - `Rank2KGrouped::EpilogueOutputOp` 读取对称秩 2K 更新的输出算子
+  - Rank2KGrouped 经 BaseGrouped 转发内核的尾处理算子。核对它与配置中指定的 FP64 线性组合一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [rank_2k_grouped_device.cu](rank_2k_grouped_device.cu), [linear_combination.cu](../linear_combination.cu)
