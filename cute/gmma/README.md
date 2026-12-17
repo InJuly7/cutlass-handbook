@@ -1,0 +1,76 @@
+# 共享内存操作数与异步乘加
+
+先在主机上核对指令和寄存器数量. 执行 WGMMA 时, 4 个 warp 必须共同发出指令.
+
+- [ ] [GMMA::Major · 选择输入连续方向](major.cpp)
+  - `GMMA::Major` K 表示归约方向连续, MN 表示 A 沿 M 或 B 沿 N 连续.
+  - 两个枚举值对应不同的输入描述方式. 这里只比较方向标签.
+  - 先修 无
+
+- [ ] [SM90_64x64x16_F32F16F16_SS · 核算共享内存输入的累加器数量](ss_64.cpp)
+  - `SM90_64x64x16_F32F16F16_SS` 两个输入来自共享内存, 半精度输入, 单精度累加.
+  - 一个 warpgroup 覆盖 64×64 个输出. 每个线程有 32 个 float 累加位置.
+  - 先修 [major.cpp](major.cpp), [c_registers.cpp](../atom/c_registers.cpp), [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)
+
+- [ ] [SM90_64x192x16_F32F16F16_SS · 核算共享内存输入的累加器数量](ss_192.cpp)
+  - `SM90_64x192x16_F32F16F16_SS` 两个输入来自共享内存, 半精度输入, 单精度累加.
+  - 一个 warpgroup 覆盖 64×192 个输出. 每个线程有 96 个 float 累加位置.
+  - 先修 [major.cpp](major.cpp), [c_registers.cpp](../atom/c_registers.cpp), [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)
+
+- [ ] [ss_op_selector · 根据静态块形状选择指令](ss_op_selector.cpp)
+  - `ss_op_selector` 从输入类型、累加类型和目标形状推导共享内存到共享内存输入的 GMMA 操作类型.
+  - 固定 M=64 和 K=16, 将 N 从 64 改为 192. 编译期核对两次选择得到的指令类型.
+  - 先修 [ss_64.cpp](ss_64.cpp), [ss_192.cpp](ss_192.cpp), [shape.cpp](../layout/shape.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [SM90_U32x4_STSM_N · 从寄存器向共享内存存储矩阵](stsm.cpp)
+  - `SM90_U32x4_STSM_N` 描述以非转置方式写入共享内存的矩阵存储指令.
+  - 每线程提供 4 个 32 位字, 对应一个 128 位目标访问. 只检查类型.
+  - 先修 [s_registers.cu](../arch/s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp)
+
+- [ ] [make_fragment_A · 从已分片的 A 构造操作数](make_fragment_a.cpp)
+  - `make_fragment_A` 接收已按线程划分的视图, 根据乘加类型构造乘加所需的片段.
+  - 这里用寄存器输入对比两种入口. 先 partition_A 再 make_fragment_A 与直接 partition_fragment_A 得到相同类型.
+  - 先修 [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [partition_a.cpp](../atom/partition_a.cpp)
+
+- [ ] [make_fragment_B · 从已分片的 B 构造操作数](make_fragment_b.cpp)
+  - `make_fragment_B` 接收已按线程划分的视图, 根据乘加类型构造乘加所需的片段.
+  - 这里用寄存器输入对比两种入口. 先 partition_B 再 make_fragment_B 与直接 partition_fragment_B 得到相同类型.
+  - 先修 [partition_fragment_b.cpp](../atom/partition_fragment_b.cpp), [partition_b.cpp](../atom/partition_b.cpp)
+
+- [ ] [warpgroup_arrive · 为异步矩阵乘建立寄存器顺序](warpgroup_arrive.cu)
+  - `warpgroup_arrive` 在 warpgroup 发起异步乘加前建立寄存器访问顺序.
+  - 4 个 warp 共同执行, 不单独等待乘加完成.
+  - WGMMA 的协作单位是完整的 128 线程 warpgroup.
+  - 先修 无
+
+- [ ] [warpgroup_commit_batch · 提交当前异步乘加组](warpgroup_commit_batch.cu)
+  - `warpgroup_commit_batch` 把此前未提交的异步矩阵乘加操作归入一个组.
+  - 此处只提交一个空组, 有数据的情况见组合实验.
+  - WGMMA 的协作单位是完整的 128 线程 warpgroup.
+  - 先修 [warpgroup_arrive.cu](warpgroup_arrive.cu)
+
+- [ ] [warpgroup_wait · 等到只剩指定数量的未完成组](warpgroup_wait.cu)
+  - `warpgroup_wait` 模板参数给出允许仍在执行的最近组数. 读取全部结果前可以用 0 排空.
+  - 这里用空组演示调用顺序, 后面再检查实际结果.
+  - WGMMA 的协作单位是完整的 128 线程 warpgroup.
+  - 先修 [warpgroup_commit_batch.cu](warpgroup_commit_batch.cu)
+
+- [ ] [组合 · 让整个 warpgroup 检查同一个内积](shared_operands.cu)
+  - 共享内存中的两个 64×16 输入分别填 2 和 3. 每个线程等待提交组结束后核对自己的 32 个累加值均为 96.
+  - WGMMA 的协作单位是完整的 128 线程 warpgroup.
+  - 先修 [ss_64.cpp](ss_64.cpp), [make_fragment_a.cpp](make_fragment_a.cpp), [make_fragment_b.cpp](make_fragment_b.cpp), [warpgroup_wait.cu](warpgroup_wait.cu), [tile_to_shape.cpp](../arch/tile_to_shape.cpp), [layout_k_sw32_atom.cpp](../arch/layout_k_sw32_atom.cpp), [fence_view_async_shared.cu](../arch/fence_view_async_shared.cu), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [partition_fragment_c.cpp](../atom/partition_fragment_c.cpp), [gemm.cpp](../algorithm/gemm.cpp), [clear.cpp](../algorithm/clear.cpp)
+
+- [ ] [ss_smem_selector · 选择能整除块形状的重排布局](smem_selector.cu)
+  - `ss_smem_selector` 根据连续方向、元素类型和块形状选择可铺满的共享布局. 此入口位于 CUTLASS 的 detail 命名空间.
+  - 对 half 类型将连续 K 从 64 缩到 32, 对应重排宽度从 128 降到 64 字节.
+  - 先修 [major.cpp](major.cpp), [layout_k_sw128.cpp](../arch/layout_k_sw128.cpp), [layout_k_sw64_atom.cpp](../arch/layout_k_sw64_atom.cpp)
+
+- [ ] [warpgroup_reg_alloc · 增加每线程的寄存器预算](warpgroup_reg_alloc.cu)
+  - `warpgroup_reg_alloc` 在 Hopper 上为整个 warpgroup 增加寄存器预算. 模板参数是调整后的每线程寄存器数.
+  - 只编译设备入口, 不发起调整. 实际执行要求整个组一致参与, 增加预算时还要保证有可用寄存器.
+  - 先修 [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)
+
+- [ ] [warpgroup_reg_dealloc · 减少每线程的寄存器预算](warpgroup_reg_dealloc.cu)
+  - `warpgroup_reg_dealloc` 在 Hopper 上为整个 warpgroup 减少寄存器预算. 模板参数是调整后的每线程寄存器数.
+  - 只编译设备入口, 不发起调整. 实际执行要求整个组一致参与, 增加预算时还要保证有可用寄存器.
+  - 先修 [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)

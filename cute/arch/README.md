@@ -143,3 +143,33 @@
   - GmmaDescriptor 的起点和步长以 16 字节为单位
   - B128 布局下 8 行 FP8 数据共 1024 字节, 编码步长为 64
   - 先修 [float_e4m3.cpp](float_e4m3.cpp), [layout_k_sw128.cpp](layout_k_sw128.cpp), [layout_type.cpp](layout_type.cpp)
+
+- [ ] [Layout_K_INTER_Atom · K 连续的 16 字节基本布局](layout_k_inter_atom.cpp)
+  - `Layout_K_INTER_Atom` 给出 GMMA 共享内存布局的基本单元. 第 1 轴为连续方向, 不做异或重排.
+  - 将 float 换成 half, 连续轴的元素数从 4 增至 8, 总字节数不变.
+  - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [Layout_K_SW32_Atom · K 连续的 32 字节基本布局](layout_k_sw32_atom.cpp)
+  - `Layout_K_SW32_Atom` 给出 GMMA 共享内存布局的基本单元. 第 1 轴为连续方向, 以 32 字节为重排宽度.
+  - 将 float 换成 half, 连续轴的元素数从 8 增至 16, 总字节数不变.
+  - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [Layout_K_SW64_Atom · K 连续的 64 字节基本布局](layout_k_sw64_atom.cpp)
+  - `Layout_K_SW64_Atom` 给出 GMMA 共享内存布局的基本单元. 第 1 轴为连续方向, 以 64 字节为重排宽度.
+  - 将 float 换成 half, 连续轴的元素数从 16 增至 32, 总字节数不变.
+  - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [Layout_MN_INTER_Atom · MN 连续的 16 字节基本布局](layout_mn_inter_atom.cpp)
+  - `Layout_MN_INTER_Atom` 给出 GMMA 共享内存布局的基本单元. 第 0 轴为连续方向, 不做异或重排.
+  - 将 float 换成 half, 连续轴的元素数从 4 增至 8, 总字节数不变.
+  - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [Layout_MN_SW32_Atom · MN 连续的 32 字节基本布局](layout_mn_sw32_atom.cpp)
+  - `Layout_MN_SW32_Atom` 给出 GMMA 共享内存布局的基本单元. 第 0 轴为连续方向, 以 32 字节为重排宽度.
+  - 将 float 换成 half, 连续轴的元素数从 8 增至 16, 总字节数不变.
+  - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [Layout_MN_SW64_Atom · MN 连续的 64 字节基本布局](layout_mn_sw64_atom.cpp)
+  - `Layout_MN_SW64_Atom` 给出 GMMA 共享内存布局的基本单元. 第 0 轴为连续方向, 以 64 字节为重排宽度.
+  - 将 float 换成 half, 连续轴的元素数从 16 增至 32, 总字节数不变.
+  - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)

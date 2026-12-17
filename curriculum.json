@@ -21,7 +21,18 @@
       "gen_col_major.cpp",
       "composition.cpp",
       "swizzle.cpp",
-      "logical_divide.cpp"
+      "logical_divide.cpp",
+      "layout.cpp",
+      "is_static.cpp",
+      "cosize_v.cpp",
+      "shape_of.cpp",
+      "congruent.cpp",
+      "ceil_div.cpp",
+      "round_up.cpp",
+      "append.cpp",
+      "take.cpp",
+      "layout_right.cpp",
+      "layout_left.cpp"
     ]
   },
   {
@@ -32,7 +43,8 @@
       "half_t.cpp",
       "array.cpp",
       "aligned_array.cpp",
-      "numeric_array_converter.cu"
+      "numeric_array_converter.cu",
+      "sizeof_bits.cpp"
     ]
   },
   {
@@ -60,7 +72,11 @@
       "recast.cpp",
       "make_gmem_ptr.cpp",
       "make_smem_ptr.cpp",
-      "make_rmem_ptr.cpp"
+      "make_rmem_ptr.cpp",
+      "make_ordered_layout.cpp",
+      "flat_divide.cpp",
+      "make_coord_tensor.cpp",
+      "array_aligned.cpp"
     ]
   },
   {
@@ -76,7 +92,8 @@
       "copy_partition.cpp",
       "make_tensor_like.cpp",
       "axpby.cpp",
-      "gemm.cpp"
+      "gemm.cpp",
+      "auto_vector.cpp"
     ]
   },
   {
@@ -156,7 +173,38 @@
       "gmma_fma.cpp",
       "float_e4m3.cpp",
       "layout_type.cpp",
-      "gmma_descriptor.cpp"
+      "gmma_descriptor.cpp",
+      "layout_k_inter_atom.cpp",
+      "layout_k_sw32_atom.cpp",
+      "layout_k_sw64_atom.cpp",
+      "layout_mn_inter_atom.cpp",
+      "layout_mn_sw32_atom.cpp",
+      "layout_mn_sw64_atom.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/runtime",
+    "title": "运行时状态",
+    "summary": "检查库提供的状态与运行时参数.",
+    "demos": [
+      "command_line.cpp",
+      "device_allocation.cu",
+      "kernel_info.cu",
+      "block_compare_equal.cu",
+      "block_fill_uniform.cu"
+    ]
+  },
+  {
+    "path": "cute/tma",
+    "title": "TMA 描述符与分片",
+    "summary": "从单个静态块开始. 描述符保存全局地址和布局, 坐标指定实际访问区域. 组合实验把同一份数据送到共享内存后逐项核对.",
+    "demos": [
+      "make_tma_atom.cu",
+      "get_tma_descriptor.cu",
+      "prefetch_tma_descriptor.cu",
+      "tma_partition.cu",
+      "multicast.cu",
+      "alignment_for_swizzle.cpp"
     ]
   },
   {
@@ -168,15 +216,54 @@
       "row_major.cpp",
       "column_major.cpp",
       "packed.cpp",
-      "make_cute_packed_stride.cpp"
+      "make_cute_packed_stride.cpp",
+      "fast_divmod.cpp",
+      "tensor_ref.cpp"
     ]
   },
   {
     "path": "cutlass/pipeline",
     "title": "流水线状态",
-    "summary": "一个 warp 中每个线程独立推进自己的游标.",
+    "summary": "先用槽号和相位定位当前缓冲区. 再用单个 warp 观察谁发起传输、谁等待、何时能复用槽位. 同步操作由实际屏障完成.",
     "demos": [
-      "pipeline_state.cu"
+      "pipeline_state.cu",
+      "warp_size.cpp",
+      "warpgroup_size.cpp",
+      "warp_idx.cu",
+      "group_idx.cu",
+      "elect.cu",
+      "cluster_barrier.cu",
+      "named_barrier.cu",
+      "pipeline_tma_async.cu",
+      "producer_start.cu",
+      "producer_get_barrier.cu",
+      "producer_acquire.cu",
+      "consumer_wait.cu",
+      "consumer_release.cu",
+      "producer_tail.cu",
+      "tma_pipeline.cu",
+      "named_barrier_manager.cu"
+    ]
+  },
+  {
+    "path": "cute/gmma",
+    "title": "共享内存操作数与异步乘加",
+    "summary": "先在主机上核对指令和寄存器数量. 执行 WGMMA 时, 4 个 warp 必须共同发出指令.",
+    "demos": [
+      "major.cpp",
+      "ss_64.cpp",
+      "ss_192.cpp",
+      "ss_op_selector.cpp",
+      "stsm.cpp",
+      "make_fragment_a.cpp",
+      "make_fragment_b.cpp",
+      "warpgroup_arrive.cu",
+      "warpgroup_commit_batch.cu",
+      "warpgroup_wait.cu",
+      "shared_operands.cu",
+      "smem_selector.cu",
+      "warpgroup_reg_alloc.cu",
+      "warpgroup_reg_dealloc.cu"
     ]
   },
   {
@@ -191,7 +278,20 @@
       "multiplies.cpp",
       "sm90_compute.cu",
       "multiply_add.cpp",
-      "sm90_evt.cu"
+      "sm90_evt.cu",
+      "plus.cpp",
+      "minus.cpp",
+      "sigmoid.cu",
+      "clamp.cu",
+      "fast_log.cu",
+      "col_broadcast.cu",
+      "underlying.cu",
+      "seq.cpp",
+      "tuple.cpp",
+      "topological.cu",
+      "atomic_add.cu",
+      "scalar_reduction.cu",
+      "fusion_linear_combination.cu"
     ]
   },
   {
@@ -234,7 +334,27 @@
       "default_gemm_grouped.cu",
       "device_grouped.cu",
       "sufficient.cu",
-      "grouped_call.cu"
+      "grouped_call.cu",
+      "stage_auto.cu",
+      "kernel_cooperative.cu",
+      "epi_tma.cu",
+      "epi_tma_cooperative.cu",
+      "persistent_scheduler.cu",
+      "streamk_scheduler.cu",
+      "streamk_arguments.cu"
+    ]
+  },
+  {
+    "path": "cute/cluster",
+    "title": "集群启动与同步",
+    "summary": "最小集群有两个线程块, 每个块仍只用一个 warp. 对照启动配置与设备端块编号.",
+    "demos": [
+      "cluster_launch_params.cu",
+      "cluster_launch.cu",
+      "cluster_rank.cu",
+      "cluster_sync.cu",
+      "cluster_wait.cu",
+      "cluster_arrive_relaxed.cu"
     ]
   }
 ]

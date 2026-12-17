@@ -1,8 +1,91 @@
 # 流水线状态
 
-一个 warp 中每个线程独立推进自己的游标.
+先用槽号和相位定位当前缓冲区. 再用单个 warp 观察谁发起传输、谁等待、何时能复用槽位. 同步操作由实际屏障完成.
 
 - [ ] [PipelineState · 区分槽号与轮次](pipeline_state.cu)
   - `PipelineState` 记录流水线游标, 递增时更新槽号和相位
   - 每次递增切换槽位, 每绕一圈翻转相位. 读写游标独立, 递增操作本身不等待数据.
+  - 显式构造 (槽号, 相位, 计数) 后, advance 可以一次跨过多个槽. 从槽 1 前进 5 步恰好跨两圈.
   - 先修 无
+
+- [ ] [NumThreadsPerWarp · 一个 warp 的线程数](warp_size.cpp)
+  - `NumThreadsPerWarp` 给出一个 warp 的固定线程数.
+  - 每线程持有 4 个元素时, 一个 warp 共持有 128 个元素.
+  - 先修 无
+
+- [ ] [NumThreadsPerWarpGroup · 一个 warpgroup 的线程数](warpgroup_size.cpp)
+  - `NumThreadsPerWarpGroup` 给出 Hopper 矩阵指令的协作组大小.
+  - 128 个线程组成 4 个 warp.
+  - 先修 [warp_size.cpp](warp_size.cpp)
+
+- [ ] [canonical_warp_idx_sync · 获得块内一致的 warp 编号](warp_idx.cu)
+  - `canonical_warp_idx_sync` 在一维线程块中, 让同一 warp 的线程得到相同的 warp 编号.
+  - 这里特意使用两个 warp, 检查跨过线程 31 后编号由 0 变为 1.
+  - 需要两个 warp 才能比较编号 0 和 1.
+  - 先修 [warp_size.cpp](warp_size.cpp)
+
+- [ ] [canonical_warp_group_idx · 获得块内 warpgroup 编号](group_idx.cu)
+  - `canonical_warp_group_idx` 按每组 128 个线程返回组号.
+  - 同一组的 4 个 warp 编号不同, 但组号均为 0.
+  - 使用完整的 4 个 warp 验证它们共享一个组号.
+  - 先修 [warp_idx.cu](warp_idx.cu), [warpgroup_size.cpp](warpgroup_size.cpp)
+
+- [ ] [elect_one_sync · 从一个 warp 选出发起者](elect.cu)
+  - `elect_one_sync` 在共同参与的线程中选出一个执行者, 不依赖其具体 lane 编号.
+  - 全部 32 个线程参与投票. 选中位的数量恰好为 1.
+  - 先修 无
+
+- [ ] [ClusterBarrier · 按到达数完成一个相位](cluster_barrier.cu)
+  - `ClusterBarrier` 屏障初始化后, 本相位收到足够的到达信号才能放行等待者.
+  - 32 个线程每人到达一次, 先后完成相位 0 和相位 1.
+  - 先修 [fence_barrier_init.cu](../../cute/arch/fence_barrier_init.cu)
+
+- [ ] [NamedBarrier · 按编号同步指定数量的线程](named_barrier.cu)
+  - `NamedBarrier` sync 接受参与线程数和屏障编号. 同一组线程使用相同的编号和计数.
+  - 32 个线程各写一格, 同步后读取相邻线程写入的值.
+  - 先修 无
+
+- [ ] [PipelineTmaAsync · 配置流水线的参与者与事务大小](pipeline_tma_async.cu)
+  - `PipelineTmaAsync` 用每槽一对屏障管理异步传输和槽位复用. Params 指定事务字节数、生产者和消费者.
+  - 两槽流水线的两类屏障各有两个. transaction_bytes 是一次加载的字节数, 无需乘以槽数.
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [cluster_barrier.cu](cluster_barrier.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu)
+
+- [ ] [make_producer_start_state · 从空槽开始写](producer_start.cu)
+  - `make_producer_start_state` 初始化生产游标, 使它在第一次使用槽位时与默认消费游标处于相反相位.
+  - 两个游标起点都是槽 0. 写游标初始相位为 1, 读游标为 0.
+  - 先修 [pipeline_tma_async.cu](pipeline_tma_async.cu)
+
+- [ ] [producer_get_barrier · 取当前槽的传输屏障](producer_get_barrier.cu)
+  - `producer_get_barrier` 返回与生产游标对应的满槽屏障地址, 可传给 TMA 加载.
+  - 切换到另一槽后地址不同, 绕回第一槽时地址相同而相位发生变化.
+  - 先修 [producer_start.cu](producer_start.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [producer_acquire · 等待可写槽位](producer_acquire.cu)
+  - `producer_acquire` 等待空槽屏障并由 leader 登记本轮预期字节数. 此调用不会自动推进游标.
+  - 把事务字节数设为 0 以隔离屏障行为. 第一次取得空槽后槽号仍为 0.
+  - 先修 [producer_start.cu](producer_start.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [consumer_wait · 等待当前槽完成事务](consumer_wait.cu)
+  - `consumer_wait` 等待满槽屏障达到当前读相位, 不主动释放槽位.
+  - 零字节事务由 leader 的到达完成, 所有消费者返回时读游标仍是初值.
+  - 先修 [producer_acquire.cu](producer_acquire.cu)
+
+- [ ] [consumer_release · 通知生产者允许复用槽位](consumer_release.cu)
+  - `consumer_release` 消费者完成读取后, 向空槽屏障发送到达信号.
+  - 两个槽循环使用 5 次. 所有 32 个消费者都释放后, 生产者才能再次获得同一槽.
+  - 先修 [consumer_wait.cu](consumer_wait.cu)
+
+- [ ] [producer_tail · 退出前等所有槽释放](producer_tail.cu)
+  - `producer_tail` 从下一写入位置开始, 等待每个槽的空槽屏障. 参数按值传递.
+  - 最后一次释放并递增游标后等待, 返回时调用方的游标仍指向槽 1.
+  - 先修 [consumer_release.cu](consumer_release.cu)
+
+- [ ] [组合 · 按事务完成信号复用两个槽位](tma_pipeline.cu)
+  - 每轮只提交一个 1024 字节的加载. 全部线程等到写入完成才读取共享张量.
+  - 三轮依次使用槽 0,1,0. 释放前清空该槽, 确认第三轮重新写入了数据.
+  - 先修 [tma_partition.cu](../../cute/tma/tma_partition.cu), [with.cu](../../cute/arch/with.cu), [producer_get_barrier.cu](producer_get_barrier.cu), [producer_tail.cu](producer_tail.cu), [copy.cpp](../../cute/algorithm/copy.cpp), [fence_view_async_shared.cu](../../cute/arch/fence_view_async_shared.cu)
+
+- [ ] [NamedBarrierManager · 协调一次到达计数](named_barrier_manager.cu)
+  - `NamedBarrierManager` 为一组线程管理具名屏障和全局内存中的计数存储. 可递增某个标志并等待它等于期望值.
+  - 一个 warp 共同递增标志 3 次, 每轮结束时计数增加 1.
+  - 先修 [named_barrier.cu](named_barrier.cu)

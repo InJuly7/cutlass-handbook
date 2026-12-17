@@ -48,3 +48,11 @@ class Sources(unittest.TestCase):
         self.assertEqual(symbols.findall("auto ptr = t(_, _, i).data();"), ["_", "_", "data"])
         self.assertEqual(symbols.findall("return t->data();"), ["data"])
         self.assertEqual(symbols.findall("int data[4]; int _offset;"), [])
+
+    def test_pipeline_and_epilogue_calls_without_namespace(self):
+        self.assertEqual(symbols.findall("pipe.producer_acquire(w); pipe.consumer_release(r);"),
+                         ["producer_acquire", "consumer_release"])
+        self.assertEqual(symbols.findall("auto [a,b] = tma_partition(atom, s, g);"),
+                         ["tma_partition"])
+        self.assertEqual(symbols.findall("using Node = Sm90ScalarReduction<Add, Atomic>;"),
+                         ["Sm90ScalarReduction"])

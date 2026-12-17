@@ -49,3 +49,8 @@
   - B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加.
   - 四参数形式先用 K=1 演示独立的输出 D. 多次累加时把 D 同时作为输入和输出, 下一次才能接着旧结果加.
   - 先修 [fill.cpp](fill.cpp)
+
+- [ ] [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](auto_vector.cpp)
+  - `AutoVectorizingCopyWithAssumedAlignment` 将对齐假设按位传给复制算法, 让它在布局允许时选择向量访问. 调用者保证实际地址对齐.
+  - 两个数组都按 16 字节对齐. 128 表示位数, 验证 8 个元素的复制结果, 不推断实际指令宽度.
+  - 先修 [copy.cpp](copy.cpp)

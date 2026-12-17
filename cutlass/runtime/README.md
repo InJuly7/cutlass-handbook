@@ -1,0 +1,28 @@
+# 运行时状态
+
+检查库提供的状态与运行时参数.
+
+- [ ] [CommandLine · 读取命令行参数](command_line.cpp)
+  - `CommandLine` 将 --名称=值 的选项解析成可按名称读取的参数.
+  - 用数组构造两个选项, 将数字字符串读成整数.
+  - 先修 无
+
+- [ ] [DeviceAllocation · 持有可重置的设备存储](device_allocation.cu)
+  - `DeviceAllocation` 设备内存的所有权随对象生存期管理. reset 可以替换或释放缓冲区.
+  - 先分配 4 个元素, 重置为 8 个, 最后释放并核对空指针.
+  - 先修 无
+
+- [ ] [KernelHardwareInfo · 读取设备的 SM 数量](kernel_info.cu)
+  - `KernelHardwareInfo` 保存传给设备调度器的设备编号和 SM 数量. 提供查询当前设备属性的入口.
+  - 从 CUDA 查询设备编号, 两种入口返回相同的 SM 数.
+  - 先修 无
+
+- [ ] [BlockCompareEqual · 验证设备缓冲区的逐位相等](block_compare_equal.cu)
+  - `BlockCompareEqual` 比较两个设备地址指定的连续元素范围, 返回逐位比较结果.
+  - 相同输入返回 true. 只改最后一项后返回 false.
+  - 先修 [device_allocation.cu](device_allocation.cu)
+
+- [ ] [BlockFillRandomUniform · 生成范围内的均匀随机元素](block_fill_uniform.cu)
+  - `BlockFillRandomUniform` 按指定种子、范围、元素数填充一段设备存储. 调用参数中上界在下界之前.
+  - 把 [-2,3] 的 32 个结果回读主机, 逐项检查范围.
+  - 先修 [device_allocation.cu](device_allocation.cu)
