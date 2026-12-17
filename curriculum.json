@@ -37,7 +37,8 @@
       "coalesce.cpp",
       "identity_layout.cpp",
       "right_inverse.cpp",
-      "conditional_return.cpp"
+      "conditional_return.cpp",
+      "get_flat_coord.cpp"
     ]
   },
   {
@@ -226,7 +227,8 @@
       "device_allocation.cu",
       "kernel_info.cu",
       "block_compare_equal.cu",
-      "block_fill_uniform.cu"
+      "block_fill_uniform.cu",
+      "canonical_lane_idx.cu"
     ]
   },
   {
@@ -253,7 +255,8 @@
       "tma_desc_wait_group.cu",
       "make_tma_copy_a_sm90.cu",
       "make_tma_copy_b_sm90.cu",
-      "make_tma_copy_c_sm90.cu"
+      "make_tma_copy_c_sm90.cu",
+      "create_tma_multicast_mask.cpp"
     ]
   },
   {

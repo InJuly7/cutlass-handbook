@@ -177,3 +177,8 @@
   - `conditional_return` 用编译期布尔条件选择一个返回值, 允许两个分支拥有不同的类型.
   - 为零步长选择静态零, 为普通步长保留运行时整数. 核对选出的值与类型.
   - 先修 [int.cpp](int.cpp), [make_stride.cpp](make_stride.cpp)
+
+- [ ] [get_flat_coord · 把存储偏移转换为逐轴坐标](get_flat_coord.cpp)
+  - `get_flat_coord` 用布局的步长反算坐标，并把层次模式压到每个顶层轴的一个整数.
+  - 嵌套轴与另一轴交错，按逻辑序号遍历并核对反算的两个顶层坐标.
+  - 先修 [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp), [rank.cpp](rank.cpp)

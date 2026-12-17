@@ -1,8 +1,8 @@
-# 学习进度 0/377
+# 学习进度 0/380
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/34</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/35</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -40,6 +40,7 @@
 - ⬜ [make_identity_layout · 保留多维坐标本身](cute/layout/identity_layout.cpp)
 - ⬜ [right_inverse · 反求紧凑偏移对应的输入编号](cute/layout/right_inverse.cpp)
 - ⬜ [conditional_return · 按布局条件选择不同返回类型](cute/layout/conditional_return.cpp)
+- ⬜ [get_flat_coord · 把存储偏移转换为逐轴坐标](cute/layout/get_flat_coord.cpp)
 
 </details>
 
@@ -220,7 +221,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/5</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/6</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -229,10 +230,11 @@
 - ⬜ [KernelHardwareInfo · 读取设备的 SM 数量](cutlass/runtime/kernel_info.cu)
 - ⬜ [BlockCompareEqual · 验证设备缓冲区的逐位相等](cutlass/runtime/block_compare_equal.cu)
 - ⬜ [BlockFillRandomUniform · 生成范围内的均匀随机元素](cutlass/runtime/block_fill_uniform.cu)
+- ⬜ [canonical_lane_idx · 取得 warp 内的 lane 编号](cutlass/runtime/canonical_lane_idx.cu)
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/20</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/21</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -256,6 +258,7 @@
 - ⬜ [make_tma_copy_A_sm90 · 从 MNK 构造 A 操作数的 TMA 计划](cute/tma/make_tma_copy_a_sm90.cu)
 - ⬜ [make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划](cute/tma/make_tma_copy_b_sm90.cu)
 - ⬜ [make_tma_copy_C_sm90 · 为 C/D 矩阵建立二维 TMA 计划](cute/tma/make_tma_copy_c_sm90.cu)
+- ⬜ [create_tma_multicast_mask · 从 CTA 布局计算 TMA 多播位掩码](cute/tma/create_tma_multicast_mask.cpp)
 
 </details>
 

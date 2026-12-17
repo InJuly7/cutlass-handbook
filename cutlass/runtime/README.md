@@ -26,3 +26,8 @@
   - `BlockFillRandomUniform` 按指定种子、范围、元素数填充一段设备存储. 调用参数中上界在下界之前.
   - 把 [-2,3] 的 32 个结果回读主机, 逐项检查范围.
   - 先修 [device_allocation.cu](device_allocation.cu)
+
+- [ ] [canonical_lane_idx · 取得 warp 内的 lane 编号](canonical_lane_idx.cu)
+  - `canonical_lane_idx` 返回执行线程的 warp 内编号，适合选择单 lane 发出命令.
+  - 一个 warp 中每个线程验证返回值，lane 0 单独写出观察值.
+  - 先修 无

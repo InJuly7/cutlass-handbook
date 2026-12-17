@@ -101,3 +101,8 @@
   - `make_tma_copy_C_sm90` 从 CTA 形状 MNK 中取 M、N 两轴构造 C/D TMA 计划.
   - 保持 M、N 相同并改变 K, 核对两个写出计划的 tile 形状与参与者数量一致.
   - 先修 [make_tma_copy_a_sm90.cu](make_tma_copy_a_sm90.cu), [make_tma_copy_b_sm90.cu](make_tma_copy_b_sm90.cu), [sm90_tma_store.cu](../arch/sm90_tma_store.cu)
+
+- [ ] [create_tma_multicast_mask · 从 CTA 布局计算 TMA 多播位掩码](create_tma_multicast_mask.cpp)
+  - `create_tma_multicast_mask` 给定 cluster 布局，在固定坐标上沿指定的轴枚举接收 CTA，把每个 rank 映射到一位.
+  - 2×2 cluster 中分别枚举 M 和 N；验证两组接收节点的 rank 位掩码.
+  - 先修 [make_layout.cpp](../layout/make_layout.cpp), [underscore.cpp](../tensor/underscore.cpp), [local_tile.cpp](../tensor/local_tile.cpp)

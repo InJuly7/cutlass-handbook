@@ -625,6 +625,26 @@
     ]
   },
   {
+    "id": "cute.layout.get_flat_coord",
+    "learned": false,
+    "title": "get_flat_coord · 把存储偏移转换为逐轴坐标",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_flat_coord": "用布局的步长反算坐标，并把层次模式压到每个顶层轴的一个整数."
+    },
+    "knowledge_points": [
+      "嵌套轴与另一轴交错，按逻辑序号遍历并核对反算的两个顶层坐标."
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.layout.get",
+      "cute.layout.rank"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -3381,6 +3401,22 @@
     ]
   },
   {
+    "id": "cutlass.runtime.canonical_lane_idx",
+    "learned": false,
+    "title": "canonical_lane_idx · 取得 warp 内的 lane 编号",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "canonical_lane_idx": "返回执行线程的 warp 内编号，适合选择单 lane 发出命令."
+    },
+    "knowledge_points": [
+      "一个 warp 中每个线程验证返回值，lane 0 单独写出观察值."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cute.tma.make_tma_atom",
     "learned": false,
     "title": "make_tma_atom · 以单个块构造传输原子",
@@ -3776,6 +3812,26 @@
       "cute.tma.make_tma_copy_a_sm90",
       "cute.tma.make_tma_copy_b_sm90",
       "cute.arch.sm90_tma_store"
+    ]
+  },
+  {
+    "id": "cute.tma.create_tma_multicast_mask",
+    "learned": false,
+    "title": "create_tma_multicast_mask · 从 CTA 布局计算 TMA 多播位掩码",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "create_tma_multicast_mask": "给定 cluster 布局，在固定坐标上沿指定的轴枚举接收 CTA，把每个 rank 映射到一位."
+    },
+    "knowledge_points": [
+      "2×2 cluster 中分别枚举 M 和 N；验证两组接收节点的 rank 位掩码."
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.tensor.underscore",
+      "cute.tensor.local_tile"
     ]
   },
   {
