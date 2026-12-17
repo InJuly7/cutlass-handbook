@@ -1235,3 +1235,21 @@
   - 用不同的 M、N 和两个批次核对 B 的尺度布局。每 16 个 K 输入共享同一个尺度，批次间距为 4608 个尺度。
   - CUDA 目标架构 `sm_90a`
   - 先修 [sm103_block_scaled_config.cu](sm103_block_scaled_config.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [Gemm::GemmKernel · 读取经典 GEMM 实际选择的内核](device_gemm_kernel.cu)
+  - `Gemm::GemmKernel` 读取经典 GEMM 实际选择的内核
+  - 设备层的 FP32 SIMT 配置产生 float 累加的内核。检查内核的累加类型与设备配置一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_gemm.cu](device_gemm.cu)
+
+- [ ] [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](device_gemm_universal_kernel.cu)
+  - `GemmUniversal::GemmKernel` 从经典通用 GEMM 取得内核
+  - 用设备层公开的 kernel 类型检查其内部参数可构造，设备 Arguments 与内核 Arguments 为同一类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_universal.cu](gemm_universal.cu), [gemm_universal_arguments.cu](gemm_universal_arguments.cu)
+
+- [ ] [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](device_grouped_gemm_kernel.cu)
+  - `GemmGrouped::GemmKernel` 读取分组设备接口包装的内核
+  - 分组设备接口原样转发内核实参。检查由 DefaultGemmGrouped 生成的内核与设备公开的类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_grouped.cu](device_grouped.cu)

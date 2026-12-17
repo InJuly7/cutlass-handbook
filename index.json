@@ -21339,6 +21339,64 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.device_gemm_kernel",
+    "learned": false,
+    "title": "Gemm::GemmKernel · 读取经典 GEMM 实际选择的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Gemm::GemmKernel": "读取经典 GEMM 实际选择的内核"
+    },
+    "knowledge_points": [
+      "设备层的 FP32 SIMT 配置产生 float 累加的内核。检查内核的累加类型与设备配置一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_gemm"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.device_gemm_universal_kernel",
+    "learned": false,
+    "title": "GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::GemmKernel": "从经典通用 GEMM 取得内核"
+    },
+    "knowledge_points": [
+      "用设备层公开的 kernel 类型检查其内部参数可构造，设备 Arguments 与内核 Arguments 为同一类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_universal",
+      "cutlass.gemm.gemm_universal_arguments"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.device_grouped_gemm_kernel",
+    "learned": false,
+    "title": "GemmGrouped::GemmKernel · 读取分组设备接口包装的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmGrouped::GemmKernel": "读取分组设备接口包装的内核"
+    },
+    "knowledge_points": [
+      "分组设备接口原样转发内核实参。检查由 DefaultGemmGrouped 生成的内核与设备公开的类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_grouped"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",

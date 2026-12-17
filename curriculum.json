@@ -1174,7 +1174,10 @@
       "block_scaled_arguments_layout_sfb.cu",
       "sm103_block_scaled_config.cu",
       "sm103_block_scaled_tile_sfa.cu",
-      "sm103_block_scaled_tile_sfb.cu"
+      "sm103_block_scaled_tile_sfb.cu",
+      "device_gemm_kernel.cu",
+      "device_gemm_universal_kernel.cu",
+      "device_grouped_gemm_kernel.cu"
     ]
   },
   {

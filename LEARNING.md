@@ -1,4 +1,4 @@
-# 学习进度 0/1245
+# 学习进度 0/1248
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -954,7 +954,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/219</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/222</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1177,6 +1177,9 @@
 - ⬜ [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](cutlass/gemm/sm103_block_scaled_config.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfa.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfb.cu)
+- ⬜ [Gemm::GemmKernel · 读取经典 GEMM 实际选择的内核](cutlass/gemm/device_gemm_kernel.cu)
+- ⬜ [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](cutlass/gemm/device_gemm_universal_kernel.cu)
+- ⬜ [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](cutlass/gemm/device_grouped_gemm_kernel.cu)
 
 </details>
 
