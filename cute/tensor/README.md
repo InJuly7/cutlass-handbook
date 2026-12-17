@@ -166,3 +166,13 @@
   - `make_tmem_ptr` 把 TMEM 的整数地址解释为指定元素类型的指针. 指针偏移按元素位宽换算成 TMEM 字地址.
   - 同一起始地址上, 4 个 float 和 8 个 half 的偏移都为 4 个 TMEM 字.
   - 先修 [raw_pointer_cast.cpp](raw_pointer_cast.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [aligned_struct · 为自定义缓冲区声明起始对齐](aligned_struct.cpp)
+  - `aligned_struct` 作为共享存储结构的基类, 提供要求的字节对齐.
+  - 验证 16 和 128 字节对齐, 并检查结构数组的每个元素保持 128 字节对齐.
+  - 先修 无
+
+- [ ] [is_rmem · 核对寄存器张量的地址空间标签](is_rmem.cpp)
+  - `is_rmem` 通过指针或张量引擎的类型检查寄存器视图. 显式 GMEM 和 SMEM 标记会给出 false.
+  - 用同一整数构造三种带标签的视图, 在编译期核对判断结果.
+  - 先修 [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [make_smem_ptr.cpp](make_smem_ptr.cpp), [make_rmem_ptr.cpp](make_rmem_ptr.cpp), [make_tensor.cpp](make_tensor.cpp), [make_layout.cpp](../layout/make_layout.cpp)

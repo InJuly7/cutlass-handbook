@@ -187,3 +187,13 @@
   - `flatten` 按原有顺序移除 mode 内的元组层次. 展开布局时形状与步长同步展开.
   - 用三个展开后的轴核对原有的嵌套坐标, 并验证每点仍映射到原偏移.
   - 先修 [rank.cpp](rank.cpp), [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp)
+
+- [ ] [make_tuple · 保留异构值的元组类型](make_tuple.cpp)
+  - `make_tuple` 构造 CuTe 异构元组. 静态整数保留其类型, 运行期整数保留值.
+  - 读取由静态常量、普通整数和嵌套元组构成的三个位置.
+  - 先修 [get.cpp](get.cpp)
+
+- [ ] [cute::is_valid · 探测某个表达式能否实例化](is_valid.cpp)
+  - `cute::is_valid` 返回编译期布尔结果. 可以先创建可复用的探测器, 也可以同时传入被探测参数.
+  - 检测有无 stride 成员的两个类型, 并核对单次调用与探测器结果一致.
+  - 先修 无

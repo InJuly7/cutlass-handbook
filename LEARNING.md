@@ -1,8 +1,8 @@
-# 学习进度 0/420
+# 学习进度 0/427
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/36</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/38</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -42,6 +42,8 @@
 - ⬜ [conditional_return · 按布局条件选择不同返回类型](cute/layout/conditional_return.cpp)
 - ⬜ [get_flat_coord · 把存储偏移转换为逐轴坐标](cute/layout/get_flat_coord.cpp)
 - ⬜ [flatten · 展开层次形状和布局](cute/layout/flatten.cpp)
+- ⬜ [make_tuple · 保留异构值的元组类型](cute/layout/make_tuple.cpp)
+- ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
 
 </details>
 
@@ -64,7 +66,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/32</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/34</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -100,6 +102,8 @@
 - ⬜ [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cpp)
 - ⬜ [raw_pointer_cast · 从张量指针提取底层地址](cute/tensor/raw_pointer_cast.cpp)
 - ⬜ [make_tmem_ptr · 用字地址构造 TMEM 指针](cute/tensor/make_tmem_ptr.cpp)
+- ⬜ [aligned_struct · 为自定义缓冲区声明起始对齐](cute/tensor/aligned_struct.cpp)
+- ⬜ [is_rmem · 核对寄存器张量的地址空间标签](cute/tensor/is_rmem.cpp)
 
 </details>
 
@@ -126,7 +130,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/50</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/53</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -180,6 +184,9 @@
 - ⬜ [partition_shape_C · 按 MMA 计划推导 C 的分片形状](cute/atom/partition_shape_c.cpp)
 - ⬜ [SM100_TMEM_LOAD_32dp32b1x · 识别 32 数据通道 TMEM 加载的寄存器约定](cute/atom/sm100_tmem_load_32dp32b1x.cpp)
 - ⬜ [make_tmem_copy · 将 TMEM view 分解为复制计划](cute/atom/make_tmem_copy.cpp)
+- ⬜ [DefaultCopy · 用默认复制策略处理动态步长](cute/atom/default_copy.cpp)
+- ⬜ [TiledCopy · 把复制计划表示为具名类型](cute/atom/tiled_copy_type.cpp)
+- ⬜ [ThrCopy · 显式表达复制计划中某个线程的视图](cute/atom/thr_copy.cpp)
 
 </details>
 

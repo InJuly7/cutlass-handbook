@@ -665,6 +665,40 @@
     ]
   },
   {
+    "id": "cute.layout.make_tuple",
+    "learned": false,
+    "title": "make_tuple · 保留异构值的元组类型",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tuple": "构造 CuTe 异构元组. 静态整数保留其类型, 运行期整数保留值."
+    },
+    "knowledge_points": [
+      "读取由静态常量、普通整数和嵌套元组构成的三个位置."
+    ],
+    "prerequisites": [
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.is_valid",
+    "learned": false,
+    "title": "cute::is_valid · 探测某个表达式能否实例化",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::is_valid": "返回编译期布尔结果. 可以先创建可复用的探测器, 也可以同时传入被探测参数."
+    },
+    "knowledge_points": [
+      "检测有无 stride 成员的两个类型, 并核对单次调用与探测器结果一致."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1475,6 +1509,44 @@
     "prerequisites": [
       "cute.tensor.raw_pointer_cast",
       "cutlass.numeric.half_t"
+    ]
+  },
+  {
+    "id": "cute.tensor.aligned_struct",
+    "learned": false,
+    "title": "aligned_struct · 为自定义缓冲区声明起始对齐",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "aligned_struct": "作为共享存储结构的基类, 提供要求的字节对齐."
+    },
+    "knowledge_points": [
+      "验证 16 和 128 字节对齐, 并检查结构数组的每个元素保持 128 字节对齐."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.tensor.is_rmem",
+    "learned": false,
+    "title": "is_rmem · 核对寄存器张量的地址空间标签",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_rmem": "通过指针或张量引擎的类型检查寄存器视图. 显式 GMEM 和 SMEM 标记会给出 false."
+    },
+    "knowledge_points": [
+      "用同一整数构造三种带标签的视图, 在编译期核对判断结果."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_gmem_ptr",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_rmem_ptr",
+      "cute.tensor.make_tensor",
+      "cute.layout.make_layout"
     ]
   },
   {
@@ -2746,6 +2818,65 @@
       "cute.atom.partition_d",
       "cute.tensor.make_identity_tensor",
       "cute.atom.get_slice"
+    ]
+  },
+  {
+    "id": "cute.atom.default_copy",
+    "learned": false,
+    "title": "DefaultCopy · 用默认复制策略处理动态步长",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultCopy": "选择对地址和动态步长没有额外向量对齐前提的自动复制策略."
+    },
+    "knowledge_points": [
+      "从步长 2 的视图复制到偏移一格、步长 2 的视图, 核对目标及空隙."
+    ],
+    "prerequisites": [
+      "cute.algorithm.copy",
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.atom.tiled_copy_type",
+    "learned": false,
+    "title": "TiledCopy · 把复制计划表示为具名类型",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TiledCopy": "用复制 atom、线程和值到坐标的布局、tile 形状描述整体复制计划."
+    },
+    "knowledge_points": [
+      "显式构造复制计划, 对照 make_tiled_copy 返回类型, 验证切片覆盖整个 2×2 tile."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy",
+      "cute.atom.get_slice",
+      "cute.atom.partition_s",
+      "cute.tensor.make_identity_tensor"
+    ]
+  },
+  {
+    "id": "cute.atom.thr_copy",
+    "learned": false,
+    "title": "ThrCopy · 显式表达复制计划中某个线程的视图",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ThrCopy": "以整体 TiledCopy 与线程索引为类型参数, 从线程视角获取源或目标分片."
+    },
+    "knowledge_points": [
+      "构造线程 2 的视图, 核对它与 get_slice(2) 表示同一类型和分片."
+    ],
+    "prerequisites": [
+      "cute.atom.tiled_copy_type",
+      "cute.atom.partition_d"
     ]
   },
   {

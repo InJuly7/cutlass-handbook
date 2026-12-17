@@ -256,3 +256,18 @@
   - `make_tmem_copy` 根据访问 atom 和 TMEM 布局生成 TiledCopy, 为每个线程给出 TMEM 源及寄存器目标的分片.
   - 检查 128×4 累加器的 4 个 warp. 同一 warp 共享源地址组, 各 lane 对应不同的目标行. 主机只演算映射.
   - 先修 [sm100_tmem_load_32dp32b1x.cpp](sm100_tmem_load_32dp32b1x.cpp), [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp), [copy_atom.cpp](copy_atom.cpp), [tile_size.cpp](tile_size.cpp), [partition_s.cpp](partition_s.cpp), [partition_d.cpp](partition_d.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [get_slice.cpp](get_slice.cpp)
+
+- [ ] [DefaultCopy · 用默认复制策略处理动态步长](default_copy.cpp)
+  - `DefaultCopy` 选择对地址和动态步长没有额外向量对齐前提的自动复制策略.
+  - 从步长 2 的视图复制到偏移一格、步长 2 的视图, 核对目标及空隙.
+  - 先修 [copy.cpp](../algorithm/copy.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [TiledCopy · 把复制计划表示为具名类型](tiled_copy_type.cpp)
+  - `TiledCopy` 用复制 atom、线程和值到坐标的布局、tile 形状描述整体复制计划.
+  - 显式构造复制计划, 对照 make_tiled_copy 返回类型, 验证切片覆盖整个 2×2 tile.
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [get_slice.cpp](get_slice.cpp), [partition_s.cpp](partition_s.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [ThrCopy · 显式表达复制计划中某个线程的视图](thr_copy.cpp)
+  - `ThrCopy` 以整体 TiledCopy 与线程索引为类型参数, 从线程视角获取源或目标分片.
+  - 构造线程 2 的视图, 核对它与 get_slice(2) 表示同一类型和分片.
+  - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [partition_d.cpp](partition_d.cpp)
