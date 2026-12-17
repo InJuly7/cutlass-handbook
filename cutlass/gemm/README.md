@@ -1230,6 +1230,30 @@
   - CUDA 目标架构 `sm_100a`
   - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [sm1xx_block_scaled_tile_sfb.cu](sm1xx_block_scaled_tile_sfb.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
 
+- [ ] [CollectiveMma::LayoutSFA · 读取 A 的尺度布局参数类型](collective_mma_layout_sfa.cu)
+  - `CollectiveMma::LayoutSFA` 读取 SM100 主循环用于 A 的尺度的公开布局参数类型
+  - 普通 GEMM 的 A 的尺度布局参数是布局对象。指针数组分组 GEMM 的对应参数是布局指针。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [block_scaled_arguments_layout_sfa.cu](block_scaled_arguments_layout_sfa.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [CollectiveMma::LayoutSFB · 读取 B 的尺度布局参数类型](collective_mma_layout_sfb.cu)
+  - `CollectiveMma::LayoutSFB` 读取 SM100 主循环用于 B 的尺度的公开布局参数类型
+  - 普通 GEMM 的 B 的尺度布局参数是布局对象。指针数组分组 GEMM 的对应参数是布局指针。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [block_scaled_arguments_layout_sfb.cu](block_scaled_arguments_layout_sfb.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [CollectiveMma::InternalLayoutSFA · 读取 A 的内核尺度布局类型](collective_mma_internal_layout_sfa.cu)
+  - `CollectiveMma::InternalLayoutSFA` 读取 SM100 主循环用于 A 的尺度的布局对象类型
+  - 指针数组分组 GEMM 接收 A 的尺度布局数组地址。内部类型去掉一层指针，表示单个 group 使用的布局。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [block_scaled_arguments_layout_sfa.cu](block_scaled_arguments_layout_sfa.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [CollectiveMma::InternalLayoutSFB · 读取 B 的内核尺度布局类型](collective_mma_internal_layout_sfb.cu)
+  - `CollectiveMma::InternalLayoutSFB` 读取 SM100 主循环用于 B 的尺度的布局对象类型
+  - 指针数组分组 GEMM 接收 B 的尺度布局数组地址。内部类型去掉一层指针，表示单个 group 使用的布局。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [block_scaled_arguments_layout_sfb.cu](block_scaled_arguments_layout_sfb.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
 - [ ] [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](sm103_block_scaled_config.cu)
   - `Sm103BlockScaledConfig` 读取 SM103 Ultra 的尺度存储块
   - 每组仍共享 16 个 K 元素。SM103 将 128 个 M/N 位置拆为 8×4×4，核对第 8 和第 32 个位置的尺度偏移。

@@ -1,4 +1,4 @@
-# 学习进度 0/1355
+# 学习进度 0/1359
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1014,7 +1014,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/232</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/236</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1236,6 +1236,10 @@
 - ⬜ [Arguments::layout_SFA · 向主循环传递 A 的完整尺度布局](cutlass/gemm/block_scaled_arguments_layout_sfa.cu)
 - ⬜ [Arguments::ptr_SFB · 绑定 B 的尺度存储地址](cutlass/gemm/block_scaled_arguments_ptr_sfb.cu)
 - ⬜ [Arguments::layout_SFB · 向主循环传递 B 的完整尺度布局](cutlass/gemm/block_scaled_arguments_layout_sfb.cu)
+- ⬜ [CollectiveMma::LayoutSFA · 读取 A 的尺度布局参数类型](cutlass/gemm/collective_mma_layout_sfa.cu)
+- ⬜ [CollectiveMma::LayoutSFB · 读取 B 的尺度布局参数类型](cutlass/gemm/collective_mma_layout_sfb.cu)
+- ⬜ [CollectiveMma::InternalLayoutSFA · 读取 A 的内核尺度布局类型](cutlass/gemm/collective_mma_internal_layout_sfa.cu)
+- ⬜ [CollectiveMma::InternalLayoutSFB · 读取 B 的内核尺度布局类型](cutlass/gemm/collective_mma_internal_layout_sfb.cu)
 - ⬜ [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](cutlass/gemm/sm103_block_scaled_config.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfa.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfb.cu)
