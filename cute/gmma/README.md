@@ -22,10 +22,25 @@
   - 固定 M=64 和 K=16, 将 N 从 64 改为 192. 编译期核对两次选择得到的指令类型.
   - 先修 [ss_64.cpp](ss_64.cpp), [ss_192.cpp](ss_192.cpp), [shape.cpp](../layout/shape.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
 
-- [ ] [SM90_U32x4_STSM_N · 从寄存器向共享内存存储矩阵](stsm.cpp)
-  - `SM90_U32x4_STSM_N` 描述以非转置方式写入共享内存的矩阵存储指令.
-  - 每线程提供 4 个 32 位字, 对应一个 128 位目标访问. 只检查类型.
-  - 先修 [s_registers.cu](../arch/s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp)
+- [ ] [SM90_U32x4_STSM_N · 非转置写入共享内存](stsm.cu)
+  - `SM90_U32x4_STSM_N` 一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字.
+  - 同一逻辑元素从寄存器写入非转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量.
+  - 先修 [partition_s.cpp](../atom/partition_s.cpp), [partition_d.cpp](../atom/partition_d.cpp), [make_fragment_like.cpp](../algorithm/make_fragment_like.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [shape_of.cpp](../layout/shape_of.cpp), [s_registers.cu](../arch/s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp)
+
+- [ ] [SM90_U32x2_STSM_N · 非转置写入共享内存](stsm_x2.cu)
+  - `SM90_U32x2_STSM_N` 一个 warp 每次存储 2 个 8×8 的 16 位矩阵. 每线程提供 2 个打包的 32 位源字.
+  - 同一逻辑元素从寄存器写入非转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量.
+  - 先修 [partition_s.cpp](../atom/partition_s.cpp), [partition_d.cpp](../atom/partition_d.cpp), [make_fragment_like.cpp](../algorithm/make_fragment_like.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [shape_of.cpp](../layout/shape_of.cpp), [s_registers.cu](../arch/s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [stsm.cu](stsm.cu)
+
+- [ ] [SM90_U16x4_STSM_T · 转置写入共享内存](stsm_transpose_x2.cu)
+  - `SM90_U16x4_STSM_T` 一个 warp 每次存储 2 个 8×8 的 16 位矩阵. 每线程提供 2 个打包的 32 位源字.
+  - 同一逻辑元素从寄存器写入转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量.
+  - 先修 [partition_s.cpp](../atom/partition_s.cpp), [partition_d.cpp](../atom/partition_d.cpp), [make_fragment_like.cpp](../algorithm/make_fragment_like.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [shape_of.cpp](../layout/shape_of.cpp), [s_registers.cu](../arch/s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [stsm.cu](stsm.cu)
+
+- [ ] [SM90_U16x8_STSM_T · 转置写入共享内存](stsm_transpose_x4.cu)
+  - `SM90_U16x8_STSM_T` 一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字.
+  - 同一逻辑元素从寄存器写入转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量.
+  - 先修 [partition_s.cpp](../atom/partition_s.cpp), [partition_d.cpp](../atom/partition_d.cpp), [make_fragment_like.cpp](../algorithm/make_fragment_like.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [shape_of.cpp](../layout/shape_of.cpp), [s_registers.cu](../arch/s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [stsm.cu](stsm.cu), [stsm_transpose_x2.cu](stsm_transpose_x2.cu)
 
 - [ ] [make_fragment_A · 从已分片的 A 构造操作数](make_fragment_a.cpp)
   - `make_fragment_A` 接收已按线程划分的视图, 根据乘加类型构造乘加所需的片段.
@@ -95,3 +110,8 @@
   - `MMA_64x8x8_F32TF32TF32_RS_TN` 指定 WGMMA 指令的输入格式、操作数来源和累加形状.
   - 每线程 A 操作数由 4 个 uint32_t 表示. B 用一个 64 位描述符, C 有 4 个 float.
   - 先修 [ss_64.cpp](ss_64.cpp), [gmma_fma.cpp](../arch/gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp)
+
+- [ ] [as_position_independent_swizzle_tensor · 把共享指针的重排移到张量布局](as_position_independent_swizzle_tensor.cu)
+  - `as_position_independent_swizzle_tensor` 在满足对齐的共享内存上, 将字节地址重排转换成元素布局重排, 保留对应元素的地址.
+  - 对一块 K 主序 tile 逐项核对转换前后的元素地址和值. 对普通共享视图也核对地址保持.
+  - 先修 [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [data.cpp](../tensor/data.cpp), [layout_k_sw32_atom.cpp](../arch/layout_k_sw32_atom.cpp), [tile_to_shape.cpp](../arch/tile_to_shape.cpp)

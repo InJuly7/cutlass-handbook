@@ -86,3 +86,13 @@
   - `tma_desc_wait_group` 等待本线程此前提交组读完源数据. 对应 tma_store_wait<0> 的读取等待.
   - 提交一个实际写出组并用 tma_desc_wait_group() 等待. kernel 结束后核对写出的 16 个元素与区域外的哨兵值.
   - 先修 [tma_store_wait.cu](../arch/tma_store_wait.cu), [tma_desc_commit_group.cu](tma_desc_commit_group.cu), [store_2d.cu](store_2d.cu)
+
+- [ ] [make_tma_copy_A_sm90 · 从 MNK 构造 A 操作数的 TMA 计划](make_tma_copy_a_sm90.cu)
+  - `make_tma_copy_A_sm90` 保留 M 和 K 两轴生成 tile, 多播参与者取自集群 N 轴.
+  - 对于 MNK = (8, 4, 16), 提取 8×16 的 tile. 改变集群 N 轴后, 计划参与者数量从 1 变为 2.
+  - 先修 [multicast.cu](multicast.cu), [tile_size.cpp](../atom/tile_size.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)
+
+- [ ] [make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划](make_tma_copy_b_sm90.cu)
+  - `make_tma_copy_B_sm90` 保留 N 和 K 两轴生成 tile, 多播参与者取自集群 M 轴.
+  - 对于 MNK = (8, 4, 16), 提取 4×16 的 tile. 改变集群 M 轴后, 计划参与者数量从 1 变为 2.
+  - 先修 [multicast.cu](multicast.cu), [tile_size.cpp](../atom/tile_size.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)

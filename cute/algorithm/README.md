@@ -58,3 +58,18 @@
 - [ ] [组合 · 用坐标谓词保护二维边缘块](predicated_copy_2d.cpp)
   - 线程块形状是 4×6, 逻辑矩阵是 3×5. 只有有效坐标写入, 其余位置保留哨兵值.
   - 先修 [copy_if.cpp](copy_if.cpp), [elem_less.cpp](../tensor/elem_less.cpp), [lazy_transform.cpp](../tensor/lazy_transform.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [组合 · 分块计算注意力并重标定旧输出](online_attention.cpp)
+  - 依次处理两个 K/V tile. 第二个 tile 抬高最大分数时, 按相同尺度更新旧分母和旧输出.
+  - 最后的输出和 log-sum-exp 与直接逐元素参考实现一致.
+  - 先修 [gemm.cpp](gemm.cpp), [clear.cpp](clear.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [组合 · 从 log-sum-exp 重算概率并求注意力梯度](attention_backward.cpp)
+  - 从 QK 和前向 log-sum-exp 重算 P. 从输出和 dO 的内积求行校正项, 再得到 softmax 对 QK 的梯度.
+  - 用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对.
+  - 先修 [online_attention.cpp](online_attention.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)
+
+- [ ] [组合 · 按 log-sum-exp 合并独立的 KV 分片](split_kv_combine.cpp)
+  - 每个分片保存已归一化的局部输出和局部 log-sum-exp. 合并时按分片分母占全局分母的比例加权.
+  - 验证空分片权重为零. 全部位置被遮蔽的行输出为零, log-sum-exp 为负无穷.
+  - 先修 [online_attention.cpp](online_attention.cpp), [local_tile.cpp](../tensor/local_tile.cpp), [fill.cpp](fill.cpp)

@@ -206,3 +206,23 @@
   - `make_fragment_C` 以已分好的输出视图为输入, 创建本线程的私有片段.
   - 输出视图有 4 个元素, 寄存器片段有同样的元素数. 写片段不会修改输出视图.
   - 先修 [partition_fragment_c.cpp](partition_fragment_c.cpp), [fill.cpp](../algorithm/fill.cpp)
+
+- [ ] [get_layoutB_TV · 把线程编号和槽位映射到 B 的偏移](get_layout_b_tv.cpp)
+  - `get_layoutB_TV` 导出 TiledMMA 对 B 的线程和值布局, 参考偏移以紧凑的 N、K 轴为序.
+  - 一个 warp 的所有槽位与 partition_B 返回的线性索引逐项一致.
+  - 先修 [partition_b.cpp](partition_b.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [get_layoutC_TV · 把线程编号和槽位映射到 C 的偏移](get_layout_c_tv.cpp)
+  - `get_layoutC_TV` 导出 TiledMMA 对 C 的线程和值布局, 参考偏移以紧凑的 M、N 轴为序.
+  - 一个 warp 的所有槽位与 partition_C 返回的线性索引逐项一致.
+  - 先修 [partition_c.cpp](partition_c.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [SM80_16x8x16_F32F16F16F32_TN · F16 输入与 FP32 累加](sm80_mma_f16_f32.cu)
+  - `SM80_16x8x16_F32F16F16F32_TN` 用一个 warp 计算 16×8×16 的矩阵乘加, 在 FP32 中读写累加器.
+  - 每项输入都为 0.25. 从 4096.25 开始, 两次 K=16 的乘加分别得到 4097.25 和 4098.25, 保留 FP32 小数.
+  - 先修 [mma_accumulate.cu](mma_accumulate.cu), [value_type.cpp](../tensor/value_type.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [SM80_16x8x16_F32BF16BF16F32_TN · BF16 输入与 FP32 累加](sm80_mma_bf16_f32.cu)
+  - `SM80_16x8x16_F32BF16BF16F32_TN` 用一个 warp 计算 16×8×16 的矩阵乘加, 在 FP32 中读写累加器.
+  - 每项输入都为 0.25. 从 4096.25 开始, 两次 K=16 的乘加分别得到 4097.25 和 4098.25, 保留 FP32 小数.
+  - 先修 [mma_accumulate.cu](mma_accumulate.cu), [value_type.cpp](../tensor/value_type.cpp), [bf16.cpp](../../cutlass/numeric/bf16.cpp), [sm80_mma_f16_f32.cu](sm80_mma_f16_f32.cu)

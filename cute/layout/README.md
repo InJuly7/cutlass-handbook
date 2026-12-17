@@ -152,3 +152,8 @@
   - `LayoutLeft` 为 make_layout 选择首轴连续的步长, 与 GenColMajor 为同一类型.
   - 3×4 的坐标 (1,2) 对应偏移 7.
   - 先修 [gen_col_major.cpp](gen_col_major.cpp)
+
+- [ ] [get_nonswizzle_portion · 取出重排之前的布局](get_nonswizzle_portion.cpp)
+  - `get_nonswizzle_portion` 从带 Swizzle 的组合布局里取出底层坐标到偏移的映射. 普通布局原样返回.
+  - 同一坐标在重排前后的偏移不同. 取出底层布局后, 对所有偏移恢复原有的计算结果.
+  - 先修 [swizzle.cpp](swizzle.cpp)

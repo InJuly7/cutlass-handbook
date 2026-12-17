@@ -146,3 +146,8 @@
   - `ArrayEngine` 以固定容量保存元素, 用 begin 取得传给张量的迭代器.
   - 容器内 4 个 int 与张量视图共享存储. 写入 (1,1) 后底层偏移 3 发生变化.
   - 先修 [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [domain_offset · 从共享缓冲区切到某条序列的起点](domain_offset.cpp)
+  - `domain_offset` 从给定坐标移动张量视图的原点, 保留视图形状. 有效访问范围由调用者控制.
+  - 原点移动到 (2, 0) 后, 用 local_tile 只访问剩余的两行. 读写仍作用在原来的存储.
+  - 先修 [local_tile.cpp](local_tile.cpp), [data.cpp](data.cpp)
