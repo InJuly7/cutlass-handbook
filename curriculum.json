@@ -269,6 +269,7 @@
       "tiled_mma.cpp",
       "tile_size.cpp",
       "print.cpp",
+      "print_latex.cpp",
       "partition_a.cpp",
       "partition_b.cpp",
       "partition_c.cpp",

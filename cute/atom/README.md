@@ -123,6 +123,13 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 输出中的 ThrLayoutVMNK 包含 32 个线程, 指令形状为 16×8×16. 不执行乘加.
   - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp)
 
+- [ ] [print_latex · 绘制线程和值的分块映射](print_latex.cpp)
+  - `print_latex` 将分块复制或乘加计划的线程和值映射写成 LaTeX TikZ 源码
+  - TiledCopy 的两个 TikZ 网格分别描述源和目的位置。
+  - TiledMMA 的三个 TikZ 网格分别描述输出 C、输入 A 和输入 B。
+  - 这里两个计划都使用 32 个线程。无参数时输出复制图，传入 mma 时输出乘加图。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [make_tiled_mma.cpp](make_tiled_mma.cpp)
+
 - [ ] [partition_A · 定位线程的左输入](partition_a.cpp)
   - `partition_A` 按乘加计划把 A(M,K) 映射为当前线程的输入视图. 附加的块编号轴仍保留在末尾.
   - 每个线程在每个块中持有 8 个位置. 两个块内的同一位置沿 K 相差 16, 32 个线程合计覆盖所有坐标一次.

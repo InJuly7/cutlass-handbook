@@ -1,4 +1,4 @@
-# 学习进度 0/1337
+# 学习进度 0/1338
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -244,7 +244,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/123</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/124</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -271,6 +271,7 @@
 - ⬜ [TiledMMA · 从返回值推导乘加计划类型](cute/atom/tiled_mma.cpp)
 - ⬜ [tile_size · 读取三个轴的覆盖范围](cute/atom/tile_size.cpp)
 - ⬜ [print · 查看乘加布局](cute/atom/print.cpp)
+- ⬜ [print_latex · 绘制线程和值的分块映射](cute/atom/print_latex.cpp)
 - ⬜ [partition_A · 定位线程的左输入](cute/atom/partition_a.cpp)
 - ⬜ [partition_B · 定位线程的右输入](cute/atom/partition_b.cpp)
 - ⬜ [partition_C · 线程持有的输出视图](cute/atom/partition_c.cpp)
