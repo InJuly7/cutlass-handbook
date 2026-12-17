@@ -186,3 +186,18 @@
   - `is_smem` 从 CuTe 指针或张量类型递归检查共享内存标签.
   - 同一底层存储包装成不同标签, 由静态断言检查类型判断.
   - 先修 [is_rmem.cpp](is_rmem.cpp)
+
+- [ ] [uint_bit · 按逻辑位宽选无符号访问类型](uint_bit.cpp)
+  - `uint_bit` 按指定位宽查找对应的整数类型，使用 type 取得结果。
+  - 核对 32 位访问和 128 位向量访问对应的类型。
+  - 先修 [uint128.cpp](uint128.cpp)
+
+- [ ] [uint_bit_t · 直接取得按位宽选出的类型](uint_bit_t.cpp)
+  - `uint_bit_t` 按编译期位数返回对应的无符号标量或宽向量类型。
+  - 将两个 8 字节元素所需的位宽换算为一个 128 位访问类型。
+  - 先修 [uint_bit.cpp](uint_bit.cpp)
+
+- [ ] [uint_byte_t · 按字节数选择向量访问类型](uint_byte_t.cpp)
+  - `uint_byte_t` 以字节为单位查询无符号访问类型。
+  - 用四个 4 字节元素组成一组，核对查询返回 16 字节类型。
+  - 先修 [uint_bit_t.cpp](uint_bit_t.cpp)

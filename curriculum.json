@@ -44,7 +44,9 @@
       "is_valid.cpp",
       "filter_zeros.cpp",
       "underscore.cpp",
-      "product.cpp"
+      "product.cpp",
+      "idx2crd.cpp",
+      "repeat_like.cpp"
     ]
   },
   {
@@ -118,7 +120,10 @@
       "aligned_struct.cpp",
       "is_rmem.cpp",
       "is_gmem.cpp",
-      "is_smem.cpp"
+      "is_smem.cpp",
+      "uint_bit.cpp",
+      "uint_bit_t.cpp",
+      "uint_byte_t.cpp"
     ]
   },
   {
@@ -678,6 +683,16 @@
       "reference_conv3d_fprop.cu",
       "reference_conv3d_dgrad.cu",
       "reference_conv3d_wgrad.cu"
+    ]
+  },
+  {
+    "path": "cute/util",
+    "title": "CuTe 转发与调试工具",
+    "summary": "验证 host 和 device 通用的参数转发，以及设备端日志的线程筛选。",
+    "demos": [
+      "forward.cpp",
+      "move.cpp",
+      "thread0.cu"
     ]
   }
 ]

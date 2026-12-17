@@ -1,8 +1,8 @@
-# 学习进度 0/562
+# 学习进度 0/570
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/41</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/43</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -47,6 +47,8 @@
 - ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
 - ⬜ [cute::Underscore · 切片时保留一个维度](cute/layout/underscore.cpp)
 - ⬜ [cute::product · 计算嵌套形状的总元素数](cute/layout/product.cpp)
+- ⬜ [idx2crd · 把线性索引分解成坐标](cute/layout/idx2crd.cpp)
+- ⬜ [repeat_like · 保持嵌套结构并替换叶子](cute/layout/repeat_like.cpp)
 
 </details>
 
@@ -81,7 +83,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/36</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/39</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -121,6 +123,9 @@
 - ⬜ [is_rmem · 核对寄存器张量的地址空间标签](cute/tensor/is_rmem.cpp)
 - ⬜ [is_gmem · 判断视图是否带全局内存标签](cute/tensor/is_gmem.cpp)
 - ⬜ [is_smem · 判断视图是否带共享内存标签](cute/tensor/is_smem.cpp)
+- ⬜ [uint_bit · 按逻辑位宽选无符号访问类型](cute/tensor/uint_bit.cpp)
+- ⬜ [uint_bit_t · 直接取得按位宽选出的类型](cute/tensor/uint_bit_t.cpp)
+- ⬜ [uint_byte_t · 按字节数选择向量访问类型](cute/tensor/uint_byte_t.cpp)
 
 </details>
 
@@ -680,5 +685,15 @@
 - ⬜ [cutlass::reference::device::Conv3dFprop · 运行参考三维前向卷积](cutlass/conv/reference_conv3d_fprop.cu)
 - ⬜ [cutlass::reference::device::Conv3dDgrad · 运行参考三维梯度卷积](cutlass/conv/reference_conv3d_dgrad.cu)
 - ⬜ [cutlass::reference::device::Conv3dWgrad · 运行参考三维梯度卷积](cutlass/conv/reference_conv3d_wgrad.cu)
+
+</details>
+
+<details><summary>cute/util · CuTe 转发与调试工具 · 0/3</summary>
+
+[主题说明](cute/util/README.md)
+
+- ⬜ [cute::forward · 保留转发参数的值类别](cute/util/forward.cpp)
+- ⬜ [cute::move · 允许接收方取得资源](cute/util/move.cpp)
+- ⬜ [thread0 · 只让整个网格的首线程执行](cute/util/thread0.cu)
 
 </details>

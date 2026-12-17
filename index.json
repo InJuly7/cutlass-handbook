@@ -758,6 +758,43 @@
     ]
   },
   {
+    "id": "cute.layout.idx2crd",
+    "learned": false,
+    "title": "idx2crd · 把线性索引分解成坐标",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "idx2crd": "在紧凑形状中还原坐标。默认首轴变化最快，也支持显式紧凑步长。"
+    },
+    "knowledge_points": [
+      "同一索引 13 在 4 × 8 形状的两种紧凑步长下还原为 (1, 3) 和 (1, 5)。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape",
+      "cute.layout.make_stride"
+    ]
+  },
+  {
+    "id": "cute.layout.repeat_like",
+    "learned": false,
+    "title": "repeat_like · 保持嵌套结构并替换叶子",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "repeat_like": "沿给定整数元组的结构，把每个叶子替换成同一个指定值。"
+    },
+    "knowledge_points": [
+      "保持 ((2, 3), 4) 的层级，并把所有叶子设为静态 1，得到可作为布局占位的 ((1, 1), 1)。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1854,6 +1891,60 @@
     ],
     "prerequisites": [
       "cute.tensor.is_rmem"
+    ]
+  },
+  {
+    "id": "cute.tensor.uint_bit",
+    "learned": false,
+    "title": "uint_bit · 按逻辑位宽选无符号访问类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "uint_bit": "按指定位宽查找对应的整数类型，使用 type 取得结果。"
+    },
+    "knowledge_points": [
+      "核对 32 位访问和 128 位向量访问对应的类型。"
+    ],
+    "prerequisites": [
+      "cute.tensor.uint128"
+    ]
+  },
+  {
+    "id": "cute.tensor.uint_bit_t",
+    "learned": false,
+    "title": "uint_bit_t · 直接取得按位宽选出的类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "uint_bit_t": "按编译期位数返回对应的无符号标量或宽向量类型。"
+    },
+    "knowledge_points": [
+      "将两个 8 字节元素所需的位宽换算为一个 128 位访问类型。"
+    ],
+    "prerequisites": [
+      "cute.tensor.uint_bit"
+    ]
+  },
+  {
+    "id": "cute.tensor.uint_byte_t",
+    "learned": false,
+    "title": "uint_byte_t · 按字节数选择向量访问类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "uint_byte_t": "以字节为单位查询无符号访问类型。"
+    },
+    "knowledge_points": [
+      "用四个 4 字节元素组成一组，核对查询返回 16 字节类型。"
+    ],
+    "prerequisites": [
+      "cute.tensor.uint_bit_t"
     ]
   },
   {
@@ -10763,5 +10854,54 @@
       "cutlass.gemm.status"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.util.forward",
+    "learned": false,
+    "title": "cute::forward · 保留转发参数的值类别",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::forward": "在 host 和 device 的模板调用中按推导出的类型转发实参。"
+    },
+    "knowledge_points": [
+      "同一个转发函数将左值送到左值重载，将临时值送到右值重载。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.util.move",
+    "learned": false,
+    "title": "cute::move · 允许接收方取得资源",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::move": "把表达式转换成右值引用，使移动构造函数可用。"
+    },
+    "knowledge_points": [
+      "从具名所有者初始化另一个所有者，核对指针和存储值已经转移。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.util.thread0",
+    "learned": false,
+    "title": "thread0 · 只让整个网格的首线程执行",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "thread0": "在设备端只选中第一个 block 的第一个线程。"
+    },
+    "knowledge_points": [
+      "两个 block 各启动一个 warp，只允许索引 0 的线程写 1。"
+    ],
+    "prerequisites": []
   }
 ]

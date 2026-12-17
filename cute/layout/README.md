@@ -212,3 +212,13 @@
   - `cute::product` 递归相乘整数元组的叶子。静态输入保持编译期结果。
   - 用嵌套 tile 核对元素总数能否被参与线程数整除，再用动态轴验证结果。
   - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [idx2crd · 把线性索引分解成坐标](idx2crd.cpp)
+  - `idx2crd` 在紧凑形状中还原坐标。默认首轴变化最快，也支持显式紧凑步长。
+  - 同一索引 13 在 4 × 8 形状的两种紧凑步长下还原为 (1, 3) 和 (1, 5)。
+  - 先修 [make_shape.cpp](make_shape.cpp), [make_stride.cpp](make_stride.cpp)
+
+- [ ] [repeat_like · 保持嵌套结构并替换叶子](repeat_like.cpp)
+  - `repeat_like` 沿给定整数元组的结构，把每个叶子替换成同一个指定值。
+  - 保持 ((2, 3), 4) 的层级，并把所有叶子设为静态 1，得到可作为布局占位的 ((1, 1), 1)。
+  - 先修 [make_shape.cpp](make_shape.cpp)
