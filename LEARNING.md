@@ -1,4 +1,4 @@
-# 学习进度 0/1151
+# 学习进度 0/1160
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1215,7 +1215,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/34</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/42</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1253,10 +1253,18 @@
 - ⬜ [DefaultMma · 从架构、元素和访问对齐配置生成主循环](cutlass/gemm/v2/default_mma.cu)
 - ⬜ [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](cutlass/gemm/v2/mma_pipelined.cu)
 - ⬜ [MmaMultistage · 组装 SM80 的三级异步 CTA 主循环](cutlass/gemm/v2/mma_multistage.cu)
+- ⬜ [VisitorCompute · 用可配置的逐元素函数合并尾处理片段](cutlass/gemm/v2/sm80_visitor_compute.cu)
+- ⬜ [VisitorScalarBroadcast · 向尾处理片段广播按批次选择的标量](cutlass/gemm/v2/sm80_visitor_scalar_broadcast.cu)
+- ⬜ [VisitorRowBroadcast · 沿 M 轴广播一个随 N 变化的行向量](cutlass/gemm/v2/sm80_visitor_row_broadcast.cu)
+- ⬜ [VisitorColBroadcast · 沿 N 轴广播一个随 M 变化的列向量](cutlass/gemm/v2/sm80_visitor_col_broadcast.cu)
+- ⬜ [VisitorAuxLoad · 由尾处理线程图按步载入辅助矩阵片段](cutlass/gemm/v2/sm80_visitor_aux_load.cu)
+- ⬜ [ThreadblockSwizzleStreamK · 把一个输出 tile 的 K 迭代分给多个 CTA](cutlass/gemm/v2/threadblock_swizzle_stream_k.cu)
+- ⬜ [GemmUniversalStreamk · 为经典 GEMM 主循环接入 Stream-K 的分派和规约](cutlass/gemm/v2/gemm_universal_stream_k.cu)
+- ⬜ [TileWorkDesc · 判断一个 Stream-K CTA 是否负责 tile 在 K 轴上的首段或末段](cutlass/gemm/v2/stream_k_tile_work_desc.cu)
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/6</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/7</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1266,6 +1274,7 @@
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
 - ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
 - ⬜ [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](cutlass/epilogue/threadblock/epilogue_with_visitor_from_existing_epilogue.cu)
+- ⬜ [EpilogueWithVisitorCallbacks · 将 SM80 输出的 epilogue 数据交换接到回调树](cutlass/epilogue/threadblock/epilogue_with_visitor_callbacks.cu)
 
 </details>
 

@@ -22261,7 +22261,8 @@
       "Sm80EVT": "将累加器读取接到辅助输出节点"
     },
     "knowledge_points": [
-      "用一个叶节点和一个根节点构成 SM80 尾处理树，实例化用于设备参数封送的 Arguments。"
+      "用一个叶节点和一个根节点构成 SM80 尾处理树，实例化用于设备参数封送的 Arguments。",
+      "在编译期核对 Sm80EVT 与 TreeVisitor2x 指向同一模板。Flux 用后者的模板实参提取树节点。"
     ],
     "prerequisites": [
       "cutlass.epilogue.round_style",
@@ -22553,6 +22554,197 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.sm80_visitor_compute",
+    "learned": false,
+    "title": "VisitorCompute · 用可配置的逐元素函数合并尾处理片段",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorCompute": "用可配置的逐元素函数合并尾处理片段"
+    },
+    "knowledge_points": [
+      "将整数及半精度输入转换为 FP32，做加法后再转回 FP16，对一个 warp 的 128 个输出逐项核对。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.epilogue.round_style",
+      "cutlass.numeric.half_t",
+      "cute.layout.make_shape",
+      "cutlass.epilogue.plus",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_visitor_scalar_broadcast",
+    "learned": false,
+    "title": "VisitorScalarBroadcast · 向尾处理片段广播按批次选择的标量",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorScalarBroadcast": "向尾处理片段广播按批次选择的标量"
+    },
+    "knowledge_points": [
+      "对同一个 warp 分别读取两个批次的标量，核对每 lane 的四个元素都使用该批次值。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cute.layout.stride_type",
+      "cute.layout.make_shape",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_visitor_row_broadcast",
+    "learned": false,
+    "title": "VisitorRowBroadcast · 沿 M 轴广播一个随 N 变化的行向量",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorRowBroadcast": "沿 M 轴广播一个随 N 变化的行向量"
+    },
+    "knowledge_points": [
+      "单 warp 对照各 lane 的列坐标，核对连续四个元素，并验证空指针时用默认值填满片段。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cute.layout.stride_type",
+      "cute.layout.make_shape",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_visitor_col_broadcast",
+    "learned": false,
+    "title": "VisitorColBroadcast · 沿 N 轴广播一个随 M 变化的列向量",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorColBroadcast": "沿 N 轴广播一个随 M 变化的列向量"
+    },
+    "knowledge_points": [
+      "单 warp 对照各 lane 的行坐标，核对同一行值广播到四个输出元素，并校验空指针默认值。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cute.layout.make_shape",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_visitor_aux_load",
+    "learned": false,
+    "title": "VisitorAuxLoad · 由尾处理线程图按步载入辅助矩阵片段",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorAuxLoad": "由尾处理线程图按步载入辅助矩阵片段"
+    },
+    "knowledge_points": [
+      "以 40 元素行跨距读一个 32×32 辅助矩阵，逐 lane 核对首个四元片段的行列坐标和值。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cute.layout.stride_type",
+      "cute.layout.make_shape",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.threadblock_swizzle_stream_k",
+    "learned": false,
+    "title": "ThreadblockSwizzleStreamK · 把一个输出 tile 的 K 迭代分给多个 CTA",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ThreadblockSwizzleStreamK": "把一个输出 tile 的 K 迭代分给多个 CTA"
+    },
+    "knowledge_points": [
+      "固定切分因子为 4，验证两个输出 tile 各分成四个工作区间，网格对齐到一个 16 SM 的波次，并对照单 SM 的数据并行分派。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.universal_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_stream_k",
+    "learned": false,
+    "title": "GemmUniversalStreamk · 为经典 GEMM 主循环接入 Stream-K 的分派和规约",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalStreamk": "为经典 GEMM 主循环接入 Stream-K 的分派和规约"
+    },
+    "knowledge_points": [
+      "复用同一个 32×32 tile GEMM 的主循环与 epilogue，核对 Stream-K 内核的调度类型、warp 数和规约工作区容量。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_kernel",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.v2.threadblock_swizzle_stream_k",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.stream_k_tile_work_desc",
+    "learned": false,
+    "title": "TileWorkDesc · 判断一个 Stream-K CTA 是否负责 tile 在 K 轴上的首段或末段",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileWorkDesc": "判断一个 Stream-K CTA 是否负责 tile 在 K 轴上的首段或末段"
+    },
+    "knowledge_points": [
+      "根据全局问题的 K 长度区分首段、中段和尾段，单 warp 核对两个标记的所有组合。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_kernel",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.gemm_universal_stream_k",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.v2.threadblock_swizzle_stream_k",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
     "learned": false,
     "title": "make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述",
@@ -22687,6 +22879,38 @@
       "cutlass.gemm.scale_type",
       "cutlass.epilogue.threadblock.shared_load_iterator",
       "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.epilogue_with_visitor_callbacks",
+    "learned": false,
+    "title": "EpilogueWithVisitorCallbacks · 将 SM80 输出的 epilogue 数据交换接到回调树",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueWithVisitorCallbacks": "将 SM80 输出的 epilogue 数据交换接到回调树"
+    },
+    "knowledge_points": [
+      "复用默认 TensorOp epilogue 的 warp 交换并挂接累加器到辅助输出回调，核对两级缓冲的类型与参数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_kernel",
+      "cutlass.epilogue.round_style",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.v2.sm80_evt_tree",
+      "cute.layout.stride_type",
+      "cutlass.gemm.v2.sm80_visitor_acc_fetch",
+      "cutlass.gemm.v2.sm80_visitor_aux_store",
       "cutlass.numeric.half_t"
     ],
     "cuda_arch": "sm_90a"

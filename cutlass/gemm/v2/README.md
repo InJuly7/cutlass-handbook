@@ -131,6 +131,7 @@
 - [ ] [Sm80EVT · 将累加器读取接到辅助输出节点](sm80_evt_tree.cu)
   - `Sm80EVT` 将累加器读取接到辅助输出节点
   - 用一个叶节点和一个根节点构成 SM80 尾处理树，实例化用于设备参数封送的 Arguments。
+  - 在编译期核对 Sm80EVT 与 TreeVisitor2x 指向同一模板。Flux 用后者的模板实参提取树节点。
   - CUDA 目标架构 `sm_90a`
   - 先修 [round_style.cu](../../epilogue/round_style.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [output_tile_thread_layout.cu](output_tile_thread_layout.cu), [sm80.cpp](../sm80.cpp), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [sm80_visitor_acc_fetch.cu](sm80_visitor_acc_fetch.cu), [sm80_visitor_aux_store.cu](sm80_visitor_aux_store.cu), [half_t.cpp](../../numeric/half_t.cpp)
 
@@ -205,3 +206,51 @@
   - 显式把全局和共享迭代器、缓存策略与调度级数接到主循环，核对三阶段配置等于构建器选出的类型。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma.cu](default_mma.cu), [gemm_shape.cu](../gemm_shape.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [VisitorCompute · 用可配置的逐元素函数合并尾处理片段](sm80_visitor_compute.cu)
+  - `VisitorCompute` 用可配置的逐元素函数合并尾处理片段
+  - 将整数及半精度输入转换为 FP32，做加法后再转回 FP16，对一个 warp 的 128 个输出逐项核对。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../../numeric/array.cpp), [round_style.cu](../../epilogue/round_style.cu), [half_t.cpp](../../numeric/half_t.cpp), [make_shape.cpp](../../../cute/layout/make_shape.cpp), [plus.cpp](../../epilogue/plus.cpp), [ev_visit.cu](../../epilogue/ev_visit.cu)
+
+- [ ] [VisitorScalarBroadcast · 向尾处理片段广播按批次选择的标量](sm80_visitor_scalar_broadcast.cu)
+  - `VisitorScalarBroadcast` 向尾处理片段广播按批次选择的标量
+  - 对同一个 warp 分别读取两个批次的标量，核对每 lane 的四个元素都使用该批次值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../../numeric/array.cpp), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [make_shape.cpp](../../../cute/layout/make_shape.cpp), [ev_visit.cu](../../epilogue/ev_visit.cu)
+
+- [ ] [VisitorRowBroadcast · 沿 M 轴广播一个随 N 变化的行向量](sm80_visitor_row_broadcast.cu)
+  - `VisitorRowBroadcast` 沿 M 轴广播一个随 N 变化的行向量
+  - 单 warp 对照各 lane 的列坐标，核对连续四个元素，并验证空指针时用默认值填满片段。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../../numeric/array.cpp), [gemm_shape.cu](../gemm_shape.cu), [output_tile_thread_layout.cu](output_tile_thread_layout.cu), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [make_shape.cpp](../../../cute/layout/make_shape.cpp), [ev_visit.cu](../../epilogue/ev_visit.cu)
+
+- [ ] [VisitorColBroadcast · 沿 N 轴广播一个随 M 变化的列向量](sm80_visitor_col_broadcast.cu)
+  - `VisitorColBroadcast` 沿 N 轴广播一个随 M 变化的列向量
+  - 单 warp 对照各 lane 的行坐标，核对同一行值广播到四个输出元素，并校验空指针默认值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../../numeric/array.cpp), [gemm_shape.cu](../gemm_shape.cu), [output_tile_thread_layout.cu](output_tile_thread_layout.cu), [make_shape.cpp](../../../cute/layout/make_shape.cpp), [ev_visit.cu](../../epilogue/ev_visit.cu)
+
+- [ ] [VisitorAuxLoad · 由尾处理线程图按步载入辅助矩阵片段](sm80_visitor_aux_load.cu)
+  - `VisitorAuxLoad` 由尾处理线程图按步载入辅助矩阵片段
+  - 以 40 元素行跨距读一个 32×32 辅助矩阵，逐 lane 核对首个四元片段的行列坐标和值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../../numeric/array.cpp), [gemm_shape.cu](../gemm_shape.cu), [output_tile_thread_layout.cu](output_tile_thread_layout.cu), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [make_shape.cpp](../../../cute/layout/make_shape.cpp), [ev_visit.cu](../../epilogue/ev_visit.cu)
+
+- [ ] [ThreadblockSwizzleStreamK · 把一个输出 tile 的 K 迭代分给多个 CTA](threadblock_swizzle_stream_k.cu)
+  - `ThreadblockSwizzleStreamK` 把一个输出 tile 的 K 迭代分给多个 CTA
+  - 固定切分因子为 4，验证两个输出 tile 各分成四个工作区间，网格对齐到一个 16 SM 的波次，并对照单 SM 的数据并行分派。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [universal_mode.cpp](../universal_mode.cpp)
+
+- [ ] [GemmUniversalStreamk · 为经典 GEMM 主循环接入 Stream-K 的分派和规约](gemm_universal_stream_k.cu)
+  - `GemmUniversalStreamk` 为经典 GEMM 主循环接入 Stream-K 的分派和规约
+  - 复用同一个 32×32 tile GEMM 的主循环与 epilogue，核对 Stream-K 内核的调度类型、warp 数和规约工作区容量。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_kernel.cu](default_gemm_kernel.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [threadblock_swizzle_stream_k.cu](threadblock_swizzle_stream_k.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [TileWorkDesc · 判断一个 Stream-K CTA 是否负责 tile 在 K 轴上的首段或末段](stream_k_tile_work_desc.cu)
+  - `TileWorkDesc` 判断一个 Stream-K CTA 是否负责 tile 在 K 轴上的首段或末段
+  - 根据全局问题的 K 长度区分首段、中段和尾段，单 warp 核对两个标记的所有组合。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_kernel.cu](default_gemm_kernel.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [gemm_universal_stream_k.cu](gemm_universal_stream_k.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [threadblock_swizzle_stream_k.cu](threadblock_swizzle_stream_k.cu), [half_t.cpp](../../numeric/half_t.cpp)

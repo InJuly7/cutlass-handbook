@@ -11,7 +11,8 @@
     "Sm80EVT": "将累加器读取接到辅助输出节点"
   },
   "knowledge_points": [
-    "用一个叶节点和一个根节点构成 SM80 尾处理树，实例化用于设备参数封送的 Arguments。"
+    "用一个叶节点和一个根节点构成 SM80 尾处理树，实例化用于设备参数封送的 Arguments。",
+    "在编译期核对 Sm80EVT 与 TreeVisitor2x 指向同一模板。Flux 用后者的模板实参提取树节点。"
   ],
   "prerequisites": [
     "cutlass.epilogue.round_style",
@@ -50,5 +51,7 @@ using Striding = cute::Stride<int64_t,cute::_1,int64_t>;
 using Store = visits::VisitorAuxStore<ThreadMap,float,cutlass::FloatRoundStyle::round_to_nearest,Striding>;
 using Output = visits::Sm80EVT<Store,visits::VisitorAccFetch>;
 int main() {
+    using Implementation = visits::TreeVisitor2x<Store, visits::VisitorAccFetch>;
+    static_assert(std::is_same_v<Output, Implementation>);
     static_assert(sizeof(typename Output::Arguments)>0);
 }

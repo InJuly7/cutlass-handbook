@@ -37,3 +37,9 @@
   - 从现有 SM80 epilogue 继承累加器、共享内存迭代器及线程交换方式，并确认生成类型接受 Softmax visitor。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_gemm_kernel.cu](../../gemm/v2/default_gemm_kernel.cu), [epilogue_visitor_softmax.cu](epilogue_visitor_softmax.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../../gemm/gemm_shape.cu), [linear_combination.cu](../../gemm/linear_combination.cu), [tensor_op.cu](../../gemm/tensor_op.cu), [op_multiply_add.cu](../../gemm/op_multiply_add.cu), [scale_type.cu](../../gemm/scale_type.cu), [shared_load_iterator.cu](shared_load_iterator.cu), [sm80.cpp](../../gemm/sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [EpilogueWithVisitorCallbacks · 将 SM80 输出的 epilogue 数据交换接到回调树](epilogue_with_visitor_callbacks.cu)
+  - `EpilogueWithVisitorCallbacks` 将 SM80 输出的 epilogue 数据交换接到回调树
+  - 复用默认 TensorOp epilogue 的 warp 交换并挂接累加器到辅助输出回调，核对两级缓冲的类型与参数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_kernel.cu](../../gemm/v2/default_gemm_kernel.cu), [round_style.cu](../round_style.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../../gemm/gemm_shape.cu), [linear_combination.cu](../../gemm/linear_combination.cu), [tensor_op.cu](../../gemm/tensor_op.cu), [op_multiply_add.cu](../../gemm/op_multiply_add.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu), [sm80.cpp](../../gemm/sm80.cpp), [sm80_evt_tree.cu](../../gemm/v2/sm80_evt_tree.cu), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [sm80_visitor_acc_fetch.cu](../../gemm/v2/sm80_visitor_acc_fetch.cu), [sm80_visitor_aux_store.cu](../../gemm/v2/sm80_visitor_aux_store.cu), [half_t.cpp](../../numeric/half_t.cpp)

@@ -1250,7 +1250,15 @@
       "default_mma_core.cu",
       "default_mma.cu",
       "mma_pipelined.cu",
-      "mma_multistage.cu"
+      "mma_multistage.cu",
+      "sm80_visitor_compute.cu",
+      "sm80_visitor_scalar_broadcast.cu",
+      "sm80_visitor_row_broadcast.cu",
+      "sm80_visitor_col_broadcast.cu",
+      "sm80_visitor_aux_load.cu",
+      "threadblock_swizzle_stream_k.cu",
+      "gemm_universal_stream_k.cu",
+      "stream_k_tile_work_desc.cu"
     ]
   },
   {
@@ -1263,7 +1271,8 @@
       "output_predicated_tile_iterator.cu",
       "shared_load_iterator.cu",
       "epilogue_visitor_softmax.cu",
-      "epilogue_with_visitor_from_existing_epilogue.cu"
+      "epilogue_with_visitor_from_existing_epilogue.cu",
+      "epilogue_with_visitor_callbacks.cu"
     ]
   },
   {
