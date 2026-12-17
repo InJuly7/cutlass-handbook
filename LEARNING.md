@@ -1,8 +1,8 @@
-# 学习进度 0/595
+# 学习进度 0/605
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/44</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/52</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -50,6 +50,14 @@
 - ⬜ [idx2crd · 把线性索引分解成坐标](cute/layout/idx2crd.cpp)
 - ⬜ [repeat_like · 保持嵌套结构并替换叶子](cute/layout/repeat_like.cpp)
 - ⬜ [cute::replace · 替换形状或步长的一个轴](cute/layout/replace.cpp)
+- ⬜ [cute::is_constant · 区分静态整数与运行时值](cute/layout/is_constant.cpp)
+- ⬜ [cute::find_if · 寻找第一个符合静态谓词的轴](cute/layout/find_if.cpp)
+- ⬜ [cute::evenly_divides · 检查完整 tile 是否恰好铺满](cute/layout/evenly_divides.cpp)
+- ⬜ [cute::shape_div · 按轴除形状或折叠除数](cute/layout/shape_div.cpp)
+- ⬜ [cute::product_each · 把嵌套形状每个顶层轴压成长度](cute/layout/product_each.cpp)
+- ⬜ [as_arithmetic_tuple · 使坐标可以逐分量相加](cute/layout/as_arithmetic_tuple.cpp)
+- ⬜ [make_coord_iterator · 从指定坐标迭代 tile](cute/layout/make_coord_iterator.cpp)
+- ⬜ [cute::safe_div · 在整除条件下调整访问步长](cute/layout/safe_div.cpp)
 
 </details>
 
@@ -713,12 +721,14 @@
 
 </details>
 
-<details><summary>cute/util · CuTe 转发与调试工具 · 0/3</summary>
+<details><summary>cute/util · CuTe 转发与调试工具 · 0/5</summary>
 
 [主题说明](cute/util/README.md)
 
 - ⬜ [cute::forward · 保留转发参数的值类别](cute/util/forward.cpp)
 - ⬜ [cute::move · 允许接收方取得资源](cute/util/move.cpp)
 - ⬜ [thread0 · 只让整个网格的首线程执行](cute/util/thread0.cu)
+- ⬜ [cute::identity · 传回输入并保留引用属性](cute/util/identity.cpp)
+- ⬜ [cute::for_each · 将同一操作应用到元组的各轴](cute/util/for_each.cpp)
 
 </details>

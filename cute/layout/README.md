@@ -227,3 +227,43 @@
   - `cute::replace` 按编译期下标替换一个轴，保留其他轴的值和结构。
   - 替换第二轴的嵌套形状，核对两侧的静态轴保持原值。
   - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [cute::is_constant · 区分静态整数与运行时值](is_constant.cpp)
+  - `cute::is_constant` 判断类型是否携带指定的编译期整数，接收引用和 const 修饰。
+  - 运行时整数与静态 _1 数值相同，只有静态类型符合谓词。
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [cute::find_if · 寻找第一个符合静态谓词的轴](find_if.cpp)
+  - `cute::find_if` 按顺序评估谓词的编译期真值，返回首个匹配的静态下标。
+  - 在步长 (1, 0, 8) 中定位首个既非 0 也非 1 的步长，再验证全部不匹配时返回元组长度。
+  - 先修 [make_stride.cpp](make_stride.cpp), [is_constant.cpp](is_constant.cpp)
+
+- [ ] [cute::evenly_divides · 检查完整 tile 是否恰好铺满](evenly_divides.cpp)
+  - `cute::evenly_divides` 检查形状的各轴能否按给定 tile 形状整除。
+  - 相同的 4 × 3 tile 可恰好覆盖 8 × 12，遇到 8 × 10 时有尾块。
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [cute::shape_div · 按轴除形状或折叠除数](shape_div.cpp)
+  - `cute::shape_div` 元组除元组时对应轴递归相除。元组除标量时将除数依次分配给各轴。
+  - 核对 (8, 12) 除以 (2, 3) 得到 (4, 4)，除以 4 得到 (2, 12)。
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [cute::product_each · 把嵌套形状每个顶层轴压成长度](product_each.cpp)
+  - `cute::product_each` 分别求每个顶层轴的叶子乘积，保留顶层轴数。
+  - 把 ((2, 3), (4, 5)) 的两个顶层轴转换成 (6, 20)。
+  - 先修 [product.cpp](product.cpp)
+
+- [ ] [as_arithmetic_tuple · 使坐标可以逐分量相加](as_arithmetic_tuple.cpp)
+  - `as_arithmetic_tuple` 保留整数元组的层级，将每层转换为支持坐标算术的元组。
+  - 将全零偏移与嵌套坐标相加，再叠加一组位移，验证每个轴保留对应关系。
+  - 先修 [make_shape.cpp](make_shape.cpp), [repeat_like.cpp](repeat_like.cpp), [get.cpp](get.cpp)
+
+- [ ] [make_coord_iterator · 从指定坐标迭代 tile](make_coord_iterator.cpp)
+  - `make_coord_iterator` 从零坐标或给定起点在形状中前进。默认首轴变化最快。
+  - 从 2 × 3 形状的 (1, 0) 开始，下一次迭代转到 (0, 1)，再前进一步到 (1, 1)。
+  - 先修 [make_shape.cpp](make_shape.cpp), [get.cpp](get.cpp)
+
+- [ ] [cute::safe_div · 在整除条件下调整访问步长](safe_div.cpp)
+  - `cute::safe_div` 用整除前提进行整数除法。静态除法保留编译期值。
+  - 把 8 个窄元素的步长换成每组 4 个元素的步长，分别验证静态和动态输入。
+  - 先修 [make_shape.cpp](make_shape.cpp)

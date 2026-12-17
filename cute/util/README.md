@@ -17,3 +17,13 @@
   - 两个 block 各启动一个 warp，只允许索引 0 的线程写 1。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [cute::identity · 传回输入并保留引用属性](identity.cpp)
+  - `cute::identity` 作为默认变换透传原参数，保留原类型和值类别。
+  - 借助返回的左值引用修改原值，并验证静态整数透传结果。
+  - 先修 [forward.cpp](forward.cpp)
+
+- [ ] [cute::for_each · 将同一操作应用到元组的各轴](for_each.cpp)
+  - `cute::for_each` 遍历元组的顶层元素，并按顺序调用传入的函数。
+  - 分别核对每次调用收到的值和调用次数。
+  - 先修 [make_tuple.cpp](../layout/make_tuple.cpp)

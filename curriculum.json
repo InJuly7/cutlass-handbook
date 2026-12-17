@@ -47,7 +47,15 @@
       "product.cpp",
       "idx2crd.cpp",
       "repeat_like.cpp",
-      "replace.cpp"
+      "replace.cpp",
+      "is_constant.cpp",
+      "find_if.cpp",
+      "evenly_divides.cpp",
+      "shape_div.cpp",
+      "product_each.cpp",
+      "as_arithmetic_tuple.cpp",
+      "make_coord_iterator.cpp",
+      "safe_div.cpp"
     ]
   },
   {
@@ -717,7 +725,9 @@
     "demos": [
       "forward.cpp",
       "move.cpp",
-      "thread0.cu"
+      "thread0.cu",
+      "identity.cpp",
+      "for_each.cpp"
     ]
   }
 ]
