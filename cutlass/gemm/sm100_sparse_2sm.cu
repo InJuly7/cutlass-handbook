@@ -20,7 +20,8 @@
     "cutlass.layout.column_major",
     "cutlass.numeric.half_t",
     "cute.layout.size",
-    "cutlass.gemm.sm100"
+    "cutlass.gemm.sm100",
+    "cutlass.gemm.op_class_sparse_tensor_op"
   ],
   "cuda_arch": "sm_100a"
 }

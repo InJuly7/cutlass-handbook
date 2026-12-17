@@ -1,4 +1,4 @@
-# 学习进度 0/1496
+# 学习进度 0/1503
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -109,7 +109,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/49</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/50</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -124,6 +124,7 @@
 - ⬜ [int4b_t · 用 4 位表示量化权重](cutlass/numeric/int4.cpp)
 - ⬜ [uint4b_t · 用 4 位表示量化权重](cutlass/numeric/uint4.cpp)
 - ⬜ [cutlass::fast_max · 取较大值](cutlass/numeric/fast_max.cpp)
+- ⬜ [cutlass::fast_exp · 计算浮点指数](cutlass/numeric/fast_exp.cpp)
 - ⬜ [cutlass::fast_sqrt · 取非负数的平方根](cutlass/numeric/fast_sqrt.cpp)
 - ⬜ [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](cutlass/numeric/sizeof_bits_v.cpp)
 - ⬜ [float_e2m1_t · 表示有符号的四位浮点输入](cutlass/numeric/float_e2m1_t.cpp)
@@ -518,7 +519,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/26</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/28</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -537,6 +538,8 @@
 - ⬜ [launch_dependent_grids · 在生产者内发出依赖启动信号](cutlass/runtime/launch_dependent_grids.cu)
 - ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
 - ⬜ [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](cutlass/runtime/device_kernel.cu)
+- ⬜ [KernelHardwareInfo::query_device_max_active_clusters · 查询集群的并发上限](cutlass/runtime/query_device_max_active_clusters.cu)
+- ⬜ [KernelHardwareInfo::make_kernel_hardware_info · 按内核配置组装硬件信息](cutlass/runtime/make_kernel_hardware_info.cu)
 - ⬜ [cutlass::Kernel · 将经典 CUTLASS Operator 包装成 CUDA 入口](cutlass/runtime/classic_kernel.cu)
 - ⬜ [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](cutlass/runtime/kernel_launch.cu)
 - ⬜ [cutlass::debug::dump_fragment · 打印选定线程的寄存器片段](cutlass/runtime/dump_fragment.cu)
@@ -1069,7 +1072,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/269</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/273</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1094,6 +1097,8 @@
 - ⬜ [Sm120 · 为 Blackwell SM120 模板提供适用的共享内存上限](cutlass/gemm/sm120.cpp)
 - ⬜ [OpClassTensorOp · 选择张量核心操作类别](cutlass/gemm/tensor_op.cu)
 - ⬜ [OpClassBlockScaledTensorOp · 选择带块尺度的 Tensor Core 操作类别](cutlass/gemm/block_scaled_tensor_op.cpp)
+- ⬜ [OpClassSparseTensorOp · 选择结构化稀疏 Tensor Core 操作类别](cutlass/gemm/op_class_sparse_tensor_op.cpp)
+- ⬜ [OpClassBlockScaledSparseTensorOp · 选择带块尺度的稀疏 Tensor Core 操作类别](cutlass/gemm/op_class_block_scaled_sparse_tensor_op.cpp)
 - ⬜ [EpilogueTileAuto · 自动选择尾处理的分块形状](cutlass/gemm/epilogue_tile.cu)
 - ⬜ [EpilogueScheduleAuto · 自动选择尾处理的调度方式](cutlass/gemm/epilogue_schedule.cu)
 - ⬜ [KernelScheduleAuto · 自动选择主循环的调度方式](cutlass/gemm/kernel_schedule.cu)
@@ -1142,11 +1147,13 @@
 - ⬜ [GemmBatched · 分开设置主维步长和批次跨度](cutlass/gemm/gemm_batched.cu)
 - ⬜ [GemmSplitKParallel · 为 K 分片保留部分结果空间](cutlass/gemm/gemm_splitk_parallel.cu)
 - ⬜ [OpMultiplyAdd · 指定普通乘加运算类别](cutlass/gemm/op_multiply_add.cu)
+- ⬜ [OpMultiplyAddFastAccum · 为 FP8 GEMM 选择快速累加运算标签](cutlass/gemm/op_multiply_add_fast_accum.cpp)
 - ⬜ [GemmArray · 用指针表选择每批数据的地址](cutlass/gemm/gemm_array.cu)
 - ⬜ [Sm75 · 标记 Turing 架构](cutlass/gemm/sm75.cpp)
 - ⬜ [OpMultiplyAddSaturate · 为整数乘加选择饱和操作](cutlass/gemm/op_saturate.cu)
 - ⬜ [SparseGemm · 读取结构化稀疏操作的压缩率](cutlass/gemm/sparse_gemm.cu)
 - ⬜ [PtrArrayTmaWarpSpecializedPingpong · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_pingpong.cu)
+- ⬜ [PtrArrayTmaWarpSpecialized · 为指针数组选择单个尾处理 warp group](cutlass/gemm/ptr_array_tma_warp_specialized.cu)
 - ⬜ [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_cooperative.cu)
 - ⬜ [NoSmemWarpSpecialized · 选择尾处理调度标签](cutlass/gemm/no_smem_warp_specialized.cu)
 - ⬜ [GroupProblemShape · 传递每个专家各自的 GEMM 形状](cutlass/gemm/group_problem_shape.cu)

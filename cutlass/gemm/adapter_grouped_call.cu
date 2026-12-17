@@ -22,7 +22,8 @@
     "cutlass.gemm.internal_stride_a",
     "cutlass.gemm.internal_stride_b",
     "cutlass.gemm.internal_stride_c",
-    "cutlass.gemm.internal_stride_d"
+    "cutlass.gemm.internal_stride_d",
+    "cutlass.runtime.make_kernel_hardware_info"
   ]
 }
 */

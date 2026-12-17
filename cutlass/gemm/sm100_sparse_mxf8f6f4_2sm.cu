@@ -23,7 +23,8 @@
     "cute.layout.size",
     "cutlass.numeric.mx_float4_t",
     "cutlass.gemm.mx_float8_t",
-    "cutlass.gemm.sm100"
+    "cutlass.gemm.sm100",
+    "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
   ],
   "cuda_arch": "sm_100a"
 }

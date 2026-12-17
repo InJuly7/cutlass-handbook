@@ -107,6 +107,16 @@
   - 用编译期分派识别块缩放标签。两个标签都没有运行期字段，块缩放标签单独进入需要输入尺度的分支。
   - 先修 [tensor_op.cu](tensor_op.cu)
 
+- [ ] [OpClassSparseTensorOp · 选择结构化稀疏 Tensor Core 操作类别](op_class_sparse_tensor_op.cpp)
+  - `OpClassSparseTensorOp` 用类型标签向构建器指定结构化稀疏主循环，模板配置决定具体架构和指令。
+  - 以编译期重载核对稀疏操作标签与普通 TensorOp 标签可分别进行类型分派。
+  - 先修 [tensor_op.cu](tensor_op.cu)
+
+- [ ] [OpClassBlockScaledSparseTensorOp · 选择带块尺度的稀疏 Tensor Core 操作类别](op_class_block_scaled_sparse_tensor_op.cpp)
+  - `OpClassBlockScaledSparseTensorOp` 用类型标签选择同时使用结构化稀疏元数据和输入块尺度的主循环类别。
+  - 用编译期重载区分稀疏带尺度、稀疏和带尺度三个操作类别。
+  - 先修 [op_class_sparse_tensor_op.cpp](op_class_sparse_tensor_op.cpp), [block_scaled_tensor_op.cpp](block_scaled_tensor_op.cpp)
+
 - [ ] [EpilogueTileAuto · 自动选择尾处理的分块形状](epilogue_tile.cu)
   - `EpilogueTileAuto` 把尾处理的分块形状交给构建器在编译期选择.
   - 该标签没有运行时字段. 具体选择还取决于架构和输入类型.
@@ -362,6 +372,11 @@
   - 操作类别可以从设备 GEMM 的公开 Operator 类型取得.
   - 先修 [device_gemm.cu](device_gemm.cu)
 
+- [ ] [OpMultiplyAddFastAccum · 为 FP8 GEMM 选择快速累加运算标签](op_multiply_add_fast_accum.cpp)
+  - `OpMultiplyAddFastAccum` 将快速累加类型传给经典 GEMM 配置，具体运算由架构和模板特化决定。
+  - 编译期切换模板布尔参数，分别得到普通乘加和快速累加标签。
+  - 先修 [op_multiply_add.cu](op_multiply_add.cu)
+
 - [ ] [GemmArray · 用指针表选择每批数据的地址](gemm_array.cu)
   - `GemmArray` 每批矩阵的基地址由指针数组给出. 矩阵内部布局在所有批次间共享.
   - 输入指针表反置两个批次的地址. 主机检查参数保存了指针表次序, 无需构造固定批次跨度.
@@ -386,6 +401,12 @@
   - `PtrArrayTmaWarpSpecializedPingpong` 供尾处理构建器选择指针数组对应的 TMA 尾处理.
   - 标签不保存运行时状态. 该策略声明 2 个尾处理 warpgroup.
   - 先修 无
+
+- [ ] [PtrArrayTmaWarpSpecialized · 为指针数组选择单个尾处理 warp group](ptr_array_tma_warp_specialized.cu)
+  - `PtrArrayTmaWarpSpecialized` 选择面向指针数组的 TMA 尾处理调度，该标签包含一个尾处理 warp group。
+  - 编译期核对 Pointer Array 默认标签的 warp group 数为 1，Pingpong 标签为 2。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ptr_array_tma_warp_specialized_pingpong.cu](ptr_array_tma_warp_specialized_pingpong.cu)
 
 - [ ] [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](ptr_array_tma_warp_specialized_cooperative.cu)
   - `PtrArrayTmaWarpSpecializedCooperative` 供尾处理构建器选择指针数组对应的 TMA 尾处理.
@@ -474,7 +495,7 @@
 - [ ] [组合 · 用指针数组一次运行两个不同形状的 GEMM](adapter_grouped_call.cu)
   - 模拟两个专家收到不同 token 数. 为每组传独立的 MNK、A/B/C/D 指针和 stride.
   - 同一次算子启动后逐组核对输出, 确认结果写入对应的缓冲区.
-  - 先修 [adapter_call.cu](adapter_call.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [fusion_linear_combination.cu](../epilogue/fusion_linear_combination.cu), [kernel_info.cu](../runtime/kernel_info.cu), [internal_stride_a.cu](internal_stride_a.cu), [internal_stride_b.cu](internal_stride_b.cu), [internal_stride_c.cu](internal_stride_c.cu), [internal_stride_d.cu](internal_stride_d.cu)
+  - 先修 [adapter_call.cu](adapter_call.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [fusion_linear_combination.cu](../epilogue/fusion_linear_combination.cu), [kernel_info.cu](../runtime/kernel_info.cu), [internal_stride_a.cu](internal_stride_a.cu), [internal_stride_b.cu](internal_stride_b.cu), [internal_stride_c.cu](internal_stride_c.cu), [internal_stride_d.cu](internal_stride_d.cu), [make_kernel_hardware_info.cu](../runtime/make_kernel_hardware_info.cu)
 
 - [ ] [StageCount · 固定主循环的流水线深度](stage_count_fixed.cu)
   - `StageCount` 由调用者指定 Hopper mainloop 的 stage 数, 由构建器生成对应的共享存储.
@@ -623,7 +644,7 @@
   - `TmaWarpSpecialized2SmMxf8f6f4` 给尾处理构建器指定 MXF8F6F4 的 2 SM TMA 写回计划.
   - 验证两个 CTA 各自承担 M=128 的尾处理 tile, 并为 D 写回分配至少一个 stage.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp), [op_class_block_scaled_sparse_tensor_op.cpp](op_class_block_scaled_sparse_tensor_op.cpp)
 
 - [ ] [KernelMixedTmaCpAsyncWarpSpecialized1SmSm100 · 为 1 SM 构造稠密混合加载](sm100_mixed_tma_cpasync_1sm.cu)
   - `KernelMixedTmaCpAsyncWarpSpecialized1SmSm100` 通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度.
@@ -668,31 +689,31 @@
   - `KernelSparseTmaWarpSpecialized2SmSm100` 为 FP16 稀疏输入与稠密 B 矩阵 选择专用 TMA 稀疏主循环。
   - 核对主循环的元数据元素类型及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100.cpp](sm100.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100.cpp](sm100.cpp), [op_class_sparse_tensor_op.cpp](op_class_sparse_tensor_op.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecialized2SmNvf4Sm100 · 构造 SM100 稀疏主循环](sm100_sparse_nvf4_2sm.cu)
   - `KernelSparseTmaWarpSpecialized2SmNvf4Sm100` 为 NVFP4 分块缩放 选择专用 TMA 稀疏主循环。
   - 核对主循环的元数据元素类型及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp), [op_class_block_scaled_sparse_tensor_op.cpp](op_class_block_scaled_sparse_tensor_op.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 SM100 稀疏主循环](sm100_sparse_mxf8f6f4_2sm.cu)
   - `KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100` 为 MXFP8 与 MXFP4 混合输入 选择专用 TMA 稀疏主循环。
   - 核对主循环的元数据元素类型及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [mx_float4_t.cpp](../numeric/mx_float4_t.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [mx_float4_t.cpp](../numeric/mx_float4_t.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp), [op_class_block_scaled_sparse_tensor_op.cpp](op_class_block_scaled_sparse_tensor_op.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120 · 构造 SM120 稀疏主循环](sm120_sparse_mxf8f6f4_acc2x4.cu)
   - `KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120` 为 MXFP8 输入及 2×4 累加器布局 选择专用 TMA 稀疏主循环。
   - 实例化单 CTA 主循环，核对稀疏元数据元素的位宽。
   - CUDA 目标架构 `sm_120a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm120.cpp](sm120.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm120.cpp](sm120.cpp), [op_class_block_scaled_sparse_tensor_op.cpp](op_class_block_scaled_sparse_tensor_op.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecializedNvf4Sm120 · 构造 SM120 稀疏主循环](sm120_sparse_nvf4.cu)
   - `KernelSparseTmaWarpSpecializedNvf4Sm120` 为 NVFP4 分块缩放 选择专用 TMA 稀疏主循环。
   - 实例化单 CTA 主循环，核对稀疏元数据元素的位宽。
   - CUDA 目标架构 `sm_120a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm120.cpp](sm120.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm120.cpp](sm120.cpp), [op_class_block_scaled_sparse_tensor_op.cpp](op_class_block_scaled_sparse_tensor_op.cpp)
 
 - [ ] [Sm120BlockwiseScaleConfig · 构造 SM120 分组缩放坐标](sm120_blockwise_scale_config.cpp)
   - `Sm120BlockwiseScaleConfig` 为 A 和 B 分别设置沿 M 或 N 的缩放粒度，两者共用 K 分组宽度。
@@ -801,7 +822,7 @@
   - `TmaWarpSpecialized2SmNvf4` 为对应的分块缩放路径选择 TMA 尾处理调度。
   - 给定 M=256 的 tile，核对每 CTA 处理 M=128 并为输出写回分配流水线阶段。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp), [op_class_block_scaled_sparse_tensor_op.cpp](op_class_block_scaled_sparse_tensor_op.cpp)
 
 - [ ] [UnderlyingProblemShape · 声明分组 GEMM 中一个问题的形状类型](underlying_problem_shape.cpp)
   - `UnderlyingProblemShape` 从分组形状取出单个问题的类型，用于声明主机镜像和设备形状缓冲区。

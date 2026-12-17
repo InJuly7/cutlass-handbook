@@ -2068,6 +2068,22 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.numeric.fast_exp",
+    "learned": false,
+    "title": "cutlass::fast_exp · 计算浮点指数",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "primitives": {
+      "cutlass::fast_exp": "使用 CUTLASS 提供的浮点指数接口计算 e 的输入次方。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "以正值、零和负值核对浮点结果，并检查同一轮 softmax 的减最大值之后仍得到相同的概率。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.numeric.fast_sqrt",
     "learned": false,
     "title": "cutlass::fast_sqrt · 取非负数的平方根",
@@ -9578,6 +9594,46 @@
       "一个 warp 通过动态共享内存交换数据, 验证传进的 Params 和共享内存可用."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.runtime.query_device_max_active_clusters",
+    "learned": false,
+    "title": "KernelHardwareInfo::query_device_max_active_clusters · 查询集群的并发上限",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "primitives": {
+      "KernelHardwareInfo::query_device_max_active_clusters": "以集群形状、block 线程数和内核入口查询同一设备上可并存的最大集群数。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "用同一个单 warp 内核查询一块和两块组成的集群，核对结果均为正且双块集群的上限不超过单块集群。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.kernel_info"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.runtime.make_kernel_hardware_info",
+    "learned": false,
+    "title": "KernelHardwareInfo::make_kernel_hardware_info · 按内核配置组装硬件信息",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "primitives": {
+      "KernelHardwareInfo::make_kernel_hardware_info": "按当前设备和内核的 cluster 配置构造硬件信息。传入零时查询对应的 SM 数或集群占用上限。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "核对自动查询得到的 SM 数和正数集群上限，再传入明确计数并核对返回值。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.query_device_max_active_clusters",
+      "cutlass.runtime.device_kernel",
+      "cute.layout.shape"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.runtime.classic_kernel",
@@ -19429,6 +19485,43 @@
     ]
   },
   {
+    "id": "cutlass.gemm.op_class_sparse_tensor_op",
+    "learned": false,
+    "title": "OpClassSparseTensorOp · 选择结构化稀疏 Tensor Core 操作类别",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "primitives": {
+      "OpClassSparseTensorOp": "用类型标签向构建器指定结构化稀疏主循环，模板配置决定具体架构和指令。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "以编译期重载核对稀疏操作标签与普通 TensorOp 标签可分别进行类型分派。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.tensor_op"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.op_class_block_scaled_sparse_tensor_op",
+    "learned": false,
+    "title": "OpClassBlockScaledSparseTensorOp · 选择带块尺度的稀疏 Tensor Core 操作类别",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "primitives": {
+      "OpClassBlockScaledSparseTensorOp": "用类型标签选择同时使用结构化稀疏元数据和输入块尺度的主循环类别。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "用编译期重载区分稀疏带尺度、稀疏和带尺度三个操作类别。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.op_class_sparse_tensor_op",
+      "cutlass.gemm.block_scaled_tensor_op"
+    ]
+  },
+  {
     "id": "cutlass.gemm.epilogue_tile",
     "learned": false,
     "title": "EpilogueTileAuto · 自动选择尾处理的分块形状",
@@ -20332,6 +20425,24 @@
     ]
   },
   {
+    "id": "cutlass.gemm.op_multiply_add_fast_accum",
+    "learned": false,
+    "title": "OpMultiplyAddFastAccum · 为 FP8 GEMM 选择快速累加运算标签",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "primitives": {
+      "OpMultiplyAddFastAccum": "将快速累加类型传给经典 GEMM 配置，具体运算由架构和模板特化决定。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "编译期切换模板布尔参数，分别得到普通乘加和快速累加标签。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.op_multiply_add"
+    ]
+  },
+  {
     "id": "cutlass.gemm.gemm_array",
     "learned": false,
     "title": "GemmArray · 用指针表选择每批数据的地址",
@@ -20420,6 +20531,25 @@
       "标签不保存运行时状态. 该策略声明 2 个尾处理 warpgroup."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.ptr_array_tma_warp_specialized",
+    "learned": false,
+    "title": "PtrArrayTmaWarpSpecialized · 为指针数组选择单个尾处理 warp group",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "primitives": {
+      "PtrArrayTmaWarpSpecialized": "选择面向指针数组的 TMA 尾处理调度，该标签包含一个尾处理 warp group。"
+    },
+    "lesson": "primitive",
+    "knowledge_points": [
+      "编译期核对 Pointer Array 默认标签的 warp group 数为 1，Pingpong 标签为 2。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.ptr_array_tma_warp_specialized_pingpong"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.gemm.ptr_array_tma_warp_specialized_cooperative",
@@ -20781,7 +20911,8 @@
       "cutlass.gemm.internal_stride_a",
       "cutlass.gemm.internal_stride_b",
       "cutlass.gemm.internal_stride_c",
-      "cutlass.gemm.internal_stride_d"
+      "cutlass.gemm.internal_stride_d",
+      "cutlass.runtime.make_kernel_hardware_info"
     ]
   },
   {
@@ -21428,7 +21559,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.numeric.bf16",
-      "cutlass.gemm.sm100"
+      "cutlass.gemm.sm100",
+      "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -21609,7 +21741,8 @@
       "cutlass.layout.column_major",
       "cutlass.numeric.half_t",
       "cute.layout.size",
-      "cutlass.gemm.sm100"
+      "cutlass.gemm.sm100",
+      "cutlass.gemm.op_class_sparse_tensor_op"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -21635,7 +21768,8 @@
       "cutlass.numeric.float_e2m1_t",
       "cute.layout.size",
       "cutlass.numeric.nv_float4_t",
-      "cutlass.gemm.sm100"
+      "cutlass.gemm.sm100",
+      "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -21663,7 +21797,8 @@
       "cute.layout.size",
       "cutlass.numeric.mx_float4_t",
       "cutlass.gemm.mx_float8_t",
-      "cutlass.gemm.sm100"
+      "cutlass.gemm.sm100",
+      "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -21688,7 +21823,8 @@
       "cutlass.layout.column_major",
       "cute.arch.float_e4m3",
       "cutlass.gemm.mx_float8_t",
-      "cutlass.gemm.sm120"
+      "cutlass.gemm.sm120",
+      "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
     ],
     "cuda_arch": "sm_120a"
   },
@@ -21713,7 +21849,8 @@
       "cutlass.layout.column_major",
       "cutlass.numeric.float_e2m1_t",
       "cutlass.numeric.nv_float4_t",
-      "cutlass.gemm.sm120"
+      "cutlass.gemm.sm120",
+      "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
     ],
     "cuda_arch": "sm_120a"
   },
@@ -22153,7 +22290,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.numeric.bf16",
-      "cutlass.gemm.sm100"
+      "cutlass.gemm.sm100",
+      "cutlass.gemm.op_class_block_scaled_sparse_tensor_op"
     ],
     "cuda_arch": "sm_100a"
   },

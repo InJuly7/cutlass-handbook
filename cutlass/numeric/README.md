@@ -57,6 +57,11 @@
   - 验证整数和浮点上界. float 的一个输入为 NaN 时返回另一个数.
   - 先修 无
 
+- [ ] [cutlass::fast_exp · 计算浮点指数](fast_exp.cpp)
+  - `cutlass::fast_exp` 使用 CUTLASS 提供的浮点指数接口计算 e 的输入次方。
+  - 以正值、零和负值核对浮点结果，并检查同一轮 softmax 的减最大值之后仍得到相同的概率。
+  - 先修 无
+
 - [ ] [cutlass::fast_sqrt · 取非负数的平方根](fast_sqrt.cpp)
   - `cutlass::fast_sqrt` 以相同接口在主机和设备计算浮点平方根. float 和 double 保留各自的返回类型.
   - 核对 float、double 两种重载的返回类型及零和完全平方数的结果.

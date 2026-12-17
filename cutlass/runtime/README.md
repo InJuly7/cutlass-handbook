@@ -81,6 +81,18 @@
   - 一个 warp 通过动态共享内存交换数据, 验证传进的 Params 和共享内存可用.
   - 先修 无
 
+- [ ] [KernelHardwareInfo::query_device_max_active_clusters · 查询集群的并发上限](query_device_max_active_clusters.cu)
+  - `KernelHardwareInfo::query_device_max_active_clusters` 以集群形状、block 线程数和内核入口查询同一设备上可并存的最大集群数。
+  - 用同一个单 warp 内核查询一块和两块组成的集群，核对结果均为正且双块集群的上限不超过单块集群。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_info.cu](kernel_info.cu)
+
+- [ ] [KernelHardwareInfo::make_kernel_hardware_info · 按内核配置组装硬件信息](make_kernel_hardware_info.cu)
+  - `KernelHardwareInfo::make_kernel_hardware_info` 按当前设备和内核的 cluster 配置构造硬件信息。传入零时查询对应的 SM 数或集群占用上限。
+  - 核对自动查询得到的 SM 数和正数集群上限，再传入明确计数并核对返回值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [query_device_max_active_clusters.cu](query_device_max_active_clusters.cu), [device_kernel.cu](device_kernel.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
 - [ ] [cutlass::Kernel · 将经典 CUTLASS Operator 包装成 CUDA 入口](classic_kernel.cu)
   - `cutlass::Kernel` 以 Operator::Params 接收启动参数，并把动态共享内存交给 Operator 的调用运算符。
   - 传入基值并分配一个 warp 的 SharedStorage，核对各 lane 经共享内存交换的 32 个结果。
