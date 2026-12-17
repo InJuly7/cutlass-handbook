@@ -1,4 +1,4 @@
-# 学习进度 0/1074
+# 学习进度 0/1106
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -613,7 +613,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/34</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/35</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -651,6 +651,7 @@
 - ⬜ [cutlass::reference::host::compute_gemm · 以独立 C 和 D 计算主机参考矩阵乘](cutlass/reference/compute_gemm.cu)
 - ⬜ [TensorFillRandomUniform · 在主机视图中填充均匀分布数据](cutlass/reference/tensor_fill_random_uniform.cu)
 - ⬜ [TensorFillRandomGaussian · 在主机视图中填充高斯数据](cutlass/reference/tensor_fill_random_gaussian.cu)
+- ⬜ [cutlass::reference::device::TensorForEach · 遍历 GPU 张量的逻辑坐标](cutlass/reference/tensor_for_each_device.cu)
 
 </details>
 
@@ -1175,6 +1176,51 @@
 - ⬜ [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环](cutlass/conv/conv_collective_builder.cu)
 - ⬜ [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](cutlass/conv/conv_universal.cu)
 - ⬜ [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](cutlass/conv/conv_universal_adapter.cu)
+
+</details>
+
+<details><summary>cutlass/reduction · Split-K 与 Softmax 归约 · 0/4</summary>
+
+[主题说明](cutlass/reduction/README.md)
+
+- ⬜ [ReduceAdd · 将低精度片段转换后加到高精度累加器](cutlass/reduction/reduce_add_fragments.cu)
+- ⬜ [cutlass::reduction::kernel::ReduceSplitK · 为 Split-K 部分结果构造归约 kernel](cutlass/reduction/reduce_split_k_kernel.cu)
+- ⬜ [cutlass::reduction::device::ReduceSplitK · 执行跨分区求和并结合 C](cutlass/reduction/reduce_split_k_device.cu)
+- ⬜ [ApplySoftmaxFinalReduction · 合并每行 tile 的最大值和指数和](cutlass/reduction/softmax_final_reduction.cu)
+
+</details>
+
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/27</summary>
+
+[主题说明](cutlass/gemm/v2/README.md)
+
+- ⬜ [DefaultGemmConfiguration · 读取架构和类型对应的默认分块](cutlass/gemm/v2/default_gemm_configuration.cu)
+- ⬜ [DefaultGemm · 从经典 GEMM 选择 Mma、epilogue 与 swizzle](cutlass/gemm/v2/default_gemm_kernel.cu)
+- ⬜ [DefaultGemmUniversal · 选择经典通用 GEMM 的内部 kernel](cutlass/gemm/v2/default_gemm_universal_kernel.cu)
+- ⬜ [GemmUniversalBase · 为经典 GEMM 内核建立设备封装](cutlass/gemm/v2/gemm_universal_base.cu)
+- ⬜ [BaseGrouped · 用 BaseGrouped 包装有分组调度的 GEMM](cutlass/gemm/v2/base_grouped_gemm.cu)
+- ⬜ [RankK · 构造只更新一侧三角区的 SYRK](cutlass/gemm/v2/rank_k.cu)
+- ⬜ [Rank2K · 构造同时读取 A 和 B 的对称秩 2K 更新](cutlass/gemm/v2/rank_2k.cu)
+- ⬜ [Trmm · 构造左侧非单位下三角矩阵乘法](cutlass/gemm/v2/trmm_device.cu)
+- ⬜ [Symm · 构造从一侧三角区重建对称输入的运算](cutlass/gemm/v2/symm_device.cu)
+- ⬜ [DefaultRank2KGrouped · 为分组秩 2K 更新选择调度策略](cutlass/gemm/v2/default_rank_2k_grouped.cu)
+- ⬜ [Rank2KGrouped · 将 Rank2K 分组内核接到设备入口](cutlass/gemm/v2/rank_2k_grouped_device.cu)
+- ⬜ [GemmSparseUniversal · 构造接收稀疏元数据的旧版通用 GEMM](cutlass/gemm/v2/gemm_sparse_universal.cu)
+- ⬜ [GemmWithKReduction · 在 GEMM 中选择 A 或 B 的 K 轴归约](cutlass/gemm/v2/gemm_with_k_reduction.cu)
+- ⬜ [LinearCombinationResidualBlock · 在尾处理中合并 bias 与两路残差](cutlass/gemm/v2/linear_combination_residual_block.cu)
+- ⬜ [GemmUniversalWithBroadcast · 构造支持广播和残差尾处理的通用 GEMM](cutlass/gemm/v2/gemm_universal_broadcast.cu)
+- ⬜ [LinearCombinationGenericWithScalingAndAbsMax · 配置带缩放和绝对最大值的 FP8 尾处理](cutlass/gemm/v2/linear_scaling_absmax.cu)
+- ⬜ [DefaultGemmWithAbsMax · 从 FP8 GEMM 生成带 amax 的内核](cutlass/gemm/v2/default_gemm_absmax.cu)
+- ⬜ [GemmUniversalWithAbsMax · 暴露带 FP8 缩放与 amax 参数的设备接口](cutlass/gemm/v2/gemm_universal_absmax.cu)
+- ⬜ [OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图](cutlass/gemm/v2/output_tile_thread_layout.cu)
+- ⬜ [VisitorAccFetch · 将累加器片段作为尾处理树的输入](cutlass/gemm/v2/sm80_visitor_acc_fetch.cu)
+- ⬜ [VisitorAuxStore · 给旧版尾处理树指定外部输出和步长](cutlass/gemm/v2/sm80_visitor_aux_store.cu)
+- ⬜ [Sm80EVT · 将累加器读取接到辅助输出节点](cutlass/gemm/v2/sm80_evt_tree.cu)
+- ⬜ [DefaultGemmWithVisitor · 为旧版通用 GEMM 选择 visitor 尾处理](cutlass/gemm/v2/default_gemm_with_visitor.cu)
+- ⬜ [GemmWithEpilogueVisitor · 将主循环、visitor 尾处理和调度接成内核](cutlass/gemm/v2/gemm_with_epilogue_visitor.cu)
+- ⬜ [SparseGemmWithVisitor · 在结构化稀疏 GEMM 后连接 visitor](cutlass/gemm/v2/sparse_gemm_with_visitor.cu)
+- ⬜ [GemmComplex · 用复数 GEMM 参考实现校验实部和虚部](cutlass/gemm/v2/reference_gemm_complex.cu)
+- ⬜ [GemmPlanarComplex · 执行实部和虚部分开存放的复数 GEMM](cutlass/gemm/v2/reference_gemm_planar_complex.cu)
 
 </details>
 

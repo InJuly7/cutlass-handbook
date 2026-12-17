@@ -11205,6 +11205,23 @@
     ]
   },
   {
+    "id": "cutlass.reference.tensor_for_each_device",
+    "learned": false,
+    "title": "cutlass::reference::device::TensorForEach · 遍历 GPU 张量的逻辑坐标",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::TensorForEach": "遍历 GPU 张量的逻辑坐标"
+    },
+    "knowledge_points": [
+      "为 4×8 张量安排一个 warp。回调把每个二维坐标编码到独立槽位，主机逐项核对。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.pipeline.pipeline_state",
     "learned": false,
     "title": "PipelineState · 区分槽号与轮次",
@@ -21264,6 +21281,779 @@
       "cutlass.numeric.half_t"
     ],
     "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.reduction.reduce_add_fragments",
+    "learned": false,
+    "title": "ReduceAdd · 将低精度片段转换后加到高精度累加器",
+    "standard": "c++17",
+    "section": "cutlass/reduction",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ReduceAdd": "将低精度片段转换后加到高精度累加器"
+    },
+    "knowledge_points": [
+      "一个 warp 为每个线程构造不同的累加器，核对 FP16 输入片段映射到 FP32 后逐元素相加。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reduction.reduce_split_k_kernel",
+    "learned": false,
+    "title": "cutlass::reduction::kernel::ReduceSplitK · 为 Split-K 部分结果构造归约 kernel",
+    "standard": "c++17",
+    "section": "cutlass/reduction",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reduction::kernel::ReduceSplitK": "为 Split-K 部分结果构造归约 kernel"
+    },
+    "knowledge_points": [
+      "检查每次读取 4 个元素、每阶段读取 2 个分区，并保留指定的累加与尾处理操作。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.linear_combination",
+      "cutlass.layout.matrix_shape",
+      "cutlass.reduction.reduce_add_fragments"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reduction.reduce_split_k_device",
+    "learned": false,
+    "title": "cutlass::reduction::device::ReduceSplitK · 执行跨分区求和并结合 C",
+    "standard": "c++17",
+    "section": "cutlass/reduction",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reduction::device::ReduceSplitK": "执行跨分区求和并结合 C"
+    },
+    "knowledge_points": [
+      "为三个 Split-K 分区构造独立的行主序工作区。实际运行归约，逐元素核对各分区之和乘 alpha 后加 beta×C。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.linear_combination",
+      "cutlass.layout.matrix_shape",
+      "cutlass.reduction.reduce_add_fragments",
+      "cutlass.gemm.status",
+      "cutlass.reduction.reduce_split_k_kernel"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reduction.softmax_final_reduction",
+    "learned": false,
+    "title": "ApplySoftmaxFinalReduction · 合并每行 tile 的最大值和指数和",
+    "standard": "c++17",
+    "section": "cutlass/reduction",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ApplySoftmaxFinalReduction": "合并每行 tile 的最大值和指数和"
+    },
+    "knowledge_points": [
+      "一个 warp 归约 32 行、每行两个 tile 的统计值。比较全局最大值和重新定标后的指数和倒数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_configuration",
+    "learned": false,
+    "title": "DefaultGemmConfiguration · 读取架构和类型对应的默认分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmConfiguration": "读取架构和类型对应的默认分块"
+    },
+    "knowledge_points": [
+      "SM80 的 FP16 tensor-op GEMM 选择向量对齐和线程块形状。检查对齐能容纳半精度向量，且 K tile 能整除指令的 K。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_kernel",
+    "learned": false,
+    "title": "DefaultGemm · 从经典 GEMM 选择 Mma、epilogue 与 swizzle",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemm": "从经典 GEMM 选择 Mma、epilogue 与 swizzle"
+    },
+    "knowledge_points": [
+      "构造 FP16 输入、FP32 累加的 SM80 GEMM 内核，核对 Mma 的 M/N/K 分块与配置一致。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cute.layout.shape",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_universal_kernel",
+    "learned": false,
+    "title": "DefaultGemmUniversal · 选择经典通用 GEMM 的内部 kernel",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmUniversal": "选择经典通用 GEMM 的内部 kernel"
+    },
+    "knowledge_points": [
+      "以不做共轭的 A、B 配置构造通用内核。核对主循环 K 分块和可实例化的公开 Arguments。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cute.layout.shape",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_base",
+    "learned": false,
+    "title": "GemmUniversalBase · 为经典 GEMM 内核建立设备封装",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalBase": "为经典 GEMM 内核建立设备封装"
+    },
+    "knowledge_points": [
+      "将 DefaultGemmUniversal 生成的内核传给设备层 Base，检查公开内核和参数与原始内核一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.gemm.v2.default_gemm_universal_kernel",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.base_grouped_gemm",
+    "learned": false,
+    "title": "BaseGrouped · 用 BaseGrouped 包装有分组调度的 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BaseGrouped": "用 BaseGrouped 包装有分组调度的 GEMM"
+    },
+    "knowledge_points": [
+      "按公开 kernel 类型构造设备封装，核对 BaseGrouped 保留底层的 Arguments 类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.gemm.default_gemm_grouped",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.group_schedule",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.rank_k",
+    "learned": false,
+    "title": "RankK · 构造只更新一侧三角区的 SYRK",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "RankK": "构造只更新一侧三角区的 SYRK"
+    },
+    "knowledge_points": [
+      "以列主序和 FP64 构造对称秩 K 更新，检查输出配置为下三角，并验证参数类型存在。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.layout.blas_mode",
+      "cutlass.layout.fill_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.rank_2k",
+    "learned": false,
+    "title": "Rank2K · 构造同时读取 A 和 B 的对称秩 2K 更新",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Rank2K": "构造同时读取 A 和 B 的对称秩 2K 更新"
+    },
+    "knowledge_points": [
+      "构造 FP64 的 Rank2K 设备接口，检查三角区配置及双输入参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.layout.blas_mode",
+      "cutlass.layout.fill_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.trmm_device",
+    "learned": false,
+    "title": "Trmm · 构造左侧非单位下三角矩阵乘法",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Trmm": "构造左侧非单位下三角矩阵乘法"
+    },
+    "knowledge_points": [
+      "核对设备接口读取左操作数的下三角。尾处理仅使用 alpha 缩放乘积。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.scale_type",
+      "cutlass.gemm.sm80",
+      "cutlass.layout.diag_type",
+      "cutlass.layout.fill_mode",
+      "cutlass.layout.side_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.symm_device",
+    "learned": false,
+    "title": "Symm · 构造从一侧三角区重建对称输入的运算",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Symm": "构造从一侧三角区重建对称输入的运算"
+    },
+    "knowledge_points": [
+      "读取左操作数的下三角，并用对称性解释上半部分。验证模板选出的边与填充模式。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.layout.fill_mode",
+      "cutlass.layout.side_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_rank_2k_grouped",
+    "learned": false,
+    "title": "DefaultRank2KGrouped · 为分组秩 2K 更新选择调度策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultRank2KGrouped": "为分组秩 2K 更新选择调度策略"
+    },
+    "knowledge_points": [
+      "使用 FP64 下三角配置，指定由设备决定分组调度并验证生成的 kernel 参数可实例化。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.group_schedule",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.layout.blas_mode",
+      "cutlass.layout.fill_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.rank_2k_grouped_device",
+    "learned": false,
+    "title": "Rank2KGrouped · 将 Rank2K 分组内核接到设备入口",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Rank2KGrouped": "将 Rank2K 分组内核接到设备入口"
+    },
+    "knowledge_points": [
+      "将由设备计算分组任务的内核包装为设备接口，并核对参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.gemm.v2.default_rank_2k_grouped",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.group_schedule",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.layout.blas_mode",
+      "cutlass.layout.fill_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_sparse_universal",
+    "learned": false,
+    "title": "GemmSparseUniversal · 构造接收稀疏元数据的旧版通用 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmSparseUniversal": "构造接收稀疏元数据的旧版通用 GEMM"
+    },
+    "knowledge_points": [
+      "用 SM80 INT4 输入构造 2:4 结构化稀疏内核，并核对公开稀疏压缩比例常量。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.int4"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_with_k_reduction",
+    "learned": false,
+    "title": "GemmWithKReduction · 在 GEMM 中选择 A 或 B 的 K 轴归约",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmWithKReduction": "在 GEMM 中选择 A 或 B 的 K 轴归约"
+    },
+    "knowledge_points": [
+      "使用相同的矩阵形状实例化两个版本，验证只切换归约轴的操作数就会生成不同的内核类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.linear_combination_residual_block",
+    "learned": false,
+    "title": "LinearCombinationResidualBlock · 在尾处理中合并 bias 与两路残差",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombinationResidualBlock": "在尾处理中合并 bias 与两路残差"
+    },
+    "knowledge_points": [
+      "不引入非线性激活，用不同的 alpha 和 beta 核对累加器、bias 和两路残差的贡献。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.identity_activation",
+      "cutlass.epilogue.plus"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_broadcast",
+    "learned": false,
+    "title": "GemmUniversalWithBroadcast · 构造支持广播和残差尾处理的通用 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalWithBroadcast": "构造支持广播和残差尾处理的通用 GEMM"
+    },
+    "knowledge_points": [
+      "将两路残差运算作为尾处理传入经典 GEMM 的设备适配器。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.v2.linear_combination_residual_block",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.identity_activation",
+      "cutlass.numeric.half_t",
+      "cutlass.epilogue.plus"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.linear_scaling_absmax",
+    "learned": false,
+    "title": "LinearCombinationGenericWithScalingAndAbsMax · 配置带缩放和绝对最大值的 FP8 尾处理",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombinationGenericWithScalingAndAbsMax": "配置带缩放和绝对最大值的 FP8 尾处理"
+    },
+    "knowledge_points": [
+      "生成每次处理 8 个 FP8 输出元素的缩放尾处理，确认绝对最大值统计使用 FP32。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.relu",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_absmax",
+    "learned": false,
+    "title": "DefaultGemmWithAbsMax · 从 FP8 GEMM 生成带 amax 的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmWithAbsMax": "从 FP8 GEMM 生成带 amax 的内核"
+    },
+    "knowledge_points": [
+      "为 Ada FP8 GEMM 实例化缩放和绝对最大值尾处理，验证内部 Arguments 类型可用。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.linear_scaling_absmax",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.epilogue.relu",
+      "cutlass.arch.sm89_arch_tag",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_absmax",
+    "learned": false,
+    "title": "GemmUniversalWithAbsMax · 暴露带 FP8 缩放与 amax 参数的设备接口",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalWithAbsMax": "暴露带 FP8 缩放与 amax 参数的设备接口"
+    },
+    "knowledge_points": [
+      "构造 Ada FP8 通用 GEMM，检查设备层保留与内部 kernel 相同的参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.linear_scaling_absmax",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.epilogue.relu",
+      "cutlass.arch.sm89_arch_tag",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.output_tile_thread_layout",
+    "learned": false,
+    "title": "OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileThreadLayout": "从 CTA tile 生成尾处理线程图"
+    },
+    "knowledge_points": [
+      "使用 128×128 的块和 64×64 的 warp。检查每条向量访问含四个 FP32 元素。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_visitor_acc_fetch",
+    "learned": false,
+    "title": "VisitorAccFetch · 将累加器片段作为尾处理树的输入",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorAccFetch": "将累加器片段作为尾处理树的输入"
+    },
+    "knowledge_points": [
+      "一个 warp 逐线程构造累加值，用 VisitorAccFetch 的访问回调验证片段原样返回。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_visitor_aux_store",
+    "learned": false,
+    "title": "VisitorAuxStore · 给旧版尾处理树指定外部输出和步长",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VisitorAuxStore": "给旧版尾处理树指定外部输出和步长"
+    },
+    "knowledge_points": [
+      "配置 FP32 辅助输出与三轴步长，验证默认指针为空以及每向量四个元素。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.round_style",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cutlass.gemm.sm80",
+      "cute.layout.stride_type",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sm80_evt_tree",
+    "learned": false,
+    "title": "Sm80EVT · 将累加器读取接到辅助输出节点",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm80EVT": "将累加器读取接到辅助输出节点"
+    },
+    "knowledge_points": [
+      "用一个叶节点和一个根节点构成 SM80 尾处理树，实例化用于设备参数封送的 Arguments。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.round_style",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cutlass.gemm.sm80",
+      "cute.layout.stride_type",
+      "cutlass.gemm.v2.sm80_visitor_acc_fetch",
+      "cutlass.gemm.v2.sm80_visitor_aux_store",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_with_visitor",
+    "learned": false,
+    "title": "DefaultGemmWithVisitor · 为旧版通用 GEMM 选择 visitor 尾处理",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmWithVisitor": "为旧版通用 GEMM 选择 visitor 尾处理"
+    },
+    "knowledge_points": [
+      "将读取累加器并写入辅助输出的尾处理树传给 SM80 GEMM，验证所得主循环和参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.epilogue.round_style",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cute.layout.shape",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.v2.sm80_evt_tree",
+      "cute.layout.stride_type",
+      "cutlass.gemm.v2.sm80_visitor_acc_fetch",
+      "cutlass.gemm.v2.sm80_visitor_aux_store",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_with_epilogue_visitor",
+    "learned": false,
+    "title": "GemmWithEpilogueVisitor · 将主循环、visitor 尾处理和调度接成内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmWithEpilogueVisitor": "将主循环、visitor 尾处理和调度接成内核"
+    },
+    "knowledge_points": [
+      "分别传入主循环、尾处理树所在的 epilogue 和网格调度，验证生成类型与构建器默认选择的内核基类一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_with_visitor"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sparse_gemm_with_visitor",
+    "learned": false,
+    "title": "SparseGemmWithVisitor · 在结构化稀疏 GEMM 后连接 visitor",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SparseGemmWithVisitor": "在结构化稀疏 GEMM 后连接 visitor"
+    },
+    "knowledge_points": [
+      "实例化 SM80 INT4 稀疏 GEMM，输出节点接受 INT32 累加器。核对保留下来的稀疏比例。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.round_style",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_saturate",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.v2.sm80_evt_tree",
+      "cute.layout.stride_type",
+      "cutlass.gemm.v2.sm80_visitor_acc_fetch",
+      "cutlass.gemm.v2.sm80_visitor_aux_store",
+      "cutlass.numeric.int4"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.reference_gemm_complex",
+    "learned": false,
+    "title": "GemmComplex · 用复数 GEMM 参考实现校验实部和虚部",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmComplex": "用复数 GEMM 参考实现校验实部和虚部"
+    },
+    "knowledge_points": [
+      "用 1×1 矩阵验证共轭乘法，确认 (1−2i)(3+i) 的实部为 5，虚部为 −5。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.layout.tensor_ref",
+      "cutlass.numeric.complex_number"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.reference_gemm_planar_complex",
+    "learned": false,
+    "title": "GemmPlanarComplex · 执行实部和虚部分开存放的复数 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmPlanarComplex": "执行实部和虚部分开存放的复数 GEMM"
+    },
+    "knowledge_points": [
+      "用 CUTLASS 设备参考实现计算 1×1 复数乘法，并在主机逐个核对两个输出平面。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.complex_transform",
+      "cutlass.numeric.complex_number"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cute.util.forward",

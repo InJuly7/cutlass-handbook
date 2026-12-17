@@ -648,7 +648,8 @@
       "pack_scale_fp8.cu",
       "compute_gemm.cu",
       "tensor_fill_random_uniform.cu",
-      "tensor_fill_random_gaussian.cu"
+      "tensor_fill_random_gaussian.cu",
+      "tensor_for_each_device.cu"
     ]
   },
   {
@@ -1173,6 +1174,51 @@
       "conv_collective_builder.cu",
       "conv_universal.cu",
       "conv_universal_adapter.cu"
+    ]
+  },
+  {
+    "path": "cutlass/reduction",
+    "summary": "从逐元素累加学到 Split-K 和 softmax 的归约。",
+    "title": "Split-K 与 Softmax 归约",
+    "demos": [
+      "reduce_add_fragments.cu",
+      "reduce_split_k_kernel.cu",
+      "reduce_split_k_device.cu",
+      "softmax_final_reduction.cu"
+    ]
+  },
+  {
+    "path": "cutlass/gemm/v2",
+    "summary": "学习 CUTLASS 2.x 的 GEMM 内核、特化算子和 epilogue visitor。",
+    "title": "CUTLASS 2.x GEMM 与融合尾处理",
+    "demos": [
+      "default_gemm_configuration.cu",
+      "default_gemm_kernel.cu",
+      "default_gemm_universal_kernel.cu",
+      "gemm_universal_base.cu",
+      "base_grouped_gemm.cu",
+      "rank_k.cu",
+      "rank_2k.cu",
+      "trmm_device.cu",
+      "symm_device.cu",
+      "default_rank_2k_grouped.cu",
+      "rank_2k_grouped_device.cu",
+      "gemm_sparse_universal.cu",
+      "gemm_with_k_reduction.cu",
+      "linear_combination_residual_block.cu",
+      "gemm_universal_broadcast.cu",
+      "linear_scaling_absmax.cu",
+      "default_gemm_absmax.cu",
+      "gemm_universal_absmax.cu",
+      "output_tile_thread_layout.cu",
+      "sm80_visitor_acc_fetch.cu",
+      "sm80_visitor_aux_store.cu",
+      "sm80_evt_tree.cu",
+      "default_gemm_with_visitor.cu",
+      "gemm_with_epilogue_visitor.cu",
+      "sparse_gemm_with_visitor.cu",
+      "reference_gemm_complex.cu",
+      "reference_gemm_planar_complex.cu"
     ]
   },
   {

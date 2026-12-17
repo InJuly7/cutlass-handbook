@@ -185,3 +185,9 @@
   - 用标准差 0 验证逻辑元素取得均值且行尾填充保留，再以非零标准差检查同种子可复现。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tensor_fill_random_uniform.cu](tensor_fill_random_uniform.cu)
+
+- [ ] [cutlass::reference::device::TensorForEach · 遍历 GPU 张量的逻辑坐标](tensor_for_each_device.cu)
+  - `cutlass::reference::device::TensorForEach` 遍历 GPU 张量的逻辑坐标
+  - 为 4×8 张量安排一个 warp。回调把每个二维坐标编码到独立槽位，主机逐项核对。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
