@@ -2,6 +2,8 @@
 
 先看单次操作, 再把它组织成线程布局. 组合实验只复用已有原语.
 
+MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名。单 warp 示例把寄存器按操作要求打包，并核对所有 lane 的输出。XORPOPC 示例使用 sm_80 编译，检查生成的 PTX。
+
 - [ ] [UniversalCopy · 指定一次赋值的访问类型](universal_copy.cpp)
   - `UniversalCopy` 用指定访问类型做一次普通赋值
   - 把一个 int 从 src 复制到 dst, 源值不变.
@@ -296,3 +298,335 @@
   - `tile_size_mnk` 以模板索引读取 TiledMMA 的 M、N 或 K 覆盖范围, 结果可用于编译期分片.
   - 把同一 MMA 原子沿 N 轴复制三次, 核对 M、K 保留原尺寸而 N 扩展到 24.
   - 先修 [tile_shape.cpp](tile_shape.cpp), [layout.cpp](../layout/layout.cpp)
+
+- [ ] [SM70_8x8x4_F16F16F16F16_NN · 8×8×4 FP16 输入和累加](mma_sm70_8x8x4_f16f16f16f16_nn.cu)
+  - `SM70_8x8x4_F16F16F16F16_NN` 8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NN 排列.
+  - A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.
+  - NN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 8.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F16F16F16F16_NT · 8×8×4 FP16 输入和累加](mma_sm70_8x8x4_f16f16f16f16_nt.cu)
+  - `SM70_8x8x4_F16F16F16F16_NT` 8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NT 排列.
+  - A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.
+  - NT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 1.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F16F16F16F16_TN · 8×8×4 FP16 输入和累加](mma_sm70_8x8x4_f16f16f16f16_tn.cu)
+  - `SM70_8x8x4_F16F16F16F16_TN` 8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TN 排列.
+  - A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.
+  - TN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 8.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F16F16F16F16_TT · 8×8×4 FP16 输入和累加](mma_sm70_8x8x4_f16f16f16f16_tt.cu)
+  - `SM70_8x8x4_F16F16F16F16_TT` 8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TT 排列.
+  - A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.
+  - TT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 1.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F32F16F16F32_NN · 8×8×4 F16F16 输入与 FP32 累加](mma_sm70_8x8x4_f32f16f16f32_nn.cu)
+  - `SM70_8x8x4_F32F16F16F32_NN` 8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NN 排列.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.
+  - NN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 8.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F32F16F16F32_NT · 8×8×4 F16F16 输入与 FP32 累加](mma_sm70_8x8x4_f32f16f16f32_nt.cu)
+  - `SM70_8x8x4_F32F16F16F32_NT` 8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NT 排列.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.
+  - NT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 1.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F32F16F16F32_TN · 8×8×4 F16F16 输入与 FP32 累加](mma_sm70_8x8x4_f32f16f16f32_tn.cu)
+  - `SM70_8x8x4_F32F16F16F32_TN` 8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TN 排列.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.
+  - TN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 8.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM70_8x8x4_F32F16F16F32_TT · 8×8×4 F16F16 输入与 FP32 累加](mma_sm70_8x8x4_f32f16f16f32_tt.cu)
+  - `SM70_8x8x4_F32F16F16F32_TT` 8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TT 排列.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.
+  - TT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 1.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp), [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [SM75_16x8x8_F32F16F16F32_TN · 16×8×8 F16F16 输入与 FP32 累加](mma_sm75_16x8x8_f32f16f16f32_tn.cu)
+  - `SM75_16x8x8_F32F16F16F32_TN` 16×8×8 F16F16 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM75_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加](mma_sm75_8x8x16_s32s8s8s32_tn.cu)
+  - `SM75_8x8x16_S32S8S8S32_TN` 8×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x128_S32U1U1S32_TN_ANDPOPC · 16×8×128 按位与并计数](mma_sm80_16x8x128_s32u1u1s32_tn_andpopc.cu)
+  - `SM80_16x8x128_S32U1U1S32_TN_ANDPOPC` 16×8×128 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 35.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x128_S32U1U1S32_TN_XORPOPC · 16×8×128 异或并计数](mma_sm80_16x8x128_s32u1u1s32_tn_xorpopc.cu)
+  - `SM80_16x8x128_S32U1U1S32_TN_XORPOPC` 16×8×128 异或并计数的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用重复位型 0011 与 0101 验证 异或并计数，再加上初始累加值 3，结果为 67.
+  - 用 sm_80 生成 PTX 并核对 xor.popc 指令. 固定 CUTLASS 的该包装只在较早架构启用.
+  - CUDA 目标架构 `sm_80`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x16_S32S8S8S32_TN · 16×8×16 S8×S8 整数累加](mma_sm80_16x8x16_s32s8s8s32_tn.cu)
+  - `SM80_16x8x16_S32S8S8S32_TN` 16×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x16_S32S8S8S32_TN_SATURATE · 16×8×16 带饱和的整数累加](mma_sm80_16x8x16_s32s8s8s32_tn_saturate.cu)
+  - `SM80_16x8x16_S32S8S8S32_TN_SATURATE` 16×8×16 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x16_S32S8U8S32_TN · 16×8×16 S8×U8 整数累加](mma_sm80_16x8x16_s32s8u8s32_tn.cu)
+  - `SM80_16x8x16_S32S8U8S32_TN` 16×8×16 S8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=253，验证每个累加结果的 32 位表示等于 3+16×(-2)×(253).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x16_S32U8S8S32_TN · 16×8×16 U8×S8 整数累加](mma_sm80_16x8x16_s32u8s8s32_tn.cu)
+  - `SM80_16x8x16_S32U8S8S32_TN` 16×8×16 U8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=254、B=-3，验证每个累加结果的 32 位表示等于 3+16×(254)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x16_S32U8U8S32_TN · 16×8×16 U8×U8 整数累加](mma_sm80_16x8x16_s32u8u8s32_tn.cu)
+  - `SM80_16x8x16_S32U8U8S32_TN` 16×8×16 U8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=254、B=253，验证每个累加结果的 32 位表示等于 3+16×(254)×(253).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x256_S32U1U1S32_TN_ANDPOPC · 16×8×256 按位与并计数](mma_sm80_16x8x256_s32u1u1s32_tn_andpopc.cu)
+  - `SM80_16x8x256_S32U1U1S32_TN_ANDPOPC` 16×8×256 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 67.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x256_S32U1U1S32_TN_XORPOPC · 16×8×256 异或并计数](mma_sm80_16x8x256_s32u1u1s32_tn_xorpopc.cu)
+  - `SM80_16x8x256_S32U1U1S32_TN_XORPOPC` 16×8×256 异或并计数的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用重复位型 0011 与 0101 验证 异或并计数，再加上初始累加值 3，结果为 131.
+  - 用 sm_80 生成 PTX 并核对 xor.popc 指令. 固定 CUTLASS 的该包装只在较早架构启用.
+  - CUDA 目标架构 `sm_80`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32S4S4S32_TN · 16×8×32 S4×S4 整数累加](mma_sm80_16x8x32_s32s4s4s32_tn.cu)
+  - `SM80_16x8x32_S32S4S4S32_TN` 16×8×32 S4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+32×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32S4U4S32_TN · 16×8×32 S4×U4 整数累加](mma_sm80_16x8x32_s32s4u4s32_tn.cu)
+  - `SM80_16x8x32_S32S4U4S32_TN` 16×8×32 S4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=13，验证每个累加结果的 32 位表示等于 3+32×(-2)×(13).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32S8S8S32_TN · 16×8×32 S8×S8 整数累加](mma_sm80_16x8x32_s32s8s8s32_tn.cu)
+  - `SM80_16x8x32_S32S8S8S32_TN` 16×8×32 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+32×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32S8S8S32_TN_SATURATE · 16×8×32 带饱和的整数累加](mma_sm80_16x8x32_s32s8s8s32_tn_saturate.cu)
+  - `SM80_16x8x32_S32S8S8S32_TN_SATURATE` 16×8×32 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32S8U8S32_TN · 16×8×32 S8×U8 整数累加](mma_sm80_16x8x32_s32s8u8s32_tn.cu)
+  - `SM80_16x8x32_S32S8U8S32_TN` 16×8×32 S8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=253，验证每个累加结果的 32 位表示等于 3+32×(-2)×(253).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32U4S4S32_TN · 16×8×32 U4×S4 整数累加](mma_sm80_16x8x32_s32u4s4s32_tn.cu)
+  - `SM80_16x8x32_S32U4S4S32_TN` 16×8×32 U4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=14、B=-3，验证每个累加结果的 32 位表示等于 3+32×(14)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32U4U4S32_TN · 16×8×32 U4×U4 整数累加](mma_sm80_16x8x32_s32u4u4s32_tn.cu)
+  - `SM80_16x8x32_S32U4U4S32_TN` 16×8×32 U4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=14、B=13，验证每个累加结果的 32 位表示等于 3+32×(14)×(13).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32U8S8S32_TN · 16×8×32 U8×S8 整数累加](mma_sm80_16x8x32_s32u8s8s32_tn.cu)
+  - `SM80_16x8x32_S32U8S8S32_TN` 16×8×32 U8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=254、B=-3，验证每个累加结果的 32 位表示等于 3+32×(254)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x32_S32U8U8S32_TN · 16×8×32 U8×U8 整数累加](mma_sm80_16x8x32_s32u8u8s32_tn.cu)
+  - `SM80_16x8x32_S32U8U8S32_TN` 16×8×32 U8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=254、B=253，验证每个累加结果的 32 位表示等于 3+32×(254)×(253).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x4_F32TF32TF32F32_TN · 16×8×4 TF32TF32 输入与 FP32 累加](mma_sm80_16x8x4_f32tf32tf32f32_tn.cu)
+  - `SM80_16x8x4_F32TF32TF32F32_TN` 16×8×4 TF32TF32 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x64_S32S4S4S32_TN · 16×8×64 S4×S4 整数累加](mma_sm80_16x8x64_s32s4s4s32_tn.cu)
+  - `SM80_16x8x64_S32S4S4S32_TN` 16×8×64 S4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+64×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x64_S32S4U4S32_TN · 16×8×64 S4×U4 整数累加](mma_sm80_16x8x64_s32s4u4s32_tn.cu)
+  - `SM80_16x8x64_S32S4U4S32_TN` 16×8×64 S4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=13，验证每个累加结果的 32 位表示等于 3+64×(-2)×(13).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x64_S32U4S4S32_TN · 16×8×64 U4×S4 整数累加](mma_sm80_16x8x64_s32u4s4s32_tn.cu)
+  - `SM80_16x8x64_S32U4S4S32_TN` 16×8×64 U4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=14、B=-3，验证每个累加结果的 32 位表示等于 3+64×(14)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x64_S32U4U4S32_TN · 16×8×64 U4×U4 整数累加](mma_sm80_16x8x64_s32u4u4s32_tn.cu)
+  - `SM80_16x8x64_S32U4U4S32_TN` 16×8×64 U4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=14、B=13，验证每个累加结果的 32 位表示等于 3+64×(14)×(13).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x8_F16F16F16F16_TN · 16×8×8 FP16 输入和累加](mma_sm80_16x8x8_f16f16f16f16_tn.cu)
+  - `SM80_16x8x8_F16F16F16F16_TN` 16×8×8 FP16 输入和累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 8.5 的成对寄存器表示.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x8_F32BF16BF16F32_TN · 16×8×8 BF16BF16 输入与 FP32 累加](mma_sm80_16x8x8_f32bf16bf16f32_tn.cu)
+  - `SM80_16x8x8_F32BF16BF16F32_TN` 16×8×8 BF16BF16 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x8_F32F16F16F32_TN · 16×8×8 F16F16 输入与 FP32 累加](mma_sm80_16x8x8_f32f16f16f32_tn.cu)
+  - `SM80_16x8x8_F32F16F16F32_TN` 16×8×8 F16F16 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_16x8x8_F32TF32TF32F32_TN · 16×8×8 TF32TF32 输入与 FP32 累加](mma_sm80_16x8x8_f32tf32tf32f32_tn.cu)
+  - `SM80_16x8x8_F32TF32TF32F32_TN` 16×8×8 TF32TF32 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x128_S32U1U1S32_TN_ANDPOPC · 8×8×128 按位与并计数](mma_sm80_8x8x128_s32u1u1s32_tn_andpopc.cu)
+  - `SM80_8x8x128_S32U1U1S32_TN_ANDPOPC` 8×8×128 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 35.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x128_S32U1U1S32_TN_XORPOPC · 8×8×128 异或并计数](mma_sm80_8x8x128_s32u1u1s32_tn_xorpopc.cu)
+  - `SM80_8x8x128_S32U1U1S32_TN_XORPOPC` 8×8×128 异或并计数的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用重复位型 0011 与 0101 验证 异或并计数，再加上初始累加值 3，结果为 67.
+  - 用 sm_80 生成 PTX 并核对 xor.popc 指令. 固定 CUTLASS 的该包装只在较早架构启用.
+  - CUDA 目标架构 `sm_80`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加](mma_sm80_8x8x16_s32s8s8s32_tn.cu)
+  - `SM80_8x8x16_S32S8S8S32_TN` 8×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x16_S32S8S8S32_TN_SATURATE · 8×8×16 带饱和的整数累加](mma_sm80_8x8x16_s32s8s8s32_tn_saturate.cu)
+  - `SM80_8x8x16_S32S8S8S32_TN_SATURATE` 8×8×16 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x16_S32S8U8S32_TN · 8×8×16 S8×U8 整数累加](mma_sm80_8x8x16_s32s8u8s32_tn.cu)
+  - `SM80_8x8x16_S32S8U8S32_TN` 8×8×16 S8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=253，验证每个累加结果的 32 位表示等于 3+16×(-2)×(253).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x16_S32U8S8S32_TN · 8×8×16 U8×S8 整数累加](mma_sm80_8x8x16_s32u8s8s32_tn.cu)
+  - `SM80_8x8x16_S32U8S8S32_TN` 8×8×16 U8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=254、B=-3，验证每个累加结果的 32 位表示等于 3+16×(254)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x16_S32U8U8S32_TN · 8×8×16 U8×U8 整数累加](mma_sm80_8x8x16_s32u8u8s32_tn.cu)
+  - `SM80_8x8x16_S32U8U8S32_TN` 8×8×16 U8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=254、B=253，验证每个累加结果的 32 位表示等于 3+16×(254)×(253).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x32_S32S4S4S32_TN · 8×8×32 S4×S4 整数累加](mma_sm80_8x8x32_s32s4s4s32_tn.cu)
+  - `SM80_8x8x32_S32S4S4S32_TN` 8×8×32 S4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+32×(-2)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x32_S32S4U4S32_TN · 8×8×32 S4×U4 整数累加](mma_sm80_8x8x32_s32s4u4s32_tn.cu)
+  - `SM80_8x8x32_S32S4U4S32_TN` 8×8×32 S4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=-2、B=13，验证每个累加结果的 32 位表示等于 3+32×(-2)×(13).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x32_S32U4S4S32_TN · 8×8×32 U4×S4 整数累加](mma_sm80_8x8x32_s32u4s4s32_tn.cu)
+  - `SM80_8x8x32_S32U4S4S32_TN` 8×8×32 U4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=14、B=-3，验证每个累加结果的 32 位表示等于 3+32×(14)×(-3).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x32_S32U4U4S32_TN · 8×8×32 U4×U4 整数累加](mma_sm80_8x8x32_s32u4u4s32_tn.cu)
+  - `SM80_8x8x32_S32U4U4S32_TN` 8×8×32 U4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按输入符号解释 A=14、B=13，验证每个累加结果的 32 位表示等于 3+32×(14)×(13).
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM80_8x8x4_F64F64F64F64_TN · 8×8×4 FP64 输入和累加](mma_sm80_8x8x4_f64f64f64f64_tn.cu)
+  - `SM80_8x8x4_F64F64F64F64_TN` 8×8×4 FP64 输入和累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 用带小数的 FP64 初始值核对输出低位精度.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM89_16x8x32_F32E4M3E4M3F32_TN · 16×8×32 E4M3×E4M3 与 FP32 累加](mma_sm89_16x8x32_f32e4m3e4m3f32_tn.cu)
+  - `SM89_16x8x32_F32E4M3E4M3F32_TN` 16×8×32 E4M3×E4M3 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM89_16x8x32_F32E4M3E5M2F32_TN · 16×8×32 E4M3×E5M2 与 FP32 累加](mma_sm89_16x8x32_f32e4m3e5m2f32_tn.cu)
+  - `SM89_16x8x32_F32E4M3E5M2F32_TN` 16×8×32 E4M3×E5M2 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM89_16x8x32_F32E5M2E4M3F32_TN · 16×8×32 E5M2×E4M3 与 FP32 累加](mma_sm89_16x8x32_f32e5m2e4m3f32_tn.cu)
+  - `SM89_16x8x32_F32E5M2E4M3F32_TN` 16×8×32 E5M2×E4M3 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [SM89_16x8x32_F32E5M2E5M2F32_TN · 16×8×32 E5M2×E5M2 与 FP32 累加](mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu)
+  - `SM89_16x8x32_F32E5M2E5M2F32_TN` 16×8×32 E5M2×E5M2 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加.
+  - 按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)

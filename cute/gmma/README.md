@@ -2,6 +2,8 @@
 
 先在主机上核对指令和寄存器数量. 执行 WGMMA 时, 4 个 warp 必须共同发出指令.
 
+SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 使用共享内存描述符。每个指令示例核对当前线程实际持有的输出坐标；带 Major 参数的操作也验证可用的 K 和 MN 存储方向。尺寸的扩展由 CUTE_SM90_EXTENDED_MMA_SHAPES_ENABLED 启用。
+
 - [ ] [GMMA::Major · 选择输入连续方向](major.cpp)
   - `GMMA::Major` K 表示归约方向连续, MN 表示 A 沿 M 或 B 沿 N 连续.
   - 两个枚举值对应不同的输入描述方式. 这里只比较方向标签.
@@ -115,3 +117,667 @@
   - `as_position_independent_swizzle_tensor` 在满足对齐的共享内存上, 将字节地址重排转换成元素布局重排, 保留对应元素的地址.
   - 对一块 K 主序 tile 逐项核对转换前后的元素地址和值. 对普通共享视图也核对地址保持.
   - 先修 [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [data.cpp](../tensor/data.cpp), [layout_k_sw32_atom.cpp](../arch/layout_k_sw32_atom.cpp), [tile_to_shape.cpp](../arch/tile_to_shape.cpp)
+
+- [ ] [MMA_64x8x16_F32BF16BF16_SS · 64×8×16 BF16 与 FP32 累加](mma_64x8x16_f32bf16bf16_ss.cu)
+  - `MMA_64x8x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×8×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 4 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x8x32_F32E4M3E4M3_RS_TN · 64×8×32 E4M3 与 FP32 累加](mma_64x8x32_f32e4m3e4m3_rs_tn.cu)
+  - `MMA_64x8x32_F32E4M3E4M3_RS_TN` 由一个 warpgroup 执行 64×8×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 4 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x16x32_F32E4M3E4M3_SS_TN · 64×16×32 E4M3 与 FP32 累加](mma_64x16x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x16x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×16×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x16x16_F32F16F16_RS · 64×16×16 FP16 与 FP32 累加](mma_64x16x16_f32f16f16_rs.cu)
+  - `MMA_64x16x16_F32F16F16_RS` 由一个 warpgroup 执行 64×16×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x16x16_F32F16F16_SS · 64×16×16 FP16 与 FP32 累加](mma_64x16x16_f32f16f16_ss.cu)
+  - `MMA_64x16x16_F32F16F16_SS` 由一个 warpgroup 执行 64×16×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x16x8_F32TF32TF32_RS_TN · 64×16×8 TF32 与 FP32 累加](mma_64x16x8_f32tf32tf32_rs_tn.cu)
+  - `MMA_64x16x8_F32TF32TF32_RS_TN` 由一个 warpgroup 执行 64×16×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x16x16_F32BF16BF16_SS · 64×16×16 BF16 与 FP32 累加](mma_64x16x16_f32bf16bf16_ss.cu)
+  - `MMA_64x16x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×16×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x24x16_F32BF16BF16_SS · 64×24×16 BF16 与 FP32 累加](mma_64x24x16_f32bf16bf16_ss.cu)
+  - `MMA_64x24x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×24×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 12 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x32x16_F32BF16BF16_SS · 64×32×16 BF16 与 FP32 累加](mma_64x32x16_f32bf16bf16_ss.cu)
+  - `MMA_64x32x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×32×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x40x16_F32BF16BF16_SS · 64×40×16 BF16 与 FP32 累加](mma_64x40x16_f32bf16bf16_ss.cu)
+  - `MMA_64x40x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×40×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 20 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x48x16_F32BF16BF16_SS · 64×48×16 BF16 与 FP32 累加](mma_64x48x16_f32bf16bf16_ss.cu)
+  - `MMA_64x48x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×48×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 24 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x56x16_F32BF16BF16_SS · 64×56×16 BF16 与 FP32 累加](mma_64x56x16_f32bf16bf16_ss.cu)
+  - `MMA_64x56x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×56×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 28 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x72x16_F32BF16BF16_SS · 64×72×16 BF16 与 FP32 累加](mma_64x72x16_f32bf16bf16_ss.cu)
+  - `MMA_64x72x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×72×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 36 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x80x16_F32BF16BF16_SS · 64×80×16 BF16 与 FP32 累加](mma_64x80x16_f32bf16bf16_ss.cu)
+  - `MMA_64x80x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×80×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 40 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x88x16_F32BF16BF16_SS · 64×88×16 BF16 与 FP32 累加](mma_64x88x16_f32bf16bf16_ss.cu)
+  - `MMA_64x88x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×88×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 44 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x96x16_F32BF16BF16_SS · 64×96×16 BF16 与 FP32 累加](mma_64x96x16_f32bf16bf16_ss.cu)
+  - `MMA_64x96x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×96×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 48 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x104x16_F32BF16BF16_SS · 64×104×16 BF16 与 FP32 累加](mma_64x104x16_f32bf16bf16_ss.cu)
+  - `MMA_64x104x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×104×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 52 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x112x16_F32BF16BF16_SS · 64×112×16 BF16 与 FP32 累加](mma_64x112x16_f32bf16bf16_ss.cu)
+  - `MMA_64x112x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×112×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 56 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x120x16_F32BF16BF16_SS · 64×120×16 BF16 与 FP32 累加](mma_64x120x16_f32bf16bf16_ss.cu)
+  - `MMA_64x120x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×120×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 60 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x128x16_F32BF16BF16_SS · 64×128×16 BF16 与 FP32 累加](mma_64x128x16_f32bf16bf16_ss.cu)
+  - `MMA_64x128x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×128×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x136x16_F32BF16BF16_SS · 64×136×16 BF16 与 FP32 累加](mma_64x136x16_f32bf16bf16_ss.cu)
+  - `MMA_64x136x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×136×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 68 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x144x16_F32BF16BF16_SS · 64×144×16 BF16 与 FP32 累加](mma_64x144x16_f32bf16bf16_ss.cu)
+  - `MMA_64x144x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×144×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 72 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x152x16_F32BF16BF16_SS · 64×152×16 BF16 与 FP32 累加](mma_64x152x16_f32bf16bf16_ss.cu)
+  - `MMA_64x152x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×152×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 76 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x160x16_F32BF16BF16_SS · 64×160×16 BF16 与 FP32 累加](mma_64x160x16_f32bf16bf16_ss.cu)
+  - `MMA_64x160x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×160×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 80 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x168x16_F32BF16BF16_SS · 64×168×16 BF16 与 FP32 累加](mma_64x168x16_f32bf16bf16_ss.cu)
+  - `MMA_64x168x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×168×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 84 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x176x16_F32BF16BF16_SS · 64×176×16 BF16 与 FP32 累加](mma_64x176x16_f32bf16bf16_ss.cu)
+  - `MMA_64x176x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×176×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 88 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x184x16_F32BF16BF16_SS · 64×184×16 BF16 与 FP32 累加](mma_64x184x16_f32bf16bf16_ss.cu)
+  - `MMA_64x184x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×184×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 92 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x192x16_F32BF16BF16_SS · 64×192×16 BF16 与 FP32 累加](mma_64x192x16_f32bf16bf16_ss.cu)
+  - `MMA_64x192x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×192×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 96 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x200x16_F32BF16BF16_SS · 64×200×16 BF16 与 FP32 累加](mma_64x200x16_f32bf16bf16_ss.cu)
+  - `MMA_64x200x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×200×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 100 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x208x16_F32BF16BF16_SS · 64×208×16 BF16 与 FP32 累加](mma_64x208x16_f32bf16bf16_ss.cu)
+  - `MMA_64x208x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×208×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 104 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x216x16_F32BF16BF16_SS · 64×216×16 BF16 与 FP32 累加](mma_64x216x16_f32bf16bf16_ss.cu)
+  - `MMA_64x216x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×216×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 108 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x224x16_F32BF16BF16_SS · 64×224×16 BF16 与 FP32 累加](mma_64x224x16_f32bf16bf16_ss.cu)
+  - `MMA_64x224x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×224×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 112 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x232x16_F32BF16BF16_SS · 64×232×16 BF16 与 FP32 累加](mma_64x232x16_f32bf16bf16_ss.cu)
+  - `MMA_64x232x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×232×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 116 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x240x16_F32BF16BF16_SS · 64×240×16 BF16 与 FP32 累加](mma_64x240x16_f32bf16bf16_ss.cu)
+  - `MMA_64x240x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×240×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 120 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x248x16_F32BF16BF16_SS · 64×248×16 BF16 与 FP32 累加](mma_64x248x16_f32bf16bf16_ss.cu)
+  - `MMA_64x248x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×248×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 124 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x256x16_F32BF16BF16_SS · 64×256×16 BF16 与 FP32 累加](mma_64x256x16_f32bf16bf16_ss.cu)
+  - `MMA_64x256x16_F32BF16BF16_SS` 由一个 warpgroup 执行 64×256×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x16x32_F32E4M3E4M3_RS_TN · 64×16×32 E4M3 与 FP32 累加](mma_64x16x32_f32e4m3e4m3_rs_tn.cu)
+  - `MMA_64x16x32_F32E4M3E4M3_RS_TN` 由一个 warpgroup 执行 64×16×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x24x32_F32E4M3E4M3_RS_TN · 64×24×32 E4M3 与 FP32 累加](mma_64x24x32_f32e4m3e4m3_rs_tn.cu)
+  - `MMA_64x24x32_F32E4M3E4M3_RS_TN` 由一个 warpgroup 执行 64×24×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 12 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x32x32_F32E4M3E4M3_RS_TN · 64×32×32 E4M3 与 FP32 累加](mma_64x32x32_f32e4m3e4m3_rs_tn.cu)
+  - `MMA_64x32x32_F32E4M3E4M3_RS_TN` 由一个 warpgroup 执行 64×32×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x64x32_F32E4M3E4M3_RS_TN · 64×64×32 E4M3 与 FP32 累加](mma_64x64x32_f32e4m3e4m3_rs_tn.cu)
+  - `MMA_64x64x32_F32E4M3E4M3_RS_TN` 由一个 warpgroup 执行 64×64×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x128x32_F32E4M3E4M3_RS_TN · 64×128×32 E4M3 与 FP32 累加](mma_64x128x32_f32e4m3e4m3_rs_tn.cu)
+  - `MMA_64x128x32_F32E4M3E4M3_RS_TN` 由一个 warpgroup 执行 64×128×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x24x32_F32E4M3E4M3_SS_TN · 64×24×32 E4M3 与 FP32 累加](mma_64x24x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x24x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×24×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 12 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x32x32_F32E4M3E4M3_SS_TN · 64×32×32 E4M3 与 FP32 累加](mma_64x32x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x32x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×32×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x40x32_F32E4M3E4M3_SS_TN · 64×40×32 E4M3 与 FP32 累加](mma_64x40x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x40x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×40×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 20 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x48x32_F32E4M3E4M3_SS_TN · 64×48×32 E4M3 与 FP32 累加](mma_64x48x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x48x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×48×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 24 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x56x32_F32E4M3E4M3_SS_TN · 64×56×32 E4M3 与 FP32 累加](mma_64x56x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x56x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×56×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 28 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x72x32_F32E4M3E4M3_SS_TN · 64×72×32 E4M3 与 FP32 累加](mma_64x72x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x72x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×72×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 36 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x80x32_F32E4M3E4M3_SS_TN · 64×80×32 E4M3 与 FP32 累加](mma_64x80x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x80x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×80×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 40 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x88x32_F32E4M3E4M3_SS_TN · 64×88×32 E4M3 与 FP32 累加](mma_64x88x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x88x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×88×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 44 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x96x32_F32E4M3E4M3_SS_TN · 64×96×32 E4M3 与 FP32 累加](mma_64x96x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x96x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×96×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 48 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x104x32_F32E4M3E4M3_SS_TN · 64×104×32 E4M3 与 FP32 累加](mma_64x104x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x104x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×104×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 52 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x112x32_F32E4M3E4M3_SS_TN · 64×112×32 E4M3 与 FP32 累加](mma_64x112x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x112x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×112×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 56 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x120x32_F32E4M3E4M3_SS_TN · 64×120×32 E4M3 与 FP32 累加](mma_64x120x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x120x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×120×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 60 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x128x32_F32E4M3E4M3_SS_TN · 64×128×32 E4M3 与 FP32 累加](mma_64x128x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x128x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×128×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x136x32_F32E4M3E4M3_SS_TN · 64×136×32 E4M3 与 FP32 累加](mma_64x136x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x136x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×136×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 68 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x144x32_F32E4M3E4M3_SS_TN · 64×144×32 E4M3 与 FP32 累加](mma_64x144x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x144x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×144×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 72 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x152x32_F32E4M3E4M3_SS_TN · 64×152×32 E4M3 与 FP32 累加](mma_64x152x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x152x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×152×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 76 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x160x32_F32E4M3E4M3_SS_TN · 64×160×32 E4M3 与 FP32 累加](mma_64x160x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x160x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×160×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 80 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x168x32_F32E4M3E4M3_SS_TN · 64×168×32 E4M3 与 FP32 累加](mma_64x168x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x168x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×168×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 84 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x176x32_F32E4M3E4M3_SS_TN · 64×176×32 E4M3 与 FP32 累加](mma_64x176x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x176x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×176×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 88 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x184x32_F32E4M3E4M3_SS_TN · 64×184×32 E4M3 与 FP32 累加](mma_64x184x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x184x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×184×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 92 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x192x32_F32E4M3E4M3_SS_TN · 64×192×32 E4M3 与 FP32 累加](mma_64x192x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x192x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×192×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 96 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x200x32_F32E4M3E4M3_SS_TN · 64×200×32 E4M3 与 FP32 累加](mma_64x200x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x200x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×200×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 100 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x208x32_F32E4M3E4M3_SS_TN · 64×208×32 E4M3 与 FP32 累加](mma_64x208x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x208x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×208×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 104 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x216x32_F32E4M3E4M3_SS_TN · 64×216×32 E4M3 与 FP32 累加](mma_64x216x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x216x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×216×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 108 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x224x32_F32E4M3E4M3_SS_TN · 64×224×32 E4M3 与 FP32 累加](mma_64x224x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x224x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×224×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 112 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x232x32_F32E4M3E4M3_SS_TN · 64×232×32 E4M3 与 FP32 累加](mma_64x232x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x232x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×232×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 116 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x240x32_F32E4M3E4M3_SS_TN · 64×240×32 E4M3 与 FP32 累加](mma_64x240x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x240x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×240×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 120 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x248x32_F32E4M3E4M3_SS_TN · 64×248×32 E4M3 与 FP32 累加](mma_64x248x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x248x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×248×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 124 个 FP32 累加值.
+  - 该尺寸由扩展 WGMMA 头文件提供.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x256x32_F32E4M3E4M3_SS_TN · 64×256×32 E4M3 与 FP32 累加](mma_64x256x32_f32e4m3e4m3_ss_tn.cu)
+  - `MMA_64x256x32_F32E4M3E4M3_SS_TN` 由一个 warpgroup 执行 64×256×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [MMA_64x32x16_F32F16F16_RS · 64×32×16 FP16 与 FP32 累加](mma_64x32x16_f32f16f16_rs.cu)
+  - `MMA_64x32x16_F32F16F16_RS` 由一个 warpgroup 执行 64×32×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x64x16_F32F16F16_RS · 64×64×16 FP16 与 FP32 累加](mma_64x64x16_f32f16f16_rs.cu)
+  - `MMA_64x64x16_F32F16F16_RS` 由一个 warpgroup 执行 64×64×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x128x16_F32F16F16_RS · 64×128×16 FP16 与 FP32 累加](mma_64x128x16_f32f16f16_rs.cu)
+  - `MMA_64x128x16_F32F16F16_RS` 由一个 warpgroup 执行 64×128×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x256x16_F32F16F16_RS · 64×256×16 FP16 与 FP32 累加](mma_64x256x16_f32f16f16_rs.cu)
+  - `MMA_64x256x16_F32F16F16_RS` 由一个 warpgroup 执行 64×256×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x32x16_F32F16F16_SS · 64×32×16 FP16 与 FP32 累加](mma_64x32x16_f32f16f16_ss.cu)
+  - `MMA_64x32x16_F32F16F16_SS` 由一个 warpgroup 执行 64×32×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x64x16_F32F16F16_SS · 64×64×16 FP16 与 FP32 累加](mma_64x64x16_f32f16f16_ss.cu)
+  - `MMA_64x64x16_F32F16F16_SS` 由一个 warpgroup 执行 64×64×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x128x16_F32F16F16_SS · 64×128×16 FP16 与 FP32 累加](mma_64x128x16_f32f16f16_ss.cu)
+  - `MMA_64x128x16_F32F16F16_SS` 由一个 warpgroup 执行 64×128×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x256x16_F32F16F16_SS · 64×256×16 FP16 与 FP32 累加](mma_64x256x16_f32f16f16_ss.cu)
+  - `MMA_64x256x16_F32F16F16_SS` 由一个 warpgroup 执行 64×256×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。
+  - A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.
+  - 分别检查 K 主序和物理共享布局改为 MN 主序时的输出.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp)
+
+- [ ] [MMA_64x32x8_F32TF32TF32_RS_TN · 64×32×8 TF32 与 FP32 累加](mma_64x32x8_f32tf32tf32_rs_tn.cu)
+  - `MMA_64x32x8_F32TF32TF32_RS_TN` 由一个 warpgroup 执行 64×32×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x64x8_F32TF32TF32_RS_TN · 64×64×8 TF32 与 FP32 累加](mma_64x64x8_f32tf32tf32_rs_tn.cu)
+  - `MMA_64x64x8_F32TF32TF32_RS_TN` 由一个 warpgroup 执行 64×64×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x128x8_F32TF32TF32_RS_TN · 64×128×8 TF32 与 FP32 累加](mma_64x128x8_f32tf32tf32_rs_tn.cu)
+  - `MMA_64x128x8_F32TF32TF32_RS_TN` 由一个 warpgroup 执行 64×128×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [MMA_64x256x8_F32TF32TF32_RS_TN · 64×256×8 TF32 与 FP32 累加](mma_64x256x8_f32tf32tf32_rs_tn.cu)
+  - `MMA_64x256x8_F32TF32TF32_RS_TN` 由一个 warpgroup 执行 64×256×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。
+  - A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.
+  - WGMMA 由四个 warp 共同提供操作数并发出指令.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)

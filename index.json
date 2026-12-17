@@ -3932,6 +3932,1194 @@
     ]
   },
   {
+    "id": "cute.atom.mma_sm70_8x8x4_f16f16f16f16_nn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F16F16F16F16_NN · 8×8×4 FP16 输入和累加",
+    "primitives": {
+      "SM70_8x8x4_F16F16F16F16_NN": "8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NN 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.",
+      "NN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 8."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f16f16f16f16_nt",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F16F16F16F16_NT · 8×8×4 FP16 输入和累加",
+    "primitives": {
+      "SM70_8x8x4_F16F16F16F16_NT": "8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NT 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.",
+      "NT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 1."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f16f16f16f16_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F16F16F16F16_TN · 8×8×4 FP16 输入和累加",
+    "primitives": {
+      "SM70_8x8x4_F16F16F16F16_TN": "8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TN 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.",
+      "TN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 8."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f16f16f16f16_tt",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F16F16F16F16_TT · 8×8×4 FP16 输入和累加",
+    "primitives": {
+      "SM70_8x8x4_F16F16F16F16_TT": "8×8×4 FP16 输入和累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TT 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 4.5 的成对寄存器表示.",
+      "TT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 1."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f32f16f16f32_nn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F32F16F16F32_NN · 8×8×4 F16F16 输入与 FP32 累加",
+    "primitives": {
+      "SM70_8x8x4_F32F16F16F32_NN": "8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NN 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.",
+      "NN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 8."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f32f16f16f32_nt",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F32F16F16F32_NT · 8×8×4 F16F16 输入与 FP32 累加",
+    "primitives": {
+      "SM70_8x8x4_F32F16F16F32_NT": "8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 NT 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.",
+      "NT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 1 和 1."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f32f16f16f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F32F16F16F32_TN · 8×8×4 F16F16 输入与 FP32 累加",
+    "primitives": {
+      "SM70_8x8x4_F32F16F16F32_TN": "8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TN 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.",
+      "TN 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 8."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm70_8x8x4_f32f16f16f32_tt",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM70_8x8x4_F32F16F16F32_TT · 8×8×4 F16F16 输入与 FP32 累加",
+    "primitives": {
+      "SM70_8x8x4_F32F16F16F32_TT": "8×8×4 F16F16 输入与 FP32 累加的 quadpair 设备操作类型，一个 warp 运行多个 quadpair，按 TT 排列."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果.",
+      "TT 变体的 A、B 每线程值模式各向前移动一步时，布局偏移分别为 8 和 1."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.atom.mma_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm75_16x8x8_f32f16f16f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM75_16x8x8_F32F16F16F32_TN · 16×8×8 F16F16 输入与 FP32 累加",
+    "primitives": {
+      "SM75_16x8x8_F32F16F16F32_TN": "16×8×8 F16F16 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm75_8x8x16_s32s8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM75_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加",
+    "primitives": {
+      "SM75_8x8x16_S32S8S8S32_TN": "8×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x128_s32u1u1s32_tn_andpopc",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x128_S32U1U1S32_TN_ANDPOPC · 16×8×128 按位与并计数",
+    "primitives": {
+      "SM80_16x8x128_S32U1U1S32_TN_ANDPOPC": "16×8×128 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 35."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x128_s32u1u1s32_tn_xorpopc",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x128_S32U1U1S32_TN_XORPOPC · 16×8×128 异或并计数",
+    "primitives": {
+      "SM80_16x8x128_S32U1U1S32_TN_XORPOPC": "16×8×128 异或并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用重复位型 0011 与 0101 验证 异或并计数，再加上初始累加值 3，结果为 67.",
+      "用 sm_80 生成 PTX 并核对 xor.popc 指令. 固定 CUTLASS 的该包装只在较早架构启用."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_80",
+    "compile_only": true
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x16_s32s8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x16_S32S8S8S32_TN · 16×8×16 S8×S8 整数累加",
+    "primitives": {
+      "SM80_16x8x16_S32S8S8S32_TN": "16×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x16_s32s8s8s32_tn_saturate",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x16_S32S8S8S32_TN_SATURATE · 16×8×16 带饱和的整数累加",
+    "primitives": {
+      "SM80_16x8x16_S32S8S8S32_TN_SATURATE": "16×8×16 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x16_s32s8u8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x16_S32S8U8S32_TN · 16×8×16 S8×U8 整数累加",
+    "primitives": {
+      "SM80_16x8x16_S32S8U8S32_TN": "16×8×16 S8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=253，验证每个累加结果的 32 位表示等于 3+16×(-2)×(253)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x16_s32u8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x16_S32U8S8S32_TN · 16×8×16 U8×S8 整数累加",
+    "primitives": {
+      "SM80_16x8x16_S32U8S8S32_TN": "16×8×16 U8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=254、B=-3，验证每个累加结果的 32 位表示等于 3+16×(254)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x16_s32u8u8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x16_S32U8U8S32_TN · 16×8×16 U8×U8 整数累加",
+    "primitives": {
+      "SM80_16x8x16_S32U8U8S32_TN": "16×8×16 U8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=254、B=253，验证每个累加结果的 32 位表示等于 3+16×(254)×(253)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x256_s32u1u1s32_tn_andpopc",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x256_S32U1U1S32_TN_ANDPOPC · 16×8×256 按位与并计数",
+    "primitives": {
+      "SM80_16x8x256_S32U1U1S32_TN_ANDPOPC": "16×8×256 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 67."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x256_s32u1u1s32_tn_xorpopc",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x256_S32U1U1S32_TN_XORPOPC · 16×8×256 异或并计数",
+    "primitives": {
+      "SM80_16x8x256_S32U1U1S32_TN_XORPOPC": "16×8×256 异或并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用重复位型 0011 与 0101 验证 异或并计数，再加上初始累加值 3，结果为 131.",
+      "用 sm_80 生成 PTX 并核对 xor.popc 指令. 固定 CUTLASS 的该包装只在较早架构启用."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_80",
+    "compile_only": true
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32s4s4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32S4S4S32_TN · 16×8×32 S4×S4 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32S4S4S32_TN": "16×8×32 S4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+32×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32s4u4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32S4U4S32_TN · 16×8×32 S4×U4 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32S4U4S32_TN": "16×8×32 S4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=13，验证每个累加结果的 32 位表示等于 3+32×(-2)×(13)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32s8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32S8S8S32_TN · 16×8×32 S8×S8 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32S8S8S32_TN": "16×8×32 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+32×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32s8s8s32_tn_saturate",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32S8S8S32_TN_SATURATE · 16×8×32 带饱和的整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32S8S8S32_TN_SATURATE": "16×8×32 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32s8u8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32S8U8S32_TN · 16×8×32 S8×U8 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32S8U8S32_TN": "16×8×32 S8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=253，验证每个累加结果的 32 位表示等于 3+32×(-2)×(253)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32u4s4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32U4S4S32_TN · 16×8×32 U4×S4 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32U4S4S32_TN": "16×8×32 U4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=14、B=-3，验证每个累加结果的 32 位表示等于 3+32×(14)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32u4u4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32U4U4S32_TN · 16×8×32 U4×U4 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32U4U4S32_TN": "16×8×32 U4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=14、B=13，验证每个累加结果的 32 位表示等于 3+32×(14)×(13)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32u8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32U8S8S32_TN · 16×8×32 U8×S8 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32U8S8S32_TN": "16×8×32 U8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=254、B=-3，验证每个累加结果的 32 位表示等于 3+32×(254)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x32_s32u8u8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x32_S32U8U8S32_TN · 16×8×32 U8×U8 整数累加",
+    "primitives": {
+      "SM80_16x8x32_S32U8U8S32_TN": "16×8×32 U8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=254、B=253，验证每个累加结果的 32 位表示等于 3+32×(254)×(253)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x4_f32tf32tf32f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x4_F32TF32TF32F32_TN · 16×8×4 TF32TF32 输入与 FP32 累加",
+    "primitives": {
+      "SM80_16x8x4_F32TF32TF32F32_TN": "16×8×4 TF32TF32 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 4 项相加的精确结果."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x64_s32s4s4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x64_S32S4S4S32_TN · 16×8×64 S4×S4 整数累加",
+    "primitives": {
+      "SM80_16x8x64_S32S4S4S32_TN": "16×8×64 S4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+64×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x64_s32s4u4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x64_S32S4U4S32_TN · 16×8×64 S4×U4 整数累加",
+    "primitives": {
+      "SM80_16x8x64_S32S4U4S32_TN": "16×8×64 S4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=13，验证每个累加结果的 32 位表示等于 3+64×(-2)×(13)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x64_s32u4s4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x64_S32U4S4S32_TN · 16×8×64 U4×S4 整数累加",
+    "primitives": {
+      "SM80_16x8x64_S32U4S4S32_TN": "16×8×64 U4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=14、B=-3，验证每个累加结果的 32 位表示等于 3+64×(14)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x64_s32u4u4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x64_S32U4U4S32_TN · 16×8×64 U4×U4 整数累加",
+    "primitives": {
+      "SM80_16x8x64_S32U4U4S32_TN": "16×8×64 U4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=14、B=13，验证每个累加结果的 32 位表示等于 3+64×(14)×(13)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x8_f16f16f16f16_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x8_F16F16F16F16_TN · 16×8×8 FP16 输入和累加",
+    "primitives": {
+      "SM80_16x8x8_F16F16F16F16_TN": "16×8×8 FP16 输入和累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2、C 全为 0.5，验证 FP16 输出为 8.5 的成对寄存器表示."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x8_f32bf16bf16f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x8_F32BF16BF16F32_TN · 16×8×8 BF16BF16 输入与 FP32 累加",
+    "primitives": {
+      "SM80_16x8x8_F32BF16BF16F32_TN": "16×8×8 BF16BF16 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x8_f32f16f16f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x8_F32F16F16F32_TN · 16×8×8 F16F16 输入与 FP32 累加",
+    "primitives": {
+      "SM80_16x8x8_F32F16F16F32_TN": "16×8×8 F16F16 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_16x8x8_f32tf32tf32f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_16x8x8_F32TF32TF32F32_TN · 16×8×8 TF32TF32 输入与 FP32 累加",
+    "primitives": {
+      "SM80_16x8x8_F32TF32TF32F32_TN": "16×8×8 TF32TF32 输入与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "A 全为 0.5、B 全为 2，初始 FP32 值为 3.25，验证 8 项相加的精确结果."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x128_s32u1u1s32_tn_andpopc",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x128_S32U1U1S32_TN_ANDPOPC · 8×8×128 按位与并计数",
+    "primitives": {
+      "SM80_8x8x128_S32U1U1S32_TN_ANDPOPC": "8×8×128 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 35."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x128_s32u1u1s32_tn_xorpopc",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x128_S32U1U1S32_TN_XORPOPC · 8×8×128 异或并计数",
+    "primitives": {
+      "SM80_8x8x128_S32U1U1S32_TN_XORPOPC": "8×8×128 异或并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用重复位型 0011 与 0101 验证 异或并计数，再加上初始累加值 3，结果为 67.",
+      "用 sm_80 生成 PTX 并核对 xor.popc 指令. 固定 CUTLASS 的该包装只在较早架构启用."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_80",
+    "compile_only": true
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x16_s32s8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加",
+    "primitives": {
+      "SM80_8x8x16_S32S8S8S32_TN": "8×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x16_s32s8s8s32_tn_saturate",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x16_S32S8S8S32_TN_SATURATE · 8×8×16 带饱和的整数累加",
+    "primitives": {
+      "SM80_8x8x16_S32S8S8S32_TN_SATURATE": "8×8×16 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x16_s32s8u8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x16_S32S8U8S32_TN · 8×8×16 S8×U8 整数累加",
+    "primitives": {
+      "SM80_8x8x16_S32S8U8S32_TN": "8×8×16 S8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=253，验证每个累加结果的 32 位表示等于 3+16×(-2)×(253)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x16_s32u8s8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x16_S32U8S8S32_TN · 8×8×16 U8×S8 整数累加",
+    "primitives": {
+      "SM80_8x8x16_S32U8S8S32_TN": "8×8×16 U8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=254、B=-3，验证每个累加结果的 32 位表示等于 3+16×(254)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x16_s32u8u8s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x16_S32U8U8S32_TN · 8×8×16 U8×U8 整数累加",
+    "primitives": {
+      "SM80_8x8x16_S32U8U8S32_TN": "8×8×16 U8×U8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=254、B=253，验证每个累加结果的 32 位表示等于 3+16×(254)×(253)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x32_s32s4s4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x32_S32S4S4S32_TN · 8×8×32 S4×S4 整数累加",
+    "primitives": {
+      "SM80_8x8x32_S32S4S4S32_TN": "8×8×32 S4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+32×(-2)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x32_s32s4u4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x32_S32S4U4S32_TN · 8×8×32 S4×U4 整数累加",
+    "primitives": {
+      "SM80_8x8x32_S32S4U4S32_TN": "8×8×32 S4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=-2、B=13，验证每个累加结果的 32 位表示等于 3+32×(-2)×(13)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x32_s32u4s4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x32_S32U4S4S32_TN · 8×8×32 U4×S4 整数累加",
+    "primitives": {
+      "SM80_8x8x32_S32U4S4S32_TN": "8×8×32 U4×S4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=14、B=-3，验证每个累加结果的 32 位表示等于 3+32×(14)×(-3)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x32_s32u4u4s32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x32_S32U4U4S32_TN · 8×8×32 U4×U4 整数累加",
+    "primitives": {
+      "SM80_8x8x32_S32U4U4S32_TN": "8×8×32 U4×U4 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按输入符号解释 A=14、B=13，验证每个累加结果的 32 位表示等于 3+32×(14)×(13)."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm80_8x8x4_f64f64f64f64_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM80_8x8x4_F64F64F64F64_TN · 8×8×4 FP64 输入和累加",
+    "primitives": {
+      "SM80_8x8x4_F64F64F64F64_TN": "8×8×4 FP64 输入和累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "用带小数的 FP64 初始值核对输出低位精度."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm89_16x8x32_f32e4m3e4m3f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM89_16x8x32_F32E4M3E4M3F32_TN · 16×8×32 E4M3×E4M3 与 FP32 累加",
+    "primitives": {
+      "SM89_16x8x32_F32E4M3E4M3F32_TN": "16×8×32 E4M3×E4M3 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm89_16x8x32_f32e4m3e5m2f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM89_16x8x32_F32E4M3E5M2F32_TN · 16×8×32 E4M3×E5M2 与 FP32 累加",
+    "primitives": {
+      "SM89_16x8x32_F32E4M3E5M2F32_TN": "16×8×32 E4M3×E5M2 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm89_16x8x32_f32e5m2e4m3f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM89_16x8x32_F32E5M2E4M3F32_TN · 16×8×32 E5M2×E4M3 与 FP32 累加",
+    "primitives": {
+      "SM89_16x8x32_F32E5M2E4M3F32_TN": "16×8×32 E5M2×E4M3 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.atom.mma_sm89_16x8x32_f32e5m2e5m2f32_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "SM89_16x8x32_F32E5M2E5M2F32_TN · 16×8×32 E5M2×E5M2 与 FP32 累加",
+    "primitives": {
+      "SM89_16x8x32_F32E5M2E5M2F32_TN": "16×8×32 E5M2×E5M2 与 FP32 累加的设备操作类型，按 TN 排列做矩阵乘加."
+    },
+    "knowledge_points": [
+      "按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.arch.layout_k_sw128",
     "learned": false,
     "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
@@ -8263,6 +9451,1957 @@
       "cute.arch.layout_k_sw32_atom",
       "cute.arch.tile_to_shape"
     ]
+  },
+  {
+    "id": "cute.gmma.mma_64x8x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x8x16_F32BF16BF16_SS · 64×8×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x8x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×8×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 4 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x8x32_f32e4m3e4m3_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x8x32_F32E4M3E4M3_RS_TN · 64×8×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x8x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×8×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 4 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x16x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x16x32_F32E4M3E4M3_SS_TN · 64×16×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x16x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×16×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x16x16_f32f16f16_rs",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x16x16_F32F16F16_RS · 64×16×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x16x16_F32F16F16_RS": "由一个 warpgroup 执行 64×16×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x16x16_f32f16f16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x16x16_F32F16F16_SS · 64×16×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x16x16_F32F16F16_SS": "由一个 warpgroup 执行 64×16×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x16x8_f32tf32tf32_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x16x8_F32TF32TF32_RS_TN · 64×16×8 TF32 与 FP32 累加",
+    "primitives": {
+      "MMA_64x16x8_F32TF32TF32_RS_TN": "由一个 warpgroup 执行 64×16×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x16x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x16x16_F32BF16BF16_SS · 64×16×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x16x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×16×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x24x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x24x16_F32BF16BF16_SS · 64×24×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x24x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×24×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 12 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x32x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x32x16_F32BF16BF16_SS · 64×32×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x32x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×32×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x40x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x40x16_F32BF16BF16_SS · 64×40×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x40x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×40×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 20 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x48x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x48x16_F32BF16BF16_SS · 64×48×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x48x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×48×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 24 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x56x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x56x16_F32BF16BF16_SS · 64×56×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x56x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×56×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 28 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x72x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x72x16_F32BF16BF16_SS · 64×72×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x72x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×72×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 36 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x80x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x80x16_F32BF16BF16_SS · 64×80×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x80x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×80×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 40 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x88x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x88x16_F32BF16BF16_SS · 64×88×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x88x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×88×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 44 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x96x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x96x16_F32BF16BF16_SS · 64×96×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x96x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×96×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 48 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x104x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x104x16_F32BF16BF16_SS · 64×104×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x104x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×104×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 52 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x112x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x112x16_F32BF16BF16_SS · 64×112×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x112x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×112×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 56 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x120x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x120x16_F32BF16BF16_SS · 64×120×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x120x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×120×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 60 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x128x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x128x16_F32BF16BF16_SS · 64×128×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x128x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×128×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x136x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x136x16_F32BF16BF16_SS · 64×136×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x136x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×136×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 68 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x144x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x144x16_F32BF16BF16_SS · 64×144×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x144x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×144×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 72 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x152x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x152x16_F32BF16BF16_SS · 64×152×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x152x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×152×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 76 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x160x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x160x16_F32BF16BF16_SS · 64×160×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x160x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×160×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 80 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x168x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x168x16_F32BF16BF16_SS · 64×168×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x168x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×168×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 84 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x176x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x176x16_F32BF16BF16_SS · 64×176×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x176x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×176×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 88 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x184x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x184x16_F32BF16BF16_SS · 64×184×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x184x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×184×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 92 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x192x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x192x16_F32BF16BF16_SS · 64×192×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x192x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×192×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 96 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x200x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x200x16_F32BF16BF16_SS · 64×200×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x200x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×200×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 100 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x208x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x208x16_F32BF16BF16_SS · 64×208×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x208x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×208×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 104 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x216x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x216x16_F32BF16BF16_SS · 64×216×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x216x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×216×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 108 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x224x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x224x16_F32BF16BF16_SS · 64×224×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x224x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×224×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 112 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x232x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x232x16_F32BF16BF16_SS · 64×232×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x232x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×232×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 116 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x240x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x240x16_F32BF16BF16_SS · 64×240×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x240x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×240×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 120 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x248x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x248x16_F32BF16BF16_SS · 64×248×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x248x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×248×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 124 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x256x16_f32bf16bf16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x256x16_F32BF16BF16_SS · 64×256×16 BF16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x256x16_F32BF16BF16_SS": "由一个 warpgroup 执行 64×256×16 BF16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x16x32_f32e4m3e4m3_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x16x32_F32E4M3E4M3_RS_TN · 64×16×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x16x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×16×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 8 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x24x32_f32e4m3e4m3_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x24x32_F32E4M3E4M3_RS_TN · 64×24×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x24x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×24×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 12 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x32x32_f32e4m3e4m3_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x32x32_F32E4M3E4M3_RS_TN · 64×32×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x32x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×32×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x64x32_f32e4m3e4m3_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x64x32_F32E4M3E4M3_RS_TN · 64×64×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x64x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×64×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x128x32_f32e4m3e4m3_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x128x32_F32E4M3E4M3_RS_TN · 64×128×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x128x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×128×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x24x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x24x32_F32E4M3E4M3_SS_TN · 64×24×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x24x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×24×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 12 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x32x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x32x32_F32E4M3E4M3_SS_TN · 64×32×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x32x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×32×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x40x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x40x32_F32E4M3E4M3_SS_TN · 64×40×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x40x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×40×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 20 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x48x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x48x32_F32E4M3E4M3_SS_TN · 64×48×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x48x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×48×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 24 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x56x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x56x32_F32E4M3E4M3_SS_TN · 64×56×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x56x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×56×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 28 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x72x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x72x32_F32E4M3E4M3_SS_TN · 64×72×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x72x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×72×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 36 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x80x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x80x32_F32E4M3E4M3_SS_TN · 64×80×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x80x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×80×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 40 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x88x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x88x32_F32E4M3E4M3_SS_TN · 64×88×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x88x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×88×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 44 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x96x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x96x32_F32E4M3E4M3_SS_TN · 64×96×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x96x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×96×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 48 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x104x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x104x32_F32E4M3E4M3_SS_TN · 64×104×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x104x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×104×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 52 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x112x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x112x32_F32E4M3E4M3_SS_TN · 64×112×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x112x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×112×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 56 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x120x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x120x32_F32E4M3E4M3_SS_TN · 64×120×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x120x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×120×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 60 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x128x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x128x32_F32E4M3E4M3_SS_TN · 64×128×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x128x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×128×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x136x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x136x32_F32E4M3E4M3_SS_TN · 64×136×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x136x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×136×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 68 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x144x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x144x32_F32E4M3E4M3_SS_TN · 64×144×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x144x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×144×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 72 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x152x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x152x32_F32E4M3E4M3_SS_TN · 64×152×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x152x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×152×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 76 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x160x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x160x32_F32E4M3E4M3_SS_TN · 64×160×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x160x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×160×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 80 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x168x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x168x32_F32E4M3E4M3_SS_TN · 64×168×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x168x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×168×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 84 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x176x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x176x32_F32E4M3E4M3_SS_TN · 64×176×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x176x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×176×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 88 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x184x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x184x32_F32E4M3E4M3_SS_TN · 64×184×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x184x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×184×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 92 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x192x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x192x32_F32E4M3E4M3_SS_TN · 64×192×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x192x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×192×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 96 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x200x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x200x32_F32E4M3E4M3_SS_TN · 64×200×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x200x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×200×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 100 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x208x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x208x32_F32E4M3E4M3_SS_TN · 64×208×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x208x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×208×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 104 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x216x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x216x32_F32E4M3E4M3_SS_TN · 64×216×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x216x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×216×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 108 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x224x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x224x32_F32E4M3E4M3_SS_TN · 64×224×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x224x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×224×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 112 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x232x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x232x32_F32E4M3E4M3_SS_TN · 64×232×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x232x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×232×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 116 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x240x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x240x32_F32E4M3E4M3_SS_TN · 64×240×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x240x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×240×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 120 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x248x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x248x32_F32E4M3E4M3_SS_TN · 64×248×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x248x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×248×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 124 个 FP32 累加值.",
+      "该尺寸由扩展 WGMMA 头文件提供."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x256x32_f32e4m3e4m3_ss_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x256x32_F32E4M3E4M3_SS_TN · 64×256×32 E4M3 与 FP32 累加",
+    "primitives": {
+      "MMA_64x256x32_F32E4M3E4M3_SS_TN": "由一个 warpgroup 执行 64×256×32 E4M3 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x32x16_f32f16f16_rs",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x32x16_F32F16F16_RS · 64×32×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x32x16_F32F16F16_RS": "由一个 warpgroup 执行 64×32×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x64x16_f32f16f16_rs",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x64x16_F32F16F16_RS · 64×64×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x64x16_F32F16F16_RS": "由一个 warpgroup 执行 64×64×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x128x16_f32f16f16_rs",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x128x16_F32F16F16_RS · 64×128×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x128x16_F32F16F16_RS": "由一个 warpgroup 执行 64×128×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x256x16_f32f16f16_rs",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x256x16_F32F16F16_RS · 64×256×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x256x16_F32F16F16_RS": "由一个 warpgroup 执行 64×256×16 FP16 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x32x16_f32f16f16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x32x16_F32F16F16_SS · 64×32×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x32x16_F32F16F16_SS": "由一个 warpgroup 执行 64×32×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x64x16_f32f16f16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x64x16_F32F16F16_SS · 64×64×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x64x16_F32F16F16_SS": "由一个 warpgroup 执行 64×64×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x128x16_f32f16f16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x128x16_F32F16F16_SS · 64×128×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x128x16_F32F16F16_SS": "由一个 warpgroup 执行 64×128×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x256x16_f32f16f16_ss",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x256x16_F32F16F16_SS · 64×256×16 FP16 与 FP32 累加",
+    "primitives": {
+      "MMA_64x256x16_F32F16F16_SS": "由一个 warpgroup 执行 64×256×16 FP16 与 FP32 累加。A 和 B 均取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 和 B 均取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值.",
+      "分别检查 K 主序和物理共享布局改为 MN 主序时的输出."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.arch.layout_mn_inter_atom"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x32x8_f32tf32tf32_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x32x8_F32TF32TF32_RS_TN · 64×32×8 TF32 与 FP32 累加",
+    "primitives": {
+      "MMA_64x32x8_F32TF32TF32_RS_TN": "由一个 warpgroup 执行 64×32×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 16 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x64x8_f32tf32tf32_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x64x8_F32TF32TF32_RS_TN · 64×64×8 TF32 与 FP32 累加",
+    "primitives": {
+      "MMA_64x64x8_F32TF32TF32_RS_TN": "由一个 warpgroup 执行 64×64×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 32 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x128x8_f32tf32tf32_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x128x8_F32TF32TF32_RS_TN · 64×128×8 TF32 与 FP32 累加",
+    "primitives": {
+      "MMA_64x128x8_F32TF32TF32_RS_TN": "由一个 warpgroup 执行 64×128×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 64 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  },
+  {
+    "id": "cute.gmma.mma_64x256x8_f32tf32tf32_rs_tn",
+    "learned": false,
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "title": "MMA_64x256x8_F32TF32TF32_RS_TN · 64×256×8 TF32 与 FP32 累加",
+    "primitives": {
+      "MMA_64x256x8_F32TF32TF32_RS_TN": "由一个 warpgroup 执行 64×256×8 TF32 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    },
+    "knowledge_points": [
+      "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 128 个 FP32 累加值."
+    ],
+    "prerequisites": [
+      "cute.gmma.shared_operands",
+      "cute.gmma.warpgroup_fence_operand",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.partition_fragment_a"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
   },
   {
     "id": "cutlass.epilogue.scalar_broadcast",
