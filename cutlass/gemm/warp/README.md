@@ -55,11 +55,29 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_tensor_op_multiplicand_tile_iterator_canonical.cu](mma_tensor_op_multiplicand_tile_iterator_canonical.cu), [row_major.cpp](../../layout/row_major.cpp)
 
+- [ ] [MmaVoltaTensorOpMultiplicandTileIterator · 从 Volta 布局装入 warp 乘数片段](mma_volta_tensor_op_multiplicand_tile_iterator.cu)
+  - `MmaVoltaTensorOpMultiplicandTileIterator` 从 Volta 布局装入 warp 乘数片段
+  - 将 32×32 的 A tile 按 Volta 地址写入共享内存，对每个 lane 验证读取的列标记。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [row_major_volta_tensor_op_multiplicand_crosswise.cpp](../../layout/row_major_volta_tensor_op_multiplicand_crosswise.cpp), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [half_t.cpp](../../numeric/half_t.cpp), [operand.cpp](../operand.cpp)
+
+- [ ] [MmaVoltaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 Volta 乘数的交错 tile](mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
+  - `MmaVoltaTensorOpMultiplicandTileIterator::add_tile_offset` 移动 Volta 乘数的交错 tile
+  - 一个 warp 在 2×2 个 32×32 tile 间向右移动一个指令列组，再向下移动 32 行，再使用负偏移返回原点。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_volta_tensor_op_multiplicand_tile_iterator.cu](mma_volta_tensor_op_multiplicand_tile_iterator.cu)
+
 - [ ] [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](mma_simt_tile_iterator.cu)
   - `MmaSimtTileIterator` 按 SIMT lane 布局读取每个线程的矩阵块
   - 在 16×32 输入上逐项核对每 lane 的 4×4 累加块，列轴 lane 按两行交错。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt_policy.cpp](mma_simt_policy.cpp), [operand.cpp](../operand.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
+
+- [ ] [MmaSimtTileIterator::add_tile_offset · 以逻辑 tile 坐标移动 SIMT 乘数](mma_simt_tile_iterator_add_tile_offset.cu)
+  - `MmaSimtTileIterator::add_tile_offset` 以逻辑 tile 坐标移动 SIMT 乘数
+  - 一个 warp 按行列 tile 移动 B 乘数，比较移动后由各 lane 取得的片段并验证复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_tile_iterator.cu](mma_simt_tile_iterator.cu), [row_major.cpp](../../layout/row_major.cpp)
 
 - [ ] [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](mma_tensor_op_fragment_iterator.cu)
   - `MmaTensorOpFragmentIterator` 将第一个 GEMM 的累加片段分段变换为后续计算输入

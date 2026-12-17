@@ -584,6 +584,7 @@
       "fast_divmod.cpp",
       "tensor_ref.cpp",
       "matrix_coord.cpp",
+      "row_major_volta_tensor_op_multiplicand_crosswise.cpp",
       "row_major_long_index.cpp",
       "coord_long_index.cpp",
       "tensor_ref_long_index.cpp",
@@ -1394,7 +1395,10 @@
       "mma_simt.cu",
       "mma_tensor_op_multiplicand_tile_iterator_canonical.cu",
       "mma_tensor_op_multiplicand_tile_iterator_canonical_add_tile_offset.cu",
+      "mma_volta_tensor_op_multiplicand_tile_iterator.cu",
+      "mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu",
       "mma_simt_tile_iterator.cu",
+      "mma_simt_tile_iterator_add_tile_offset.cu",
       "mma_tensor_op_fragment_iterator.cu"
     ]
   },
