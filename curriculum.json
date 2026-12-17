@@ -1287,6 +1287,7 @@
       "collective_mma_tile_shape.cu",
       "collective_mma_stride_a.cu",
       "collective_mma_stride_b.cu",
+      "collective_mma_tiled_mma.cu",
       "mixed_input_conversion_mode.cu",
       "collective_mma_kernel_conversion_mode.cu",
       "deduce_mixed_width_dtype.cu",

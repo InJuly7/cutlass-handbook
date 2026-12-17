@@ -1,4 +1,4 @@
-# 学习进度 0/1416
+# 学习进度 0/1417
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1030,7 +1030,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/262</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/263</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1289,6 +1289,7 @@
 - ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
 - ⬜ [CollectiveMma::StrideA · 核对主循环 A 的步长类型](cutlass/gemm/collective_mma_stride_a.cu)
 - ⬜ [CollectiveMma::StrideB · 核对主循环 B 的步长类型](cutlass/gemm/collective_mma_stride_b.cu)
+- ⬜ [CollectiveMma::TiledMma · 取得主循环选定的乘加计划](cutlass/gemm/collective_mma_tiled_mma.cu)
 - ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
 - ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
 - ⬜ [deduce_mixed_width_dtype_t · 提取操作数、尺度和零点类型](cutlass/gemm/deduce_mixed_width_dtype.cu)

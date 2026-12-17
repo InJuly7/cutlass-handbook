@@ -1441,6 +1441,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [collective_builder.cu](collective_builder.cu), [kernel_stride_b.cu](kernel_stride_b.cu), [tag_stride_b.cpp](../layout/tag_stride_b.cpp)
 
+- [ ] [CollectiveMma::TiledMma · 取得主循环选定的乘加计划](collective_mma_tiled_mma.cu)
+  - `CollectiveMma::TiledMma` 读取 GEMM 主循环公开的 CuTe 乘加计划类型.
+  - Hopper 的标准 TMA 调度使用一个 warp group, 协作调度使用两个 warp group. 两种主循环使用同样的 CTA 分块形状, 乘加计划的线程数不同.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [tiled_mma.cpp](../../cute/atom/tiled_mma.cpp), [tile_size.cpp](../../cute/atom/tile_size.cpp)
+
 - [ ] [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](mixed_input_conversion_mode.cu)
   - `cutlass::detail::ConversionMode` 混合输入主循环用于选择直接转换、乘尺度、乘尺度后加零点的枚举。
   - 以窄值 3、尺度 2、零点 −1 为例，编译期分派分别得到 3、6、5。
