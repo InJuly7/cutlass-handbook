@@ -85,3 +85,13 @@
   - `SM90_64x64x16_F16F16F16_SS` 描述两个共享内存输入以及半精度累加的 Hopper 矩阵乘加指令.
   - 一组覆盖 4096 个输出, 128 线程各有 32 个 half, 打包到每线程 16 个 32 位字. 只检查类型.
   - 先修 [ss_64.cpp](ss_64.cpp)
+
+- [ ] [MMA_64x64x16_F32BF16BF16_SS · BF16 从两个共享内存描述符读取](ss_bf16.cpp)
+  - `MMA_64x64x16_F32BF16BF16_SS` 指定 WGMMA 指令的输入格式、操作数来源和累加形状.
+  - 每线程 A 操作数由 1 个 uint64_t 表示. B 用一个 64 位描述符, C 有 32 个 float.
+  - 先修 [ss_64.cpp](ss_64.cpp), [gmma_fma.cpp](../arch/gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp)
+
+- [ ] [MMA_64x8x8_F32TF32TF32_RS_TN · TF32 从寄存器 A 和共享内存 B 读取](rs_tf32.cpp)
+  - `MMA_64x8x8_F32TF32TF32_RS_TN` 指定 WGMMA 指令的输入格式、操作数来源和累加形状.
+  - 每线程 A 操作数由 4 个 uint32_t 表示. B 用一个 64 位描述符, C 有 4 个 float.
+  - 先修 [ss_64.cpp](ss_64.cpp), [gmma_fma.cpp](../arch/gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp)

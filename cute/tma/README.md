@@ -31,3 +31,58 @@
   - `alignment_for_swizzle` 按 Swizzle 的位域范围推导所需对齐. 可直接传 Swizzle 或带重排的布局.
   - Swizzle<2,3,3> 涉及低 8 位范围, 所需对齐为 256 字节.
   - 先修 [swizzle.cpp](../layout/swizzle.cpp)
+
+- [ ] [TmaDescriptor · 描述一个全局张量映射](tma_descriptor.cu)
+  - `TmaDescriptor` 记录全局地址、形状、步长和 TMA 传输配置, 可按值作为只读 kernel 参数.
+  - 从 atom 取出描述符, 按值传给 kernel 后仍能用它预取. 普通设备指针继续指向原数据.
+  - 先修 [prefetch_tma_descriptor.cu](prefetch_tma_descriptor.cu)
+
+- [ ] [CacheHintSm90 · 编码 Hopper 的 TMA 缓存提示](cache_hint_sm90.cpp)
+  - `CacheHintSm90` 为直接 TMA load 提供 L2 淘汰优先级编码.
+  - 默认、优先淘汰、最后淘汰使用三个不同编码, 类型的底层宽度为 64 位.
+  - 先修 [sm90_tma_load.cu](../arch/sm90_tma_load.cu)
+
+- [ ] [tma_store_fence · 向 TMA 发布共享内存写入](tma_store_fence.cu)
+  - `tma_store_fence` 从普通共享内存访问切换到异步访问前发布先前的写入.
+  - 单线程填完一块共享内存后发布并发起写回. 同步后逐项核对写回的值.
+  - 先修 [get_tma_descriptor.cu](get_tma_descriptor.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_roundtrip.cu](../arch/tma_roundtrip.cu)
+
+- [ ] [SM90_TMA_LOAD_2D · 从 2 维描述符读取一块](load_2d.cu)
+  - `SM90_TMA_LOAD_2D` 用原始描述符、完成屏障、共享内存地址和各轴坐标发起拷贝.
+  - 从坐标 (0, 2) 读取连续 16 个 float. 完成屏障翻转 phase 后, 逐项核对源位置和值.
+  - 先修 [tma_descriptor.cu](tma_descriptor.cu), [cache_hint_sm90.cpp](cache_hint_sm90.cpp), [transaction_barrier.cu](../arch/transaction_barrier.cu)
+
+- [ ] [SM90_TMA_STORE_2D · 向 2 维全局张量写回](store_2d.cu)
+  - `SM90_TMA_STORE_2D` 把共享内存的 tile 覆盖写到描述符指定的全局 tile.
+  - 仅写入从坐标 (0, 2) 开始的 16 个元素. 区域外保持初值 5, 区域内等于输入.
+  - 先修 [tma_descriptor.cu](tma_descriptor.cu), [tma_store_fence.cu](tma_store_fence.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu)
+
+- [ ] [SM90_TMA_REDUCE_ADD_2D · 向 2 维全局张量累加](reduce_add_2d.cu)
+  - `SM90_TMA_REDUCE_ADD_2D` 把共享内存的 tile 逐元素加到描述符指定的全局 tile.
+  - 仅写入从坐标 (0, 2) 开始的 16 个元素. 区域外保持初值 5, 区域内等于初值加输入.
+  - 先修 [tma_descriptor.cu](tma_descriptor.cu), [tma_store_fence.cu](tma_store_fence.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu), [store_2d.cu](store_2d.cu)
+
+- [ ] [SM90_TMA_LOAD_3D · 从 3 维描述符读取一块](load_3d.cu)
+  - `SM90_TMA_LOAD_3D` 用原始描述符、完成屏障、共享内存地址和各轴坐标发起拷贝.
+  - 从坐标 (0, 2, 1) 读取连续 16 个 float. 完成屏障翻转 phase 后, 逐项核对源位置和值.
+  - 先修 [tma_descriptor.cu](tma_descriptor.cu), [cache_hint_sm90.cpp](cache_hint_sm90.cpp), [transaction_barrier.cu](../arch/transaction_barrier.cu), [load_2d.cu](load_2d.cu)
+
+- [ ] [SM90_TMA_STORE_3D · 向 3 维全局张量写回](store_3d.cu)
+  - `SM90_TMA_STORE_3D` 把共享内存的 tile 覆盖写到描述符指定的全局 tile.
+  - 仅写入从坐标 (0, 2, 1) 开始的 16 个元素. 区域外保持初值 5, 区域内等于输入.
+  - 先修 [tma_descriptor.cu](tma_descriptor.cu), [tma_store_fence.cu](tma_store_fence.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu), [store_2d.cu](store_2d.cu)
+
+- [ ] [SM90_TMA_REDUCE_ADD_3D · 向 3 维全局张量累加](reduce_add_3d.cu)
+  - `SM90_TMA_REDUCE_ADD_3D` 把共享内存的 tile 逐元素加到描述符指定的全局 tile.
+  - 仅写入从坐标 (0, 2, 1) 开始的 16 个元素. 区域外保持初值 5, 区域内等于初值加输入.
+  - 先修 [tma_descriptor.cu](tma_descriptor.cu), [tma_store_fence.cu](tma_store_fence.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu), [reduce_add_2d.cu](reduce_add_2d.cu), [store_3d.cu](store_3d.cu)
+
+- [ ] [tma_desc_commit_group · 提交描述符相关的异步操作组](tma_desc_commit_group.cu)
+  - `tma_desc_commit_group` 提交当前线程的 bulk async-group. 与 tma_store_arrive 使用相同的底层提交指令.
+  - 提交一个实际写出组并用 tma_store_wait<0>() 等待. kernel 结束后核对写出的 16 个元素与区域外的哨兵值.
+  - 先修 [tma_store_wait.cu](../arch/tma_store_wait.cu), [store_2d.cu](store_2d.cu)
+
+- [ ] [tma_desc_wait_group · 等待已提交组的源读取结束](tma_desc_wait_group.cu)
+  - `tma_desc_wait_group` 等待本线程此前提交组读完源数据. 对应 tma_store_wait<0> 的读取等待.
+  - 提交一个实际写出组并用 tma_desc_wait_group() 等待. kernel 结束后核对写出的 16 个元素与区域外的哨兵值.
+  - 先修 [tma_store_wait.cu](../arch/tma_store_wait.cu), [tma_desc_commit_group.cu](tma_desc_commit_group.cu), [store_2d.cu](store_2d.cu)

@@ -31,3 +31,15 @@
   - `cluster_arrive_relaxed` 发出集群屏障的到达信号. relaxed 形式不提供内存发布所需的顺序保证.
   - 两个块各用一个 warp, 全体执行到达再等待. 本例只验证同步能完成, 不用 relaxed 到达验证其他块的数据可见性.
   - 先修 [cluster_wait.cu](cluster_wait.cu)
+
+- [ ] [SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块](tma_multicast_2d.cu)
+  - `SM90_TMA_LOAD_MULTICAST_2D` 按掩码选择目的线程块. 同一次复制向每个被选块的共享内存写入一份 tile.
+  - 仅 rank 0 发出指令, 掩码 0b11 选择两个块. 两个块分别等待自身屏障, 并核对坐标 (0, 2) 的 16 个元素.
+  - 多播目的地址分布在两个线程块, 每个块只启动一个 warp.
+  - 先修 [load_2d.cu](../tma/load_2d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu)
+
+- [ ] [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](tma_multicast_3d.cu)
+  - `SM90_TMA_LOAD_MULTICAST_3D` 按掩码选择目的线程块. 同一次复制向每个被选块的共享内存写入一份 tile.
+  - 仅 rank 0 发出指令, 掩码 0b11 选择两个块. 两个块分别等待自身屏障, 并核对坐标 (0, 2, 1) 的 16 个元素.
+  - 多播目的地址分布在两个线程块, 每个块只启动一个 warp.
+  - 先修 [load_3d.cu](../tma/load_3d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [tma_multicast_2d.cu](tma_multicast_2d.cu)

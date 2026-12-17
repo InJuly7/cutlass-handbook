@@ -173,3 +173,8 @@
   - `Layout_MN_SW64_Atom` 给出 GMMA 共享内存布局的基本单元. 第 0 轴为连续方向, 以 64 字节为重排宽度.
   - 将 float 换成 half, 连续轴的元素数从 16 增至 32, 总字节数不变.
   - 先修 [size.cpp](../layout/size.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址](cast_smem_ptr_to_uint.cu)
+  - `cast_smem_ptr_to_uint` 为设备指令把共享存储的通用指针转换为 32 位地址.
+  - 核对相邻 uint32_t 地址相差 4 字节, 并与 CUDA 的共享地址转换结果一致.
+  - 先修 [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp)
