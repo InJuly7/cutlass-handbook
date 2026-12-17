@@ -1,4 +1,4 @@
-# 学习进度 0/1359
+# 学习进度 0/1368
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1014,7 +1014,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/236</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/245</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1142,6 +1142,15 @@
 - ⬜ [KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_mxf8f6f4_acc2x4.cu)
 - ⬜ [KernelSparseTmaWarpSpecializedNvf4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_nvf4.cu)
 - ⬜ [Sm120BlockwiseScaleConfig · 构造 SM120 分组缩放坐标](cutlass/gemm/sm120_blockwise_scale_config.cpp)
+- ⬜ [Sm90BlockwiseScaleConfig · 配置 Hopper 块尺度布局](cutlass/gemm/sm90_blockwise_scale_config.cpp)
+- ⬜ [sm90_trivial_blockwise_scale_config · 用 SM90 乘加形状生成块尺度配置](cutlass/gemm/sm90_trivial_blockwise_scale_config.cpp)
+- ⬜ [sm100_trivial_blockwise_scale_config · 用 SM100 乘加形状生成块尺度配置](cutlass/gemm/sm100_trivial_blockwise_scale_config.cpp)
+- ⬜ [sm120_trivial_blockwise_scale_config · 用 SM120 乘加形状生成块尺度配置](cutlass/gemm/sm120_trivial_blockwise_scale_config.cpp)
+- ⬜ [Sm1xxBlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfa.cpp)
+- ⬜ [Sm1xxBlockwiseScaleConfig::deduce_layoutSFB · 推导B尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfb.cpp)
+- ⬜ [Sm100MixedInputBlockwiseScaleConfig · 配置混合输入的单路缩放](cutlass/gemm/sm100_mixed_input_blockwise_scale_config.cpp)
+- ⬜ [Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale · 推导混合输入的尺度布局类型](cutlass/gemm/mixed_input_deduce_layout_scale.cpp)
+- ⬜ [Sm100MixedInputBlockwiseScaleConfig::tile_atom_to_shape_scale · 生成混合输入的尺度布局](cutlass/gemm/mixed_input_tile_atom_to_shape_scale.cpp)
 - ⬜ [KernelWarpSpecialized1SmSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_cpasync_1sm.cu)
 - ⬜ [KernelTmaWarpSpecialized1SmBlockScaledSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_block_scaled_1sm.cu)
 - ⬜ [KernelTmaWarpSpecialized1SmMixedInputSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_mixed_input_1sm.cu)

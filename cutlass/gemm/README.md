@@ -670,6 +670,51 @@
   - 使用 M 粒度 1、N 粒度 128、K 粒度 128，核对缩放地址在三个方向的复用及切换。
   - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
 
+- [ ] [Sm90BlockwiseScaleConfig · 配置 Hopper 块尺度布局](sm90_blockwise_scale_config.cpp)
+  - `Sm90BlockwiseScaleConfig` 分别设定 A 的 M 粒度、B 的 N 粒度和两者共有的 K 粒度
+  - M/N 粒度分别为 32/64，K 粒度为 128。在同一分组内地址相同，跨分组后改变。
+  - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [sm90_trivial_blockwise_scale_config · 用 SM90 乘加形状生成块尺度配置](sm90_trivial_blockwise_scale_config.cpp)
+  - `sm90_trivial_blockwise_scale_config` 从静态 tile 的 M、N、K 三轴推导尺度分组大小
+  - 用 64×128×64 的 tile 推导配置。A 的 M 粒度为 64，B 的 N 粒度为 128，两者的 K 粒度为 64。
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [sm90_blockwise_scale_config.cpp](sm90_blockwise_scale_config.cpp)
+
+- [ ] [sm100_trivial_blockwise_scale_config · 用 SM100 乘加形状生成块尺度配置](sm100_trivial_blockwise_scale_config.cpp)
+  - `sm100_trivial_blockwise_scale_config` 从静态 tile 的 M、N、K 三轴推导尺度分组大小
+  - 用 64×128×64 的 tile 推导配置。A 的 M 粒度为 64，B 的 N 粒度为 128，两者的 K 粒度为 64。
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp)
+
+- [ ] [sm120_trivial_blockwise_scale_config · 用 SM120 乘加形状生成块尺度配置](sm120_trivial_blockwise_scale_config.cpp)
+  - `sm120_trivial_blockwise_scale_config` 从静态 tile 的 M、N、K 三轴推导尺度分组大小
+  - 用 64×128×64 的 tile 推导配置。A 的 M 粒度为 64，B 的 N 粒度为 128，两者的 K 粒度为 64。
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [sm120_blockwise_scale_config.cpp](sm120_blockwise_scale_config.cpp)
+
+- [ ] [Sm1xxBlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型](blockwise_deduce_layout_sfa.cpp)
+  - `Sm1xxBlockwiseScaleConfig::deduce_layoutSFA` 从块尺度配置推出模板可用的布局类型，保留静态分组大小
+  - 静态分组大小分别是 32 和 128。分组内部的两个坐标步长都为 0。
+  - 先修 [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [size.cpp](../../cute/layout/size.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [Sm1xxBlockwiseScaleConfig::deduce_layoutSFB · 推导B尺度的布局类型](blockwise_deduce_layout_sfb.cpp)
+  - `Sm1xxBlockwiseScaleConfig::deduce_layoutSFB` 从块尺度配置推出模板可用的布局类型，保留静态分组大小
+  - 静态分组大小分别是 64 和 128。分组内部的两个坐标步长都为 0。
+  - 先修 [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [size.cpp](../../cute/layout/size.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [Sm100MixedInputBlockwiseScaleConfig · 配置混合输入的单路缩放](sm100_mixed_input_blockwise_scale_config.cpp)
+  - `Sm100MixedInputBlockwiseScaleConfig` 对需要缩放的一路输入设定 M 或 N 方向的粒度及 K 粒度
+  - 输入的外轴按 32 元素分组，K 按 64 元素分组。布局的第三轴表示批次。
+  - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale · 推导混合输入的尺度布局类型](mixed_input_deduce_layout_scale.cpp)
+  - `Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale` 返回单路缩放配置的布局类型，其中两个静态子轴控制分组大小
+  - 外轴分组为 32，K 轴分组为 64，两个分组内部的步长为 0。
+  - 先修 [sm100_mixed_input_blockwise_scale_config.cpp](sm100_mixed_input_blockwise_scale_config.cpp), [size.cpp](../../cute/layout/size.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [Sm100MixedInputBlockwiseScaleConfig::tile_atom_to_shape_scale · 生成混合输入的尺度布局](mixed_input_tile_atom_to_shape_scale.cpp)
+  - `Sm100MixedInputBlockwiseScaleConfig::tile_atom_to_shape_scale` 按给定输入的外轴、K 轴和批次大小实例化单路缩放布局
+  - 外轴 65 和 K 轴 129 要分别向上取整为三组。第二个批次从第 9 个尺度起存放。
+  - 先修 [sm100_mixed_input_blockwise_scale_config.cpp](sm100_mixed_input_blockwise_scale_config.cpp)
+
 - [ ] [KernelWarpSpecialized1SmSm100 · 构造矩阵乘主循环](sm100_cpasync_1sm.cu)
   - `KernelWarpSpecialized1SmSm100` 为单 SM 的稠密主循环选择 cp.async 加载。
   - 构建窄 N 的 FP8 tile，检查 MMA atom 的 CTA 数以及 A 操作数复制计划的参与线程。
