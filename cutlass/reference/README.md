@@ -71,7 +71,7 @@
 
 - [ ] [cutlass::Distribution · 配置参考数据的分布](distribution.cpp)
   - `cutlass::Distribution` 用带标签的配置保存分布及量化设置. 切换标签后读取相应的参数.
-  - 分别核对均匀分布的范围和高斯分布的均值、标准差.
+  - 核对均匀分布、高斯分布和等差序列的参数，以及全零和全一的标签。
   - 先修 无
 
 - [ ] [BlockFillRandom · 按分布配置选择设备填充方式](block_fill_random.cu)

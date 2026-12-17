@@ -168,6 +168,12 @@
   - 模板中的 8 指定一次处理 8 个半精度输出.
   - 先修 [half_t.cpp](../numeric/half_t.cpp)
 
+- [ ] [ScaleType · 控制尾处理是否读取 C](scale_type.cu)
+  - `ScaleType` 为线程级线性组合选择缩放方式，决定是否需要 C 及其系数。
+  - 用相同的累加值和缩放因子核对常规缩放、C 不乘 beta、只使用 alpha 和直接输出累加值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [linear_combination.cu](linear_combination.cu)
+
 - [ ] [GroupScheduleMode · 分组调度发生在哪里](group_schedule.cu)
   - `GroupScheduleMode` 选择在设备端调度, 或先在主机预计算每个块处理的问题.
   - kDeviceOnly 和 kHostPrecompute 是不同的选择.

@@ -14,7 +14,8 @@
     "同一个 warp 验证两个路径. 当谓词为假, 原先非零的共享内存被整向量清零."
   ],
   "prerequisites": [
-    "cute.arch.cp_async_cacheglobal_zfill"
+    "cute.arch.cp_async_cacheglobal_zfill",
+    "cute.arch.cache_operation"
   ]
 }
 */

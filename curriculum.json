@@ -43,7 +43,8 @@
       "make_tuple.cpp",
       "is_valid.cpp",
       "filter_zeros.cpp",
-      "underscore.cpp"
+      "underscore.cpp",
+      "product.cpp"
     ]
   },
   {
@@ -246,6 +247,7 @@
       "layout_mn_sw64_atom.cpp",
       "cast_smem_ptr_to_uint.cu",
       "cp_async_cacheglobal_zfill.cu",
+      "cache_operation.cpp",
       "cutlass_cp_async_zfill.cu",
       "cpasync_barrier_arrive.cu",
       "cpasync_barrier_arrive_noinc.cu",
@@ -547,6 +549,7 @@
       "adapter_run.cu",
       "gemm_shape.cu",
       "linear_combination.cu",
+      "scale_type.cu",
       "group_schedule.cu",
       "batched_swizzle.cu",
       "complex_transform.cpp",

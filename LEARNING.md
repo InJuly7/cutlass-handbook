@@ -1,8 +1,8 @@
-# 学习进度 0/558
+# 学习进度 0/561
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/40</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/41</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -46,6 +46,7 @@
 - ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
 - ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
 - ⬜ [cute::Underscore · 切片时保留一个维度](cute/layout/underscore.cpp)
+- ⬜ [product · 计算嵌套形状的总元素数](cute/layout/product.cpp)
 
 </details>
 
@@ -207,7 +208,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/55</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/56</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -248,6 +249,7 @@
 - ⬜ [Layout_MN_SW64_Atom · MN 连续的 64 字节基本布局](cute/arch/layout_mn_sw64_atom.cpp)
 - ⬜ [cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址](cute/arch/cast_smem_ptr_to_uint.cu)
 - ⬜ [SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零](cute/arch/cp_async_cacheglobal_zfill.cu)
+- ⬜ [CacheOperation · 为异步复制选择缓存策略](cute/arch/cache_operation.cpp)
 - ⬜ [cp_async_zfill · 按谓词加载或清零一个向量](cute/arch/cutlass_cp_async_zfill.cu)
 - ⬜ [cpasync_barrier_arrive · 把异步复制完成接到 mbarrier](cute/arch/cpasync_barrier_arrive.cu)
 - ⬜ [cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制](cute/arch/cpasync_barrier_arrive_noinc.cu)
@@ -512,7 +514,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/108</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/109</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -549,6 +551,7 @@
 - ⬜ [GemmUniversalAdapter::run · 启动已登记的设备操作](cutlass/gemm/adapter_run.cu)
 - ⬜ [GemmShape · 静态块的三个轴](cutlass/gemm/gemm_shape.cu)
 - ⬜ [LinearCombination · 每次处理的元素数](cutlass/gemm/linear_combination.cu)
+- ⬜ [ScaleType · 控制尾处理是否读取 C](cutlass/gemm/scale_type.cu)
 - ⬜ [GroupScheduleMode · 分组调度发生在哪里](cutlass/gemm/group_schedule.cu)
 - ⬜ [GemmBatchedIdentityThreadblockSwizzle · 从矩阵尺寸得到块网格](cutlass/gemm/batched_swizzle.cu)
 - ⬜ [ComplexTransform · 输入是否需要共轭](cutlass/gemm/complex_transform.cpp)

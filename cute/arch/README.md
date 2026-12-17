@@ -189,10 +189,15 @@
   - 源数据始终非零, 共享目的预填哨兵. 等待异步组后, 偶数 lane 读到输入, 奇数 lane 读到四个零.
   - 先修 [cp_async.cu](cp_async.cu), [cp_async_cacheglobal.cu](cp_async_cacheglobal.cu)
 
+- [ ] [CacheOperation · 为异步复制选择缓存策略](cache_operation.cpp)
+  - `CacheOperation` 以编译期策略指定复制访问全局内存时使用的缓存层级。
+  - 模拟上游按访问宽度选策略的写法。16 字节的向量读取使用 Global，4 字节读取使用 Always。
+  - 先修 无
+
 - [ ] [cp_async_zfill · 按谓词加载或清零一个向量](cutlass_cp_async_zfill.cu)
   - `cp_async_zfill` CUTLASS 低级接口以字节数和缓存策略为模板参数, 以谓词决定是否加载
   - 同一个 warp 验证两个路径. 当谓词为假, 原先非零的共享内存被整向量清零.
-  - 先修 [cp_async_cacheglobal_zfill.cu](cp_async_cacheglobal_zfill.cu)
+  - 先修 [cp_async_cacheglobal_zfill.cu](cp_async_cacheglobal_zfill.cu), [cache_operation.cpp](cache_operation.cpp)
 
 - [ ] [cpasync_barrier_arrive · 把异步复制完成接到 mbarrier](cpasync_barrier_arrive.cu)
   - `cpasync_barrier_arrive` 复制发起线程向屏障加上延迟到达, 等待该线程之前发出的异步复制.

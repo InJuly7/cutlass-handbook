@@ -207,3 +207,8 @@
   - `cute::Underscore` 用 Underscore 类型占位，表示保留整个坐标轴。
   - 对 2×3 布局选择不同的固定坐标，依次保留长度为 2 和 3 的轴。
   - 先修 [make_layout.cpp](make_layout.cpp), [make_shape.cpp](make_shape.cpp), [size.cpp](size.cpp)
+
+- [ ] [product · 计算嵌套形状的总元素数](product.cpp)
+  - `product` 递归相乘整数元组的叶子。静态输入保持编译期结果。
+  - 用嵌套 tile 核对元素总数能否被参与线程数整除，再用动态轴验证结果。
+  - 先修 [make_shape.cpp](make_shape.cpp)
