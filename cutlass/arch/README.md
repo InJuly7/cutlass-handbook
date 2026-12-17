@@ -7,3 +7,13 @@
   - 行主序 x1 路径中，lane 的输出为两个相邻的 16 位值。核对所有 32 个 lane 的打包值及顺序。
   - CUDA 目标架构 `sm_90a`
   - 先修 [array.cpp](../numeric/array.cpp), [row_major.cpp](../layout/row_major.cpp), [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [cutlass::arch::global_load · 按谓词读取全局内存](global_load.cu)
+  - `cutlass::arch::global_load` 以模板参数给出寄存器对象类型和访问字节数. 谓词为假时不读指针并保留目标值.
+  - 在一个 warp 中让偶数 lane 读取，奇数 lane 保留初始化值.
+  - 先修 [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [cutlass::arch::global_store · 按谓词写入全局内存](global_store.cu)
+  - `cutlass::arch::global_store` 以对象类型和字节数指定全局写入宽度. 谓词为假时不修改目标.
+  - 给输出预填原值, 再由一个 warp 的偶数 lane 写回并核对保留值.
+  - 先修 [device_allocation.cu](../runtime/device_allocation.cu)

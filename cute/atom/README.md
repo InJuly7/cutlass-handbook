@@ -276,3 +276,18 @@
   - `cute::ThrMMA` 把 TiledMMA 与线程坐标绑定为一个对象，后续可用它划分操作数。
   - 两个 lane 的 ThrMMA 类型相同，但切出的输出坐标各自不同。
   - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [get_slice.cpp](get_slice.cpp), [partition_c.cpp](partition_c.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [sm80_mma.cpp](sm80_mma.cpp)
+
+- [ ] [tile_shape · 查询 TiledMMA 的 M、N、K 覆盖](tile_shape.cpp)
+  - `tile_shape` 由 MMA 原子的形状、线程分块和可选置换求得逻辑 tile 的 M、N、K.
+  - 同一 16×8×16 原子沿 N 放两个线程组, 查询结果只扩大 N 维.
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [get.cpp](../layout/get.cpp), [shape.cpp](../layout/shape.cpp)
+
+- [ ] [make_tiled_copy_S · 为新复制原子沿用源分工](make_tiled_copy_s.cpp)
+  - `make_tiled_copy_S` 用已有 TiledCopy 的源线程和值坐标以及原 tile 形状建立新复制计划.
+  - 对具有源、目标不对称分工的矩阵加载, 逐个比较新复制的坐标与参考复制的源坐标.
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [ldsm.cpp](ldsm.cpp), [partition_s.cpp](partition_s.cpp), [partition_d.cpp](partition_d.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [shape.cpp](../layout/shape.cpp), [stride_type.cpp](../layout/stride_type.cpp)
+
+- [ ] [make_tiled_copy_D · 为新复制原子沿用目标分工](make_tiled_copy_d.cpp)
+  - `make_tiled_copy_D` 用已有 TiledCopy 的目标线程和值坐标以及原 tile 形状建立新复制计划.
+  - 对具有源、目标不对称分工的矩阵加载, 逐个比较新复制的坐标与参考复制的目标坐标.
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [ldsm.cpp](ldsm.cpp), [partition_s.cpp](partition_s.cpp), [partition_d.cpp](partition_d.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [shape.cpp](../layout/shape.cpp), [stride_type.cpp](../layout/stride_type.cpp)

@@ -267,3 +267,33 @@
   - `cute::safe_div` 用整除前提进行整数除法。静态除法保留编译期值。
   - 把 8 个窄元素的步长换成每组 4 个元素的步长，分别验证静态和动态输入。
   - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [transform_layout · 逐模式生成布局](transform_layout.cpp)
+  - `transform_layout` 对各顶层模式调用函数, 并按顺序组合返回的子布局. 双参数重载直接保留额外的模式.
+  - 分别从各轴长度生成步长为 2 的模式, 以及把两个布局逐轴配对并保留未配对的末轴.
+  - 先修 [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp), [stride.cpp](stride.cpp)
+
+- [ ] [ComposedLayout · 保留含偏移的两层映射](composed_layout.cpp)
+  - `ComposedLayout` 显式保存外层映射、偏移和内层布局. 坐标经内层映射后加偏移, 再交给外层.
+  - 验证非零偏移进入外层之前的求值顺序, 并核对逻辑形状来自内层.
+  - 先修 [composition.cpp](composition.cpp), [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp)
+
+- [ ] [layout_a · 从复合布局取出外层映射](composed_layout_a.cpp)
+  - `layout_a` 返回 ComposedLayout 保存的外层布局, 可独立用于类型推导或坐标映射.
+  - 比较单独的外层映射与完整复合映射的结果.
+  - 先修 [composed_layout.cpp](composed_layout.cpp)
+
+- [ ] [layout_b · 从复合布局取出内层映射](composed_layout_b.cpp)
+  - `layout_b` 返回 ComposedLayout 保存的内层布局, 可独立用于类型推导或坐标映射.
+  - 比较单独的内层映射与完整复合映射的结果.
+  - 先修 [composed_layout.cpp](composed_layout.cpp)
+
+- [ ] [is_static_v · 区分布局中的静态和动态参数](is_static_v.cpp)
+  - `is_static_v` 测试类型是否继承 CuTe 的静态表示规则. 数值相同的运行期整数仍是动态参数.
+  - 相同形状、不同步长类型得到不同结果, 用 if constexpr 选择静态路径.
+  - 先修 [make_layout.cpp](make_layout.cpp)
+
+- [ ] [is_tuple · 识别支持元组协议的类型](is_tuple.cpp)
+  - `is_tuple` 编译期检测参数类型是否具有元组结构, 可区分单个整数和装有整数的元组.
+  - 无元素和单元素元组均成立, 编译期整数和运行期整数均不成立.
+  - 先修 [make_tuple.cpp](make_tuple.cpp)

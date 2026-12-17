@@ -201,3 +201,8 @@
   - `uint_byte_t` 以字节为单位查询无符号访问类型。
   - 用四个 4 字节元素组成一组，核对查询返回 16 字节类型。
   - 先修 [uint_bit_t.cpp](uint_bit_t.cpp)
+
+- [ ] [cute::filter · 消去广播和退化轴](filter.cpp)
+  - `cute::filter` 过滤零步长模式, 去掉长度为一的模式并合并相邻的连续模式. Tensor 重载保留同一底层存储.
+  - 对比布局和张量重载, 核对有效偏移及视图写回.
+  - 先修 [filter_zeros.cpp](../layout/filter_zeros.cpp), [coalesce.cpp](../layout/coalesce.cpp), [make_tensor.cpp](make_tensor.cpp)

@@ -55,7 +55,13 @@
       "product_each.cpp",
       "as_arithmetic_tuple.cpp",
       "make_coord_iterator.cpp",
-      "safe_div.cpp"
+      "safe_div.cpp",
+      "transform_layout.cpp",
+      "composed_layout.cpp",
+      "composed_layout_a.cpp",
+      "composed_layout_b.cpp",
+      "is_static_v.cpp",
+      "is_tuple.cpp"
     ]
   },
   {
@@ -133,7 +139,8 @@
       "is_smem.cpp",
       "uint_bit.cpp",
       "uint_bit_t.cpp",
-      "uint_byte_t.cpp"
+      "uint_byte_t.cpp",
+      "filter.cpp"
     ]
   },
   {
@@ -218,7 +225,10 @@
       "default_copy.cpp",
       "tiled_copy_type.cpp",
       "thr_copy.cpp",
-      "thr_mma.cpp"
+      "thr_mma.cpp",
+      "tile_shape.cpp",
+      "make_tiled_copy_s.cpp",
+      "make_tiled_copy_d.cpp"
     ]
   },
   {
@@ -379,7 +389,9 @@
     "title": "架构专用指令",
     "summary": "通过 CUTLASS 的封装学习寄存器、共享内存和架构专用指令。",
     "demos": [
-      "ldsm.cu"
+      "ldsm.cu",
+      "global_load.cu",
+      "global_store.cu"
     ]
   },
   {

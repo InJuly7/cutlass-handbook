@@ -1,8 +1,8 @@
-# 学习进度 0/605
+# 学习进度 0/617
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/52</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/58</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -58,6 +58,12 @@
 - ⬜ [as_arithmetic_tuple · 使坐标可以逐分量相加](cute/layout/as_arithmetic_tuple.cpp)
 - ⬜ [make_coord_iterator · 从指定坐标迭代 tile](cute/layout/make_coord_iterator.cpp)
 - ⬜ [cute::safe_div · 在整除条件下调整访问步长](cute/layout/safe_div.cpp)
+- ⬜ [transform_layout · 逐模式生成布局](cute/layout/transform_layout.cpp)
+- ⬜ [ComposedLayout · 保留含偏移的两层映射](cute/layout/composed_layout.cpp)
+- ⬜ [layout_a · 从复合布局取出外层映射](cute/layout/composed_layout_a.cpp)
+- ⬜ [layout_b · 从复合布局取出内层映射](cute/layout/composed_layout_b.cpp)
+- ⬜ [is_static_v · 区分布局中的静态和动态参数](cute/layout/is_static_v.cpp)
+- ⬜ [is_tuple · 识别支持元组协议的类型](cute/layout/is_tuple.cpp)
 
 </details>
 
@@ -93,7 +99,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/39</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/40</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -136,6 +142,7 @@
 - ⬜ [uint_bit · 按逻辑位宽选无符号访问类型](cute/tensor/uint_bit.cpp)
 - ⬜ [uint_bit_t · 直接取得按位宽选出的类型](cute/tensor/uint_bit_t.cpp)
 - ⬜ [uint_byte_t · 按字节数选择向量访问类型](cute/tensor/uint_byte_t.cpp)
+- ⬜ [cute::filter · 消去广播和退化轴](cute/tensor/filter.cpp)
 
 </details>
 
@@ -163,7 +170,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/54</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/57</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -221,6 +228,9 @@
 - ⬜ [TiledCopy · 把复制计划表示为具名类型](cute/atom/tiled_copy_type.cpp)
 - ⬜ [ThrCopy · 显式表达复制计划中某个线程的视图](cute/atom/thr_copy.cpp)
 - ⬜ [cute::ThrMMA · 用具名类型表示 MMA 的线程切片](cute/atom/thr_mma.cpp)
+- ⬜ [tile_shape · 查询 TiledMMA 的 M、N、K 覆盖](cute/atom/tile_shape.cpp)
+- ⬜ [make_tiled_copy_S · 为新复制原子沿用源分工](cute/atom/make_tiled_copy_s.cpp)
+- ⬜ [make_tiled_copy_D · 为新复制原子沿用目标分工](cute/atom/make_tiled_copy_d.cpp)
 
 </details>
 
@@ -377,11 +387,13 @@
 
 </details>
 
-<details><summary>cutlass/arch · 架构专用指令 · 0/1</summary>
+<details><summary>cutlass/arch · 架构专用指令 · 0/3</summary>
 
 [主题说明](cutlass/arch/README.md)
 
 - ⬜ [cutlass::arch::ldsm · 从共享内存加载 warp 矩阵片段](cutlass/arch/ldsm.cu)
+- ⬜ [cutlass::arch::global_load · 按谓词读取全局内存](cutlass/arch/global_load.cu)
+- ⬜ [cutlass::arch::global_store · 按谓词写入全局内存](cutlass/arch/global_store.cu)
 
 </details>
 

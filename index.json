@@ -961,6 +961,121 @@
     ]
   },
   {
+    "id": "cute.layout.transform_layout",
+    "learned": false,
+    "title": "transform_layout · 逐模式生成布局",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "transform_layout": "对各顶层模式调用函数, 并按顺序组合返回的子布局. 双参数重载直接保留额外的模式."
+    },
+    "knowledge_points": [
+      "分别从各轴长度生成步长为 2 的模式, 以及把两个布局逐轴配对并保留未配对的末轴."
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.layout.get",
+      "cute.layout.rank",
+      "cute.layout.size",
+      "cute.layout.stride"
+    ]
+  },
+  {
+    "id": "cute.layout.composed_layout",
+    "learned": false,
+    "title": "ComposedLayout · 保留含偏移的两层映射",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ComposedLayout": "显式保存外层映射、偏移和内层布局. 坐标经内层映射后加偏移, 再交给外层."
+    },
+    "knowledge_points": [
+      "验证非零偏移进入外层之前的求值顺序, 并核对逻辑形状来自内层."
+    ],
+    "prerequisites": [
+      "cute.layout.composition",
+      "cute.layout.make_layout",
+      "cute.layout.rank",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.layout.composed_layout_a",
+    "learned": false,
+    "title": "layout_a · 从复合布局取出外层映射",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "layout_a": "返回 ComposedLayout 保存的外层布局, 可独立用于类型推导或坐标映射."
+    },
+    "knowledge_points": [
+      "比较单独的外层映射与完整复合映射的结果."
+    ],
+    "prerequisites": [
+      "cute.layout.composed_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.composed_layout_b",
+    "learned": false,
+    "title": "layout_b · 从复合布局取出内层映射",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "layout_b": "返回 ComposedLayout 保存的内层布局, 可独立用于类型推导或坐标映射."
+    },
+    "knowledge_points": [
+      "比较单独的内层映射与完整复合映射的结果."
+    ],
+    "prerequisites": [
+      "cute.layout.composed_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.is_static_v",
+    "learned": false,
+    "title": "is_static_v · 区分布局中的静态和动态参数",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_static_v": "测试类型是否继承 CuTe 的静态表示规则. 数值相同的运行期整数仍是动态参数."
+    },
+    "knowledge_points": [
+      "相同形状、不同步长类型得到不同结果, 用 if constexpr 选择静态路径."
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.is_tuple",
+    "learned": false,
+    "title": "is_tuple · 识别支持元组协议的类型",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_tuple": "编译期检测参数类型是否具有元组结构, 可区分单个整数和装有整数的元组."
+    },
+    "knowledge_points": [
+      "无元素和单元素元组均成立, 编译期整数和运行期整数均不成立."
+    ],
+    "prerequisites": [
+      "cute.layout.make_tuple"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -2130,6 +2245,26 @@
     ],
     "prerequisites": [
       "cute.tensor.uint_bit_t"
+    ]
+  },
+  {
+    "id": "cute.tensor.filter",
+    "learned": false,
+    "title": "cute::filter · 消去广播和退化轴",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::filter": "过滤零步长模式, 去掉长度为一的模式并合并相邻的连续模式. Tensor 重载保留同一底层存储."
+    },
+    "knowledge_points": [
+      "对比布局和张量重载, 核对有效偏移及视图写回."
+    ],
+    "prerequisites": [
+      "cute.layout.filter_zeros",
+      "cute.layout.coalesce",
+      "cute.tensor.make_tensor"
     ]
   },
   {
@@ -3500,6 +3635,74 @@
       "cute.atom.partition_c",
       "cute.tensor.make_identity_tensor",
       "cute.atom.sm80_mma"
+    ]
+  },
+  {
+    "id": "cute.atom.tile_shape",
+    "learned": false,
+    "title": "tile_shape · 查询 TiledMMA 的 M、N、K 覆盖",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "tile_shape": "由 MMA 原子的形状、线程分块和可选置换求得逻辑 tile 的 M、N、K."
+    },
+    "knowledge_points": [
+      "同一 16×8×16 原子沿 N 放两个线程组, 查询结果只扩大 N 维."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma",
+      "cute.layout.get",
+      "cute.layout.shape"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tiled_copy_s",
+    "learned": false,
+    "title": "make_tiled_copy_S · 为新复制原子沿用源分工",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_copy_S": "用已有 TiledCopy 的源线程和值坐标以及原 tile 形状建立新复制计划."
+    },
+    "knowledge_points": [
+      "对具有源、目标不对称分工的矩阵加载, 逐个比较新复制的坐标与参考复制的源坐标."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy",
+      "cute.atom.ldsm",
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.tensor.make_identity_tensor",
+      "cute.layout.shape",
+      "cute.layout.stride_type"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tiled_copy_d",
+    "learned": false,
+    "title": "make_tiled_copy_D · 为新复制原子沿用目标分工",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_copy_D": "用已有 TiledCopy 的目标线程和值坐标以及原 tile 形状建立新复制计划."
+    },
+    "knowledge_points": [
+      "对具有源、目标不对称分工的矩阵加载, 逐个比较新复制的坐标与参考复制的目标坐标."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy",
+      "cute.atom.ldsm",
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.tensor.make_identity_tensor",
+      "cute.layout.shape",
+      "cute.layout.stride_type"
     ]
   },
   {
@@ -5849,6 +6052,42 @@
       "cutlass.runtime.device_allocation"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.arch.global_load",
+    "learned": false,
+    "title": "cutlass::arch::global_load · 按谓词读取全局内存",
+    "standard": "c++17",
+    "section": "cutlass/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::global_load": "以模板参数给出寄存器对象类型和访问字节数. 谓词为假时不读指针并保留目标值."
+    },
+    "knowledge_points": [
+      "在一个 warp 中让偶数 lane 读取，奇数 lane 保留初始化值."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation"
+    ]
+  },
+  {
+    "id": "cutlass.arch.global_store",
+    "learned": false,
+    "title": "cutlass::arch::global_store · 按谓词写入全局内存",
+    "standard": "c++17",
+    "section": "cutlass/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::global_store": "以对象类型和字节数指定全局写入宽度. 谓词为假时不修改目标."
+    },
+    "knowledge_points": [
+      "给输出预填原值, 再由一个 warp 的偶数 lane 写回并核对保留值."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation"
+    ]
   },
   {
     "id": "cutlass.reference.tensor_fill",
