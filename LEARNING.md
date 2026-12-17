@@ -1,4 +1,4 @@
-# 学习进度 0/1315
+# 学习进度 0/1317
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1391,11 +1391,12 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/18</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/19</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
 - ⬜ [make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述](cutlass/epilogue/threadblock/make_output_tile_thread_map_desc.cu)
+- ⬜ [OutputTileOptimalThreadMap::Iterations · 读出尾处理每线程的分轴访问次数](cutlass/epilogue/threadblock/output_tile_optimal_thread_map_iterations.cu)
 - ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
 - ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
 - ⬜ [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](cutlass/epilogue/threadblock/output_predicated_tile_iterator_tensor_coord.cu)
@@ -1428,7 +1429,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/18</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/19</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1447,6 +1448,7 @@
 - ⬜ [MmaVoltaTensorOpMultiplicandTileIterator · 从 Volta 布局装入 warp 乘数片段](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator.cu)
 - ⬜ [MmaVoltaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 Volta 乘数的交错 tile](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](cutlass/gemm/warp/mma_simt_tile_iterator.cu)
+- ⬜ [MmaSimtTileIterator::Iterations · 读出一个 lane 的累加块访问网格](cutlass/gemm/warp/mma_simt_tile_iterator_iterations.cu)
 - ⬜ [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](cutlass/gemm/warp/mma_simt_tile_iterator_tensor_coord.cu)
 - ⬜ [MmaSimtTileIterator::add_tile_offset · 以逻辑 tile 坐标移动 SIMT 乘数](cutlass/gemm/warp/mma_simt_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](cutlass/gemm/warp/mma_tensor_op_fragment_iterator.cu)

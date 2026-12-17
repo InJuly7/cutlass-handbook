@@ -91,6 +91,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt_policy.cpp](mma_simt_policy.cpp), [operand.cpp](../operand.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
 
+- [ ] [MmaSimtTileIterator::Iterations · 读出一个 lane 的累加块访问网格](mma_simt_tile_iterator_iterations.cu)
+  - `MmaSimtTileIterator::Iterations` 读出一个 lane 的累加块访问网格
+  - 将 32×64 的矩阵块分到 4×8 个 lane，每个 lane 对应 8×8 的子块。以 4×4 为一次访问的子块，得到两个行位置与两个列位置。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_tile_iterator.cu](mma_simt_tile_iterator.cu)
+
 - [ ] [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](mma_simt_tile_iterator_tensor_coord.cu)
   - `MmaSimtTileIterator::TensorCoord` 读取 SIMT 累加片段的矩阵坐标
   - 用静态断言核对构造后的类型。

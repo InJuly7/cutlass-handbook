@@ -1394,6 +1394,7 @@
     "summary": "从输出线程映射生成迭代器的多级读写步距。",
     "demos": [
       "make_output_tile_thread_map_desc.cu",
+      "output_tile_optimal_thread_map_iterations.cu",
       "predicated_tile_iterator_params.cu",
       "output_predicated_tile_iterator.cu",
       "output_predicated_tile_iterator_tensor_coord.cu",
@@ -1445,6 +1446,7 @@
       "mma_volta_tensor_op_multiplicand_tile_iterator.cu",
       "mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu",
       "mma_simt_tile_iterator.cu",
+      "mma_simt_tile_iterator_iterations.cu",
       "mma_simt_tile_iterator_tensor_coord.cu",
       "mma_simt_tile_iterator_add_tile_offset.cu",
       "mma_tensor_op_fragment_iterator.cu"

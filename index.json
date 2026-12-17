@@ -25343,6 +25343,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.output_tile_optimal_thread_map_iterations",
+    "learned": false,
+    "title": "OutputTileOptimalThreadMap::Iterations · 读出尾处理每线程的分轴访问次数",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileOptimalThreadMap::Iterations": "读出尾处理每线程的分轴访问次数"
+    },
+    "knowledge_points": [
+      "通过已学的 OutputTileThreadLayout 读取继承的输出线程图。对一个 64×64 的 warp tile，核对每线程访问 8 个行位置，每个行位置访问 1 个列向量。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.predicated_tile_iterator_params",
     "learned": false,
     "title": "PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量",
@@ -26113,6 +26132,25 @@
       "cutlass.gemm.warp.mma_simt_policy",
       "cutlass.gemm.operand",
       "cutlass.layout.rowmajorinterleaved"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_tile_iterator_iterations",
+    "learned": false,
+    "title": "MmaSimtTileIterator::Iterations · 读出一个 lane 的累加块访问网格",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtTileIterator::Iterations": "读出一个 lane 的累加块访问网格"
+    },
+    "knowledge_points": [
+      "将 32×64 的矩阵块分到 4×8 个 lane，每个 lane 对应 8×8 的子块。以 4×4 为一次访问的子块，得到两个行位置与两个列位置。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt_tile_iterator"
     ],
     "cuda_arch": "sm_90a"
   },
