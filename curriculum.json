@@ -1155,7 +1155,14 @@
       "operand.cpp",
       "host_tensor_resize.cu",
       "host_tensor_reset.cu",
-      "min_workspace_alignment.cu"
+      "min_workspace_alignment.cu",
+      "device_gemm_output_op.cu",
+      "device_gemm_universal_output_op.cu",
+      "device_grouped_output_op.cu",
+      "adapter_epilogue_output_op.cu",
+      "linear_combination_element_output.cu",
+      "linear_combination_element_compute.cu",
+      "linear_combination_element_scalar.cu"
     ]
   },
   {
@@ -1307,7 +1314,8 @@
       "grouped_tile_count.cu",
       "rank_2k_grouped_offset_helper.cu",
       "rank_2k_grouped_size_helper.cu",
-      "rank_2k_grouped_problem_visitor.cu"
+      "rank_2k_grouped_problem_visitor.cu",
+      "default_gemm_configuration_output_op.cu"
     ]
   },
   {

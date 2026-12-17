@@ -20958,6 +20958,142 @@
     ]
   },
   {
+    "id": "cutlass.gemm.device_gemm_output_op",
+    "learned": false,
+    "title": "Gemm::EpilogueOutputOp · 从设备接口取得输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Gemm::EpilogueOutputOp": "从设备接口取得输出算子"
+    },
+    "knowledge_points": [
+      "设备包装器公开其尾处理类型。这组 FP32 SIMT 参数使用每次计算一个元素的线性组合。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_gemm",
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.device_gemm_universal_output_op",
+    "learned": false,
+    "title": "GemmUniversal::EpilogueOutputOp · 从设备接口取得输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::EpilogueOutputOp": "从设备接口取得输出算子"
+    },
+    "knowledge_points": [
+      "设备包装器公开其尾处理类型。这组 FP32 SIMT 参数使用每次计算一个元素的线性组合。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_universal",
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.device_grouped_output_op",
+    "learned": false,
+    "title": "GemmGrouped::EpilogueOutputOp · 从设备接口取得输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmGrouped::EpilogueOutputOp": "从设备接口取得输出算子"
+    },
+    "knowledge_points": [
+      "分组包装器经 BaseGrouped 转发内核的输出算子。比较取得的类型与配置分组内核时传入的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_grouped",
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.adapter_epilogue_output_op",
+    "learned": false,
+    "title": "GemmUniversalAdapter::EpilogueOutputOp · 从设备接口取得输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter::EpilogueOutputOp": "从设备接口取得输出算子"
+    },
+    "knowledge_points": [
+      "CuTe 3.x 适配器公开 collective 提供的操作类型。SM90 TMA 尾处理通过融合回调选定该类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.adapter_collective_epilogue"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.linear_combination_element_output",
+    "learned": false,
+    "title": "LinearCombination::ElementOutput · 确认输出片段的存储类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombination::ElementOutput": "确认输出片段的存储类型"
+    },
+    "knowledge_points": [
+      "用 FP32 累加值计算缩放结果，检查返回片段的元素已转换为 FP16。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.linear_combination_element_compute",
+    "learned": false,
+    "title": "LinearCombination::ElementCompute · 读取缩放与加法使用的精度",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombination::ElementCompute": "读取缩放与加法使用的精度"
+    },
+    "knowledge_points": [
+      "先用 FP32 保留 1 + 1/4096，再与 FP16 的旧输出 −1 相加。最终写入 FP16 的结果保留了 1/4096。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.linear_combination_element_scalar",
+    "learned": false,
+    "title": "LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombination::ElementScalar": "用输出算子的标量类型绑定分组系数"
+    },
+    "knowledge_points": [
+      "一个 warp 为两组读取不同地址的 alpha，每组核对 16 个结果。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -23783,6 +23919,26 @@
       "cutlass.gemm.v2.rank_2k_grouped_size_helper",
       "cutlass.gemm.v2.grouped_problem_visitor_host_precompute",
       "cutlass.layout.fill_mode"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_configuration_output_op",
+    "learned": false,
+    "title": "DefaultGemmConfiguration::EpilogueOutputOp · 读取架构的默认输出算子",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmConfiguration::EpilogueOutputOp": "读取架构的默认输出算子"
+    },
+    "knowledge_points": [
+      "SM80 FP16 TensorOp 且输出为 FP32 时，默认输出算子每次处理四个元素，使用 FP32 累加并计算缩放。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_configuration",
+      "cutlass.gemm.linear_combination"
     ],
     "cuda_arch": "sm_90a"
   },

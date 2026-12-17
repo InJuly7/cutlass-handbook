@@ -1119,3 +1119,45 @@
   - `MinWorkspaceAlignment` 对齐工作区内各段起点
   - 从已对齐的基地址逐段累加字节数并向上取整，验证每段起点、间隔和最终所需容量。
   - 先修 [round_nearest.cpp](../layout/round_nearest.cpp)
+
+- [ ] [Gemm::EpilogueOutputOp · 从设备接口取得输出算子](device_gemm_output_op.cu)
+  - `Gemm::EpilogueOutputOp` 从设备接口取得输出算子
+  - 设备包装器公开其尾处理类型。这组 FP32 SIMT 参数使用每次计算一个元素的线性组合。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_gemm.cu](device_gemm.cu), [linear_combination.cu](linear_combination.cu)
+
+- [ ] [GemmUniversal::EpilogueOutputOp · 从设备接口取得输出算子](device_gemm_universal_output_op.cu)
+  - `GemmUniversal::EpilogueOutputOp` 从设备接口取得输出算子
+  - 设备包装器公开其尾处理类型。这组 FP32 SIMT 参数使用每次计算一个元素的线性组合。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_universal.cu](gemm_universal.cu), [linear_combination.cu](linear_combination.cu)
+
+- [ ] [GemmGrouped::EpilogueOutputOp · 从设备接口取得输出算子](device_grouped_output_op.cu)
+  - `GemmGrouped::EpilogueOutputOp` 从设备接口取得输出算子
+  - 分组包装器经 BaseGrouped 转发内核的输出算子。比较取得的类型与配置分组内核时传入的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_grouped.cu](device_grouped.cu), [linear_combination.cu](linear_combination.cu)
+
+- [ ] [GemmUniversalAdapter::EpilogueOutputOp · 从设备接口取得输出算子](adapter_epilogue_output_op.cu)
+  - `GemmUniversalAdapter::EpilogueOutputOp` 从设备接口取得输出算子
+  - CuTe 3.x 适配器公开 collective 提供的操作类型。SM90 TMA 尾处理通过融合回调选定该类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [adapter_collective_epilogue.cu](adapter_collective_epilogue.cu)
+
+- [ ] [LinearCombination::ElementOutput · 确认输出片段的存储类型](linear_combination_element_output.cu)
+  - `LinearCombination::ElementOutput` 确认输出片段的存储类型
+  - 用 FP32 累加值计算缩放结果，检查返回片段的元素已转换为 FP16。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [linear_combination.cu](linear_combination.cu)
+
+- [ ] [LinearCombination::ElementCompute · 读取缩放与加法使用的精度](linear_combination_element_compute.cu)
+  - `LinearCombination::ElementCompute` 读取缩放与加法使用的精度
+  - 先用 FP32 保留 1 + 1/4096，再与 FP16 的旧输出 −1 相加。最终写入 FP16 的结果保留了 1/4096。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [linear_combination.cu](linear_combination.cu)
+
+- [ ] [LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数](linear_combination_element_scalar.cu)
+  - `LinearCombination::ElementScalar` 用输出算子的标量类型绑定分组系数
+  - 一个 warp 为两组读取不同地址的 alpha，每组核对 16 个结果。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [linear_combination.cu](linear_combination.cu)

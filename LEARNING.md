@@ -1,4 +1,4 @@
-# 学习进度 0/1210
+# 学习进度 0/1218
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -954,7 +954,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/200</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/207</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1158,6 +1158,13 @@
 - ⬜ [HostTensor::resize · 在已有容量内调整逻辑范围](cutlass/gemm/host_tensor_resize.cu)
 - ⬜ [HostTensor::reset · 重新建立张量形状和存储](cutlass/gemm/host_tensor_reset.cu)
 - ⬜ [MinWorkspaceAlignment · 对齐工作区内各段起点](cutlass/gemm/min_workspace_alignment.cu)
+- ⬜ [Gemm::EpilogueOutputOp · 从设备接口取得输出算子](cutlass/gemm/device_gemm_output_op.cu)
+- ⬜ [GemmUniversal::EpilogueOutputOp · 从设备接口取得输出算子](cutlass/gemm/device_gemm_universal_output_op.cu)
+- ⬜ [GemmGrouped::EpilogueOutputOp · 从设备接口取得输出算子](cutlass/gemm/device_grouped_output_op.cu)
+- ⬜ [GemmUniversalAdapter::EpilogueOutputOp · 从设备接口取得输出算子](cutlass/gemm/adapter_epilogue_output_op.cu)
+- ⬜ [LinearCombination::ElementOutput · 确认输出片段的存储类型](cutlass/gemm/linear_combination_element_output.cu)
+- ⬜ [LinearCombination::ElementCompute · 读取缩放与加法使用的精度](cutlass/gemm/linear_combination_element_compute.cu)
+- ⬜ [LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数](cutlass/gemm/linear_combination_element_scalar.cu)
 
 </details>
 
@@ -1255,7 +1262,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/51</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/52</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1310,6 +1317,7 @@
 - ⬜ [Rank2KGroupedProblemVisitorOffsetHelper · 把 SYR2K 的三角宏 tile 拆成两个实际列 tile](cutlass/gemm/v2/rank_2k_grouped_offset_helper.cu)
 - ⬜ [Rank2KGroupedProblemSizeHelper · 统计含三角宏 tile 和补齐位置的工作量](cutlass/gemm/v2/rank_2k_grouped_size_helper.cu)
 - ⬜ [Rank2KGroupedProblemVisitor · 为同一个 tile 序号分别计算上三角和下三角地址](cutlass/gemm/v2/rank_2k_grouped_problem_visitor.cu)
+- ⬜ [DefaultGemmConfiguration::EpilogueOutputOp · 读取架构的默认输出算子](cutlass/gemm/v2/default_gemm_configuration_output_op.cu)
 
 </details>
 

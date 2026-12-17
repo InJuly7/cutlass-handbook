@@ -308,3 +308,9 @@
   - 一个 warp 检查 64×32 tile 的非方形映射，核对两个 FillMode 的宏 tile 转置和实际列偏移。
   - CUDA 目标架构 `sm_90a`
   - 先修 [rank_2k_grouped_size_helper.cu](rank_2k_grouped_size_helper.cu), [grouped_problem_visitor_host_precompute.cu](grouped_problem_visitor_host_precompute.cu), [fill_mode.cpp](../../layout/fill_mode.cpp)
+
+- [ ] [DefaultGemmConfiguration::EpilogueOutputOp · 读取架构的默认输出算子](default_gemm_configuration_output_op.cu)
+  - `DefaultGemmConfiguration::EpilogueOutputOp` 读取架构的默认输出算子
+  - SM80 FP16 TensorOp 且输出为 FP32 时，默认输出算子每次处理四个元素，使用 FP32 累加并计算缩放。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_configuration.cu](default_gemm_configuration.cu), [linear_combination.cu](../linear_combination.cu)
