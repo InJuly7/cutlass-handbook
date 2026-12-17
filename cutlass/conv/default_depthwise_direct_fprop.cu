@@ -26,7 +26,8 @@
     "cutlass.conv.tensor_nhwc_shape",
     "cutlass.conv.operator",
     "cutlass.conv.stride_support",
-    "cutlass.numeric.half_t"
+    "cutlass.numeric.half_t",
+    "cutlass.gemm.op_class_simt"
   ],
   "cuda_arch": "sm_90a"
 }

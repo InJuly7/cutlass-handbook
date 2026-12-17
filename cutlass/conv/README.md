@@ -184,25 +184,25 @@
   - `Conv2dFpropActivationTileAccessIteratorAnalytic` 激活解析迭代器的适用条件
   - 检查 8 元素向量访问要求输入通道可整除 8。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
 
 - [ ] [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](activation_iterator_optimized.cu)
   - `Conv2dFpropActivationTileAccessIteratorOptimized` 激活预计算迭代器的适用条件
   - 检查 8 元素向量访问要求输入通道可整除 8。优化迭代器限制滤波器两轴均不超过 32。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
 
 - [ ] [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](filter_iterator_analytic.cu)
   - `Conv2dFpropFilterTileAccessIteratorAnalytic` 滤波器解析迭代器的适用条件
   - 检查滤波器的连续通道维度满足 8 元素向量访问。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
 
 - [ ] [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](filter_iterator_optimized.cu)
   - `Conv2dFpropFilterTileAccessIteratorOptimized` 滤波器预计算迭代器的适用条件
   - 检查滤波器的连续通道维度满足 8 元素向量访问。优化路径对滤波器 NHWC 布局执行同样的向量对齐检查。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
 
 - [ ] [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](conv_tile_iterator.cu)
   - `cutlass::conv::threadblock::TileIterator` 将访问迭代器封装成线程片段迭代器
@@ -256,7 +256,7 @@
   - `DefaultDepthwiseDirect2dConvFprop` 选择固定步幅和膨胀的直接深度卷积内核
   - 以 3×3 滤波器、步幅与膨胀均为 1 实例化 SIMT 内核。验证 8×8 的输出 tile 需要 10×10 的输入覆盖。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [depthwise_direct_swizzle.cu](depthwise_direct_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [scale_type.cu](../gemm/scale_type.cu), [sm60_arch_tag.cpp](../arch/sm60_arch_tag.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor_nhwc_shape.cpp](tensor_nhwc_shape.cpp), [operator.cpp](operator.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [depthwise_direct_swizzle.cu](depthwise_direct_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [scale_type.cu](../gemm/scale_type.cu), [sm60_arch_tag.cpp](../arch/sm60_arch_tag.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor_nhwc_shape.cpp](tensor_nhwc_shape.cpp), [operator.cpp](operator.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp), [op_class_simt.cu](../gemm/op_class_simt.cu)
 
 - [ ] [DirectConvolution · 构造直接卷积的设备侧适配类型](direct_convolution.cu)
   - `DirectConvolution` 构造直接卷积的设备侧适配类型

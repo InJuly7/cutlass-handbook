@@ -8977,6 +8977,23 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.runtime.is_gdc_globally_enabled",
+    "learned": false,
+    "title": "IsGdcGloballyEnabled · 查询当前设备编译是否开启 GDC",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "IsGdcGloballyEnabled": "查询当前设备编译是否开启 GDC"
+    },
+    "knowledge_points": [
+      "针对 sm_90a 在设备编译通道开启 GDC，运行时核对设备结果，同时核对主机编译通道的值。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.tma.make_tma_atom",
     "learned": false,
     "title": "make_tma_atom · 以单个块构造传输原子",
@@ -10410,6 +10427,117 @@
       "在主机以除数 16 构造对象，一个 warp 按线程处理不同的 64 位整数，逐项与除法和取模对照。"
     ],
     "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.layout.pitch_linear_coord",
+    "learned": false,
+    "title": "PitchLinearCoord · 用连续轴和跨步轴表示二维位置",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinearCoord": "用连续轴和跨步轴表示二维位置"
+    },
+    "knowledge_points": [
+      "构造 (5, 2) 的位置，核对两轴的读写不会互相影响。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.pitch_linear_shape",
+    "learned": false,
+    "title": "PitchLinearShape · 在类型中固定连续宽度和跨步高度",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinearShape": "在类型中固定连续宽度和跨步高度"
+    },
+    "knowledge_points": [
+      "构造 32×3 的静态矩形，核对两个轴的大小和 96 个逻辑位置。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.pitch_linear_layout",
+    "learned": false,
+    "title": "PitchLinear · 把连续坐标映射到带行间填充的地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinear": "把连续坐标映射到带行间填充的地址"
+    },
+    "knowledge_points": [
+      "对照 pitch=16 和紧密 pitch=10 的布局，验证同一坐标的偏移和反向映射。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
+    "learned": false,
+    "title": "PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinearStripminedThreadMap": "按连续轴优先为一个 warp 分配向量访问"
+    },
+    "knowledge_points": [
+      "把 64×2 分给 32 个线程，每次访问 2 个值，核对起点以及每线程两次跨步轴访问。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_shape"
+    ]
+  },
+  {
+    "id": "cutlass.transform.predicated_tile_iterator",
+    "learned": false,
+    "title": "PredicatedTileIterator · 用边界谓词加载和存回片段",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileIterator": "用边界谓词加载和存回片段"
+    },
+    "knowledge_points": [
+      "一个 warp 访问宽度为 19 的逻辑张量，逐项核对 19 个有效元素及 13 个保持原值的越界槽。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.predicated_tile_access_iterator",
+    "learned": false,
+    "title": "PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileAccessIterator": "按有效谓词取地址并访问连续向量"
+    },
+    "knowledge_points": [
+      "单 warp 逐 lane 检查谓词后读取向量地址，只允许 19 个有效访问写出结果。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map",
+      "cutlass.numeric.aligned_array"
+    ],
     "cuda_arch": "sm_90a"
   },
   {
@@ -19792,6 +19920,29 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.op_class_simt",
+    "learned": false,
+    "title": "OpClassSimt · 为经典 GEMM 选择 SIMT 路径",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OpClassSimt": "为经典 GEMM 选择 SIMT 路径"
+    },
+    "knowledge_points": [
+      "向同一个设备 GEMM 模板传入 SIMT 及 TensorOp 标签，分别核对输出的运算类别和默认指令分块。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.sm80",
+      "cute.tensor.tensor",
+      "cutlass.gemm.device_gemm",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -20828,7 +20979,9 @@
       "cutlass.conv.tensor_nhwc",
       "cutlass.gemm.can_implement",
       "cutlass.conv.mode",
-      "cutlass.numeric.half_t"
+      "cutlass.numeric.half_t",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -20854,7 +21007,9 @@
       "cutlass.conv.tensor_nhwc",
       "cutlass.gemm.can_implement",
       "cutlass.conv.mode",
-      "cutlass.numeric.half_t"
+      "cutlass.numeric.half_t",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -20880,7 +21035,9 @@
       "cutlass.conv.tensor_nhwc",
       "cutlass.gemm.can_implement",
       "cutlass.conv.mode",
-      "cutlass.numeric.half_t"
+      "cutlass.numeric.half_t",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -20906,7 +21063,9 @@
       "cutlass.conv.tensor_nhwc",
       "cutlass.gemm.can_implement",
       "cutlass.conv.mode",
-      "cutlass.numeric.half_t"
+      "cutlass.numeric.half_t",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -21158,7 +21317,8 @@
       "cutlass.conv.tensor_nhwc_shape",
       "cutlass.conv.operator",
       "cutlass.conv.stride_support",
-      "cutlass.numeric.half_t"
+      "cutlass.numeric.half_t",
+      "cutlass.gemm.op_class_simt"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -22052,6 +22212,156 @@
     "prerequisites": [
       "cutlass.gemm.complex_transform",
       "cutlass.numeric.complex_number"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.grouped_problem_size_helper",
+    "learned": false,
+    "title": "GemmGroupedProblemSizeHelper · 把分组 GEMM 的问题坐标换算成 tile 数",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmGroupedProblemSizeHelper": "把分组 GEMM 的问题坐标换算成 tile 数"
+    },
+    "knowledge_points": [
+      "用非方形 tile 验证向上取整。打开转置选项后交换 M、N，保留 K 并得到不同的 tile 数。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.gemm_coord",
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.grouped_problem_visitor",
+    "learned": false,
+    "title": "GemmGroupedProblemVisitor · 在设备端把全局 tile 序号映射到分组问题",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmGroupedProblemVisitor": "在设备端把全局 tile 序号映射到分组问题"
+    },
+    "knowledge_points": [
+      "一个 warp 遍历两个问题的三个 tile，逐个核对问题下标、问题内 tile 下标和遍历终止。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.grouped_problem_size_helper",
+      "cutlass.gemm.group_schedule"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma_tensor_op",
+    "learned": false,
+    "title": "DefaultMmaTensorOp · 从指令 tile 选择整 warp 的 MMA 类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaTensorOp": "从指令 tile 选择整 warp 的 MMA 类型"
+    },
+    "knowledge_points": [
+      "把 FP16 的 16×8×16 指令映射到 32×32×16 的 warp tile，核对 C 累加片段元素数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cute.layout.shape",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma_core",
+    "learned": false,
+    "title": "DefaultMmaCore · 由分块和操作数布局生成共享迭代器与 warp 策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore": "由分块和操作数布局生成共享迭代器与 warp 策略"
+    },
+    "knowledge_points": [
+      "同一个 128×128×32 CTA tile 由四个 64×64×32 warp tile 组成，核对线程数和计算策略的 warp tile。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_tensor_op",
+      "cutlass.gemm.tensor_op"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma",
+    "learned": false,
+    "title": "DefaultMma · 从架构、元素和访问对齐配置生成主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMma": "从架构、元素和访问对齐配置生成主循环"
+    },
+    "knowledge_points": [
+      "构造 SM80 的 FP16 双输入主循环，核对 A 的访问向量以及流水线级数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core",
+      "cutlass.transform.predicated_tile_access_iterator",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_pipelined",
+    "learned": false,
+    "title": "MmaPipelined · 组装两级双缓冲的经典 CTA 主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaPipelined": "组装两级双缓冲的经典 CTA 主循环"
+    },
+    "knowledge_points": [
+      "用 SIMT 配置提供全局和共享迭代器，显式组装 MmaPipelined 并核对它与设备默认主循环类型一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.op_class_simt",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_multistage",
+    "learned": false,
+    "title": "MmaMultistage · 组装 SM80 的三级异步 CTA 主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaMultistage": "组装 SM80 的三级异步 CTA 主循环"
+    },
+    "knowledge_points": [
+      "显式把全局和共享迭代器、缓存策略与调度级数接到主循环，核对三阶段配置等于构建器选出的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
     ],
     "cuda_arch": "sm_90a"
   },

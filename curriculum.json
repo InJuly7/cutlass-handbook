@@ -504,7 +504,8 @@
       "kernel_launch.cu",
       "dump_fragment.cu",
       "dump_shmem.cu",
-      "kernel2.cu"
+      "kernel2.cu",
+      "is_gdc_globally_enabled.cu"
     ]
   },
   {
@@ -592,7 +593,20 @@
       "packed_vector_layout.cpp",
       "tensor_view_write.cpp",
       "fast_divmod_u64.cu",
-      "fast_divmod_u64_pow2.cu"
+      "fast_divmod_u64_pow2.cu",
+      "pitch_linear_coord.cpp",
+      "pitch_linear_shape.cpp",
+      "pitch_linear_layout.cpp"
+    ]
+  },
+  {
+    "path": "cutlass/transform",
+    "title": "经典 CUTLASS 线程映射与迭代器",
+    "summary": "从每线程坐标分配学到带边界谓词的片段和地址访问。",
+    "demos": [
+      "pitch_linear_stripmined_thread_map.cpp",
+      "predicated_tile_iterator.cu",
+      "predicated_tile_access_iterator.cu"
     ]
   },
   {
@@ -1090,7 +1104,8 @@
       "sparse_tma_warp_specialized_cooperative_sm_120.cu",
       "sm100_block_scaled_dispatch.cu",
       "sm100_mixed_input_dispatch.cu",
-      "sm100_scheduler_params.cu"
+      "sm100_scheduler_params.cu",
+      "op_class_simt.cu"
     ]
   },
   {
@@ -1218,7 +1233,14 @@
       "gemm_with_epilogue_visitor.cu",
       "sparse_gemm_with_visitor.cu",
       "reference_gemm_complex.cu",
-      "reference_gemm_planar_complex.cu"
+      "reference_gemm_planar_complex.cu",
+      "grouped_problem_size_helper.cu",
+      "grouped_problem_visitor.cu",
+      "default_mma_tensor_op.cu",
+      "default_mma_core.cu",
+      "default_mma.cu",
+      "mma_pipelined.cu",
+      "mma_multistage.cu"
     ]
   },
   {

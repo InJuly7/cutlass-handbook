@@ -21,7 +21,9 @@
     "cutlass.conv.tensor_nhwc",
     "cutlass.gemm.can_implement",
     "cutlass.conv.mode",
-    "cutlass.numeric.half_t"
+    "cutlass.numeric.half_t",
+    "cutlass.layout.pitch_linear_shape",
+    "cutlass.transform.pitch_linear_stripmined_thread_map"
   ],
   "cuda_arch": "sm_90a"
 }

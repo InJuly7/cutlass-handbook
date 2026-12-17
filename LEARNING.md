@@ -1,4 +1,4 @@
-# 学习进度 0/1106
+# 学习进度 0/1121
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -486,7 +486,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/17</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/18</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -507,6 +507,7 @@
 - ⬜ [cutlass::debug::dump_fragment · 打印选定线程的寄存器片段](cutlass/runtime/dump_fragment.cu)
 - ⬜ [cutlass::debug::dump_shmem · 按步长打印共享内存](cutlass/runtime/dump_shmem.cu)
 - ⬜ [cutlass::Kernel2 · 调用算子的静态设备入口](cutlass/runtime/kernel2.cu)
+- ⬜ [IsGdcGloballyEnabled · 查询当前设备编译是否开启 GDC](cutlass/runtime/is_gdc_globally_enabled.cu)
 
 </details>
 
@@ -560,7 +561,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/31</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/34</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -595,6 +596,19 @@
 - ⬜ [cutlass::TensorViewWrite · 按逻辑坐标导出张量](cutlass/layout/tensor_view_write.cpp)
 - ⬜ [FastDivmodU64 · 预计算任意正除数的 64 位商和余数](cutlass/layout/fast_divmod_u64.cu)
 - ⬜ [FastDivmodU64Pow2 · 以移位和掩码计算 2 的幂除法](cutlass/layout/fast_divmod_u64_pow2.cu)
+- ⬜ [PitchLinearCoord · 用连续轴和跨步轴表示二维位置](cutlass/layout/pitch_linear_coord.cpp)
+- ⬜ [PitchLinearShape · 在类型中固定连续宽度和跨步高度](cutlass/layout/pitch_linear_shape.cpp)
+- ⬜ [PitchLinear · 把连续坐标映射到带行间填充的地址](cutlass/layout/pitch_linear_layout.cpp)
+
+</details>
+
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/3</summary>
+
+[主题说明](cutlass/transform/README.md)
+
+- ⬜ [PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问](cutlass/transform/pitch_linear_stripmined_thread_map.cpp)
+- ⬜ [PredicatedTileIterator · 用边界谓词加载和存回片段](cutlass/transform/predicated_tile_iterator.cu)
+- ⬜ [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](cutlass/transform/predicated_tile_access_iterator.cu)
 
 </details>
 
@@ -907,7 +921,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/182</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/183</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1093,6 +1107,7 @@
 - ⬜ [MainloopSm100TmaUmmaWarpSpecializedBlockScaled · 配置 SM100 按块缩放主循环的缓冲级数](cutlass/gemm/sm100_block_scaled_dispatch.cu)
 - ⬜ [MainloopSm100TmaUmmaWarpSpecializedMixedInput · 分别配置输入加载和转换的流水线](cutlass/gemm/sm100_mixed_input_dispatch.cu)
 - ⬜ [PersistentTileSchedulerSm100Params · 按 cluster 形状生成 SM100 调度参数](cutlass/gemm/sm100_scheduler_params.cu)
+- ⬜ [OpClassSimt · 为经典 GEMM 选择 SIMT 路径](cutlass/gemm/op_class_simt.cu)
 
 </details>
 
@@ -1190,7 +1205,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/27</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/34</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1221,6 +1236,13 @@
 - ⬜ [SparseGemmWithVisitor · 在结构化稀疏 GEMM 后连接 visitor](cutlass/gemm/v2/sparse_gemm_with_visitor.cu)
 - ⬜ [GemmComplex · 用复数 GEMM 参考实现校验实部和虚部](cutlass/gemm/v2/reference_gemm_complex.cu)
 - ⬜ [GemmPlanarComplex · 执行实部和虚部分开存放的复数 GEMM](cutlass/gemm/v2/reference_gemm_planar_complex.cu)
+- ⬜ [GemmGroupedProblemSizeHelper · 把分组 GEMM 的问题坐标换算成 tile 数](cutlass/gemm/v2/grouped_problem_size_helper.cu)
+- ⬜ [GemmGroupedProblemVisitor · 在设备端把全局 tile 序号映射到分组问题](cutlass/gemm/v2/grouped_problem_visitor.cu)
+- ⬜ [DefaultMmaTensorOp · 从指令 tile 选择整 warp 的 MMA 类型](cutlass/gemm/v2/default_mma_tensor_op.cu)
+- ⬜ [DefaultMmaCore · 由分块和操作数布局生成共享迭代器与 warp 策略](cutlass/gemm/v2/default_mma_core.cu)
+- ⬜ [DefaultMma · 从架构、元素和访问对齐配置生成主循环](cutlass/gemm/v2/default_mma.cu)
+- ⬜ [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](cutlass/gemm/v2/mma_pipelined.cu)
+- ⬜ [MmaMultistage · 组装 SM80 的三级异步 CTA 主循环](cutlass/gemm/v2/mma_multistage.cu)
 
 </details>
 

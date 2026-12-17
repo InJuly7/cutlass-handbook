@@ -93,3 +93,9 @@
   - 用一个 warp 写共享内存, 同步后按相邻 lane 读取, 核对静态 invoke 收到的参数与共享存储.
   - CUDA 目标架构 `sm_90a`
   - 先修 [device_kernel.cu](device_kernel.cu)
+
+- [ ] [IsGdcGloballyEnabled · 查询当前设备编译是否开启 GDC](is_gdc_globally_enabled.cu)
+  - `IsGdcGloballyEnabled` 查询当前设备编译是否开启 GDC
+  - 针对 sm_90a 在设备编译通道开启 GDC，运行时核对设备结果，同时核对主机编译通道的值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无

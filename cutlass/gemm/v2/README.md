@@ -163,3 +163,45 @@
   - 用 CUTLASS 设备参考实现计算 1×1 复数乘法，并在主机逐个核对两个输出平面。
   - CUDA 目标架构 `sm_90a`
   - 先修 [complex_transform.cpp](../complex_transform.cpp), [complex_number.cpp](../../numeric/complex_number.cpp)
+
+- [ ] [GemmGroupedProblemSizeHelper · 把分组 GEMM 的问题坐标换算成 tile 数](grouped_problem_size_helper.cu)
+  - `GemmGroupedProblemSizeHelper` 把分组 GEMM 的问题坐标换算成 tile 数
+  - 用非方形 tile 验证向上取整。打开转置选项后交换 M、N，保留 K 并得到不同的 tile 数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_coord.cpp](../../layout/gemm_coord.cpp), [gemm_shape.cu](../gemm_shape.cu)
+
+- [ ] [GemmGroupedProblemVisitor · 在设备端把全局 tile 序号映射到分组问题](grouped_problem_visitor.cu)
+  - `GemmGroupedProblemVisitor` 在设备端把全局 tile 序号映射到分组问题
+  - 一个 warp 遍历两个问题的三个 tile，逐个核对问题下标、问题内 tile 下标和遍历终止。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [grouped_problem_size_helper.cu](grouped_problem_size_helper.cu), [group_schedule.cu](../group_schedule.cu)
+
+- [ ] [DefaultMmaTensorOp · 从指令 tile 选择整 warp 的 MMA 类型](default_mma_tensor_op.cu)
+  - `DefaultMmaTensorOp` 从指令 tile 选择整 warp 的 MMA 类型
+  - 把 FP16 的 16×8×16 指令映射到 32×32×16 的 warp tile，核对 C 累加片段元素数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../gemm_shape.cu), [shape.cpp](../../../cute/layout/shape.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [DefaultMmaCore · 由分块和操作数布局生成共享迭代器与 warp 策略](default_mma_core.cu)
+  - `DefaultMmaCore` 由分块和操作数布局生成共享迭代器与 warp 策略
+  - 同一个 128×128×32 CTA tile 由四个 64×64×32 warp tile 组成，核对线程数和计算策略的 warp tile。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_tensor_op.cu](default_mma_tensor_op.cu), [tensor_op.cu](../tensor_op.cu)
+
+- [ ] [DefaultMma · 从架构、元素和访问对齐配置生成主循环](default_mma.cu)
+  - `DefaultMma` 从架构、元素和访问对齐配置生成主循环
+  - 构造 SM80 的 FP16 双输入主循环，核对 A 的访问向量以及流水线级数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu), [predicated_tile_access_iterator.cu](../../transform/predicated_tile_access_iterator.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp)
+
+- [ ] [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](mma_pipelined.cu)
+  - `MmaPipelined` 组装两级双缓冲的经典 CTA 主循环
+  - 用 SIMT 配置提供全局和共享迭代器，显式组装 MmaPipelined 并核对它与设备默认主循环类型一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma.cu](default_mma.cu), [gemm_shape.cu](../gemm_shape.cu), [op_class_simt.cu](../op_class_simt.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp)
+
+- [ ] [MmaMultistage · 组装 SM80 的三级异步 CTA 主循环](mma_multistage.cu)
+  - `MmaMultistage` 组装 SM80 的三级异步 CTA 主循环
+  - 显式把全局和共享迭代器、缓存策略与调度级数接到主循环，核对三阶段配置等于构建器选出的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma.cu](default_mma.cu), [gemm_shape.cu](../gemm_shape.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)

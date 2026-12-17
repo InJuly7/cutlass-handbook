@@ -1018,3 +1018,9 @@
   - 从合法的 CTA 网格构造参数，核对 M 轴被分成三个 cluster，将 swizzle 设为 1 时除数置零。
   - CUDA 目标架构 `sm_90a`
   - 先修 [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu), [initialize.cu](initialize.cu)
+
+- [ ] [OpClassSimt · 为经典 GEMM 选择 SIMT 路径](op_class_simt.cu)
+  - `OpClassSimt` 为经典 GEMM 选择 SIMT 路径
+  - 向同一个设备 GEMM 模板传入 SIMT 及 TensorOp 标签，分别核对输出的运算类别和默认指令分块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_op.cu](tensor_op.cu), [sm80.cpp](sm80.cpp), [tensor.cpp](../../cute/tensor/tensor.cpp), [device_gemm.cu](device_gemm.cu), [half_t.cpp](../numeric/half_t.cpp)

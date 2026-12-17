@@ -161,3 +161,18 @@
   - 在主机以除数 16 构造对象，一个 warp 按线程处理不同的 64 位整数，逐项与除法和取模对照。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [PitchLinearCoord · 用连续轴和跨步轴表示二维位置](pitch_linear_coord.cpp)
+  - `PitchLinearCoord` 用连续轴和跨步轴表示二维位置
+  - 构造 (5, 2) 的位置，核对两轴的读写不会互相影响。
+  - 先修 无
+
+- [ ] [PitchLinearShape · 在类型中固定连续宽度和跨步高度](pitch_linear_shape.cpp)
+  - `PitchLinearShape` 在类型中固定连续宽度和跨步高度
+  - 构造 32×3 的静态矩形，核对两个轴的大小和 96 个逻辑位置。
+  - 先修 无
+
+- [ ] [PitchLinear · 把连续坐标映射到带行间填充的地址](pitch_linear_layout.cpp)
+  - `PitchLinear` 把连续坐标映射到带行间填充的地址
+  - 对照 pitch=16 和紧密 pitch=10 的布局，验证同一坐标的偏移和反向映射。
+  - 先修 [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
