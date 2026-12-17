@@ -46,7 +46,14 @@
 - [ ] [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](pitch_linear_warp_raked_thread_map.cpp)
   - `PitchLinearWarpRakedThreadMap` 用二维 lane 网格分配向量访问
   - 一个 warp 以 8×4 排列领取 8 元素向量。逐一核对 32 个线程的起始坐标和下一行组的步幅。
+  - 用两列、四行的访问网格验证 Iterations::kCount。主循环按每线程的 8 次向量访问分配拷贝。
   - 先修 [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp)
+
+- [ ] [TransposePitchLinearThreadMap · 重排交错布局的线程访问](transpose_pitch_linear_thread_map.cpp)
+  - `TransposePitchLinearThreadMap` 交换既有线程映射的连续轴与跨步轴访问次数，并用新 lane 网格计算偏移
+  - 转置前每线程访问两个连续向量。转换为共享内存线程映射后，每线程访问两个跨步向量。
+  - 一个 warp 从 32×1 改成 8×4 的 lane 网格，核对每个 lane 的初始坐标与跨步方向增量。
+  - 先修 [pitch_linear_warp_raked_thread_map.cpp](pitch_linear_warp_raked_thread_map.cpp)
 
 - [ ] [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](regular_tile_iterator.cu)
   - `RegularTileIterator` 用一个 warp 在规则 tile 与共享内存之间传入传出片段

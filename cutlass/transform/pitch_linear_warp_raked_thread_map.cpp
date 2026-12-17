@@ -11,7 +11,8 @@
     "PitchLinearWarpRakedThreadMap": "用二维 lane 网格分配向量访问"
   },
   "knowledge_points": [
-    "一个 warp 以 8×4 排列领取 8 元素向量。逐一核对 32 个线程的起始坐标和下一行组的步幅。"
+    "一个 warp 以 8×4 排列领取 8 元素向量。逐一核对 32 个线程的起始坐标和下一行组的步幅。",
+    "用两列、四行的访问网格验证 Iterations::kCount。主循环按每线程的 8 次向量访问分配拷贝。"
   ],
   "prerequisites": [
     "cutlass.layout.pitch_linear_shape"
@@ -31,4 +32,11 @@ int main() {
         auto offset = Map::initial_offset(lane);
         assert(offset.contiguous() == (lane % 8) * 8 && offset.strided() == lane / 8);
     }
+
+    using WideTile = cutlass::layout::PitchLinearShape<128, 32>;
+    using WideLanes = cutlass::layout::PitchLinearShape<4, 8>;
+    using WideMap = cutlass::transform::PitchLinearWarpRakedThreadMap<WideTile, 32, WideLanes, 16>;
+    static_assert(WideMap::Iterations::kContiguous == 2);
+    static_assert(WideMap::Iterations::kStrided == 4);
+    static_assert(WideMap::Iterations::kCount == 8);
 }

@@ -662,6 +662,7 @@
       "predicated_tile_access_iterator_add_tile_offset.cu",
       "tile_access_iterator_access_type.cu",
       "pitch_linear_warp_raked_thread_map.cpp",
+      "transpose_pitch_linear_thread_map.cpp",
       "regular_tile_iterator.cu",
       "regular_tile_iterator_add_tile_offset.cu",
       "regular_tile_access_iterator.cu",

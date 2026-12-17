@@ -1,4 +1,4 @@
-# 学习进度 0/1317
+# 学习进度 0/1318
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -652,7 +652,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/18</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/19</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -664,6 +664,7 @@
 - ⬜ [PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile](cutlass/transform/predicated_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](cutlass/transform/tile_access_iterator_access_type.cu)
 - ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
+- ⬜ [TransposePitchLinearThreadMap · 重排交错布局的线程访问](cutlass/transform/transpose_pitch_linear_thread_map.cpp)
 - ⬜ [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](cutlass/transform/regular_tile_iterator.cu)
 - ⬜ [RegularTileIterator::add_tile_offset · 沿连续和跨距坐标移动规则 tile](cutlass/transform/regular_tile_iterator_add_tile_offset.cu)
 - ⬜ [RegularTileAccessIterator · 获取规则 tile 的共享内存向量地址](cutlass/transform/regular_tile_access_iterator.cu)
