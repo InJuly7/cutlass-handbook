@@ -17256,6 +17256,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.fusion_operation_element_scalar",
+    "learned": false,
+    "title": "FusionOperation::ElementScalar · 读取无标量类型的默认元数据",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FusionOperation::ElementScalar": "用 void 表示默认融合操作元数据没有声明标量类型."
+    },
+    "knowledge_points": [
+      "验证 FusionOperation 的 ElementScalar 为 void. 将 visitor 直接交给 FusionCallbacksTraits 时, 验证回退的操作类型仍暴露这个标记."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.fusion_callbacks_traits"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.fusion_callbacks_element_compute",
     "learned": false,
     "title": "FusionCallbacksTraits::ElementCompute · 读取回调声明的计算类型",
@@ -17541,6 +17560,67 @@
       "cutlass.numeric.half_t",
       "cutlass.numeric.bf16",
       "cutlass.layout.column_major"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.lin_comb_per_row_bias_elt_act",
+    "learned": false,
+    "title": "LinCombPerRowBiasEltAct · 为按行偏置的融合线性组合接入激活",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinCombPerRowBiasEltAct": "描述线性组合加按行偏置后执行激活的融合操作."
+    },
+    "knowledge_points": [
+      "选用 ReLU, 验证操作描述同时支持读取 C、按行偏置和逐元素激活."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.lin_comb_elt_act",
+      "cutlass.epilogue.lin_comb_per_row_bias"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.lin_comb_row_bias_activation_fn",
+    "learned": false,
+    "title": "LinCombPerRowBiasEltAct::ActivationFn · 取得按行偏置尾处理的激活函数类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinCombPerRowBiasEltAct::ActivationFn": "用尾处理计算类型实例化激活函数模板."
+    },
+    "knowledge_points": [
+      "让计算采用 float、输出采用 half, 验证 ReLU 仍以 float 实例化.",
+      "换用恒等函数, 验证叠加缩放与 amax 的派生标签保留该激活类型."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.lin_comb_per_row_bias_elt_act",
+      "cutlass.epilogue.scaled_lin_comb_row_bias_amax_aux",
+      "cutlass.numeric.identity_activation"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.scaled_lin_comb_row_bias_element_amax",
+    "learned": false,
+    "title": "ScaledLinCombPerRowBiasEltActAmaxAux::ElementAmax · 取得尾处理的最大绝对值类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ScaledLinCombPerRowBiasEltActAmaxAux::ElementAmax": "读取接收最大绝对值的元素类型."
+    },
+    "knowledge_points": [
+      "分别检查 amax 类型随计算类型默认采用 float, 以及显式指定后采用 double."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.scaled_lin_comb_row_bias_amax_aux"
     ],
     "cuda_arch": "sm_90a"
   },

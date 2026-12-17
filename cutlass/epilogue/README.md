@@ -160,6 +160,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [fusion_operation.cu](fusion_operation.cu), [fusion_callbacks.cu](fusion_callbacks.cu), [acc_fetch.cu](acc_fetch.cu)
 
+- [ ] [FusionOperation::ElementScalar · 读取无标量类型的默认元数据](fusion_operation_element_scalar.cu)
+  - `FusionOperation::ElementScalar` 用 void 表示默认融合操作元数据没有声明标量类型.
+  - 验证 FusionOperation 的 ElementScalar 为 void. 将 visitor 直接交给 FusionCallbacksTraits 时, 验证回退的操作类型仍暴露这个标记.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks_traits.cu](fusion_callbacks_traits.cu)
+
 - [ ] [FusionCallbacksTraits::ElementCompute · 读取回调声明的计算类型](fusion_callbacks_element_compute.cu)
   - `FusionCallbacksTraits::ElementCompute` 提取融合操作声明的计算类型
   - 用一个计算类型为 float 的融合操作和一个直接 visitor 检查 trait. 有融合操作标签时返回 float, 直接 visitor 返回 void.
@@ -244,6 +250,25 @@
   - 核对辅助结果、最大绝对值和按行偏置的能力位. 主输出、辅助输出和 amax 可以采用不同类型.
   - CUDA 目标架构 `sm_90a`
   - 先修 [lin_comb_elt_act.cu](lin_comb_elt_act.cu), [lin_comb_per_row_bias.cu](lin_comb_per_row_bias.cu), [half_t.cpp](../numeric/half_t.cpp), [bf16.cpp](../numeric/bf16.cpp), [column_major.cpp](../layout/column_major.cpp)
+
+- [ ] [LinCombPerRowBiasEltAct · 为按行偏置的融合线性组合接入激活](lin_comb_per_row_bias_elt_act.cu)
+  - `LinCombPerRowBiasEltAct` 描述线性组合加按行偏置后执行激活的融合操作.
+  - 选用 ReLU, 验证操作描述同时支持读取 C、按行偏置和逐元素激活.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [lin_comb_elt_act.cu](lin_comb_elt_act.cu), [lin_comb_per_row_bias.cu](lin_comb_per_row_bias.cu)
+
+- [ ] [LinCombPerRowBiasEltAct::ActivationFn · 取得按行偏置尾处理的激活函数类型](lin_comb_row_bias_activation_fn.cu)
+  - `LinCombPerRowBiasEltAct::ActivationFn` 用尾处理计算类型实例化激活函数模板.
+  - 让计算采用 float、输出采用 half, 验证 ReLU 仍以 float 实例化.
+  - 换用恒等函数, 验证叠加缩放与 amax 的派生标签保留该激活类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [lin_comb_per_row_bias_elt_act.cu](lin_comb_per_row_bias_elt_act.cu), [scaled_lin_comb_row_bias_amax_aux.cu](scaled_lin_comb_row_bias_amax_aux.cu), [identity_activation.cu](../numeric/identity_activation.cu)
+
+- [ ] [ScaledLinCombPerRowBiasEltActAmaxAux::ElementAmax · 取得尾处理的最大绝对值类型](scaled_lin_comb_row_bias_element_amax.cu)
+  - `ScaledLinCombPerRowBiasEltActAmaxAux::ElementAmax` 读取接收最大绝对值的元素类型.
+  - 分别检查 amax 类型随计算类型默认采用 float, 以及显式指定后采用 double.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scaled_lin_comb_row_bias_amax_aux.cu](scaled_lin_comb_row_bias_amax_aux.cu)
 
 - [ ] [get_element_aux_t · 查询融合操作的辅助输出元素类型](get_element_aux.cu)
   - `get_element_aux_t` 查询融合操作的辅助输出元素类型

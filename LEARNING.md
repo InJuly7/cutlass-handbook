@@ -1,4 +1,4 @@
-# 学习进度 0/1382
+# 学习进度 0/1386
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -938,7 +938,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/73</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/77</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -973,6 +973,7 @@
 - ⬜ [FusionOperation · 描述尾处理运算能力的默认值](cutlass/epilogue/fusion_operation.cu)
 - ⬜ [FusionCallbacks · 按调度策略选出回调和形参结构](cutlass/epilogue/fusion_callbacks.cu)
 - ⬜ [FusionCallbacksTraits · 提取融合回调对应的操作和 tile](cutlass/epilogue/fusion_callbacks_traits.cu)
+- ⬜ [FusionOperation::ElementScalar · 读取无标量类型的默认元数据](cutlass/epilogue/fusion_operation_element_scalar.cu)
 - ⬜ [FusionCallbacksTraits::ElementCompute · 读取回调声明的计算类型](cutlass/epilogue/fusion_callbacks_element_compute.cu)
 - ⬜ [PlainAcc · 直接输出累加器](cutlass/epilogue/plain_acc.cu)
 - ⬜ [ScaledAcc · 给累加器乘上输出系数](cutlass/epilogue/scaled_acc.cu)
@@ -987,6 +988,9 @@
 - ⬜ [LinCombEltActBlockScaleFactor · 为激活输出选择块缩放配置](cutlass/epilogue/lin_comb_elt_act_block_scale_factor.cu)
 - ⬜ [LinCombPerColBiasEltActBlockScaleFactor · 为按列偏置的激活输出配置块缩放](cutlass/epilogue/lin_comb_col_bias_block_scale.cu)
 - ⬜ [ScaledLinCombPerRowBiasEltActAmaxAux · 描述带激活前辅助输出和最大绝对值的尾处理](cutlass/epilogue/scaled_lin_comb_row_bias_amax_aux.cu)
+- ⬜ [LinCombPerRowBiasEltAct · 为按行偏置的融合线性组合接入激活](cutlass/epilogue/lin_comb_per_row_bias_elt_act.cu)
+- ⬜ [LinCombPerRowBiasEltAct::ActivationFn · 取得按行偏置尾处理的激活函数类型](cutlass/epilogue/lin_comb_row_bias_activation_fn.cu)
+- ⬜ [ScaledLinCombPerRowBiasEltActAmaxAux::ElementAmax · 取得尾处理的最大绝对值类型](cutlass/epilogue/scaled_lin_comb_row_bias_element_amax.cu)
 - ⬜ [get_element_aux_t · 查询融合操作的辅助输出元素类型](cutlass/epilogue/get_element_aux.cu)
 - ⬜ [ProducerLoadArgs · 传递尾处理加载侧的 tile 上下文](cutlass/epilogue/producer_load_args.cu)
 - ⬜ [ConsumerStoreArgs · 传递尾处理消费者所见的坐标和 C 分片](cutlass/epilogue/consumer_store_args.cu)
