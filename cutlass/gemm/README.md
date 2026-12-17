@@ -723,6 +723,11 @@
   - 输入的外轴按 32 元素分组，K 按 64 元素分组。布局的第三轴表示批次。
   - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
 
+- [ ] [Sm100MixedInputBlockwiseScaleConfig::smem_atom_layout_scale · 建立 CTA 内的共享内存尺度布局](sm100_mixed_input_smem_atom_layout_scale.cpp)
+  - `Sm100MixedInputBlockwiseScaleConfig::smem_atom_layout_scale` 建立 CTA 内的共享内存尺度布局
+  - 核对外轴 16 和 K 轴 32 的尺度分组。组内元素共用一个尺度；切片保留组内轴后两个步长均为零。
+  - 先修 [sm100_mixed_input_blockwise_scale_config.cpp](sm100_mixed_input_blockwise_scale_config.cpp), [slice.cpp](../../cute/layout/slice.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
 - [ ] [Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale · 推导混合输入的尺度布局类型](mixed_input_deduce_layout_scale.cpp)
   - `Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale` 返回单路缩放配置的布局类型，其中两个静态子轴控制分组大小
   - 外轴分组为 32，K 轴分组为 64，两个分组内部的步长为 0。

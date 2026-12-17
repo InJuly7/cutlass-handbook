@@ -1,8 +1,8 @@
-# 学习进度 0/1443
+# 学习进度 0/1445
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/96</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/97</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -46,6 +46,7 @@
 - ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
 - ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
 - ⬜ [cute::Underscore · 切片时保留一个维度](cute/layout/underscore.cpp)
+- ⬜ [cute::slice · 用局部坐标选出布局中的保留轴](cute/layout/slice.cpp)
 - ⬜ [cute::product · 计算嵌套形状的总元素数](cute/layout/product.cpp)
 - ⬜ [idx2crd · 把线性索引分解成坐标](cute/layout/idx2crd.cpp)
 - ⬜ [repeat_like · 保持嵌套结构并替换叶子](cute/layout/repeat_like.cpp)
@@ -1039,7 +1040,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/264</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/265</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1177,6 +1178,7 @@
 - ⬜ [Sm1xxBlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfa.cpp)
 - ⬜ [Sm1xxBlockwiseScaleConfig::deduce_layoutSFB · 推导B尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfb.cpp)
 - ⬜ [Sm100MixedInputBlockwiseScaleConfig · 配置混合输入的单路缩放](cutlass/gemm/sm100_mixed_input_blockwise_scale_config.cpp)
+- ⬜ [Sm100MixedInputBlockwiseScaleConfig::smem_atom_layout_scale · 建立 CTA 内的共享内存尺度布局](cutlass/gemm/sm100_mixed_input_smem_atom_layout_scale.cpp)
 - ⬜ [Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale · 推导混合输入的尺度布局类型](cutlass/gemm/mixed_input_deduce_layout_scale.cpp)
 - ⬜ [Sm100MixedInputBlockwiseScaleConfig::tile_atom_to_shape_scale · 生成混合输入的尺度布局](cutlass/gemm/mixed_input_tile_atom_to_shape_scale.cpp)
 - ⬜ [KernelWarpSpecialized1SmSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_cpasync_1sm.cu)

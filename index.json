@@ -740,6 +740,27 @@
     ]
   },
   {
+    "id": "cute.layout.slice",
+    "learned": false,
+    "title": "cute::slice · 用局部坐标选出布局中的保留轴",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::slice": "用局部坐标选出布局中的保留轴"
+    },
+    "knowledge_points": [
+      "核对平面和嵌套布局的切片。保留轴沿用原步长，固定坐标带来的起点偏移由调用方单独处理。"
+    ],
+    "prerequisites": [
+      "cute.layout.underscore",
+      "cute.layout.make_tuple",
+      "cute.layout.make_stride",
+      "cute.layout.int"
+    ]
+  },
+  {
     "id": "cute.layout.product",
     "learned": false,
     "title": "cute::product · 计算嵌套形状的总元素数",
@@ -21261,6 +21282,26 @@
     ],
     "prerequisites": [
       "cute.layout.make_shape"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sm100_mixed_input_smem_atom_layout_scale",
+    "learned": false,
+    "title": "Sm100MixedInputBlockwiseScaleConfig::smem_atom_layout_scale · 建立 CTA 内的共享内存尺度布局",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm100MixedInputBlockwiseScaleConfig::smem_atom_layout_scale": "建立 CTA 内的共享内存尺度布局"
+    },
+    "knowledge_points": [
+      "核对外轴 16 和 K 轴 32 的尺度分组。组内元素共用一个尺度；切片保留组内轴后两个步长均为零。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.sm100_mixed_input_blockwise_scale_config",
+      "cute.layout.slice",
+      "cute.layout.stride"
     ]
   },
   {
