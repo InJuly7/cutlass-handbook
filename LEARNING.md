@@ -1,4 +1,4 @@
-# 学习进度 0/1189
+# 学习进度 0/1196
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -494,7 +494,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/18</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/22</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -516,6 +516,10 @@
 - ⬜ [cutlass::debug::dump_shmem · 按步长打印共享内存](cutlass/runtime/dump_shmem.cu)
 - ⬜ [cutlass::Kernel2 · 调用算子的静态设备入口](cutlass/runtime/kernel2.cu)
 - ⬜ [IsGdcGloballyEnabled · 查询当前设备编译是否开启 GDC](cutlass/runtime/is_gdc_globally_enabled.cu)
+- ⬜ [device_memory::copy_to_host · 用裸指针复制到主机](cutlass/runtime/device_memory_copy_to_host.cu)
+- ⬜ [DeviceAllocation::copy_from_host · 把主机数据装入设备分配](cutlass/runtime/device_allocation_copy_from_host.cu)
+- ⬜ [DeviceAllocation::copy_to_host · 从设备分配取回主机数据](cutlass/runtime/device_allocation_copy_to_host.cu)
+- ⬜ [DeviceAllocation::copy_from_device · 从另一个设备地址复制](cutlass/runtime/device_allocation_copy_from_device.cu)
 
 </details>
 
@@ -569,7 +573,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/35</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/36</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -608,6 +612,7 @@
 - ⬜ [PitchLinearShape · 在类型中固定连续宽度和跨步高度](cutlass/layout/pitch_linear_shape.cpp)
 - ⬜ [PitchLinear · 把连续坐标映射到带行间填充的地址](cutlass/layout/pitch_linear_layout.cpp)
 - ⬜ [ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射](cutlass/layout/column_major_tensor_op_congruous.cpp)
+- ⬜ [TensorRef::add_pointer_offset · 按元素调整引用的基地址](cutlass/layout/tensor_ref_add_pointer_offset.cpp)
 
 </details>
 
@@ -940,7 +945,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/194</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/196</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1138,6 +1143,8 @@
 - ⬜ [PersistentTileSchedulerSm100Params · 按 cluster 形状生成 SM100 调度参数](cutlass/gemm/sm100_scheduler_params.cu)
 - ⬜ [OpClassSimt · 为经典 GEMM 选择 SIMT 路径](cutlass/gemm/op_class_simt.cu)
 - ⬜ [Operand · 按 A、B、C、D 标记 GEMM 的角色](cutlass/gemm/operand.cpp)
+- ⬜ [HostTensor::resize · 在已有容量内调整逻辑范围](cutlass/gemm/host_tensor_resize.cu)
+- ⬜ [HostTensor::reset · 重新建立张量形状和存储](cutlass/gemm/host_tensor_reset.cu)
 
 </details>
 

@@ -513,7 +513,11 @@
       "dump_fragment.cu",
       "dump_shmem.cu",
       "kernel2.cu",
-      "is_gdc_globally_enabled.cu"
+      "is_gdc_globally_enabled.cu",
+      "device_memory_copy_to_host.cu",
+      "device_allocation_copy_from_host.cu",
+      "device_allocation_copy_to_host.cu",
+      "device_allocation_copy_from_device.cu"
     ]
   },
   {
@@ -605,7 +609,8 @@
       "pitch_linear_coord.cpp",
       "pitch_linear_shape.cpp",
       "pitch_linear_layout.cpp",
-      "column_major_tensor_op_congruous.cpp"
+      "column_major_tensor_op_congruous.cpp",
+      "tensor_ref_add_pointer_offset.cpp"
     ]
   },
   {
@@ -1135,7 +1140,9 @@
       "sm100_mixed_input_dispatch.cu",
       "sm100_scheduler_params.cu",
       "op_class_simt.cu",
-      "operand.cpp"
+      "operand.cpp",
+      "host_tensor_resize.cu",
+      "host_tensor_reset.cu"
     ]
   },
   {

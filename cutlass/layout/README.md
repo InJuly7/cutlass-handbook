@@ -181,3 +181,8 @@
   - `ColumnMajorTensorOpMultiplicandCongruous` 为 Tensor Core 的列主序输入建立共享内存地址映射
   - 在 64×8 tile 上核对地址一一对应，并确认映射会在 tile 内重排部分坐标。
   - 先修 无
+
+- [ ] [TensorRef::add_pointer_offset · 按元素调整引用的基地址](tensor_ref_add_pointer_offset.cpp)
+  - `TensorRef::add_pointer_offset` 按元素调整引用的基地址
+  - 正负偏移都以元素计数，原行距保持有效。修改引用中的坐标会写入调整后对应的数组位置。
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp)

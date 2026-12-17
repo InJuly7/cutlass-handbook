@@ -99,3 +99,23 @@
   - 针对 sm_90a 在设备编译通道开启 GDC，运行时核对设备结果，同时核对主机编译通道的值。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [device_memory::copy_to_host · 用裸指针复制到主机](device_memory_copy_to_host.cu)
+  - `device_memory::copy_to_host` 用裸指针复制到主机
+  - 显式给出设备起始地址和元素数，把数组中间一段写到主机且保留两端的哨兵。
+  - 先修 [device_allocation.cu](device_allocation.cu)
+
+- [ ] [DeviceAllocation::copy_from_host · 把主机数据装入设备分配](device_allocation_copy_from_host.cu)
+  - `DeviceAllocation::copy_from_host` 把主机数据装入设备分配
+  - 省略计数时复制整个分配。传入计数时只更新设备缓冲的前缀，末尾保持原值。
+  - 先修 [device_allocation.cu](device_allocation.cu), [device_memory_copy_to_host.cu](device_memory_copy_to_host.cu)
+
+- [ ] [DeviceAllocation::copy_to_host · 从设备分配取回主机数据](device_allocation_copy_to_host.cu)
+  - `DeviceAllocation::copy_to_host` 从设备分配取回主机数据
+  - 比较整个分配和指定元素数两种读回形式，检查部分读回保留主机缓冲的末尾。
+  - 先修 [device_allocation_copy_from_host.cu](device_allocation_copy_from_host.cu)
+
+- [ ] [DeviceAllocation::copy_from_device · 从另一个设备地址复制](device_allocation_copy_from_device.cu)
+  - `DeviceAllocation::copy_from_device` 从另一个设备地址复制
+  - 复制源设备数组中间的两个元素到目标前缀，保留目标最后一个元素。
+  - 先修 [device_allocation_copy_to_host.cu](device_allocation_copy_to_host.cu)

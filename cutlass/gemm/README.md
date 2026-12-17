@@ -1089,3 +1089,13 @@
   - `Operand` 按 A、B、C、D 标记 GEMM 的角色
   - 在编译期分别选择左乘数、右乘数、输入累加矩阵和输出矩阵的形状。
   - 先修 无
+
+- [ ] [HostTensor::resize · 在已有容量内调整逻辑范围](host_tensor_resize.cu)
+  - `HostTensor::resize` 在已有容量内调整逻辑范围
+  - 缩小尺寸时复用原缓冲。扩大到容量外时，按给定带填充的行距调整所需容量。
+  - 先修 [host_tensor.cu](host_tensor.cu), [host_data.cu](host_data.cu), [device_data.cu](device_data.cu)
+
+- [ ] [HostTensor::reset · 重新建立张量形状和存储](host_tensor_reset.cu)
+  - `HostTensor::reset` 重新建立张量形状和存储
+  - 以显式行距建立存储，再重置为紧密布局并释放之前的逻辑容量。无参形式清空张量。
+  - 先修 [host_tensor.cu](host_tensor.cu), [device_data.cu](device_data.cu)

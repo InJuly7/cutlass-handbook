@@ -9162,6 +9162,79 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.runtime.device_memory_copy_to_host",
+    "learned": false,
+    "title": "device_memory::copy_to_host · 用裸指针复制到主机",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "device_memory::copy_to_host": "用裸指针复制到主机"
+    },
+    "knowledge_points": [
+      "显式给出设备起始地址和元素数，把数组中间一段写到主机且保留两端的哨兵。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation"
+    ]
+  },
+  {
+    "id": "cutlass.runtime.device_allocation_copy_from_host",
+    "learned": false,
+    "title": "DeviceAllocation::copy_from_host · 把主机数据装入设备分配",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DeviceAllocation::copy_from_host": "把主机数据装入设备分配"
+    },
+    "knowledge_points": [
+      "省略计数时复制整个分配。传入计数时只更新设备缓冲的前缀，末尾保持原值。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation",
+      "cutlass.runtime.device_memory_copy_to_host"
+    ]
+  },
+  {
+    "id": "cutlass.runtime.device_allocation_copy_to_host",
+    "learned": false,
+    "title": "DeviceAllocation::copy_to_host · 从设备分配取回主机数据",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DeviceAllocation::copy_to_host": "从设备分配取回主机数据"
+    },
+    "knowledge_points": [
+      "比较整个分配和指定元素数两种读回形式，检查部分读回保留主机缓冲的末尾。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation_copy_from_host"
+    ]
+  },
+  {
+    "id": "cutlass.runtime.device_allocation_copy_from_device",
+    "learned": false,
+    "title": "DeviceAllocation::copy_from_device · 从另一个设备地址复制",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DeviceAllocation::copy_from_device": "从另一个设备地址复制"
+    },
+    "knowledge_points": [
+      "复制源设备数组中间的两个元素到目标前缀，保留目标最后一个元素。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation_copy_to_host"
+    ]
+  },
+  {
     "id": "cute.tma.make_tma_atom",
     "learned": false,
     "title": "make_tma_atom · 以单个块构造传输原子",
@@ -10662,6 +10735,24 @@
       "在 64×8 tile 上核对地址一一对应，并确认映射会在 tile 内重排部分坐标。"
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.tensor_ref_add_pointer_offset",
+    "learned": false,
+    "title": "TensorRef::add_pointer_offset · 按元素调整引用的基地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRef::add_pointer_offset": "按元素调整引用的基地址"
+    },
+    "knowledge_points": [
+      "正负偏移都以元素计数，原行距保持有效。修改引用中的坐标会写入调整后对应的数组位置。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref"
+    ]
   },
   {
     "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
@@ -20546,6 +20637,45 @@
       "在编译期分别选择左乘数、右乘数、输入累加矩阵和输出矩阵的形状。"
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.gemm.host_tensor_resize",
+    "learned": false,
+    "title": "HostTensor::resize · 在已有容量内调整逻辑范围",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "HostTensor::resize": "在已有容量内调整逻辑范围"
+    },
+    "knowledge_points": [
+      "缩小尺寸时复用原缓冲。扩大到容量外时，按给定带填充的行距调整所需容量。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.host_tensor",
+      "cutlass.gemm.host_data",
+      "cutlass.gemm.device_data"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.host_tensor_reset",
+    "learned": false,
+    "title": "HostTensor::reset · 重新建立张量形状和存储",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "HostTensor::reset": "重新建立张量形状和存储"
+    },
+    "knowledge_points": [
+      "以显式行距建立存储，再重置为紧密布局并释放之前的逻辑容量。无参形式清空张量。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.host_tensor",
+      "cutlass.gemm.device_data"
+    ]
   },
   {
     "id": "cute.cluster.cluster_launch_params",
