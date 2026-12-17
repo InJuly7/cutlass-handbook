@@ -18,7 +18,11 @@
     "cutlass.gemm.kernel_ptr_array_cooperative",
     "cutlass.gemm.ptr_array_tma_warp_specialized_cooperative",
     "cutlass.epilogue.fusion_linear_combination",
-    "cutlass.runtime.kernel_info"
+    "cutlass.runtime.kernel_info",
+    "cutlass.gemm.internal_stride_a",
+    "cutlass.gemm.internal_stride_b",
+    "cutlass.gemm.internal_stride_c",
+    "cutlass.gemm.internal_stride_d"
   ]
 }
 */

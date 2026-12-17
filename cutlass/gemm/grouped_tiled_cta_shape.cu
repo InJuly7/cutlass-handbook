@@ -17,7 +17,8 @@
   "prerequisites": [
     "cutlass.gemm.tiled_cta_shape",
     "cutlass.gemm.group_problem_shape",
-    "cutlass.layout.gemm_coord"
+    "cutlass.layout.gemm_coord",
+    "cutlass.gemm.sm90_group_scheduler_params"
   ]
 }
 */

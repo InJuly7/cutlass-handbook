@@ -369,3 +369,21 @@
   - 用两个编译断言验证它是基础调度的一个独立变体。
   - CUDA 目标架构 `sm_100a`
   - 先修 [no_smem_warp_specialized_2sm.cu](no_smem_warp_specialized_2sm.cu)
+
+- [ ] [Sm90PtrArrayTmaWarpSpecialized · Hopper 指针数组尾处理流水线](sm90_ptr_array_tma_dispatch.cu)
+  - `Sm90PtrArrayTmaWarpSpecialized` Hopper 指针数组尾处理流水线
+  - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。指针数组策略还记录参与尾处理的 warp group 数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [Sm100TmaWarpSpecialized · SM100 尾处理的流水线静态参数](sm100_tma_dispatch.cu)
+  - `Sm100TmaWarpSpecialized` SM100 尾处理的流水线静态参数
+  - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [Sm120PtrArrayTmaWarpSpecialized · SM120 指针数组尾处理流水线](sm120_ptr_array_tma_dispatch.cu)
+  - `Sm120PtrArrayTmaWarpSpecialized` SM120 指针数组尾处理流水线
+  - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。指针数组策略还记录参与尾处理的 warp group 数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无

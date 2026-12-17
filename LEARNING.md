@@ -1,4 +1,4 @@
-# 学习进度 0/1004
+# 学习进度 0/1021
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -570,7 +570,7 @@
 
 </details>
 
-<details><summary>cutlass/arch · 架构专用指令 · 0/4</summary>
+<details><summary>cutlass/arch · 架构专用指令 · 0/8</summary>
 
 [主题说明](cutlass/arch/README.md)
 
@@ -578,6 +578,10 @@
 - ⬜ [cutlass::arch::global_load · 按谓词读取全局内存](cutlass/arch/global_load.cu)
 - ⬜ [cutlass::arch::global_store · 按谓词写入全局内存](cutlass/arch/global_store.cu)
 - ⬜ [BlockStripedReduce · 对全局数组执行条带式原子累加](cutlass/arch/block_striped_reduce.cu)
+- ⬜ [Sm60 · 标记 compute capability 6.0](cutlass/arch/sm60_arch_tag.cpp)
+- ⬜ [Sm70 · 标记 compute capability 7.0](cutlass/arch/sm70_arch_tag.cpp)
+- ⬜ [Sm89 · 标记 compute capability 8.9](cutlass/arch/sm89_arch_tag.cpp)
+- ⬜ [Sm107 · 标记 compute capability 10.7](cutlass/arch/sm107_arch_tag.cpp)
 
 </details>
 
@@ -798,7 +802,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/66</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/69</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -868,10 +872,13 @@
 - ⬜ [PtrArrayNoSmemWarpSpecialized1Sm · 单 SM 指针数组无共享内存尾处理](cutlass/epilogue/ptr_array_no_smem_warp_specialized_1sm.cu)
 - ⬜ [PtrArrayNoSmemWarpSpecialized2Sm · 双 SM 指针数组无共享内存尾处理](cutlass/epilogue/ptr_array_no_smem_warp_specialized_2sm.cu)
 - ⬜ [FastF32NoSmemWarpSpecialized2Sm · 双 SM 的快速 FP32 尾处理](cutlass/epilogue/fast_f32no_smem_warp_specialized_2sm.cu)
+- ⬜ [Sm90PtrArrayTmaWarpSpecialized · Hopper 指针数组尾处理流水线](cutlass/epilogue/sm90_ptr_array_tma_dispatch.cu)
+- ⬜ [Sm100TmaWarpSpecialized · SM100 尾处理的流水线静态参数](cutlass/epilogue/sm100_tma_dispatch.cu)
+- ⬜ [Sm120PtrArrayTmaWarpSpecialized · SM120 指针数组尾处理流水线](cutlass/epilogue/sm120_ptr_array_tma_dispatch.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/172</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/182</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -917,6 +924,8 @@
 - ⬜ [sufficient · 估计启动块数](cutlass/gemm/sufficient.cu)
 - ⬜ [组合 · 准备两组形状和指针数组](cutlass/gemm/grouped_call.cu)
 - ⬜ [StageCountAuto · 选择编译期调度策略](cutlass/gemm/stage_auto.cu)
+- ⬜ [PersistentTileSchedulerSm90Params · SM90 持久调度保存的网格状态](cutlass/gemm/sm90_scheduler_params.cu)
+- ⬜ [PersistentTileSchedulerSm90StreamKParams · 检查 Stream-K 未初始化时的参数状态](cutlass/gemm/sm90_streamk_scheduler_params.cu)
 - ⬜ [KernelTmaWarpSpecializedCooperative · 选择编译期调度策略](cutlass/gemm/kernel_cooperative.cu)
 - ⬜ [TmaWarpSpecialized · 选择编译期调度策略](cutlass/gemm/epi_tma.cu)
 - ⬜ [TmaWarpSpecializedCooperative · 选择编译期调度策略](cutlass/gemm/epi_tma_cooperative.cu)
@@ -936,11 +945,16 @@
 - ⬜ [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_cooperative.cu)
 - ⬜ [NoSmemWarpSpecialized · 选择尾处理调度标签](cutlass/gemm/no_smem_warp_specialized.cu)
 - ⬜ [GroupProblemShape · 传递每个专家各自的 GEMM 形状](cutlass/gemm/group_problem_shape.cu)
+- ⬜ [PersistentTileSchedulerSm90GroupParams · 保存分组 GEMM 的网格与预处理状态](cutlass/gemm/sm90_group_scheduler_params.cu)
 - ⬜ [KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环](cutlass/gemm/kernel_pingpong.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperative · 为异形问题选择指针数组主循环](cutlass/gemm/kernel_ptr_array_cooperative.cu)
 - ⬜ [WorkTileInfo · 表示持久调度器的当前输出 tile](cutlass/gemm/work_tile_info.cu)
 - ⬜ [get_tiled_cta_shape_mnl · 从问题形状得到逻辑 CTA 网格](cutlass/gemm/tiled_cta_shape.cu)
 - ⬜ [Scheduler::get_grid_shape · 由 SM 数确定实际启动网格](cutlass/gemm/scheduler_grid_shape.cu)
+- ⬜ [InternalStrideD · 取得分组 GEMM 单组的 D 步长类型](cutlass/gemm/internal_stride_d.cu)
+- ⬜ [InternalStrideC · 取得分组 GEMM 单组的 C 步长类型](cutlass/gemm/internal_stride_c.cu)
+- ⬜ [InternalStrideB · 取得分组 GEMM 单组的 B 步长类型](cutlass/gemm/internal_stride_b.cu)
+- ⬜ [InternalStrideA · 取得分组 GEMM 单组的 A 步长类型](cutlass/gemm/internal_stride_a.cu)
 - ⬜ [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](cutlass/gemm/row_col_scaled_gemm.cu)
 - ⬜ [组合 · 用指针数组一次运行两个不同形状的 GEMM](cutlass/gemm/adapter_grouped_call.cu)
 - ⬜ [StageCount · 固定主循环的流水线深度](cutlass/gemm/stage_count_fixed.cu)
@@ -1047,6 +1061,9 @@
 - ⬜ [sm100_cluster_shape_to_tma_atom_B · 为 B 的 cluster 广播选择 TMA 指令](cutlass/gemm/sm100_tma_atom_b.cu)
 - ⬜ [StageCountAutoCarveoutEpi · 按 epilogue 的共享内存计算预留字节](cutlass/gemm/stage_auto_carveout_epi.cu)
 - ⬜ [SparseTmaWarpSpecializedCooperativeSm120 · SM120 稀疏 GEMM 的协作式尾处理](cutlass/gemm/sparse_tma_warp_specialized_cooperative_sm_120.cu)
+- ⬜ [MainloopSm100TmaUmmaWarpSpecializedBlockScaled · 配置 SM100 按块缩放主循环的缓冲级数](cutlass/gemm/sm100_block_scaled_dispatch.cu)
+- ⬜ [MainloopSm100TmaUmmaWarpSpecializedMixedInput · 分别配置输入加载和转换的流水线](cutlass/gemm/sm100_mixed_input_dispatch.cu)
+- ⬜ [PersistentTileSchedulerSm100Params · 按 cluster 形状生成 SM100 调度参数](cutlass/gemm/sm100_scheduler_params.cu)
 
 </details>
 

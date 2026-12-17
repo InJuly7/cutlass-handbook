@@ -213,6 +213,18 @@
   - 策略作为类型参数传入构建器. 本例只检查该类型可实例化.
   - 先修 无
 
+- [ ] [PersistentTileSchedulerSm90Params · SM90 持久调度保存的网格状态](sm90_scheduler_params.cu)
+  - `PersistentTileSchedulerSm90Params` 读取 SM90 持久调度的网格状态
+  - 默认构造的参数中没有待处理 CTA，也没有准备好的 cluster 网格。实际网格由主机初始化后写入。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [PersistentTileSchedulerSm90StreamKParams · 检查 Stream-K 未初始化时的参数状态](sm90_streamk_scheduler_params.cu)
+  - `PersistentTileSchedulerSm90StreamKParams` 检查 Stream-K 未初始化时的参数状态
+  - 构造后的工作单元数、Stream-K tile 数为零。用类型断言确认它复用 SM90 普通调度的参数类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm90_scheduler_params.cu](sm90_scheduler_params.cu)
+
 - [ ] [KernelTmaWarpSpecializedCooperative · 选择编译期调度策略](kernel_cooperative.cu)
   - `KernelTmaWarpSpecializedCooperative` 选择由不同 warpgroup 搬运与计算的协作主循环.
   - 策略作为类型参数传入构建器. 本例只检查该类型可实例化.
@@ -242,7 +254,7 @@
   - `RasterOrderOptions` 通过持久调度器的公开类型选择沿 M、沿 N 或按形状自动选择。
   - 用 3 × 8 和 8 × 3 两个 tile 网格核对自动判断，并验证显式方向覆盖判断。
   - CUDA 目标架构 `sm_90a`
-  - 先修 无
+  - 先修 [sm90_scheduler_params.cu](sm90_scheduler_params.cu)
 
 - [ ] [DecompositionMode · 选择 Stream-K 调度的分解方式](decomposition_mode.cu)
   - `DecompositionMode` 调度参数可选择由启发式决定、按输出 tile 分派、固定 Split-K 或按工作量分派 Stream-K。
@@ -310,6 +322,12 @@
   - 设备读到两个不同的 MNK. 主机镜像存在时可访问不同的专家形状, 省略镜像时可用状态接口判断.
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [get.cpp](../../cute/layout/get.cpp)
 
+- [ ] [PersistentTileSchedulerSm90GroupParams · 保存分组 GEMM 的网格与预处理状态](sm90_group_scheduler_params.cu)
+  - `PersistentTileSchedulerSm90GroupParams` 保存分组 GEMM 的网格与预处理状态
+  - 同一份设备 problem shape 分别配有或缺少主机副本，初始化后的预处理标记随之改变。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [group_problem_shape.cu](group_problem_shape.cu), [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu), [shape.cpp](../../cute/layout/shape.cpp), [initialize.cu](initialize.cu)
+
 - [ ] [KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环](kernel_pingpong.cu)
   - `KernelTmaWarpSpecializedPingpong` 作为 Hopper CollectiveBuilder 的主循环调度标签, 让 kernel 采用 ping-pong 计算角色.
   - 指定标签后核对构建器实际采用的 Schedule. 运行覆盖四个输出 tile 的 GEMM 并逐项核对.
@@ -338,6 +356,30 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [tiled_cta_shape.cu](tiled_cta_shape.cu), [raster_order_options.cu](raster_order_options.cu), [kernel_info.cu](../runtime/kernel_info.cu), [underlying.cu](../epilogue/underlying.cu)
 
+- [ ] [InternalStrideD · 取得分组 GEMM 单组的 D 步长类型](internal_stride_d.cu)
+  - `InternalStrideD` 取得分组 GEMM 单组的 D 步长类型
+  - D 外部步长参数的类型带指针。验证 Kernel 去掉一层指针后得到一条独立的三轴步长记录。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [tensor_op.cu](tensor_op.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [shape.cpp](../../cute/layout/shape.cpp), [sm90.cpp](sm90.cpp), [stage_count.cu](stage_count.cu), [half_t.cpp](../numeric/half_t.cpp), [kernel_universal.cu](kernel_universal.cu), [rank.cpp](../../cute/layout/rank.cpp)
+
+- [ ] [InternalStrideC · 取得分组 GEMM 单组的 C 步长类型](internal_stride_c.cu)
+  - `InternalStrideC` 取得分组 GEMM 单组的 C 步长类型
+  - C 外部步长参数的类型带指针。验证 Kernel 去掉一层指针后得到一条独立的三轴步长记录。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [tensor_op.cu](tensor_op.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [shape.cpp](../../cute/layout/shape.cpp), [sm90.cpp](sm90.cpp), [stage_count.cu](stage_count.cu), [half_t.cpp](../numeric/half_t.cpp), [kernel_universal.cu](kernel_universal.cu), [rank.cpp](../../cute/layout/rank.cpp)
+
+- [ ] [InternalStrideB · 取得分组 GEMM 单组的 B 步长类型](internal_stride_b.cu)
+  - `InternalStrideB` 取得分组 GEMM 单组的 B 步长类型
+  - B 外部步长参数的类型带指针。验证 Kernel 去掉一层指针后得到一条独立的三轴步长记录。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [tensor_op.cu](tensor_op.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [shape.cpp](../../cute/layout/shape.cpp), [sm90.cpp](sm90.cpp), [stage_count.cu](stage_count.cu), [half_t.cpp](../numeric/half_t.cpp), [kernel_universal.cu](kernel_universal.cu), [rank.cpp](../../cute/layout/rank.cpp)
+
+- [ ] [InternalStrideA · 取得分组 GEMM 单组的 A 步长类型](internal_stride_a.cu)
+  - `InternalStrideA` 取得分组 GEMM 单组的 A 步长类型
+  - A 外部步长参数的类型带指针。验证 Kernel 去掉一层指针后得到一条独立的三轴步长记录。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [tensor_op.cu](tensor_op.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [shape.cpp](../../cute/layout/shape.cpp), [sm90.cpp](sm90.cpp), [stage_count.cu](stage_count.cu), [half_t.cpp](../numeric/half_t.cpp), [kernel_universal.cu](kernel_universal.cu), [rank.cpp](../../cute/layout/rank.cpp)
+
 - [ ] [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](row_col_scaled_gemm.cu)
   - 尾处理用列向量按 M 缩放、行向量按 N 缩放, 复用同一列偏置.
   - 从 INT8 的整数累加值出发, 用独立参考值核对每个输出. 两个缩放向量互不相同.
@@ -346,7 +388,7 @@
 - [ ] [组合 · 用指针数组一次运行两个不同形状的 GEMM](adapter_grouped_call.cu)
   - 模拟两个专家收到不同 token 数. 为每组传独立的 MNK、A/B/C/D 指针和 stride.
   - 同一次算子启动后逐组核对输出, 确认结果写入对应的缓冲区.
-  - 先修 [adapter_call.cu](adapter_call.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [fusion_linear_combination.cu](../epilogue/fusion_linear_combination.cu), [kernel_info.cu](../runtime/kernel_info.cu)
+  - 先修 [adapter_call.cu](adapter_call.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [fusion_linear_combination.cu](../epilogue/fusion_linear_combination.cu), [kernel_info.cu](../runtime/kernel_info.cu), [internal_stride_a.cu](internal_stride_a.cu), [internal_stride_b.cu](internal_stride_b.cu), [internal_stride_c.cu](internal_stride_c.cu), [internal_stride_d.cu](internal_stride_d.cu)
 
 - [ ] [StageCount · 固定主循环的流水线深度](stage_count_fixed.cu)
   - `StageCount` 由调用者指定 Hopper mainloop 的 stage 数, 由构建器生成对应的共享存储.
@@ -622,7 +664,7 @@
   - `GroupParams::get_tiled_cta_shape_mnl` 接收分组调度已算好的 M、N 方向 CTA 计数，返回单批次逻辑网格。
   - 单 CTA cluster 时将预计算的 5 × 1 个工作单元表示成 5 × 1 × 1。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [tiled_cta_shape.cu](tiled_cta_shape.cu), [group_problem_shape.cu](group_problem_shape.cu), [gemm_coord.cpp](../layout/gemm_coord.cpp)
+  - 先修 [tiled_cta_shape.cu](tiled_cta_shape.cu), [group_problem_shape.cu](group_problem_shape.cu), [gemm_coord.cpp](../layout/gemm_coord.cpp), [sm90_group_scheduler_params.cu](sm90_group_scheduler_params.cu)
 
 - [ ] [BlackwellScheduler::get_grid_shape · 计算 Blackwell 动态调度的启动网格](sm100_scheduler_grid_shape.cu)
   - `BlackwellScheduler::get_grid_shape` 动态持久调度器用逻辑 CTA 网格构造启动尺寸，并在沿 N 遍历时按 cluster 维度转置。
@@ -958,3 +1000,21 @@
   - 用两个编译断言验证它是基础调度的一个独立变体。
   - CUDA 目标架构 `sm_120a`
   - 先修 [epi_tma_cooperative.cu](epi_tma_cooperative.cu)
+
+- [ ] [MainloopSm100TmaUmmaWarpSpecializedBlockScaled · 配置 SM100 按块缩放主循环的缓冲级数](sm100_block_scaled_dispatch.cu)
+  - `MainloopSm100TmaUmmaWarpSpecializedBlockScaled` 配置 SM100 按块缩放主循环的缓冲级数
+  - 对比累加器流水线为一级和两级的策略。一级会标记累加重叠，两级不会。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [MainloopSm100TmaUmmaWarpSpecializedMixedInput · 分别配置输入加载和转换的流水线](sm100_mixed_input_dispatch.cu)
+  - `MainloopSm100TmaUmmaWarpSpecializedMixedInput` 分别配置输入加载和转换的流水线
+  - 设置加载到转换为 3 级、转换到 MMA 为 2 级。历史接口 Stages 与加载到转换的级数一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [PersistentTileSchedulerSm100Params · 按 cluster 形状生成 SM100 调度参数](sm100_scheduler_params.cu)
+  - `PersistentTileSchedulerSm100Params` 按 cluster 形状生成 SM100 调度参数
+  - 从合法的 CTA 网格构造参数，核对 M 轴被分成三个 cluster，将 swizzle 设为 1 时除数置零。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu), [initialize.cu](initialize.cu)

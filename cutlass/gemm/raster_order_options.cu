@@ -14,7 +14,9 @@
   "knowledge_points": [
     "用 3 × 8 和 8 × 3 两个 tile 网格核对自动判断，并验证显式方向覆盖判断。"
   ],
-  "prerequisites": []
+  "prerequisites": [
+    "cutlass.gemm.sm90_scheduler_params"
+  ]
 }
 */
 #include <cassert>

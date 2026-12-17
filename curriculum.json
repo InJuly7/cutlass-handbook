@@ -575,7 +575,11 @@
       "ldsm.cu",
       "global_load.cu",
       "global_store.cu",
-      "block_striped_reduce.cu"
+      "block_striped_reduce.cu",
+      "sm60_arch_tag.cpp",
+      "sm70_arch_tag.cpp",
+      "sm89_arch_tag.cpp",
+      "sm107_arch_tag.cpp"
     ]
   },
   {
@@ -865,7 +869,10 @@
       "ptr_array_tma_warp_specialized_2sm.cu",
       "ptr_array_no_smem_warp_specialized_1sm.cu",
       "ptr_array_no_smem_warp_specialized_2sm.cu",
-      "fast_f32no_smem_warp_specialized_2sm.cu"
+      "fast_f32no_smem_warp_specialized_2sm.cu",
+      "sm90_ptr_array_tma_dispatch.cu",
+      "sm100_tma_dispatch.cu",
+      "sm120_ptr_array_tma_dispatch.cu"
     ]
   },
   {
@@ -915,6 +922,8 @@
       "sufficient.cu",
       "grouped_call.cu",
       "stage_auto.cu",
+      "sm90_scheduler_params.cu",
+      "sm90_streamk_scheduler_params.cu",
       "kernel_cooperative.cu",
       "epi_tma.cu",
       "epi_tma_cooperative.cu",
@@ -934,11 +943,16 @@
       "ptr_array_tma_warp_specialized_cooperative.cu",
       "no_smem_warp_specialized.cu",
       "group_problem_shape.cu",
+      "sm90_group_scheduler_params.cu",
       "kernel_pingpong.cu",
       "kernel_ptr_array_cooperative.cu",
       "work_tile_info.cu",
       "tiled_cta_shape.cu",
       "scheduler_grid_shape.cu",
+      "internal_stride_d.cu",
+      "internal_stride_c.cu",
+      "internal_stride_b.cu",
+      "internal_stride_a.cu",
       "row_col_scaled_gemm.cu",
       "adapter_grouped_call.cu",
       "stage_count_fixed.cu",
@@ -1044,7 +1058,10 @@
       "hopper_rs_major_b.cu",
       "sm100_tma_atom_b.cu",
       "stage_auto_carveout_epi.cu",
-      "sparse_tma_warp_specialized_cooperative_sm_120.cu"
+      "sparse_tma_warp_specialized_cooperative_sm_120.cu",
+      "sm100_block_scaled_dispatch.cu",
+      "sm100_mixed_input_dispatch.cu",
+      "sm100_scheduler_params.cu"
     ]
   },
   {
