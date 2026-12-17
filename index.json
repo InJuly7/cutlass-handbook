@@ -782,6 +782,25 @@
     ]
   },
   {
+    "id": "cutlass.numeric.sizeof_bits_v",
+    "learned": false,
+    "title": "cute::sizeof_bits_v · 按逻辑位宽计算打包字节数",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::sizeof_bits_v": "查询 CUTLASS 元素类型的逻辑位宽, 可用于计算打包数据或事务的字节数."
+    },
+    "knowledge_points": [
+      "16 个 int4 元素打包后占 8 字节. 16 个 half 元素占 32 字节."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.int4",
+      "cutlass.numeric.half_t"
+    ]
+  },
+  {
     "id": "cute.tensor.make_tensor",
     "learned": false,
     "title": "make_tensor · 视图、自有存储和别名",
@@ -1341,6 +1360,26 @@
       "cute.layout.logical_divide",
       "cute.tensor.local_tile",
       "cute.layout.rank"
+    ]
+  },
+  {
+    "id": "cute.tensor.raw_pointer_cast",
+    "learned": false,
+    "title": "raw_pointer_cast · 从张量指针提取底层地址",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "raw_pointer_cast": "解开带地址空间标记的 CuTe 指针, 返回相同位置的原始指针."
+    },
+    "knowledge_points": [
+      "张量切到第二行后取得其地址, 核对地址和切片位置相同."
+    ],
+    "prerequisites": [
+      "cute.tensor.data",
+      "cute.tensor.make_gmem_ptr",
+      "cute.tensor.underscore"
     ]
   },
   {

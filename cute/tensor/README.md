@@ -156,3 +156,8 @@
   - `zipped_divide` 将多个轴的块内坐标归到同一模式, 将块间编号归到第二个模式.
   - 将 4×6 视图按 2×3 切成四块. 用两个坐标元组逐项核对原始偏移.
   - 先修 [logical_divide.cpp](../layout/logical_divide.cpp), [local_tile.cpp](local_tile.cpp), [rank.cpp](../layout/rank.cpp)
+
+- [ ] [raw_pointer_cast · 从张量指针提取底层地址](raw_pointer_cast.cpp)
+  - `raw_pointer_cast` 解开带地址空间标记的 CuTe 指针, 返回相同位置的原始指针.
+  - 张量切到第二行后取得其地址, 核对地址和切片位置相同.
+  - 先修 [data.cpp](data.cpp), [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [underscore.cpp](underscore.cpp)

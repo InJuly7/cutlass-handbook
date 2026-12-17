@@ -1,4 +1,4 @@
-# 学习进度 0/375
+# 学习进度 0/377
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -43,7 +43,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/9</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/10</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -56,10 +56,11 @@
 - ⬜ [float_e5m2_t · 浮点元素的存储宽度](cutlass/numeric/fp8_e5m2.cpp)
 - ⬜ [int4b_t · 用 4 位表示量化权重](cutlass/numeric/int4.cpp)
 - ⬜ [uint4b_t · 用 4 位表示量化权重](cutlass/numeric/uint4.cpp)
+- ⬜ [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](cutlass/numeric/sizeof_bits_v.cpp)
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/30</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/31</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -93,6 +94,7 @@
 - ⬜ [ArrayEngine · 查看张量的自有元素存储](cute/tensor/array_engine.cpp)
 - ⬜ [domain_offset · 从共享缓冲区切到某条序列的起点](cute/tensor/domain_offset.cpp)
 - ⬜ [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cpp)
+- ⬜ [raw_pointer_cast · 从张量指针提取底层地址](cute/tensor/raw_pointer_cast.cpp)
 
 </details>
 

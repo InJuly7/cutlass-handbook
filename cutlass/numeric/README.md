@@ -46,3 +46,8 @@
   - `uint4b_t` 用 CUTLASS 的亚字节标量表示量化值. Array 按逻辑位宽紧凑存储多个值.
   - 核对逻辑位宽和 8 个值的打包字节数. 改写中间位置后, 核对相邻量化值保持.
   - 先修 [array.cpp](array.cpp), [sizeof_bits.cpp](sizeof_bits.cpp)
+
+- [ ] [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](sizeof_bits_v.cpp)
+  - `cute::sizeof_bits_v` 查询 CUTLASS 元素类型的逻辑位宽, 可用于计算打包数据或事务的字节数.
+  - 16 个 int4 元素打包后占 8 字节. 16 个 half 元素占 32 字节.
+  - 先修 [int4.cpp](int4.cpp), [half_t.cpp](half_t.cpp)
