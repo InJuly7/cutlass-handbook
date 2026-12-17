@@ -56,6 +56,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [matrix_shape.cpp](../../layout/matrix_shape.cpp), [row_major.cpp](../../layout/row_major.cpp)
 
+- [ ] [MmaVoltaTensorOpAccumulatorTileIterator::Fragment · 取得 Volta warp 累加器的片段类型](mma_volta_accumulator_tile_iterator_fragment.cu)
+  - `MmaVoltaTensorOpAccumulatorTileIterator::Fragment` 取得 Volta warp 累加器的片段类型。
+  - 32×32 的 FP32 累加 tile 分给 32 个线程，每线程的完整片段是 32 个 FP32 元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_volta_accumulator_tile_iterator.cu](mma_volta_accumulator_tile_iterator.cu), [gemm_shape.cu](../gemm_shape.cu), [array.cpp](../../numeric/array.cpp)
+
 - [ ] [MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标](mma_volta_accumulator_tensor_coord.cu)
   - `MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord` 读取 Volta 累加片段的矩阵坐标
   - 用静态断言核对构造后的类型。
@@ -102,6 +108,12 @@
   - 在 16×32 输入上逐项核对每 lane 的 4×4 累加块，列轴 lane 按两行交错。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt_policy.cpp](mma_simt_policy.cpp), [operand.cpp](../operand.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
+
+- [ ] [MmaSimtTileIterator::Fragment · 取得 SIMT warp 的累加片段类型](mma_simt_tile_iterator_fragment.cu)
+  - `MmaSimtTileIterator::Fragment` 取得 SIMT warp 的累加片段类型。
+  - 在同一 4×8 lane 布局下比较两种 warp tile。16×32 和 32×32 的 tile 每 lane 分别保存 16 和 32 个 FP32 累加元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_tile_iterator.cu](mma_simt_tile_iterator.cu), [array.cpp](../../numeric/array.cpp)
 
 - [ ] [MmaSimtTileIterator::Iterations · 读出一个 lane 的累加块访问网格](mma_simt_tile_iterator_iterations.cu)
   - `MmaSimtTileIterator::Iterations` 读出一个 lane 的累加块访问网格

@@ -1,4 +1,4 @@
-# 学习进度 0/1428
+# 学习进度 0/1432
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1539,7 +1539,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/24</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/26</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1552,6 +1552,7 @@
 - ⬜ [MmaTensorOpAccumulatorTileIterator::Fragment · 取得 TensorOp 累加迭代器的片段类型](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator_fragment.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标](cutlass/gemm/warp/mma_tensor_op_accumulator_tensor_coord.cu)
 - ⬜ [MmaVoltaTensorOpAccumulatorTileIterator · 构造 Volta 累加片段迭代器](cutlass/gemm/warp/mma_volta_accumulator_tile_iterator.cu)
+- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::Fragment · 取得 Volta warp 累加器的片段类型](cutlass/gemm/warp/mma_volta_accumulator_tile_iterator_fragment.cu)
 - ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标](cutlass/gemm/warp/mma_volta_accumulator_tensor_coord.cu)
 - ⬜ [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](cutlass/gemm/warp/mma_simt_policy.cpp)
 - ⬜ [MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算](cutlass/gemm/warp/mma_simt.cu)
@@ -1560,6 +1561,7 @@
 - ⬜ [MmaVoltaTensorOpMultiplicandTileIterator · 从 Volta 布局装入 warp 乘数片段](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator.cu)
 - ⬜ [MmaVoltaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 Volta 乘数的交错 tile](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](cutlass/gemm/warp/mma_simt_tile_iterator.cu)
+- ⬜ [MmaSimtTileIterator::Fragment · 取得 SIMT warp 的累加片段类型](cutlass/gemm/warp/mma_simt_tile_iterator_fragment.cu)
 - ⬜ [MmaSimtTileIterator::Iterations · 读出一个 lane 的累加块访问网格](cutlass/gemm/warp/mma_simt_tile_iterator_iterations.cu)
 - ⬜ [MmaSimtTileIterator::Delta · 读取 SIMT 累加块之间的坐标步距](cutlass/gemm/warp/mma_simt_tile_iterator_delta.cu)
 - ⬜ [TensorOpPolicy::kElementsPerAccess · 读取 warp 尾处理的片段宽度](cutlass/gemm/warp/tensor_op_policy_elements_per_access.cu)
@@ -1579,7 +1581,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/9</summary>
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/11</summary>
 
 [主题说明](cutlass/epilogue/warp/README.md)
 
@@ -1587,6 +1589,8 @@
 - ⬜ [FragmentIteratorSimt::Fragment · 取得一次 SIMT 尾处理读取的片段类型](cutlass/epilogue/warp/fragment_iterator_simt_fragment.cu)
 - ⬜ [FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段](cutlass/epilogue/warp/fragment_iterator_tensor_op.cu)
 - ⬜ [FragmentIteratorTensorOp::Fragment · 取得一次 TensorOp 尾处理读取的片段类型](cutlass/epilogue/warp/fragment_iterator_tensor_op_fragment.cu)
+- ⬜ [FragmentIteratorVoltaTensorOp · 构造 Volta 尾处理的累加片段迭代器](cutlass/epilogue/warp/fragment_iterator_volta_tensor_op.cu)
+- ⬜ [FragmentIteratorVoltaTensorOp::Fragment · 取得 Volta 尾处理一次读取的类型](cutlass/epilogue/warp/fragment_iterator_volta_tensor_op_fragment.cu)
 - ⬜ [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](cutlass/epilogue/warp/tile_iterator_tensor_op_canonical.cu)
 - ⬜ [TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵](cutlass/epilogue/warp/tile_iterator_simt_canonical.cu)
 - ⬜ [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.cu)

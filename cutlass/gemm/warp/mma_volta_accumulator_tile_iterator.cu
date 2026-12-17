@@ -30,5 +30,4 @@ int main() {
             cutlass::MatrixShape<32, 32>, float, Row, cutlass::MatrixShape<16, 16>,
             cutlass::MatrixShape<1, 1>>;
     static_assert(MmaVoltaTensorOpAccumulatorTileIterator::kThreads == 32);
-    static_assert(MmaVoltaTensorOpAccumulatorTileIterator::Fragment::kElements == 32);
 }

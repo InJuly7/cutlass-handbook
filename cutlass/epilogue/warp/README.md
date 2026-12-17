@@ -26,6 +26,18 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [fragment_iterator_tensor_op.cu](fragment_iterator_tensor_op.cu), [default_mma_tensor_op.cu](../../gemm/v2/default_mma_tensor_op.cu)
 
+- [ ] [FragmentIteratorVoltaTensorOp · 构造 Volta 尾处理的累加片段迭代器](fragment_iterator_volta_tensor_op.cu)
+  - `FragmentIteratorVoltaTensorOp` 构造 Volta 尾处理的累加片段迭代器。
+  - 以一个 32×32×4 的交错 tile 构造行主序 FP32 迭代器，确认迭代器接收完整累加器并分两次读取。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fragment_iterator_tensor_op.cu](fragment_iterator_tensor_op.cu)
+
+- [ ] [FragmentIteratorVoltaTensorOp::Fragment · 取得 Volta 尾处理一次读取的类型](fragment_iterator_volta_tensor_op_fragment.cu)
+  - `FragmentIteratorVoltaTensorOp::Fragment` 取得 Volta 尾处理一次读取的类型。
+  - 32×32 的 FP32 累加 tile 每 lane 保存 32 个元素，尾处理一次读取的片段有 16 个元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fragment_iterator_volta_tensor_op.cu](fragment_iterator_volta_tensor_op.cu), [array.cpp](../../numeric/array.cpp)
+
 - [ ] [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](tile_iterator_tensor_op_canonical.cu)
   - `TileIteratorTensorOpCanonical` 用 warp 将 TensorOp 的行片段写回普通行主序矩阵
   - 逐 lane 写出两组各两个元素。比较前八行和后八行的精确归属及值。
