@@ -1473,6 +1473,25 @@
     ]
   },
   {
+    "id": "cute.algorithm.split_kv_combine",
+    "learned": false,
+    "title": "组合 · 按 log-sum-exp 合并独立的 KV 分片",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "每个分片保存已归一化的局部输出和局部 log-sum-exp. 合并时按分片分母占全局分母的比例加权.",
+      "验证空分片权重为零. 全部位置被遮蔽的行输出为零, log-sum-exp 为负无穷."
+    ],
+    "prerequisites": [
+      "cute.algorithm.online_attention",
+      "cute.tensor.local_tile",
+      "cute.algorithm.fill"
+    ]
+  },
+  {
     "id": "cute.algorithm.gemm_reduce_scatter",
     "learned": false,
     "title": "组合 · 把 GEMM 的部分和送到拥有输出行的 rank",
@@ -4288,20 +4307,105 @@
   {
     "id": "cute.gmma.stsm",
     "learned": false,
-    "title": "SM90_U32x4_STSM_N · 从寄存器向共享内存存储矩阵",
+    "title": "SM90_U32x4_STSM_N · 非转置写入共享内存",
     "standard": "c++17",
     "section": "cute/gmma",
-    "kind": "host",
+    "kind": "cuda",
     "lesson": "primitive",
     "primitives": {
-      "SM90_U32x4_STSM_N": "描述以非转置方式写入共享内存的矩阵存储指令."
+      "SM90_U32x4_STSM_N": "一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字."
     },
     "knowledge_points": [
-      "每线程提供 4 个 32 位字, 对应一个 128 位目标访问. 只检查类型."
+      "同一逻辑元素从寄存器写入非转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."
     ],
     "prerequisites": [
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.algorithm.make_fragment_like",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_gmem_ptr",
+      "cute.layout.shape_of",
       "cute.arch.s_registers",
       "cute.atom.d_registers"
+    ]
+  },
+  {
+    "id": "cute.gmma.stsm_x2",
+    "learned": false,
+    "title": "SM90_U32x2_STSM_N · 非转置写入共享内存",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_U32x2_STSM_N": "一个 warp 每次存储 2 个 8×8 的 16 位矩阵. 每线程提供 2 个打包的 32 位源字."
+    },
+    "knowledge_points": [
+      "同一逻辑元素从寄存器写入非转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.algorithm.make_fragment_like",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_gmem_ptr",
+      "cute.layout.shape_of",
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.gmma.stsm"
+    ]
+  },
+  {
+    "id": "cute.gmma.stsm_transpose_x2",
+    "learned": false,
+    "title": "SM90_U16x4_STSM_T · 转置写入共享内存",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_U16x4_STSM_T": "一个 warp 每次存储 2 个 8×8 的 16 位矩阵. 每线程提供 2 个打包的 32 位源字."
+    },
+    "knowledge_points": [
+      "同一逻辑元素从寄存器写入转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.algorithm.make_fragment_like",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_gmem_ptr",
+      "cute.layout.shape_of",
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.gmma.stsm"
+    ]
+  },
+  {
+    "id": "cute.gmma.stsm_transpose_x4",
+    "learned": false,
+    "title": "SM90_U16x8_STSM_T · 转置写入共享内存",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_U16x8_STSM_T": "一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字."
+    },
+    "knowledge_points": [
+      "同一逻辑元素从寄存器写入转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."
+    ],
+    "prerequisites": [
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.algorithm.make_fragment_like",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_gmem_ptr",
+      "cute.layout.shape_of",
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.gmma.stsm",
+      "cute.gmma.stsm_transpose_x2"
     ]
   },
   {

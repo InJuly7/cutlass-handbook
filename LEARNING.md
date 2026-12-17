@@ -1,4 +1,4 @@
-# 学习进度 0/351
+# 学习进度 0/355
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -90,7 +90,7 @@
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/14</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/15</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -107,6 +107,7 @@
 - ⬜ [组合 · 用坐标谓词保护二维边缘块](cute/algorithm/predicated_copy_2d.cpp)
 - ⬜ [组合 · 分块计算注意力并重标定旧输出](cute/algorithm/online_attention.cpp)
 - ⬜ [组合 · 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cpp)
+- ⬜ [组合 · 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cpp)
 - ⬜ [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](cute/algorithm/gemm_reduce_scatter.cpp)
 
 </details>
@@ -305,7 +306,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/19</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/22</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -313,7 +314,10 @@
 - ⬜ [SM90_64x64x16_F32F16F16_SS · 核算共享内存输入的累加器数量](cute/gmma/ss_64.cpp)
 - ⬜ [SM90_64x192x16_F32F16F16_SS · 核算共享内存输入的累加器数量](cute/gmma/ss_192.cpp)
 - ⬜ [ss_op_selector · 根据静态块形状选择指令](cute/gmma/ss_op_selector.cpp)
-- ⬜ [SM90_U32x4_STSM_N · 从寄存器向共享内存存储矩阵](cute/gmma/stsm.cpp)
+- ⬜ [SM90_U32x4_STSM_N · 非转置写入共享内存](cute/gmma/stsm.cu)
+- ⬜ [SM90_U32x2_STSM_N · 非转置写入共享内存](cute/gmma/stsm_x2.cu)
+- ⬜ [SM90_U16x4_STSM_T · 转置写入共享内存](cute/gmma/stsm_transpose_x2.cu)
+- ⬜ [SM90_U16x8_STSM_T · 转置写入共享内存](cute/gmma/stsm_transpose_x4.cu)
 - ⬜ [make_fragment_A · 从已分片的 A 构造操作数](cute/gmma/make_fragment_a.cpp)
 - ⬜ [make_fragment_B · 从已分片的 B 构造操作数](cute/gmma/make_fragment_b.cpp)
 - ⬜ [warpgroup_arrive · 为异步矩阵乘建立寄存器顺序](cute/gmma/warpgroup_arrive.cu)

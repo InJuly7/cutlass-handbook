@@ -69,6 +69,11 @@
   - 用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对.
   - 先修 [online_attention.cpp](online_attention.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)
 
+- [ ] [组合 · 按 log-sum-exp 合并独立的 KV 分片](split_kv_combine.cpp)
+  - 每个分片保存已归一化的局部输出和局部 log-sum-exp. 合并时按分片分母占全局分母的比例加权.
+  - 验证空分片权重为零. 全部位置被遮蔽的行输出为零, log-sum-exp 为负无穷.
+  - 先修 [online_attention.cpp](online_attention.cpp), [local_tile.cpp](../tensor/local_tile.cpp), [fill.cpp](fill.cpp)
+
 - [ ] [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](gemm_reduce_scatter.cpp)
   - 把 K 分给两个逻辑 rank, 各用 gemm 产生完整的行列部分和.
   - 用 local_tile 取每个目的 rank 的行块, 将两个部分和相加并加一次按列偏置, 与完整 GEMM 核对. 本例用单机主机缓冲模拟 rank.
