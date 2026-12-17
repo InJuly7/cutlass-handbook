@@ -973,6 +973,7 @@
       "linear_combination_silu.cu",
       "linear_generic.cu",
       "linear_generic_element_output.cu",
+      "linear_generic_element_compute.cu",
       "linear_relu_element_output.cu",
       "fusion_operation.cu",
       "fusion_callbacks.cu",

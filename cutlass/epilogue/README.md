@@ -172,6 +172,12 @@
   - CUDA 目标架构 `sm_80`
   - 先修 [linear_generic.cu](linear_generic.cu), [linear_combination_silu.cu](linear_combination_silu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
+- [ ] [LinearCombinationGeneric::ElementCompute · 取得通用激活尾处理的计算类型](linear_generic_element_compute.cu)
+  - `LinearCombinationGeneric::ElementCompute` 公开缩放与激活运算使用的元素类型.
+  - 固定 FP16 输出和 FP32 累加, 切换 FP16 与 FP32 计算, 核对通用算子和 SiLU 别名暴露的类型.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [linear_generic.cu](linear_generic.cu), [linear_combination_silu.cu](linear_combination_silu.cu), [half_t.cpp](../numeric/half_t.cpp)
+
 - [ ] [LinearCombinationRelu::ElementOutput · 取得 ReLU 尾处理的输出类型](linear_relu_element_output.cu)
   - `LinearCombinationRelu::ElementOutput` 公开线性组合与 ReLU 完成后写入的元素类型.
   - 选择 FP32 累加和计算, 检查尾处理的输出元素仍采用配置的 FP16.

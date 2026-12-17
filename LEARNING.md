@@ -1,4 +1,4 @@
-# 学习进度 0/1398
+# 学习进度 0/1399
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -938,7 +938,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/83</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/84</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -975,6 +975,7 @@
 - ⬜ [LinearCombinationSilu · 对线性组合应用 SiLU 激活](cutlass/epilogue/linear_combination_silu.cu)
 - ⬜ [LinearCombinationGeneric · 为线性组合选择通用激活](cutlass/epilogue/linear_generic.cu)
 - ⬜ [LinearCombinationGeneric::ElementOutput · 取得通用激活尾处理的输出类型](cutlass/epilogue/linear_generic_element_output.cu)
+- ⬜ [LinearCombinationGeneric::ElementCompute · 取得通用激活尾处理的计算类型](cutlass/epilogue/linear_generic_element_compute.cu)
 - ⬜ [LinearCombinationRelu::ElementOutput · 取得 ReLU 尾处理的输出类型](cutlass/epilogue/linear_relu_element_output.cu)
 - ⬜ [FusionOperation · 描述尾处理运算能力的默认值](cutlass/epilogue/fusion_operation.cu)
 - ⬜ [FusionCallbacks · 按调度策略选出回调和形参结构](cutlass/epilogue/fusion_callbacks.cu)
