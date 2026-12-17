@@ -195,6 +195,18 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_core.cu](default_mma_core.cu)
 
+- [ ] [DefaultMmaCore::MmaPolicy · 取出经典主循环的 warp 策略](default_mma_core_mma_policy.cu)
+  - `DefaultMmaCore::MmaPolicy` 取得配置选定的 warp 级乘加算子及其 K 轴分区策略。
+  - 同一个 CTA 的 K tile 是 64，每个 warp 的 K tile 是 32。SM75 两级与 SM80 三级配置均保留 2 个 K 分区及同一 warp tile 形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu)
+
+- [ ] [DefaultMmaCore::SmemIteratorB · 取出写入共享内存的 B 迭代器](default_mma_core_smem_iterator_b.cu)
+  - `DefaultMmaCore::SmemIteratorB` 取得经典 GEMM 配置选定的、用于把 B tile 写入共享内存的迭代器类型。
+  - 两级和三级配置都保留 FP16 元素与各自的 B 共享内存布局，覆盖大小为 K×N 的 64×64 分块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu)
+
 - [ ] [DefaultMma · 从架构、元素和访问对齐配置生成主循环](default_mma.cu)
   - `DefaultMma` 从架构、元素和访问对齐配置生成主循环
   - 构造 SM80 的 FP16 双输入主循环，核对 A 的访问向量以及流水线级数。
@@ -212,6 +224,12 @@
   - 显式把全局和共享迭代器、缓存策略与调度级数接到主循环，核对三阶段配置等于构建器选出的类型。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma.cu](default_mma.cu), [gemm_shape.cu](../gemm_shape.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [MmaMultistage::SmemIteratorB · 读取三级主循环公开的 B 迭代器](mma_multistage_smem_iterator_b.cu)
+  - `MmaMultistage::SmemIteratorB` 多级主循环把模板接收的 B 共享内存迭代器类型公开给上层内核。
+  - 使用默认 SM80 FP16 配置实例化三级主循环，验证公开的迭代器类型与配置指定的类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core_smem_iterator_b.cu](default_mma_core_smem_iterator_b.cu), [mma_multistage.cu](mma_multistage.cu)
 
 - [ ] [MmaBase::WarpCount · 读取主循环继承的 warp 分块](mma_base_warp_count.cu)
   - `MmaBase::WarpCount` 读取主循环继承的 warp 分块

@@ -24422,6 +24422,44 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.default_mma_core_mma_policy",
+    "learned": false,
+    "title": "DefaultMmaCore::MmaPolicy · 取出经典主循环的 warp 策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore::MmaPolicy": "取得配置选定的 warp 级乘加算子及其 K 轴分区策略。"
+    },
+    "knowledge_points": [
+      "同一个 CTA 的 K tile 是 64，每个 warp 的 K tile 是 32。SM75 两级与 SM80 三级配置均保留 2 个 K 分区及同一 warp tile 形状。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma_core_smem_iterator_b",
+    "learned": false,
+    "title": "DefaultMmaCore::SmemIteratorB · 取出写入共享内存的 B 迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore::SmemIteratorB": "取得经典 GEMM 配置选定的、用于把 B tile 写入共享内存的迭代器类型。"
+    },
+    "knowledge_points": [
+      "两级和三级配置都保留 FP16 元素与各自的 B 共享内存布局，覆盖大小为 K×N 的 64×64 分块。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.v2.default_mma",
     "learned": false,
     "title": "DefaultMma · 从架构、元素和访问对齐配置生成主循环",
@@ -24487,6 +24525,26 @@
       "cutlass.gemm.op_multiply_add",
       "cutlass.gemm.sm80",
       "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_multistage_smem_iterator_b",
+    "learned": false,
+    "title": "MmaMultistage::SmemIteratorB · 读取三级主循环公开的 B 迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaMultistage::SmemIteratorB": "多级主循环把模板接收的 B 共享内存迭代器类型公开给上层内核。"
+    },
+    "knowledge_points": [
+      "使用默认 SM80 FP16 配置实例化三级主循环，验证公开的迭代器类型与配置指定的类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core_smem_iterator_b",
+      "cutlass.gemm.v2.mma_multistage"
     ],
     "cuda_arch": "sm_90a"
   },
