@@ -108,7 +108,14 @@
 - [ ] [DeviceAllocation::copy_from_host · 把主机数据装入设备分配](device_allocation_copy_from_host.cu)
   - `DeviceAllocation::copy_from_host` 把主机数据装入设备分配
   - 省略计数时复制整个分配。传入计数时只更新设备缓冲的前缀，末尾保持原值。
+  - 用设备指针数组构造分组 GEMM 常见的指针表，读回核对指针值和顺序。
   - 先修 [device_allocation.cu](device_allocation.cu), [device_memory_copy_to_host.cu](device_memory_copy_to_host.cu)
+
+- [ ] [cutlass::device_memory::copy_to_device · 按元素复制到设备地址](device_memory_copy_to_device.cu)
+  - `cutlass::device_memory::copy_to_device` 由主机指针向设备指针复制元素。
+  - 显式给出两个元素时，更新从目标偏移 1 开始的区间。省略计数时，单独更新一个元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_allocation_copy_from_host.cu](device_allocation_copy_from_host.cu), [device_memory_copy_to_host.cu](device_memory_copy_to_host.cu)
 
 - [ ] [DeviceAllocation::copy_to_host · 从设备分配取回主机数据](device_allocation_copy_to_host.cu)
   - `DeviceAllocation::copy_to_host` 从设备分配取回主机数据

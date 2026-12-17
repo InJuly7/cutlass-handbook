@@ -1,4 +1,4 @@
-# 学习进度 0/1295
+# 学习进度 0/1296
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -495,7 +495,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/22</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/23</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -519,6 +519,7 @@
 - ⬜ [IsGdcGloballyEnabled · 查询当前设备编译是否开启 GDC](cutlass/runtime/is_gdc_globally_enabled.cu)
 - ⬜ [device_memory::copy_to_host · 用裸指针复制到主机](cutlass/runtime/device_memory_copy_to_host.cu)
 - ⬜ [DeviceAllocation::copy_from_host · 把主机数据装入设备分配](cutlass/runtime/device_allocation_copy_from_host.cu)
+- ⬜ [cutlass::device_memory::copy_to_device · 按元素复制到设备地址](cutlass/runtime/device_memory_copy_to_device.cu)
 - ⬜ [DeviceAllocation::copy_to_host · 从设备分配取回主机数据](cutlass/runtime/device_allocation_copy_to_host.cu)
 - ⬜ [DeviceAllocation::copy_from_device · 从另一个设备地址复制](cutlass/runtime/device_allocation_copy_from_device.cu)
 

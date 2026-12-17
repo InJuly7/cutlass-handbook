@@ -9212,12 +9212,33 @@
       "DeviceAllocation::copy_from_host": "把主机数据装入设备分配"
     },
     "knowledge_points": [
-      "省略计数时复制整个分配。传入计数时只更新设备缓冲的前缀，末尾保持原值。"
+      "省略计数时复制整个分配。传入计数时只更新设备缓冲的前缀，末尾保持原值。",
+      "用设备指针数组构造分组 GEMM 常见的指针表，读回核对指针值和顺序。"
     ],
     "prerequisites": [
       "cutlass.runtime.device_allocation",
       "cutlass.runtime.device_memory_copy_to_host"
     ]
+  },
+  {
+    "id": "cutlass.runtime.device_memory_copy_to_device",
+    "learned": false,
+    "title": "cutlass::device_memory::copy_to_device · 按元素复制到设备地址",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::device_memory::copy_to_device": "由主机指针向设备指针复制元素。"
+    },
+    "knowledge_points": [
+      "显式给出两个元素时，更新从目标偏移 1 开始的区间。省略计数时，单独更新一个元素。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.device_allocation_copy_from_host",
+      "cutlass.runtime.device_memory_copy_to_host"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.runtime.device_allocation_copy_to_host",

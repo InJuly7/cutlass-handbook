@@ -517,6 +517,7 @@
       "is_gdc_globally_enabled.cu",
       "device_memory_copy_to_host.cu",
       "device_allocation_copy_from_host.cu",
+      "device_memory_copy_to_device.cu",
       "device_allocation_copy_to_host.cu",
       "device_allocation_copy_from_device.cu"
     ]
