@@ -110,7 +110,20 @@
 - [ ] [ReLu · 应用可配置的下界](relu.cu)
   - `ReLu` 把输入压到指定的最小值. 使用默认阈值时为 max(x,0).
   - 负输入被截为 0, 正输入保持. 传入阈值 2 时, 1 被截为 2.
+  - 断言 ReLU<float> 与 ReLu<float> 是同一类型，覆盖融合尾处理中的大写别名。
   - 先修 无
+
+- [ ] [GELU · 用误差函数计算 GELU 激活](gelu.cu)
+  - `GELU` 用误差函数计算标准 GELU，按 x·Φ(x) 得到输出。
+  - 对负值、零和正值计算标量，核对误差函数参考值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [GELU_taylor · 用双曲正切近似计算 GELU 激活](gelu_taylor.cu)
+  - `GELU_taylor` 使用带三次项的 tanh 公式近似标准 GELU。
+  - 用独立公式核对五个标量，输入含绝对值为 3 的正负数，以校验三次项。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gelu.cu](gelu.cu)
 
 - [ ] [LinearCombinationRelu · 在线性组合后应用阈值](linear_relu.cu)
   - `LinearCombinationRelu` 将 alpha×累加值和 beta×源值相加, 对结果应用 ReLu.

@@ -256,6 +256,12 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
   - 一个 warp 每个 lane 发出一次向量复制, 等待后核对共享内存数据.
   - 先修 [cp_async_load.cu](cp_async_load.cu), [cutlass_cp_async_fence.cu](cutlass_cp_async_fence.cu)
 
+- [ ] [cutlass::arch::cp_async · 按谓词从全局内存异步复制到共享内存](cutlass_cp_async.cu)
+  - `cutlass::arch::cp_async` 用模板参数指定字节数与缓存策略。谓词为假时，目标保留原值。
+  - 一个 warp 分别使用 Always 与 Global 复制 16 字节。提交并等待后，核对有效 lane 的首末分量及无效 lane 的哨兵值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [cache_operation.cpp](cache_operation.cpp), [cutlass_cp_async_wait.cu](cutlass_cp_async_wait.cu)
+
 - [ ] [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](tmem_allocator_1sm.cu)
   - `Allocator1Sm` 由一个完整 warp 执行单 CTA 的 TMEM 分配.
   - 分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列.

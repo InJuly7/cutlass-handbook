@@ -927,6 +927,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [sm100_scheduler_grid_shape.cu](sm100_scheduler_grid_shape.cu)
 
+- [ ] [StaticPersistentScheduler · 显式请求静态持久调度](static_persistent_scheduler.cu)
+  - `StaticPersistentScheduler` 用调度标签请求静态持久调度，实际调度类型由目标架构选择。
+  - 核对 SM100 显式静态与默认持久标签的动态标志，以及 SM90 和 SM100 静态类型的差异。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [persistent_scheduler.cu](persistent_scheduler.cu), [scheduler_is_dynamic.cu](scheduler_is_dynamic.cu), [sm100.cpp](sm100.cpp)
+
 - [ ] [ThrottlePipeline · 读取调度背压对应的流水线类型](scheduler_throttle_pipeline.cu)
   - `ThrottlePipeline` 读取调度背压对应的流水线类型
   - 对比 Hopper Stream-K 的零槽占位类型与 SM100 动态调度的两槽异步背压流水线.

@@ -7675,6 +7675,26 @@
     ]
   },
   {
+    "id": "cute.arch.cutlass_cp_async",
+    "learned": false,
+    "title": "cutlass::arch::cp_async · 按谓词从全局内存异步复制到共享内存",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::arch::cp_async": "用模板参数指定字节数与缓存策略。谓词为假时，目标保留原值。"
+    },
+    "knowledge_points": [
+      "一个 warp 分别使用 Always 与 Global 复制 16 字节。提交并等待后，核对有效 lane 的首末分量及无效 lane 的哨兵值。"
+    ],
+    "prerequisites": [
+      "cute.arch.cache_operation",
+      "cute.arch.cutlass_cp_async_wait"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.arch.tmem_allocator_1sm",
     "learned": false,
     "title": "Allocator1Sm · 分配和释放 1 SM 的 TMEM 列",
@@ -10605,6 +10625,24 @@
       "构造 (4,3,2) 后, m() 为 4, n() 为 3, k() 为 2. 同一类型也可表示块坐标."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.batched_gemm_coord",
+    "learned": false,
+    "title": "BatchedGemmCoord · 给 GEMM 坐标附加批次维",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "BatchedGemmCoord": "以一个四维坐标保存 M、N、K 和批次，mnk() 提取前三个分量。"
+    },
+    "knowledge_points": [
+      "用不同的数值验证四个访问器和 mnk() 返回的维度顺序。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.gemm_coord"
+    ]
   },
   {
     "id": "cutlass.layout.row_major",
@@ -17667,9 +17705,46 @@
       "ReLu": "把输入压到指定的最小值. 使用默认阈值时为 max(x,0)."
     },
     "knowledge_points": [
-      "负输入被截为 0, 正输入保持. 传入阈值 2 时, 1 被截为 2."
+      "负输入被截为 0, 正输入保持. 传入阈值 2 时, 1 被截为 2.",
+      "断言 ReLU<float> 与 ReLu<float> 是同一类型，覆盖融合尾处理中的大写别名。"
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.epilogue.gelu",
+    "learned": false,
+    "title": "GELU · 用误差函数计算 GELU 激活",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GELU": "用误差函数计算标准 GELU，按 x·Φ(x) 得到输出。"
+    },
+    "knowledge_points": [
+      "对负值、零和正值计算标量，核对误差函数参考值。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.gelu_taylor",
+    "learned": false,
+    "title": "GELU_taylor · 用双曲正切近似计算 GELU 激活",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GELU_taylor": "使用带三次项的 tanh 公式近似标准 GELU。"
+    },
+    "knowledge_points": [
+      "用独立公式核对五个标量，输入含绝对值为 3 的正负数，以校验三次项。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.gelu"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.epilogue.linear_relu",
@@ -22458,6 +22533,27 @@
       "cutlass.gemm.work_k_tile_count",
       "cutlass.gemm.scheduler_grid_shape",
       "cutlass.gemm.sm100_scheduler_grid_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.static_persistent_scheduler",
+    "learned": false,
+    "title": "StaticPersistentScheduler · 显式请求静态持久调度",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "StaticPersistentScheduler": "用调度标签请求静态持久调度，实际调度类型由目标架构选择。"
+    },
+    "knowledge_points": [
+      "核对 SM100 显式静态与默认持久标签的动态标志，以及 SM90 和 SM100 静态类型的差异。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.persistent_scheduler",
+      "cutlass.gemm.scheduler_is_dynamic",
+      "cutlass.gemm.sm100"
     ],
     "cuda_arch": "sm_90a"
   },

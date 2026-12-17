@@ -7,6 +7,11 @@
   - 构造 (4,3,2) 后, m() 为 4, n() 为 3, k() 为 2. 同一类型也可表示块坐标.
   - 先修 无
 
+- [ ] [BatchedGemmCoord · 给 GEMM 坐标附加批次维](batched_gemm_coord.cpp)
+  - `BatchedGemmCoord` 以一个四维坐标保存 M、N、K 和批次，mnk() 提取前三个分量。
+  - 用不同的数值验证四个访问器和 mnk() 返回的维度顺序。
+  - 先修 [gemm_coord.cpp](gemm_coord.cpp)
+
 - [ ] [RowMajor::packed · 行主序的行距](row_major.cpp)
   - `RowMajor::packed` 由矩阵形状构造连续行主序布局, 行步长等于列数
   - 3×4 矩阵的主维步长为 4.

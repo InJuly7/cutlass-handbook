@@ -1,4 +1,4 @@
-# 学习进度 0/1476
+# 学习进度 0/1481
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -386,7 +386,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/123</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/124</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -438,6 +438,7 @@
 - ⬜ [fence_view_async_tmem_store · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_store.cu)
 - ⬜ [cutlass::arch::cp_async_fence · 提交本线程发出的异步复制](cute/arch/cutlass_cp_async_fence.cu)
 - ⬜ [cutlass::arch::cp_async_wait · 等待本线程的异步复制组](cute/arch/cutlass_cp_async_wait.cu)
+- ⬜ [cutlass::arch::cp_async · 按谓词从全局内存异步复制到共享内存](cute/arch/cutlass_cp_async.cu)
 - ⬜ [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](cute/arch/tmem_allocator_1sm.cu)
 - ⬜ [tile_to_mma_shape · 由 UMMA 分片形状构造共享内存布局](cute/arch/tile_to_mma_shape.cpp)
 - ⬜ [umma_arrive_multicast_no_elect · 提交单 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_no_elect.cu)
@@ -597,11 +598,12 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/90</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/91</summary>
 
 [主题说明](cutlass/layout/README.md)
 
 - ⬜ [GemmCoord · 读取三个维度](cutlass/layout/gemm_coord.cpp)
+- ⬜ [BatchedGemmCoord · 给 GEMM 坐标附加批次维](cutlass/layout/batched_gemm_coord.cpp)
 - ⬜ [RowMajor::packed · 行主序的行距](cutlass/layout/row_major.cpp)
 - ⬜ [ColumnMajor::packed · 列主序的列距](cutlass/layout/column_major.cpp)
 - ⬜ [组合 · 比较两种布局的对齐条件](cutlass/layout/packed.cpp)
@@ -969,7 +971,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/85</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/87</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -995,6 +997,8 @@
 - ⬜ [Sm90ScalarReduction · 把多行多列归约到一个标量](cutlass/epilogue/scalar_reduction.cu)
 - ⬜ [fusion::LinearCombination · 指定融合尾处理的线性组合](cutlass/epilogue/fusion_linear_combination.cu)
 - ⬜ [ReLu · 应用可配置的下界](cutlass/epilogue/relu.cu)
+- ⬜ [GELU · 用误差函数计算 GELU 激活](cutlass/epilogue/gelu.cu)
+- ⬜ [GELU_taylor · 用双曲正切近似计算 GELU 激活](cutlass/epilogue/gelu_taylor.cu)
 - ⬜ [LinearCombinationRelu · 在线性组合后应用阈值](cutlass/epilogue/linear_relu.cu)
 - ⬜ [LinearCombinationRelu::ElementCompute · 取得 ReLU 尾处理计算类型](cutlass/epilogue/linear_relu_element_compute.cu)
 - ⬜ [LinearCombinationLeakyRelu · 在线性组合后保留负半轴斜率](cutlass/epilogue/linear_leaky_relu.cu)
@@ -1061,7 +1065,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/266</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/267</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1234,6 +1238,7 @@
 - ⬜ [fixup · 合并 Split-K 产生的寄存器累加片段](cutlass/gemm/scheduler_fixup.cu)
 - ⬜ [CLCResponse · 读取动态调度响应的字节数](cutlass/gemm/scheduler_clc_response.cu)
 - ⬜ [IsDynamicPersistent · 区分静态与动态持久调度器](cutlass/gemm/scheduler_is_dynamic.cu)
+- ⬜ [StaticPersistentScheduler · 显式请求静态持久调度](cutlass/gemm/static_persistent_scheduler.cu)
 - ⬜ [ThrottlePipeline · 读取调度背压对应的流水线类型](cutlass/gemm/scheduler_throttle_pipeline.cu)
 - ⬜ [KernelCpAsyncWarpSpecialized · 为 cp.async 传输分配生产 warp](cutlass/gemm/cpasync_warp_specialized.cu)
 - ⬜ [KernelCpAsyncWarpSpecializedPingpong · 交替使用两个计算 warp group](cutlass/gemm/cpasync_pingpong.cu)
