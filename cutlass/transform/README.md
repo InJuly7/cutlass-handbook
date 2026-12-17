@@ -5,6 +5,7 @@
 - [ ] [PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问](pitch_linear_stripmined_thread_map.cpp)
   - `PitchLinearStripminedThreadMap` 按连续轴优先为一个 warp 分配向量访问
   - 把 64×2 分给 32 个线程，每次访问 2 个值，核对起点以及每线程两次跨步轴访问。
+  - 连续轴向量数超过一个 warp 时，每线程按两列向量、三行遍历 128×3 tile。Iterations::kCount 给出 6 次向量访问，逐一核对覆盖。
   - 先修 [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp)
 
 - [ ] [PredicatedTileIterator · 用边界谓词加载和存回片段](predicated_tile_iterator.cu)
