@@ -490,6 +490,24 @@
   - 用 CuTe tuple 将权重与缩放类型配对, 交换并转置乘法的描述. H20 实跑结果与逐元素参考一致.
   - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp), [adapter_call.cu](adapter_call.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [epi_tma_cooperative.cu](epi_tma_cooperative.cu)
 
+- [ ] [CollectiveMma::ElementScale · 读取被转换操作数使用的尺度元素类型](collective_mma_mixed_input_element_scale.cu)
+  - `CollectiveMma::ElementScale` 读取被转换操作数使用的尺度元素类型
+  - INT4 权重与 BF16 输入搭配时，权重类型元组指定 BF16 尺度，主循环公开相同的 BF16 尺度元素类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [kernel_cooperative.cu](kernel_cooperative.cu), [collective_builder.cu](collective_builder.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [sm90.cpp](sm90.cpp), [tensor_op.cu](tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp)
+
+- [ ] [CollectiveMma::ElementZero · 读取被转换操作数使用的零点元素类型](collective_mma_mixed_input_element_zero.cu)
+  - `CollectiveMma::ElementZero` 读取被转换操作数使用的零点元素类型
+  - 权重元组只有数据和尺度时，零点类型为 void。加入第三个 BF16 元素类型后，零点类型为 BF16。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [kernel_cooperative.cu](kernel_cooperative.cu), [collective_builder.cu](collective_builder.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [sm90.cpp](sm90.cpp), [tensor_op.cu](tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp)
+
+- [ ] [CollectiveMma::StrideScale · 读取并配置混合输入尺度的步幅类型](collective_mma_mixed_input_stride_scale.cu)
+  - `CollectiveMma::StrideScale` 读取并配置混合输入尺度的步幅类型
+  - 128 个外轴位置、两个 K 分组和两个批次以 1、128、256 为步幅，三个轴分别推进一个尺度、128 个尺度与 256 个尺度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [kernel_cooperative.cu](kernel_cooperative.cu), [collective_builder.cu](collective_builder.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [sm90.cpp](sm90.cpp), [tensor_op.cu](tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
 - [ ] [cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本](status_string.cpp)
   - `cutlassGetStatusString` 用于在主机输出运算状态对应的错误信息.
   - 检查成功、无效问题和无效状态分别产生可区分的诊断.

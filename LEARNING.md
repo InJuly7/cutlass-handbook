@@ -1,4 +1,4 @@
-# 学习进度 0/1372
+# 学习进度 0/1375
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1014,7 +1014,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/249</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/252</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1111,6 +1111,9 @@
 - ⬜ [KernelTmaWarpSpecializedPingpongFP8FastAccum · 选择 FP8 ping-pong 主循环](cutlass/gemm/kernel_pingpong_fp8_fast_accum.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环](cutlass/gemm/kernel_ptr_array_fp8_fast_accum.cu)
 - ⬜ [组合 · 将 INT4 权重按 K 分组解量化后做 GEMM](cutlass/gemm/mixed_int4_group_scale.cu)
+- ⬜ [CollectiveMma::ElementScale · 读取被转换操作数使用的尺度元素类型](cutlass/gemm/collective_mma_mixed_input_element_scale.cu)
+- ⬜ [CollectiveMma::ElementZero · 读取被转换操作数使用的零点元素类型](cutlass/gemm/collective_mma_mixed_input_element_zero.cu)
+- ⬜ [CollectiveMma::StrideScale · 读取并配置混合输入尺度的步幅类型](cutlass/gemm/collective_mma_mixed_input_stride_scale.cu)
 - ⬜ [cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本](cutlass/gemm/status_string.cpp)
 - ⬜ [KernelTmaWarpSpecialized1SmSm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_dense_1sm.cu)
 - ⬜ [KernelTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_dense_2sm.cu)
