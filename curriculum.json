@@ -1285,6 +1285,8 @@
       "default_gemm_grouped_per_group_scale.cu",
       "default_gemm_grouped_per_group_scale_kernel.cu",
       "collective_mma_tile_shape.cu",
+      "collective_mma_stride_a.cu",
+      "collective_mma_stride_b.cu",
       "mixed_input_conversion_mode.cu",
       "collective_mma_kernel_conversion_mode.cu",
       "deduce_mixed_width_dtype.cu",
@@ -1381,6 +1383,8 @@
       "direct_convolution.cu",
       "conv_collective_builder.cu",
       "conv_universal.cu",
+      "conv_universal_stride_c.cu",
+      "conv_universal_stride_d.cu",
       "conv_universal_adapter.cu"
     ]
   },
@@ -1401,6 +1405,9 @@
     "summary": "将线程算子和数据搬运组合成 CTA 尾处理, 并检查公开类型.",
     "demos": [
       "vectorized_epilogue.cu",
+      "collective_epilogue.cu",
+      "collective_epilogue_stride_c.cu",
+      "collective_epilogue_stride_d.cu",
       "vectorized_epilogue_element_output.cu",
       "vectorized_epilogue_element_compute.cu"
     ]

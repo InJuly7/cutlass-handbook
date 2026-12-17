@@ -316,6 +316,18 @@
   - CUDA 目标架构 `sm_100a`
   - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
 
+- [ ] [ConvUniversal::StrideC · 核对三维卷积 C 的内核步长](conv_universal_stride_c.cu)
+  - `ConvUniversal::StrideC` 公开卷积尾处理用来访问 C 的步长类型.
+  - 用 SM100 三维 Dgrad 检查内核公开的 C 步长与尾处理参数字段类型一致.
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [conv_universal.cu](conv_universal.cu)
+
+- [ ] [ConvUniversal::StrideD · 核对三维卷积 D 的内核步长](conv_universal_stride_d.cu)
+  - `ConvUniversal::StrideD` 公开卷积尾处理用来访问 D 的步长类型.
+  - 用 SM100 三维 Dgrad 检查内核公开的 D 步长与尾处理参数字段类型一致.
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [conv_universal.cu](conv_universal.cu)
+
 - [ ] [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](conv_universal_adapter.cu)
   - `ConvUniversalAdapter` 为 CUTLASS 3.x 卷积内核生成设备调用入口
   - 在模板中核对适配的内核类型和 Dgrad 方向。内核与适配层均使用同一组卷积参数。

@@ -1429,6 +1429,18 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [kernel_collective_mainloop.cu](kernel_collective_mainloop.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [size.cpp](../../cute/layout/size.cpp)
 
+- [ ] [CollectiveMma::StrideA · 核对主循环 A 的步长类型](collective_mma_stride_a.cu)
+  - `CollectiveMma::StrideA` 取得主循环读入 A 时使用的步长类型.
+  - 用 Hopper FP16 主循环核对 A 的步长类型保留构建器的布局配置.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [kernel_stride_a.cu](kernel_stride_a.cu), [tag_stride_a.cpp](../layout/tag_stride_a.cpp)
+
+- [ ] [CollectiveMma::StrideB · 核对主循环 B 的步长类型](collective_mma_stride_b.cu)
+  - `CollectiveMma::StrideB` 取得主循环读入 B 时使用的步长类型.
+  - 用 Hopper FP16 主循环核对 B 的步长类型保留构建器的布局配置.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](collective_builder.cu), [kernel_stride_b.cu](kernel_stride_b.cu), [tag_stride_b.cpp](../layout/tag_stride_b.cpp)
+
 - [ ] [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](mixed_input_conversion_mode.cu)
   - `cutlass::detail::ConversionMode` 混合输入主循环用于选择直接转换、乘尺度、乘尺度后加零点的枚举。
   - 以窄值 3、尺度 2、零点 −1 为例，编译期分派分别得到 3、6、5。

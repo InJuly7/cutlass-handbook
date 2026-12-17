@@ -1,4 +1,4 @@
-# 学习进度 0/1409
+# 学习进度 0/1416
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1030,7 +1030,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/260</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/262</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1287,6 +1287,8 @@
 - ⬜ [DefaultGemmGroupedPerGroupScale · 配置 Ada 按组缩放的分组 GEMM](cutlass/gemm/default_gemm_grouped_per_group_scale.cu)
 - ⬜ [DefaultGemmGroupedPerGroupScale::GemmKernel · 取得 Ada 按组缩放内核类型](cutlass/gemm/default_gemm_grouped_per_group_scale_kernel.cu)
 - ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
+- ⬜ [CollectiveMma::StrideA · 核对主循环 A 的步长类型](cutlass/gemm/collective_mma_stride_a.cu)
+- ⬜ [CollectiveMma::StrideB · 核对主循环 B 的步长类型](cutlass/gemm/collective_mma_stride_b.cu)
 - ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
 - ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
 - ⬜ [deduce_mixed_width_dtype_t · 提取操作数、尺度和零点类型](cutlass/gemm/deduce_mixed_width_dtype.cu)
@@ -1322,7 +1324,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/58</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/60</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1383,6 +1385,8 @@
 - ⬜ [DirectConvolution · 构造直接卷积的设备侧适配类型](cutlass/conv/direct_convolution.cu)
 - ⬜ [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环](cutlass/conv/conv_collective_builder.cu)
 - ⬜ [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](cutlass/conv/conv_universal.cu)
+- ⬜ [ConvUniversal::StrideC · 核对三维卷积 C 的内核步长](cutlass/conv/conv_universal_stride_c.cu)
+- ⬜ [ConvUniversal::StrideD · 核对三维卷积 D 的内核步长](cutlass/conv/conv_universal_stride_d.cu)
 - ⬜ [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](cutlass/conv/conv_universal_adapter.cu)
 
 </details>
@@ -1398,11 +1402,14 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/3</summary>
+<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/6</summary>
 
 [主题说明](cutlass/epilogue/collective/README.md)
 
 - ⬜ [collective::Epilogue · 构造逐线程向量化尾处理](cutlass/epilogue/collective/vectorized_epilogue.cu)
+- ⬜ [collective::CollectiveEpilogue · 从调度策略和布局组成 CTA 尾处理](cutlass/epilogue/collective/collective_epilogue.cu)
+- ⬜ [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_c.cu)
+- ⬜ [CollectiveEpilogue::StrideD · 读取尾处理 D 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_d.cu)
 - ⬜ [Epilogue::ElementOutput · 取得向量化尾处理的输出类型](cutlass/epilogue/collective/vectorized_epilogue_element_output.cu)
 - ⬜ [Epilogue::ElementCompute · 取得向量化尾处理的计算类型](cutlass/epilogue/collective/vectorized_epilogue_element_compute.cu)
 

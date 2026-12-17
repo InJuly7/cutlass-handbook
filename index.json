@@ -23582,6 +23582,48 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.collective_mma_stride_a",
+    "learned": false,
+    "title": "CollectiveMma::StrideA · 核对主循环 A 的步长类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveMma::StrideA": "取得主循环读入 A 时使用的步长类型."
+    },
+    "knowledge_points": [
+      "用 Hopper FP16 主循环核对 A 的步长类型保留构建器的布局配置."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.kernel_stride_a",
+      "cutlass.layout.tag_stride_a"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.collective_mma_stride_b",
+    "learned": false,
+    "title": "CollectiveMma::StrideB · 核对主循环 B 的步长类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveMma::StrideB": "取得主循环读入 B 时使用的步长类型."
+    },
+    "knowledge_points": [
+      "用 Hopper FP16 主循环核对 B 的步长类型保留构建器的布局配置."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.kernel_stride_b",
+      "cutlass.layout.tag_stride_b"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.mixed_input_conversion_mode",
     "learned": false,
     "title": "cutlass::detail::ConversionMode · 区分窄操作数的转换方式",
@@ -25344,6 +25386,44 @@
     "cuda_arch": "sm_100a"
   },
   {
+    "id": "cutlass.conv.conv_universal_stride_c",
+    "learned": false,
+    "title": "ConvUniversal::StrideC · 核对三维卷积 C 的内核步长",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ConvUniversal::StrideC": "公开卷积尾处理用来访问 C 的步长类型."
+    },
+    "knowledge_points": [
+      "用 SM100 三维 Dgrad 检查内核公开的 C 步长与尾处理参数字段类型一致."
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_universal"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
+    "id": "cutlass.conv.conv_universal_stride_d",
+    "learned": false,
+    "title": "ConvUniversal::StrideD · 核对三维卷积 D 的内核步长",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ConvUniversal::StrideD": "公开卷积尾处理用来访问 D 的步长类型."
+    },
+    "knowledge_points": [
+      "用 SM100 三维 Dgrad 检查内核公开的 D 步长与尾处理参数字段类型一致."
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv_universal"
+    ],
+    "cuda_arch": "sm_100a"
+  },
+  {
     "id": "cutlass.conv.conv_universal_adapter",
     "learned": false,
     "title": "ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口",
@@ -25478,6 +25558,66 @@
       "cute.atom.default_copy",
       "cute.layout.shape",
       "cute.layout.stride_type"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.collective.collective_epilogue",
+    "learned": false,
+    "title": "collective::CollectiveEpilogue · 从调度策略和布局组成 CTA 尾处理",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "collective::CollectiveEpilogue": "按调度策略及其类型参数选择 CTA 尾处理特化."
+    },
+    "knowledge_points": [
+      "取回 Hopper TMA 构建器生成的模板参数，用 CollectiveEpilogue 重新实例化，核对两个类型一致."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_collective_epilogue",
+      "cutlass.gemm.epi_tma"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.collective.collective_epilogue_stride_c",
+    "learned": false,
+    "title": "CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveEpilogue::StrideC": "公开尾处理访问 C 时所用的坐标步长类型."
+    },
+    "knowledge_points": [
+      "配置 C 为行主序、D 为列主序，核对尾处理公开的 C 步长保留自身布局."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.collective_epilogue",
+      "cutlass.layout.tag_stride_c"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.collective.collective_epilogue_stride_d",
+    "learned": false,
+    "title": "CollectiveEpilogue::StrideD · 读取尾处理 D 的步长类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveEpilogue::StrideD": "公开尾处理访问 D 时所用的坐标步长类型."
+    },
+    "knowledge_points": [
+      "配置 C 为行主序、D 为列主序，核对尾处理公开的 D 步长保留自身布局."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.collective_epilogue",
+      "cutlass.layout.tag_stride_c"
     ],
     "cuda_arch": "sm_90a"
   },
