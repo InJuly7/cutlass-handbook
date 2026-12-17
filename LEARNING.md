@@ -1,4 +1,4 @@
-# 学习进度 0/500
+# 学习进度 0/505
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -472,7 +472,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/92</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/97</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -568,6 +568,11 @@
 - ⬜ [ProducerRoleType · 选择生产者的依赖启动时机](cutlass/gemm/producer_role.cpp)
 - ⬜ [ConsumerRoleType · 选择消费者的依赖等待策略](cutlass/gemm/consumer_role.cpp)
 - ⬜ [SharedMemoryClearOption · 选择主循环的共享内存清零策略](cutlass/gemm/shared_memory_clear_option.cpp)
+- ⬜ [KernelSparseTmaWarpSpecialized2SmSm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_2sm.cu)
+- ⬜ [KernelSparseTmaWarpSpecialized2SmNvf4Sm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_nvf4_2sm.cu)
+- ⬜ [KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_mxf8f6f4_2sm.cu)
+- ⬜ [KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_mxf8f6f4_acc2x4.cu)
+- ⬜ [KernelSparseTmaWarpSpecializedNvf4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_nvf4.cu)
 
 </details>
 

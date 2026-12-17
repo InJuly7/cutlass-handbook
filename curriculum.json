@@ -565,7 +565,12 @@
       "sm100_mixed_tma_cpasync_block_scaled_2sm.cu",
       "producer_role.cpp",
       "consumer_role.cpp",
-      "shared_memory_clear_option.cpp"
+      "shared_memory_clear_option.cpp",
+      "sm100_sparse_2sm.cu",
+      "sm100_sparse_nvf4_2sm.cu",
+      "sm100_sparse_mxf8f6f4_2sm.cu",
+      "sm120_sparse_mxf8f6f4_acc2x4.cu",
+      "sm120_sparse_nvf4.cu"
     ]
   },
   {
