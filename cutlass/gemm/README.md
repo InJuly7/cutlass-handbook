@@ -938,6 +938,18 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [sm90.cpp](sm90.cpp)
 
+- [ ] [GemmUniversal::MaxThreadsPerBlock · 读取分组 GEMM 的 CTA 线程上限](kernel_universal_max_threads.cu)
+  - `GemmUniversal::MaxThreadsPerBlock` 读取分组 GEMM 的 CTA 线程上限
+  - 实例化 SM90 FP8 指针数组分组 GEMM，核对内核公开的 CTA 线程上限为 384。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [sm90_ptr_array_dispatch.cu](sm90_ptr_array_dispatch.cu), [sm90_ptr_array_tma_dispatch.cu](../epilogue/sm90_ptr_array_tma_dispatch.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_fp8_fast_accum.cu](kernel_ptr_array_fp8_fast_accum.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
+- [ ] [GemmUniversal::MinBlocksPerMultiprocessor · 读取分组 GEMM 的 launch bounds 最小驻留参数](kernel_universal_min_blocks.cu)
+  - `GemmUniversal::MinBlocksPerMultiprocessor` 读取分组 GEMM 的 launch bounds 最小驻留参数
+  - 核对 SM90 FP8 指针数组分组 GEMM 传给 CUDA launch bounds 的每 SM 最少线程块数为 1。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [sm90_ptr_array_dispatch.cu](sm90_ptr_array_dispatch.cu), [sm90_ptr_array_tma_dispatch.cu](../epilogue/sm90_ptr_array_tma_dispatch.cu), [group_problem_shape.cu](group_problem_shape.cu), [kernel_ptr_array_fp8_fast_accum.cu](kernel_ptr_array_fp8_fast_accum.cu), [ptr_array_tma_warp_specialized_cooperative.cu](ptr_array_tma_warp_specialized_cooperative.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
 - [ ] [MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput · SM90 指针数组的混合输入主循环](sm90_ptr_array_mixed_dispatch.cu)
   - `MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput` SM90 指针数组的混合输入主循环
   - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。

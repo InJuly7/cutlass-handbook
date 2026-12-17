@@ -1,4 +1,4 @@
-# 学习进度 0/1335
+# 学习进度 0/1337
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -996,7 +996,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/230</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/232</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1169,6 +1169,8 @@
 - ⬜ [MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput · SM90 通过寄存器路径处理混合输入](cutlass/gemm/sm90_rs_mixed_dispatch.cu)
 - ⬜ [MainloopSm90TmaGmmaWarpSpecializedFP8 · SM90 单独描述 FP8 主循环](cutlass/gemm/sm90_fp8_dispatch.cu)
 - ⬜ [MainloopSm90ArrayTmaGmmaWarpSpecialized · SM90 指针数组主循环](cutlass/gemm/sm90_ptr_array_dispatch.cu)
+- ⬜ [GemmUniversal::MaxThreadsPerBlock · 读取分组 GEMM 的 CTA 线程上限](cutlass/gemm/kernel_universal_max_threads.cu)
+- ⬜ [GemmUniversal::MinBlocksPerMultiprocessor · 读取分组 GEMM 的 launch bounds 最小驻留参数](cutlass/gemm/kernel_universal_min_blocks.cu)
 - ⬜ [MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput · SM90 指针数组的混合输入主循环](cutlass/gemm/sm90_ptr_array_mixed_dispatch.cu)
 - ⬜ [KernelScheduleSm100Blockwise · 区分按块缩放的 SM100 调度族](cutlass/gemm/sm100_blockwise_family.cu)
 - ⬜ [KernelScheduleSm120Blockwise · 区分按块缩放的 SM120 调度族](cutlass/gemm/sm120_blockwise_family.cu)

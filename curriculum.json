@@ -1167,6 +1167,8 @@
       "sm90_rs_mixed_dispatch.cu",
       "sm90_fp8_dispatch.cu",
       "sm90_ptr_array_dispatch.cu",
+      "kernel_universal_max_threads.cu",
+      "kernel_universal_min_blocks.cu",
       "sm90_ptr_array_mixed_dispatch.cu",
       "sm100_blockwise_family.cu",
       "sm120_blockwise_family.cu",
