@@ -1,0 +1,44 @@
+/* demo-meta
+{
+  "id": "cute.arch.sm120_16x8x32_tn",
+  "learned": false,
+  "title": "SM120_16x8x32_TN · 密集 16×8×32 MMA",
+  "standard": "c++17",
+  "section": "cute/arch",
+  "kind": "cuda",
+  "lesson": "primitive",
+  "primitives": {
+    "SM120_16x8x32_TN": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 16×8×32 MMA."
+  },
+  "knowledge_points": [
+    "编译 16×8×32 的单 warp 操作，FP32 结果使用每 lane 四个寄存器."
+  ],
+  "prerequisites": [
+    "cute.atom.a_registers",
+    "cute.atom.b_registers",
+    "cute.atom.c_registers",
+    "cute.atom.d_registers",
+    "cute.arch.gmma_fma",
+    "cutlass.numeric.float_e2m1_t"
+  ],
+  "cuda_arch": "sm_120a",
+  "compile_only": true
+}
+*/
+#include <cstdint>
+#include <type_traits>
+#include <cute/arch/mma_sm120.hpp>
+
+using Operation = cute::SM120_16x8x32_TN<
+    cutlass::float_e2m1_t, cutlass::float_e2m1_t, float>;
+static_assert(std::extent_v<Operation::DRegisters> == 4);
+
+__global__ void compile_mma(uint32_t const* left, uint32_t const* right, float const* accumulator,
+                            float* output) {
+    const auto* a = left + 4 * threadIdx.x;
+    const auto* b = right + 2 * threadIdx.x;
+    const auto* c = accumulator + 4 * threadIdx.x;
+    Operation::DRegisters values;
+    Operation::fma(values[0], values[1], values[2], values[3], a[0], a[1], a[2], a[3], b[0], b[1], c[0], c[1], c[2], c[3]);
+    for (int i = 0; i < 4; ++i) output[4 * threadIdx.x + i] = values[i];
+}

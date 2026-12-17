@@ -2,6 +2,8 @@
 
 先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.
 
+Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。SM100、SM103 和 SM120 各自使用元数据中标注的 CUDA 架构。
+
 - [ ] [Layout_K_SW128_Atom · 128 字节重排的连续方向](layout_k_sw128.cpp)
   - `Layout_K_SW128_Atom` 构造 K 方向连续的共享内存布局原子
   - 以 float 为单位时, 连续轴有 32 个元素. K 对应第 1 轴.
@@ -308,3 +310,301 @@
   - `cute::SM90::GMMA::DescriptorIterator` 解引用得到硬件描述符。偏移沿其低 32 位表示递增。
   - 对同一个起点描述符做两次位置计算，核对地址单位为 16 字节且高位的步长字段保持一致。
   - 先修 [gmma_descriptor.cpp](gmma_descriptor.cpp)
+
+- [ ] [SM100_TMEM_LOAD_16dp256b16x · 16 条数据通道、256 位模式、重复 16 次的 TMEM 加载](sm100_tmem_load_16dp256b16x.cu)
+  - `SM100_TMEM_LOAD_16dp256b16x` 16 条数据通道、256 位模式、重复 16 次的 TMEM 加载
+  - 核对每 lane 的 64 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 加载](sm100_tmem_load_16dp256b1x.cu)
+  - `SM100_TMEM_LOAD_16dp256b1x` 16 条数据通道、256 位模式、重复 1 次的 TMEM 加载
+  - 核对每 lane 的 4 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_16dp256b2x · 16 条数据通道、256 位模式、重复 2 次的 TMEM 加载](sm100_tmem_load_16dp256b2x.cu)
+  - `SM100_TMEM_LOAD_16dp256b2x` 16 条数据通道、256 位模式、重复 2 次的 TMEM 加载
+  - 核对每 lane 的 8 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_16dp256b8x · 16 条数据通道、256 位模式、重复 8 次的 TMEM 加载](sm100_tmem_load_16dp256b8x.cu)
+  - `SM100_TMEM_LOAD_16dp256b8x` 16 条数据通道、256 位模式、重复 8 次的 TMEM 加载
+  - 核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_16dp32b16x · 16 条数据通道、32 位模式、重复 16 次的 TMEM 加载](sm100_tmem_load_16dp32b16x.cu)
+  - `SM100_TMEM_LOAD_16dp32b16x` 16 条数据通道、32 位模式、重复 16 次的 TMEM 加载
+  - 核对每 lane 的 16 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - PTX 的 16x32bx2 从两个位置取数，第二个位置使用固定立即数 16.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_16dp32b32x · 16 条数据通道、32 位模式、重复 32 次的 TMEM 加载](sm100_tmem_load_16dp32b32x.cu)
+  - `SM100_TMEM_LOAD_16dp32b32x` 16 条数据通道、32 位模式、重复 32 次的 TMEM 加载
+  - 核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - PTX 的 16x32bx2 从两个位置取数，第二个位置使用固定立即数 32.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b128x · 32 条数据通道、32 位模式、重复 128 次的 TMEM 加载](sm100_tmem_load_32dp32b128x.cu)
+  - `SM100_TMEM_LOAD_32dp32b128x` 32 条数据通道、32 位模式、重复 128 次的 TMEM 加载
+  - 核对每 lane 的 128 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 加载](sm100_tmem_load_32dp32b16x.cu)
+  - `SM100_TMEM_LOAD_32dp32b16x` 32 条数据通道、32 位模式、重复 16 次的 TMEM 加载
+  - 核对每 lane 的 16 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 加载](sm100_tmem_load_32dp32b2x.cu)
+  - `SM100_TMEM_LOAD_32dp32b2x` 32 条数据通道、32 位模式、重复 2 次的 TMEM 加载
+  - 核对每 lane 的 2 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载](sm100_tmem_load_32dp32b32x.cu)
+  - `SM100_TMEM_LOAD_32dp32b32x` 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载
+  - 核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 加载](sm100_tmem_load_32dp32b4x.cu)
+  - `SM100_TMEM_LOAD_32dp32b4x` 32 条数据通道、32 位模式、重复 4 次的 TMEM 加载
+  - 核对每 lane 的 4 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b64x · 32 条数据通道、32 位模式、重复 64 次的 TMEM 加载](sm100_tmem_load_32dp32b64x.cu)
+  - `SM100_TMEM_LOAD_32dp32b64x` 32 条数据通道、32 位模式、重复 64 次的 TMEM 加载
+  - 核对每 lane 的 64 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 加载](sm100_tmem_load_32dp32b8x.cu)
+  - `SM100_TMEM_LOAD_32dp32b8x` 32 条数据通道、32 位模式、重复 8 次的 TMEM 加载
+  - 核对每 lane 的 8 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_LOAD_STAT_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载并规约](sm100_tmem_load_stat_32dp32b32x.cu)
+  - `SM100_TMEM_LOAD_STAT_32dp32b32x` 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载并规约
+  - 核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - 额外返回一个 FP32 行最大值，通过 tcgen05.ld.red 的独立目的操作数写出.
+  - CUDA 目标架构 `sm_103a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_load.cu](fence_view_async_tmem_load.cu)
+
+- [ ] [SM100_TMEM_STORE_16dp128b16x · 16 条数据通道、128 位模式、重复 16 次的 TMEM 存储](sm100_tmem_store_16dp128b16x.cu)
+  - `SM100_TMEM_STORE_16dp128b16x` 16 条数据通道、128 位模式、重复 16 次的 TMEM 存储
+  - 核对每 lane 的 32 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 存储](sm100_tmem_store_16dp256b1x.cu)
+  - `SM100_TMEM_STORE_16dp256b1x` 16 条数据通道、256 位模式、重复 1 次的 TMEM 存储
+  - 核对每 lane 的 4 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_16dp256b4x · 16 条数据通道、256 位模式、重复 4 次的 TMEM 存储](sm100_tmem_store_16dp256b4x.cu)
+  - `SM100_TMEM_STORE_16dp256b4x` 16 条数据通道、256 位模式、重复 4 次的 TMEM 存储
+  - 核对每 lane 的 16 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 存储](sm100_tmem_store_32dp32b16x.cu)
+  - `SM100_TMEM_STORE_32dp32b16x` 32 条数据通道、32 位模式、重复 16 次的 TMEM 存储
+  - 核对每 lane 的 16 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_32dp32b1x · 32 条数据通道、32 位模式、重复 1 次的 TMEM 存储](sm100_tmem_store_32dp32b1x.cu)
+  - `SM100_TMEM_STORE_32dp32b1x` 32 条数据通道、32 位模式、重复 1 次的 TMEM 存储
+  - 核对每 lane 的 1 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 存储](sm100_tmem_store_32dp32b2x.cu)
+  - `SM100_TMEM_STORE_32dp32b2x` 32 条数据通道、32 位模式、重复 2 次的 TMEM 存储
+  - 核对每 lane 的 2 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 存储](sm100_tmem_store_32dp32b32x.cu)
+  - `SM100_TMEM_STORE_32dp32b32x` 32 条数据通道、32 位模式、重复 32 次的 TMEM 存储
+  - 核对每 lane 的 32 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 存储](sm100_tmem_store_32dp32b4x.cu)
+  - `SM100_TMEM_STORE_32dp32b4x` 32 条数据通道、32 位模式、重复 4 次的 TMEM 存储
+  - 核对每 lane 的 4 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_TMEM_STORE_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 存储](sm100_tmem_store_32dp32b8x.cu)
+  - `SM100_TMEM_STORE_32dp32b8x` 32 条数据通道、32 位模式、重复 8 次的 TMEM 存储
+  - 核对每 lane 的 8 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [fence_view_async_tmem_store.cu](fence_view_async_tmem_store.cu)
+
+- [ ] [SM100_UTCCP_128dp256bit_1cta · 1 CTA 共享内存到 TMEM 搬运](sm100_utccp_128dp256bit_1cta.cu)
+  - `SM100_UTCCP_128dp256bit_1cta` 1 CTA 共享内存到 TMEM 搬运
+  - 把 64 位共享内存描述符和 32 位 TMEM 地址传给 1 CTA 版本的 copy，传输 128×256 位模式.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp)
+
+- [ ] [SM100_UTCCP_4x32dp128bit_1cta · 1 CTA 共享内存到 TMEM 搬运](sm100_utccp_4x32dp128bit_1cta.cu)
+  - `SM100_UTCCP_4x32dp128bit_1cta` 1 CTA 共享内存到 TMEM 搬运
+  - 把 64 位共享内存描述符和 32 位 TMEM 地址传给 1 CTA 版本的 copy，以 warpx4 分发 32×128 位模式.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp)
+
+- [ ] [SM100_UTCCP_4x32dp128bit_2cta · 2 CTA 共享内存到 TMEM 搬运](sm100_utccp_4x32dp128bit_2cta.cu)
+  - `SM100_UTCCP_4x32dp128bit_2cta` 2 CTA 共享内存到 TMEM 搬运
+  - 把 64 位共享内存描述符和 32 位 TMEM 地址传给 2 CTA 版本的 copy，以 warpx4 分发 32×128 位模式.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp)
+
+- [ ] [SM100_MMA_F16BF16_2x1SM_SS · 2 CTA BF16 UMMA](sm100_mma_f16bf16_2x1sm_ss.cu)
+  - `SM100_MMA_F16BF16_2x1SM_SS` 2 CTA BF16 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory.
+  - A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp)
+
+- [ ] [SM100_MMA_F16BF16_2x1SM_TS · 2 CTA BF16 UMMA](sm100_mma_f16bf16_2x1sm_ts.cu)
+  - `SM100_MMA_F16BF16_2x1SM_TS` 2 CTA BF16 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory.
+  - A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp)
+
+- [ ] [SM100_MMA_F16BF16_TS · 1 CTA BF16 UMMA](sm100_mma_f16bf16_ts.cu)
+  - `SM100_MMA_F16BF16_TS` 1 CTA BF16 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory.
+  - A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp)
+
+- [ ] [SM100_MMA_F8F6F4_2x1SM_SS · 2 CTA FP8 UMMA](sm100_mma_f8f6f4_2x1sm_ss.cu)
+  - `SM100_MMA_F8F6F4_2x1SM_SS` 2 CTA FP8 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory.
+  - A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [float_e4m3.cpp](float_e4m3.cpp)
+
+- [ ] [SM100_MMA_F8F6F4_2x1SM_TS · 2 CTA FP8 UMMA](sm100_mma_f8f6f4_2x1sm_ts.cu)
+  - `SM100_MMA_F8F6F4_2x1SM_TS` 2 CTA FP8 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory.
+  - A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [float_e4m3.cpp](float_e4m3.cpp)
+
+- [ ] [SM100_MMA_F8F6F4_SS · 1 CTA FP8 UMMA](sm100_mma_f8f6f4_ss.cu)
+  - `SM100_MMA_F8F6F4_SS` 1 CTA FP8 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory.
+  - A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [float_e4m3.cpp](float_e4m3.cpp)
+
+- [ ] [SM100_MMA_F8F6F4_TS · 1 CTA FP8 UMMA](sm100_mma_f8f6f4_ts.cu)
+  - `SM100_MMA_F8F6F4_TS` 1 CTA FP8 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory.
+  - A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [float_e4m3.cpp](float_e4m3.cpp)
+
+- [ ] [SM100_MMA_MXF4_SS · 1 CTA 块缩放 FP4 UMMA](sm100_mma_mxf4_ss.cu)
+  - `SM100_MMA_MXF4_SS` 1 CTA 块缩放 FP4 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory.
+  - A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - 分别编译 16 和 32 元素缩放块，两路缩放操作数都传 TMEM 地址，并区分 FP4 指令的块缩放限定名.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue4m3_t.cpp](../../cutlass/numeric/float_ue4m3_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp)
+
+- [ ] [SM100_MMA_TF32_TS · 1 CTA TF32 UMMA](sm100_mma_tf32_ts.cu)
+  - `SM100_MMA_TF32_TS` 1 CTA TF32 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory.
+  - A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [sm100_mma_f16bf16_ss.cu](sm100_mma_f16bf16_ss.cu), [gmma_fma.cpp](gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [tfloat32_t.cpp](../../cutlass/numeric/tfloat32_t.cpp)
+
+- [ ] [SM120_16x8x32_TN · 密集 16×8×32 MMA](sm120_16x8x32_tn.cu)
+  - `SM120_16x8x32_TN` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 16×8×32 MMA.
+  - 编译 16×8×32 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.
+  - CUDA 目标架构 `sm_120a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp)
+
+- [ ] [SM120_16x8x32_TN_VS · 密集 块缩放 16×8×32 MMA](sm120_16x8x32_tn_vs.cu)
+  - `SM120_16x8x32_TN_VS` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 块缩放 16×8×32 MMA.
+  - 编译 16×8×32 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.
+  - 把 A 和 B 的独立缩放因子装入源寄存器.
+  - CUDA 目标架构 `sm_120a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp)
+
+- [ ] [SM120_16x8x64_TN_VS · 密集 块缩放 16×8×64 MMA](sm120_16x8x64_tn_vs.cu)
+  - `SM120_16x8x64_TN_VS` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 块缩放 16×8×64 MMA.
+  - 编译 16×8×64 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.
+  - 把 A 和 B 的独立缩放因子装入源寄存器.用 UE8M0 和 UE4M3 分别编译 VS=32、VS=16，核对 2X、4X 指令与缩放值宽度.
+  - CUDA 目标架构 `sm_120a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp), [float_ue4m3_t.cpp](../../cutlass/numeric/float_ue4m3_t.cpp)
+
+- [ ] [SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA](sm120_sparse_16x8x128_tn_vs.cu)
+  - `SM120_SPARSE_16x8x128_TN_VS` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 块缩放 16×8×128 MMA.
+  - 编译 16×8×128 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.
+  - E 寄存器传入结构化稀疏元数据，生成 ordered_metadata 指令.
+  - 把 A 和 B 的独立缩放因子装入源寄存器.用 UE8M0 和 UE4M3 分别编译 VS=64、VS=32，核对 2X、4X 指令与缩放值宽度.
+  - CUDA 目标架构 `sm_120a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp), [float_ue4m3_t.cpp](../../cutlass/numeric/float_ue4m3_t.cpp)
+
+- [ ] [SM120_SPARSE_16x8x64_TN · 结构化稀疏 16×8×64 MMA](sm120_sparse_16x8x64_tn.cu)
+  - `SM120_SPARSE_16x8x64_TN` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 16×8×64 MMA.
+  - 编译 16×8×64 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.
+  - E 寄存器传入结构化稀疏元数据，生成 ordered_metadata 指令.
+  - CUDA 目标架构 `sm_120a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp)
+
+- [ ] [SM120_SPARSE_16x8x64_TN_VS · 结构化稀疏 块缩放 16×8×64 MMA](sm120_sparse_16x8x64_tn_vs.cu)
+  - `SM120_SPARSE_16x8x64_TN_VS` 由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 块缩放 16×8×64 MMA.
+  - 编译 16×8×64 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.
+  - E 寄存器传入结构化稀疏元数据，生成 ordered_metadata 指令.
+  - 把 A 和 B 的独立缩放因子装入源寄存器.
+  - CUDA 目标架构 `sm_120a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp)

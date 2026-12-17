@@ -2,6 +2,8 @@
 
 从单个静态块开始. 描述符保存全局地址和布局, 坐标指定实际访问区域. 组合实验把同一份数据送到共享内存后逐项核对.
 
+SM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度的 PTX 操作数。
+
 - [ ] [make_tma_atom · 以单个块构造传输原子](make_tma_atom.cu)
   - `make_tma_atom` 根据全局张量、共享布局与块形状生成 Copy_Atom. 原子描述一次指令, 可进一步用于分片.
   - 32×8 个 float 恰好由本例的一个原子覆盖, 源和目标的值数都是 256.
@@ -127,3 +129,52 @@
   - 仅首 lane 预取有效 tile. 同步后检查源内容, 并通过生成的 PTX 查验数据预取指令.
   - CUDA 目标架构 `sm_90a`
   - 先修 [tma_partition.cu](tma_partition.cu)
+
+- [ ] [SM100_TMA_2SM_LOAD · 普通双 CTA TMA 加载](sm100_tma_2sm_load.cu)
+  - `SM100_TMA_2SM_LOAD` 普通双 CTA TMA 加载
+  - 由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.
+  - 各编译入口传入从 1 到 5 个坐标，核对同一操作类型按参数个数选出相应维度.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu)
+
+- [ ] [SM100_TMA_2SM_LOAD_2D · 普通双 CTA TMA 加载](sm100_tma_2sm_load_2d.cu)
+  - `SM100_TMA_2SM_LOAD_2D` 普通双 CTA TMA 加载
+  - 由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.
+  - 设备入口接收 2 个 32 位张量坐标，核对生成 2D 的 cta_group::2 指令.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu)
+
+- [ ] [SM100_TMA_2SM_LOAD_3D · 普通双 CTA TMA 加载](sm100_tma_2sm_load_3d.cu)
+  - `SM100_TMA_2SM_LOAD_3D` 普通双 CTA TMA 加载
+  - 由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.
+  - 设备入口接收 3 个 32 位张量坐标，核对生成 3D 的 cta_group::2 指令.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu)
+
+- [ ] [SM100_TMA_2SM_LOAD_4D · 普通双 CTA TMA 加载](sm100_tma_2sm_load_4d.cu)
+  - `SM100_TMA_2SM_LOAD_4D` 普通双 CTA TMA 加载
+  - 由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.
+  - 设备入口接收 4 个 32 位张量坐标，核对生成 4D 的 cta_group::2 指令.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu)
+
+- [ ] [SM100_TMA_2SM_LOAD_5D · 普通双 CTA TMA 加载](sm100_tma_2sm_load_5d.cu)
+  - `SM100_TMA_2SM_LOAD_5D` 普通双 CTA TMA 加载
+  - 由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.
+  - 设备入口接收 5 个 32 位张量坐标，核对生成 5D 的 cta_group::2 指令.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu)
+
+- [ ] [SM100_TMA_2SM_LOAD_MULTICAST · 多播双 CTA TMA 加载](sm100_tma_2sm_load_multicast.cu)
+  - `SM100_TMA_2SM_LOAD_MULTICAST` 多播双 CTA TMA 加载
+  - 由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.
+  - 各编译入口传入从 1 到 5 个坐标，核对同一操作类型按参数个数选出相应维度.
+  - 额外传入 16 位 CTA 多播掩码，核对 PTX 的 multicast::cluster 限定名.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu)

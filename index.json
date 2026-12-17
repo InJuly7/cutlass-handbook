@@ -1726,6 +1726,22 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.numeric.tfloat32_t",
+    "learned": false,
+    "title": "cutlass::tfloat32_t · 存放舍入到 TF32 精度的数值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::tfloat32_t": "使用 32 位存储和 FP32 指数范围表达 10 位尾数的 TensorFloat-32."
+    },
+    "knowledge_points": [
+      "用两个靠近 1 的 FP32 值验证舍入到 1.0 和相邻的 TF32 值."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cute.tensor.make_tensor",
     "learned": false,
     "title": "make_tensor · 视图、自有存储和别名",
@@ -6192,6 +6208,957 @@
     ]
   },
   {
+    "id": "cute.arch.sm100_tmem_load_16dp256b16x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_16dp256b16x · 16 条数据通道、256 位模式、重复 16 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_16dp256b16x": "16 条数据通道、256 位模式、重复 16 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 64 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_16dp256b1x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_16dp256b1x": "16 条数据通道、256 位模式、重复 1 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 4 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_16dp256b2x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_16dp256b2x · 16 条数据通道、256 位模式、重复 2 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_16dp256b2x": "16 条数据通道、256 位模式、重复 2 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 8 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_16dp256b8x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_16dp256b8x · 16 条数据通道、256 位模式、重复 8 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_16dp256b8x": "16 条数据通道、256 位模式、重复 8 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_16dp32b16x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_16dp32b16x · 16 条数据通道、32 位模式、重复 16 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_16dp32b16x": "16 条数据通道、32 位模式、重复 16 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 16 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.",
+      "PTX 的 16x32bx2 从两个位置取数，第二个位置使用固定立即数 16."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_16dp32b32x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_16dp32b32x · 16 条数据通道、32 位模式、重复 32 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_16dp32b32x": "16 条数据通道、32 位模式、重复 32 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.",
+      "PTX 的 16x32bx2 从两个位置取数，第二个位置使用固定立即数 32."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b128x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b128x · 32 条数据通道、32 位模式、重复 128 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b128x": "32 条数据通道、32 位模式、重复 128 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 128 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b16x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b16x": "32 条数据通道、32 位模式、重复 16 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 16 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b2x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b2x": "32 条数据通道、32 位模式、重复 2 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 2 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b32x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b32x": "32 条数据通道、32 位模式、重复 32 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b4x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b4x": "32 条数据通道、32 位模式、重复 4 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 4 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b64x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b64x · 32 条数据通道、32 位模式、重复 64 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b64x": "32 条数据通道、32 位模式、重复 64 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 64 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_32dp32b8x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 加载",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b8x": "32 条数据通道、32 位模式、重复 8 次的 TMEM 加载"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 8 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_load_stat_32dp32b32x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_STAT_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载并规约",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_STAT_32dp32b32x": "32 条数据通道、32 位模式、重复 32 次的 TMEM 加载并规约"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 32 个 32 位输出寄存器和单个 TMEM 地址. 指令完成后使用对应 wait.",
+      "额外返回一个 FP32 行最大值，通过 tcgen05.ld.red 的独立目的操作数写出."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_load"
+    ],
+    "cuda_arch": "sm_103a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_16dp128b16x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_16dp128b16x · 16 条数据通道、128 位模式、重复 16 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_16dp128b16x": "16 条数据通道、128 位模式、重复 16 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 32 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_16dp256b1x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_16dp256b1x": "16 条数据通道、256 位模式、重复 1 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 4 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_16dp256b4x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_16dp256b4x · 16 条数据通道、256 位模式、重复 4 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_16dp256b4x": "16 条数据通道、256 位模式、重复 4 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 16 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_32dp32b16x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_32dp32b16x": "32 条数据通道、32 位模式、重复 16 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 16 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_32dp32b1x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_32dp32b1x · 32 条数据通道、32 位模式、重复 1 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_32dp32b1x": "32 条数据通道、32 位模式、重复 1 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 1 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_32dp32b2x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_32dp32b2x": "32 条数据通道、32 位模式、重复 2 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 2 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_32dp32b32x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_32dp32b32x": "32 条数据通道、32 位模式、重复 32 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 32 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_32dp32b4x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_32dp32b4x": "32 条数据通道、32 位模式、重复 4 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 4 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_tmem_store_32dp32b8x",
+    "learned": false,
+    "title": "SM100_TMEM_STORE_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 存储",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_STORE_32dp32b8x": "32 条数据通道、32 位模式、重复 8 次的 TMEM 存储"
+    },
+    "knowledge_points": [
+      "核对每 lane 的 8 个 32 位输入寄存器和单个 TMEM 地址. 指令完成后使用对应 wait."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.arch.fence_view_async_tmem_store"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_utccp_128dp256bit_1cta",
+    "learned": false,
+    "title": "SM100_UTCCP_128dp256bit_1cta · 1 CTA 共享内存到 TMEM 搬运",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_UTCCP_128dp256bit_1cta": "1 CTA 共享内存到 TMEM 搬运"
+    },
+    "knowledge_points": [
+      "把 64 位共享内存描述符和 32 位 TMEM 地址传给 1 CTA 版本的 copy，传输 128×256 位模式."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_utccp_4x32dp128bit_1cta",
+    "learned": false,
+    "title": "SM100_UTCCP_4x32dp128bit_1cta · 1 CTA 共享内存到 TMEM 搬运",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_UTCCP_4x32dp128bit_1cta": "1 CTA 共享内存到 TMEM 搬运"
+    },
+    "knowledge_points": [
+      "把 64 位共享内存描述符和 32 位 TMEM 地址传给 1 CTA 版本的 copy，以 warpx4 分发 32×128 位模式."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_utccp_4x32dp128bit_2cta",
+    "learned": false,
+    "title": "SM100_UTCCP_4x32dp128bit_2cta · 2 CTA 共享内存到 TMEM 搬运",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_UTCCP_4x32dp128bit_2cta": "2 CTA 共享内存到 TMEM 搬运"
+    },
+    "knowledge_points": [
+      "把 64 位共享内存描述符和 32 位 TMEM 地址传给 2 CTA 版本的 copy，以 warpx4 分发 32×128 位模式."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f16bf16_2x1sm_ss",
+    "learned": false,
+    "title": "SM100_MMA_F16BF16_2x1SM_SS · 2 CTA BF16 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F16BF16_2x1SM_SS": "2 CTA BF16 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f16bf16_2x1sm_ts",
+    "learned": false,
+    "title": "SM100_MMA_F16BF16_2x1SM_TS · 2 CTA BF16 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F16BF16_2x1SM_TS": "2 CTA BF16 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f16bf16_ts",
+    "learned": false,
+    "title": "SM100_MMA_F16BF16_TS · 1 CTA BF16 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F16BF16_TS": "1 CTA BF16 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f8f6f4_2x1sm_ss",
+    "learned": false,
+    "title": "SM100_MMA_F8F6F4_2x1SM_SS · 2 CTA FP8 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F8F6F4_2x1SM_SS": "2 CTA FP8 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f8f6f4_2x1sm_ts",
+    "learned": false,
+    "title": "SM100_MMA_F8F6F4_2x1SM_TS · 2 CTA FP8 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F8F6F4_2x1SM_TS": "2 CTA FP8 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f8f6f4_ss",
+    "learned": false,
+    "title": "SM100_MMA_F8F6F4_SS · 1 CTA FP8 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F8F6F4_SS": "1 CTA FP8 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_f8f6f4_ts",
+    "learned": false,
+    "title": "SM100_MMA_F8F6F4_TS · 1 CTA FP8 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F8F6F4_TS": "1 CTA FP8 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_mxf4_ss",
+    "learned": false,
+    "title": "SM100_MMA_MXF4_SS · 1 CTA 块缩放 FP4 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_MXF4_SS": "1 CTA 块缩放 FP4 UMMA，A 使用共享内存描述符，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过共享内存描述符传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址.",
+      "分别编译 16 和 32 元素缩放块，两路缩放操作数都传 TMEM 地址，并区分 FP4 指令的块缩放限定名."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers",
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue4m3_t",
+      "cutlass.numeric.float_ue8m0_t"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm100_mma_tf32_ts",
+    "learned": false,
+    "title": "SM100_MMA_TF32_TS · 1 CTA TF32 UMMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_TF32_TS": "1 CTA TF32 UMMA，A 使用TMEM 地址，输出写入 Tensor Memory."
+    },
+    "knowledge_points": [
+      "A 通过TMEM 地址传入，B 使用共享内存描述符，输出累加到指定的 TMEM 地址."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.gmma_fma",
+      "cute.atom.a_registers",
+      "cute.atom.c_registers",
+      "cutlass.numeric.tfloat32_t"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm120_16x8x32_tn",
+    "learned": false,
+    "title": "SM120_16x8x32_TN · 密集 16×8×32 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM120_16x8x32_TN": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 16×8×32 MMA."
+    },
+    "knowledge_points": [
+      "编译 16×8×32 的单 warp 操作，FP32 结果使用每 lane 四个寄存器."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.arch.gmma_fma",
+      "cutlass.numeric.float_e2m1_t"
+    ],
+    "cuda_arch": "sm_120a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm120_16x8x32_tn_vs",
+    "learned": false,
+    "title": "SM120_16x8x32_TN_VS · 密集 块缩放 16×8×32 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM120_16x8x32_TN_VS": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 块缩放 16×8×32 MMA."
+    },
+    "knowledge_points": [
+      "编译 16×8×32 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.",
+      "把 A 和 B 的独立缩放因子装入源寄存器."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.arch.gmma_fma",
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue8m0_t"
+    ],
+    "cuda_arch": "sm_120a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm120_16x8x64_tn_vs",
+    "learned": false,
+    "title": "SM120_16x8x64_TN_VS · 密集 块缩放 16×8×64 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM120_16x8x64_TN_VS": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。密集 块缩放 16×8×64 MMA."
+    },
+    "knowledge_points": [
+      "编译 16×8×64 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.",
+      "把 A 和 B 的独立缩放因子装入源寄存器.用 UE8M0 和 UE4M3 分别编译 VS=32、VS=16，核对 2X、4X 指令与缩放值宽度."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.arch.gmma_fma",
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue8m0_t",
+      "cutlass.numeric.float_ue4m3_t"
+    ],
+    "cuda_arch": "sm_120a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm120_sparse_16x8x128_tn_vs",
+    "learned": false,
+    "title": "SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM120_SPARSE_16x8x128_TN_VS": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 块缩放 16×8×128 MMA."
+    },
+    "knowledge_points": [
+      "编译 16×8×128 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.",
+      "E 寄存器传入结构化稀疏元数据，生成 ordered_metadata 指令.",
+      "把 A 和 B 的独立缩放因子装入源寄存器.用 UE8M0 和 UE4M3 分别编译 VS=64、VS=32，核对 2X、4X 指令与缩放值宽度."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.arch.gmma_fma",
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue8m0_t",
+      "cutlass.numeric.float_ue4m3_t"
+    ],
+    "cuda_arch": "sm_120a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm120_sparse_16x8x64_tn",
+    "learned": false,
+    "title": "SM120_SPARSE_16x8x64_TN · 结构化稀疏 16×8×64 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM120_SPARSE_16x8x64_TN": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 16×8×64 MMA."
+    },
+    "knowledge_points": [
+      "编译 16×8×64 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.",
+      "E 寄存器传入结构化稀疏元数据，生成 ordered_metadata 指令."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.arch.gmma_fma",
+      "cutlass.numeric.float_e2m1_t"
+    ],
+    "cuda_arch": "sm_120a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.arch.sm120_sparse_16x8x64_tn_vs",
+    "learned": false,
+    "title": "SM120_SPARSE_16x8x64_TN_VS · 结构化稀疏 块缩放 16×8×64 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM120_SPARSE_16x8x64_TN_VS": "由一个 warp 执行的 E2M1 输入、FP32 累加操作。结构化稀疏 块缩放 16×8×64 MMA."
+    },
+    "knowledge_points": [
+      "编译 16×8×64 的单 warp 操作，FP32 结果使用每 lane 四个寄存器.",
+      "E 寄存器传入结构化稀疏元数据，生成 ordered_metadata 指令.",
+      "把 A 和 B 的独立缩放因子装入源寄存器."
+    ],
+    "prerequisites": [
+      "cute.atom.a_registers",
+      "cute.atom.b_registers",
+      "cute.atom.c_registers",
+      "cute.atom.d_registers",
+      "cute.arch.gmma_fma",
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue8m0_t"
+    ],
+    "cuda_arch": "sm_120a",
+    "compile_only": true
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -6981,6 +7948,133 @@
       "cute.tma.tma_partition"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.sm100_tma_2sm_load",
+    "learned": false,
+    "title": "SM100_TMA_2SM_LOAD · 普通双 CTA TMA 加载",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMA_2SM_LOAD": "普通双 CTA TMA 加载"
+    },
+    "knowledge_points": [
+      "由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.",
+      "各编译入口传入从 1 到 5 个坐标，核对同一操作类型按参数个数选出相应维度."
+    ],
+    "prerequisites": [
+      "cute.tma.make_tma_atom"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.tma.sm100_tma_2sm_load_2d",
+    "learned": false,
+    "title": "SM100_TMA_2SM_LOAD_2D · 普通双 CTA TMA 加载",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMA_2SM_LOAD_2D": "普通双 CTA TMA 加载"
+    },
+    "knowledge_points": [
+      "由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.",
+      "设备入口接收 2 个 32 位张量坐标，核对生成 2D 的 cta_group::2 指令."
+    ],
+    "prerequisites": [
+      "cute.tma.make_tma_atom"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.tma.sm100_tma_2sm_load_3d",
+    "learned": false,
+    "title": "SM100_TMA_2SM_LOAD_3D · 普通双 CTA TMA 加载",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMA_2SM_LOAD_3D": "普通双 CTA TMA 加载"
+    },
+    "knowledge_points": [
+      "由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.",
+      "设备入口接收 3 个 32 位张量坐标，核对生成 3D 的 cta_group::2 指令."
+    ],
+    "prerequisites": [
+      "cute.tma.make_tma_atom"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.tma.sm100_tma_2sm_load_4d",
+    "learned": false,
+    "title": "SM100_TMA_2SM_LOAD_4D · 普通双 CTA TMA 加载",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMA_2SM_LOAD_4D": "普通双 CTA TMA 加载"
+    },
+    "knowledge_points": [
+      "由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.",
+      "设备入口接收 4 个 32 位张量坐标，核对生成 4D 的 cta_group::2 指令."
+    ],
+    "prerequisites": [
+      "cute.tma.make_tma_atom"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.tma.sm100_tma_2sm_load_5d",
+    "learned": false,
+    "title": "SM100_TMA_2SM_LOAD_5D · 普通双 CTA TMA 加载",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMA_2SM_LOAD_5D": "普通双 CTA TMA 加载"
+    },
+    "knowledge_points": [
+      "由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.",
+      "设备入口接收 5 个 32 位张量坐标，核对生成 5D 的 cta_group::2 指令."
+    ],
+    "prerequisites": [
+      "cute.tma.make_tma_atom"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cute.tma.sm100_tma_2sm_load_multicast",
+    "learned": false,
+    "title": "SM100_TMA_2SM_LOAD_MULTICAST · 多播双 CTA TMA 加载",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMA_2SM_LOAD_MULTICAST": "多播双 CTA TMA 加载"
+    },
+    "knowledge_points": [
+      "由参与的 CTA 发出张量拷贝，完成字节数计入 CTA 0 的屏障.",
+      "各编译入口传入从 1 到 5 个坐标，核对同一操作类型按参数个数选出相应维度.",
+      "额外传入 16 位 CTA 多播掩码，核对 PTX 的 multicast::cluster 限定名."
+    ],
+    "prerequisites": [
+      "cute.tma.make_tma_atom"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
   },
   {
     "id": "cutlass.layout.gemm_coord",

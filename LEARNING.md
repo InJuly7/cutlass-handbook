@@ -1,4 +1,4 @@
-# 学习进度 0/774
+# 学习进度 0/822
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -77,7 +77,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/26</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/27</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -107,6 +107,7 @@
 - ⬜ [nv_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/nv_float4_t.cpp)
 - ⬜ [AlignedBuffer · 保留静态容量和起始地址对齐](cutlass/numeric/aligned_buffer.cu)
 - ⬜ [cutlass::bits_to_bytes · 将位数向上取整为字节数](cutlass/numeric/bits_to_bytes.cpp)
+- ⬜ [cutlass::tfloat32_t · 存放舍入到 TF32 精度的数值](cutlass/numeric/tfloat32_t.cpp)
 
 </details>
 
@@ -299,7 +300,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/57</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/98</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -360,6 +361,47 @@
 - ⬜ [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](cute/arch/sm100_mma_f16bf16_ss.cu)
 - ⬜ [complete_transaction · 扣减屏障等待的事务字节数](cute/arch/complete_transaction.cu)
 - ⬜ [cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符](cute/arch/descriptor_iterator.cpp)
+- ⬜ [SM100_TMEM_LOAD_16dp256b16x · 16 条数据通道、256 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b16x.cu)
+- ⬜ [SM100_TMEM_LOAD_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b1x.cu)
+- ⬜ [SM100_TMEM_LOAD_16dp256b2x · 16 条数据通道、256 位模式、重复 2 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b2x.cu)
+- ⬜ [SM100_TMEM_LOAD_16dp256b8x · 16 条数据通道、256 位模式、重复 8 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b8x.cu)
+- ⬜ [SM100_TMEM_LOAD_16dp32b16x · 16 条数据通道、32 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp32b16x.cu)
+- ⬜ [SM100_TMEM_LOAD_16dp32b32x · 16 条数据通道、32 位模式、重复 32 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp32b32x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b128x · 32 条数据通道、32 位模式、重复 128 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b128x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b16x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b2x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b32x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b4x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b64x · 32 条数据通道、32 位模式、重复 64 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b64x.cu)
+- ⬜ [SM100_TMEM_LOAD_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b8x.cu)
+- ⬜ [SM100_TMEM_LOAD_STAT_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载并规约](cute/arch/sm100_tmem_load_stat_32dp32b32x.cu)
+- ⬜ [SM100_TMEM_STORE_16dp128b16x · 16 条数据通道、128 位模式、重复 16 次的 TMEM 存储](cute/arch/sm100_tmem_store_16dp128b16x.cu)
+- ⬜ [SM100_TMEM_STORE_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 存储](cute/arch/sm100_tmem_store_16dp256b1x.cu)
+- ⬜ [SM100_TMEM_STORE_16dp256b4x · 16 条数据通道、256 位模式、重复 4 次的 TMEM 存储](cute/arch/sm100_tmem_store_16dp256b4x.cu)
+- ⬜ [SM100_TMEM_STORE_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b16x.cu)
+- ⬜ [SM100_TMEM_STORE_32dp32b1x · 32 条数据通道、32 位模式、重复 1 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b1x.cu)
+- ⬜ [SM100_TMEM_STORE_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b2x.cu)
+- ⬜ [SM100_TMEM_STORE_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b32x.cu)
+- ⬜ [SM100_TMEM_STORE_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b4x.cu)
+- ⬜ [SM100_TMEM_STORE_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b8x.cu)
+- ⬜ [SM100_UTCCP_128dp256bit_1cta · 1 CTA 共享内存到 TMEM 搬运](cute/arch/sm100_utccp_128dp256bit_1cta.cu)
+- ⬜ [SM100_UTCCP_4x32dp128bit_1cta · 1 CTA 共享内存到 TMEM 搬运](cute/arch/sm100_utccp_4x32dp128bit_1cta.cu)
+- ⬜ [SM100_UTCCP_4x32dp128bit_2cta · 2 CTA 共享内存到 TMEM 搬运](cute/arch/sm100_utccp_4x32dp128bit_2cta.cu)
+- ⬜ [SM100_MMA_F16BF16_2x1SM_SS · 2 CTA BF16 UMMA](cute/arch/sm100_mma_f16bf16_2x1sm_ss.cu)
+- ⬜ [SM100_MMA_F16BF16_2x1SM_TS · 2 CTA BF16 UMMA](cute/arch/sm100_mma_f16bf16_2x1sm_ts.cu)
+- ⬜ [SM100_MMA_F16BF16_TS · 1 CTA BF16 UMMA](cute/arch/sm100_mma_f16bf16_ts.cu)
+- ⬜ [SM100_MMA_F8F6F4_2x1SM_SS · 2 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_2x1sm_ss.cu)
+- ⬜ [SM100_MMA_F8F6F4_2x1SM_TS · 2 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_2x1sm_ts.cu)
+- ⬜ [SM100_MMA_F8F6F4_SS · 1 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_ss.cu)
+- ⬜ [SM100_MMA_F8F6F4_TS · 1 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_ts.cu)
+- ⬜ [SM100_MMA_MXF4_SS · 1 CTA 块缩放 FP4 UMMA](cute/arch/sm100_mma_mxf4_ss.cu)
+- ⬜ [SM100_MMA_TF32_TS · 1 CTA TF32 UMMA](cute/arch/sm100_mma_tf32_ts.cu)
+- ⬜ [SM120_16x8x32_TN · 密集 16×8×32 MMA](cute/arch/sm120_16x8x32_tn.cu)
+- ⬜ [SM120_16x8x32_TN_VS · 密集 块缩放 16×8×32 MMA](cute/arch/sm120_16x8x32_tn_vs.cu)
+- ⬜ [SM120_16x8x64_TN_VS · 密集 块缩放 16×8×64 MMA](cute/arch/sm120_16x8x64_tn_vs.cu)
+- ⬜ [SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA](cute/arch/sm120_sparse_16x8x128_tn_vs.cu)
+- ⬜ [SM120_SPARSE_16x8x64_TN · 结构化稀疏 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn.cu)
+- ⬜ [SM120_SPARSE_16x8x64_TN_VS · 结构化稀疏 块缩放 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn_vs.cu)
 
 </details>
 
@@ -387,7 +429,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/25</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/31</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -416,6 +458,12 @@
 - ⬜ [SM90_BULK_COPY_G2S · 按字节传输连续的全局内存区间](cute/tma/bulk_copy_g2s.cu)
 - ⬜ [SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存](cute/tma/bulk_copy_s2g.cu)
 - ⬜ [cute::prefetch · 用复制原子预取 TMA 源数据](cute/tma/prefetch.cu)
+- ⬜ [SM100_TMA_2SM_LOAD · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load.cu)
+- ⬜ [SM100_TMA_2SM_LOAD_2D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_2d.cu)
+- ⬜ [SM100_TMA_2SM_LOAD_3D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_3d.cu)
+- ⬜ [SM100_TMA_2SM_LOAD_4D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_4d.cu)
+- ⬜ [SM100_TMA_2SM_LOAD_5D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_5d.cu)
+- ⬜ [SM100_TMA_2SM_LOAD_MULTICAST · 多播双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_multicast.cu)
 
 </details>
 

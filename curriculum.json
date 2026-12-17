@@ -104,7 +104,8 @@
       "mx_float4_t.cpp",
       "nv_float4_t.cpp",
       "aligned_buffer.cu",
-      "bits_to_bytes.cpp"
+      "bits_to_bytes.cpp",
+      "tfloat32_t.cpp"
     ]
   },
   {
@@ -299,7 +300,7 @@
   {
     "path": "cute/arch",
     "title": "内存指令与描述符",
-    "summary": "先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.",
+    "summary": "先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.\n\nBlackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。SM100、SM103 和 SM120 各自使用元数据中标注的 CUDA 架构。",
     "demos": [
       "layout_k_sw128.cpp",
       "layout_mn_sw128.cpp",
@@ -357,7 +358,48 @@
       "umma_major.cpp",
       "sm100_mma_f16bf16_ss.cu",
       "complete_transaction.cu",
-      "descriptor_iterator.cpp"
+      "descriptor_iterator.cpp",
+      "sm100_tmem_load_16dp256b16x.cu",
+      "sm100_tmem_load_16dp256b1x.cu",
+      "sm100_tmem_load_16dp256b2x.cu",
+      "sm100_tmem_load_16dp256b8x.cu",
+      "sm100_tmem_load_16dp32b16x.cu",
+      "sm100_tmem_load_16dp32b32x.cu",
+      "sm100_tmem_load_32dp32b128x.cu",
+      "sm100_tmem_load_32dp32b16x.cu",
+      "sm100_tmem_load_32dp32b2x.cu",
+      "sm100_tmem_load_32dp32b32x.cu",
+      "sm100_tmem_load_32dp32b4x.cu",
+      "sm100_tmem_load_32dp32b64x.cu",
+      "sm100_tmem_load_32dp32b8x.cu",
+      "sm100_tmem_load_stat_32dp32b32x.cu",
+      "sm100_tmem_store_16dp128b16x.cu",
+      "sm100_tmem_store_16dp256b1x.cu",
+      "sm100_tmem_store_16dp256b4x.cu",
+      "sm100_tmem_store_32dp32b16x.cu",
+      "sm100_tmem_store_32dp32b1x.cu",
+      "sm100_tmem_store_32dp32b2x.cu",
+      "sm100_tmem_store_32dp32b32x.cu",
+      "sm100_tmem_store_32dp32b4x.cu",
+      "sm100_tmem_store_32dp32b8x.cu",
+      "sm100_utccp_128dp256bit_1cta.cu",
+      "sm100_utccp_4x32dp128bit_1cta.cu",
+      "sm100_utccp_4x32dp128bit_2cta.cu",
+      "sm100_mma_f16bf16_2x1sm_ss.cu",
+      "sm100_mma_f16bf16_2x1sm_ts.cu",
+      "sm100_mma_f16bf16_ts.cu",
+      "sm100_mma_f8f6f4_2x1sm_ss.cu",
+      "sm100_mma_f8f6f4_2x1sm_ts.cu",
+      "sm100_mma_f8f6f4_ss.cu",
+      "sm100_mma_f8f6f4_ts.cu",
+      "sm100_mma_mxf4_ss.cu",
+      "sm100_mma_tf32_ts.cu",
+      "sm120_16x8x32_tn.cu",
+      "sm120_16x8x32_tn_vs.cu",
+      "sm120_16x8x64_tn_vs.cu",
+      "sm120_sparse_16x8x128_tn_vs.cu",
+      "sm120_sparse_16x8x64_tn.cu",
+      "sm120_sparse_16x8x64_tn_vs.cu"
     ]
   },
   {
@@ -387,7 +429,7 @@
   {
     "path": "cute/tma",
     "title": "TMA 描述符与分片",
-    "summary": "从单个静态块开始. 描述符保存全局地址和布局, 坐标指定实际访问区域. 组合实验把同一份数据送到共享内存后逐项核对.",
+    "summary": "从单个静态块开始. 描述符保存全局地址和布局, 坐标指定实际访问区域. 组合实验把同一份数据送到共享内存后逐项核对.\n\nSM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度的 PTX 操作数。",
     "demos": [
       "make_tma_atom.cu",
       "get_tma_descriptor.cu",
@@ -413,7 +455,13 @@
       "cache_hint_sm100.cpp",
       "bulk_copy_g2s.cu",
       "bulk_copy_s2g.cu",
-      "prefetch.cu"
+      "prefetch.cu",
+      "sm100_tma_2sm_load.cu",
+      "sm100_tma_2sm_load_2d.cu",
+      "sm100_tma_2sm_load_3d.cu",
+      "sm100_tma_2sm_load_4d.cu",
+      "sm100_tma_2sm_load_5d.cu",
+      "sm100_tma_2sm_load_multicast.cu"
     ]
   },
   {
