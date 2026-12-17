@@ -1253,3 +1253,9 @@
   - 分组设备接口原样转发内核实参。检查由 DefaultGemmGrouped 生成的内核与设备公开的类型相同。
   - CUDA 目标架构 `sm_90a`
   - 先修 [device_grouped.cu](device_grouped.cu)
+
+- [ ] [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](collective_mma_tile_shape.cu)
+  - `CollectiveMma::TileShape` 读回构建器传入的 M、N、K 分块形状
+  - 用 M、N 大小不同的 Hopper 主循环验证 TileShape 保留构建时的 (128,64,64)。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_collective_mainloop.cu](kernel_collective_mainloop.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [size.cpp](../../cute/layout/size.cpp)

@@ -757,7 +757,11 @@
       "pipeline_tma_store.cu",
       "ordered_sequence_depth.cu",
       "ordered_sequence_length.cu",
-      "ordered_sequence_shared_storage.cu"
+      "ordered_sequence_shared_storage.cu",
+      "pipeline_tma_async_stages.cu",
+      "pipeline_async_stages.cu",
+      "pipeline_umma_async_stages.cu",
+      "pipeline_tma_umma_async_stages.cu"
     ]
   },
   {
@@ -1178,7 +1182,8 @@
       "sm103_block_scaled_tile_sfb.cu",
       "device_gemm_kernel.cu",
       "device_gemm_universal_kernel.cu",
-      "device_grouped_gemm_kernel.cu"
+      "device_grouped_gemm_kernel.cu",
+      "collective_mma_tile_shape.cu"
     ]
   },
   {

@@ -314,3 +314,27 @@
   - 用 2 个循环槽和 3 个接力组构造存储. 检查两个数组维度以及对应的 OrderedSequenceBarrier 存储类型.
   - CUDA 目标架构 `sm_90a`
   - 先修 [ordered_sequence_length.cu](ordered_sequence_length.cu)
+
+- [ ] [PipelineTmaAsync::Stages · 从 Hopper TMA 流水线取得槽数](pipeline_tma_async_stages.cu)
+  - `PipelineTmaAsync::Stages` 从 Hopper TMA 流水线取得槽数
+  - 一个 warp 根据公开的 3 个槽构造游标。前进 4 次后，核对槽号为 1 且相位翻转。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_tma_async.cu](pipeline_tma_async.cu), [pipeline_state.cu](pipeline_state.cu)
+
+- [ ] [PipelineAsync::Stages · 从异步流水线取得槽数](pipeline_async_stages.cu)
+  - `PipelineAsync::Stages` 从异步流水线取得槽数
+  - 一个 warp 用公开的 2 个槽构造与流水线一致的游标。检查游标前进 3 次后的槽号和相位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_async.cu](pipeline_async.cu), [pipeline_state.cu](pipeline_state.cu)
+
+- [ ] [PipelineUmmaAsync::Stages · 从 UMMA 流水线取得槽数](pipeline_umma_async_stages.cu)
+  - `PipelineUmmaAsync::Stages` 从 UMMA 流水线取得槽数
+  - 用公开的 3 个槽构造与流水线一致的游标。使用编译期断言比较游标类型。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [pipeline_umma_async.cu](pipeline_umma_async.cu), [pipeline_state.cu](pipeline_state.cu)
+
+- [ ] [PipelineTmaUmmaAsync::Stages · 从 TMA 到 UMMA 的流水线取得槽数](pipeline_tma_umma_async_stages.cu)
+  - `PipelineTmaUmmaAsync::Stages` 从 TMA 到 UMMA 的流水线取得槽数
+  - 用公开的 4 个槽构造与流水线一致的游标。使用编译期断言比较游标类型。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [pipeline_tma_umma_async.cu](pipeline_tma_umma_async.cu), [pipeline_state.cu](pipeline_state.cu)

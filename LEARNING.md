@@ -1,4 +1,4 @@
-# 学习进度 0/1249
+# 学习进度 0/1254
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -701,7 +701,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/55</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/59</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -760,6 +760,10 @@
 - ⬜ [SequenceDepth · 读取有序流水线的循环槽深度](cutlass/pipeline/ordered_sequence_depth.cu)
 - ⬜ [SequenceLength · 读取接力顺序中的组数](cutlass/pipeline/ordered_sequence_length.cu)
 - ⬜ [OrderedSequenceBarrierSharedStorage · 读取有序流水线的屏障存储形状](cutlass/pipeline/ordered_sequence_shared_storage.cu)
+- ⬜ [PipelineTmaAsync::Stages · 从 Hopper TMA 流水线取得槽数](cutlass/pipeline/pipeline_tma_async_stages.cu)
+- ⬜ [PipelineAsync::Stages · 从异步流水线取得槽数](cutlass/pipeline/pipeline_async_stages.cu)
+- ⬜ [PipelineUmmaAsync::Stages · 从 UMMA 流水线取得槽数](cutlass/pipeline/pipeline_umma_async_stages.cu)
+- ⬜ [PipelineTmaUmmaAsync::Stages · 从 TMA 到 UMMA 的流水线取得槽数](cutlass/pipeline/pipeline_tma_umma_async_stages.cu)
 
 </details>
 
@@ -955,7 +959,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/222</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/223</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1181,6 +1185,7 @@
 - ⬜ [Gemm::GemmKernel · 读取经典 GEMM 实际选择的内核](cutlass/gemm/device_gemm_kernel.cu)
 - ⬜ [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](cutlass/gemm/device_gemm_universal_kernel.cu)
 - ⬜ [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](cutlass/gemm/device_grouped_gemm_kernel.cu)
+- ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
 
 </details>
 
