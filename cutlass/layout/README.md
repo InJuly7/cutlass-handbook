@@ -112,3 +112,13 @@
   - `cutlass::SideMode` 为 TRMM/SYMM 这类运算区分左侧或右侧的特殊矩阵.
   - 核对 CUTLASS 翻转操作数次序时将左右标签互换.
   - 先修 无
+
+- [ ] [cutlass::BlasMode · 声明 BLAS 的矩阵结构](blas_mode.cpp)
+  - `cutlass::BlasMode` 为对称、Hermitian 或三角运算提供各自的结构标签。
+  - 用编译期分派识别对称与 Hermitian 结构，普通 GEMM 不提供该结构保证。
+  - 先修 无
+
+- [ ] [cutlass::DiagType · 声明三角矩阵的对角线语义](diag_type.cpp)
+  - `cutlass::DiagType` 区分存储中的普通对角元素、隐式为 1 的单位对角线和内部零对角线。
+  - 单位对角线直接取 1；普通对角线保留存储值。
+  - 先修 无

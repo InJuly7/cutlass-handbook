@@ -44,7 +44,7 @@
 
 - [ ] [GemmUniversalMode · 选择单次、批量或分组调用](universal_mode.cpp)
   - `GemmUniversalMode` 控制设备算子如何解释问题数量和批次跨度.
-  - kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状.
+  - kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状, kGemmSplitKParallel 让 K 切片分别产生部分和并再归约.
   - 先修 无
 
 - [ ] [device::GemmUniversal · 配置通用调用模式](gemm_universal.cu)
@@ -475,3 +475,8 @@
   - `ConsumerRoleType` 区分默认 PDL 等待、无需消费前驱输出和按输入 A 或 B 报告有效性的策略.
   - 核对默认角色与显式 None、ReportValidA、ReportValidB 保留不同配置.
   - 先修 [wait_on_dependent_grids.cu](../runtime/wait_on_dependent_grids.cu)
+
+- [ ] [SharedMemoryClearOption · 选择主循环的共享内存清零策略](shared_memory_clear_option.cpp)
+  - `SharedMemoryClearOption` 区分保留原状态、越界加载填零以及显式清零末级共享缓冲区。
+  - 只有 kZfill 要求将各次越界加载的目标槽填为零。
+  - 先修 无

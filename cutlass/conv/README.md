@@ -34,7 +34,7 @@
 
 - [ ] [IteratorAlgorithm · 选择卷积迭代器策略](iterator_algorithm.cpp)
   - `IteratorAlgorithm` 解析策略逐项按坐标计算位置, 优化策略使用预计算状态且有适用条件.
-  - 用两个枚举标签把策略交给模板.
+  - 解析、优化以及固定步长和膨胀率对应各自的迭代器策略.
   - 先修 无
 
 - [ ] [GemmIdentityThreadblockSwizzle · 将网格映射到输出块](identity_swizzle.cu)
@@ -83,3 +83,13 @@
   - `implicit_gemm_tensor_c_size` 依据卷积方向选择卷积输出、输入梯度或滤波器梯度的逻辑元素数.
   - 同一卷积问题分别验证 Fprop 的 NPQK、Dgrad 的 NHWC 与 Wgrad 的 KRSC 元素数.
   - 先修 [conv2d_size.cpp](conv2d_size.cpp), [operator.cpp](operator.cpp)
+
+- [ ] [cutlass::conv::GroupMode · 标识 CTA 如何覆盖卷积分组](group_mode.cpp)
+  - `cutlass::conv::GroupMode` 选择一个 CTA 计算至多一组，或让一个 CTA 处理多组。
+  - kSingleGroup 与 kMultipleGroup 代表不同的 CTA 分工。
+  - 先修 无
+
+- [ ] [cutlass::conv::StrideSupport · 选择支持的卷积步长模式](stride_support.cpp)
+  - `cutlass::conv::StrideSupport` 将任意步长、单位步长或固定步长交给对应的卷积特化。
+  - 通过模板区分是否允许调用方在运行时决定步长。
+  - 先修 无

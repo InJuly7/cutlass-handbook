@@ -998,6 +998,42 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.numeric.half_bitcast",
+    "learned": false,
+    "title": "cutlass::half_t::bitcast · 按原始位构造半精度数",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::half_t::bitcast": "直接解释 16 位 IEEE binary16 编码，无需先构造 float 数值。"
+    },
+    "knowledge_points": [
+      "编码 0x3e00 表示 1.5，0xc000 表示 -2。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.half_t"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.negative_zero",
+    "learned": false,
+    "title": "cutlass::constants::negative_zero · 构造保留符号位的零",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::constants::negative_zero": "为所选 CUTLASS 元素类型构造负零，可用作区分正负零的标记值。"
+    },
+    "knowledge_points": [
+      "FP32 与 FP16 的负零均与 0 数值相等；转成 FP32 后符号检查均为负。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.half_t"
+    ]
+  },
+  {
     "id": "cute.tensor.make_tensor",
     "learned": false,
     "title": "make_tensor · 视图、自有存储和别名",
@@ -5015,6 +5051,38 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.layout.blas_mode",
+    "learned": false,
+    "title": "cutlass::BlasMode · 声明 BLAS 的矩阵结构",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::BlasMode": "为对称、Hermitian 或三角运算提供各自的结构标签。"
+    },
+    "knowledge_points": [
+      "用编译期分派识别对称与 Hermitian 结构，普通 GEMM 不提供该结构保证。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.diag_type",
+    "learned": false,
+    "title": "cutlass::DiagType · 声明三角矩阵的对角线语义",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::DiagType": "区分存储中的普通对角元素、隐式为 1 的单位对角线和内部零对角线。"
+    },
+    "knowledge_points": [
+      "单位对角线直接取 1；普通对角线保留存储值。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.reference.tensor_fill",
     "learned": false,
     "title": "TensorFill · 填充指定常量",
@@ -7196,7 +7264,7 @@
       "GemmUniversalMode": "控制设备算子如何解释问题数量和批次跨度."
     },
     "knowledge_points": [
-      "kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状."
+      "kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状, kGemmSplitKParallel 让 K 切片分别产生部分和并再归约."
     ],
     "prerequisites": []
   },
@@ -8826,6 +8894,22 @@
     ]
   },
   {
+    "id": "cutlass.gemm.shared_memory_clear_option",
+    "learned": false,
+    "title": "SharedMemoryClearOption · 选择主循环的共享内存清零策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "SharedMemoryClearOption": "区分保留原状态、越界加载填零以及显式清零末级共享缓冲区。"
+    },
+    "knowledge_points": [
+      "只有 kZfill 要求将各次越界加载的目标槽填为零。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -9154,7 +9238,7 @@
       "IteratorAlgorithm": "解析策略逐项按坐标计算位置, 优化策略使用预计算状态且有适用条件."
     },
     "knowledge_points": [
-      "用两个枚举标签把策略交给模板."
+      "解析、优化以及固定步长和膨胀率对应各自的迭代器策略."
     ],
     "prerequisites": []
   },
@@ -9339,5 +9423,37 @@
       "cutlass.conv.conv2d_size",
       "cutlass.conv.operator"
     ]
+  },
+  {
+    "id": "cutlass.conv.group_mode",
+    "learned": false,
+    "title": "cutlass::conv::GroupMode · 标识 CTA 如何覆盖卷积分组",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::conv::GroupMode": "选择一个 CTA 计算至多一组，或让一个 CTA 处理多组。"
+    },
+    "knowledge_points": [
+      "kSingleGroup 与 kMultipleGroup 代表不同的 CTA 分工。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.conv.stride_support",
+    "learned": false,
+    "title": "cutlass::conv::StrideSupport · 选择支持的卷积步长模式",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::conv::StrideSupport": "将任意步长、单位步长或固定步长交给对应的卷积特化。"
+    },
+    "knowledge_points": [
+      "通过模板区分是否允许调用方在运行时决定步长。"
+    ],
+    "prerequisites": []
   }
 ]

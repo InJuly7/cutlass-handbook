@@ -65,7 +65,9 @@
       "sizeof_bits_v.cpp",
       "float_e2m1_t.cpp",
       "float_ue8m0_t.cpp",
-      "platform_bit_cast.cu"
+      "platform_bit_cast.cu",
+      "half_bitcast.cpp",
+      "negative_zero.cpp"
     ]
   },
   {
@@ -327,7 +329,9 @@
       "make_tensor_ref.cpp",
       "reorder_column.cu",
       "fill_mode.cpp",
-      "side_mode.cpp"
+      "side_mode.cpp",
+      "blas_mode.cpp",
+      "diag_type.cpp"
     ]
   },
   {
@@ -560,7 +564,8 @@
       "sm100_mixed_tma_cpasync_block_scaled_1sm.cu",
       "sm100_mixed_tma_cpasync_block_scaled_2sm.cu",
       "producer_role.cpp",
-      "consumer_role.cpp"
+      "consumer_role.cpp",
+      "shared_memory_clear_option.cpp"
     ]
   },
   {
@@ -601,7 +606,9 @@
       "tensor_cxrskx.cpp",
       "reorder_conv_k.cu",
       "reference_host_conv2d_fprop.cu",
-      "implicit_gemm_tensor_c_size.cpp"
+      "implicit_gemm_tensor_c_size.cpp",
+      "group_mode.cpp",
+      "stride_support.cpp"
     ]
   }
 ]

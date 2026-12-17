@@ -1,4 +1,4 @@
-# 学习进度 0/493
+# 学习进度 0/500
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -48,7 +48,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/16</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/18</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -68,6 +68,8 @@
 - ⬜ [float_e2m1_t · 表示有符号的四位浮点输入](cutlass/numeric/float_e2m1_t.cpp)
 - ⬜ [float_ue8m0_t · 用八位指数表示正的缩放因子](cutlass/numeric/float_ue8m0_t.cpp)
 - ⬜ [cutlass::platform::bit_cast · 按同位宽类型解释存储位](cutlass/numeric/platform_bit_cast.cu)
+- ⬜ [cutlass::half_t::bitcast · 按原始位构造半精度数](cutlass/numeric/half_bitcast.cpp)
+- ⬜ [cutlass::constants::negative_zero · 构造保留符号位的零](cutlass/numeric/negative_zero.cpp)
 
 </details>
 
@@ -304,7 +306,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/22</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/24</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -330,6 +332,8 @@
 - ⬜ [cutlass::reorder_column · 重排交错 GEMM 的 B 矩阵列](cutlass/layout/reorder_column.cu)
 - ⬜ [cutlass::FillMode · 选择矩阵覆盖的三角区](cutlass/layout/fill_mode.cpp)
 - ⬜ [cutlass::SideMode · 指定三角矩阵位于乘积哪一侧](cutlass/layout/side_mode.cpp)
+- ⬜ [cutlass::BlasMode · 声明 BLAS 的矩阵结构](cutlass/layout/blas_mode.cpp)
+- ⬜ [cutlass::DiagType · 声明三角矩阵的对角线语义](cutlass/layout/diag_type.cpp)
 
 </details>
 
@@ -468,7 +472,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/91</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/92</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -563,6 +567,7 @@
 - ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_2sm.cu)
 - ⬜ [ProducerRoleType · 选择生产者的依赖启动时机](cutlass/gemm/producer_role.cpp)
 - ⬜ [ConsumerRoleType · 选择消费者的依赖等待策略](cutlass/gemm/consumer_role.cpp)
+- ⬜ [SharedMemoryClearOption · 选择主循环的共享内存清零策略](cutlass/gemm/shared_memory_clear_option.cpp)
 
 </details>
 
@@ -584,7 +589,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/16</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/18</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -604,5 +609,7 @@
 - ⬜ [cutlass::reorder_convK · 重排交错滤波器的输出通道](cutlass/conv/reorder_conv_k.cu)
 - ⬜ [cutlass::reference::host::Conv2dFprop · 在主机端生成前向卷积参考结果](cutlass/conv/reference_host_conv2d_fprop.cu)
 - ⬜ [implicit_gemm_tensor_c_size · 按卷积方向确定 GEMM 输出大小](cutlass/conv/implicit_gemm_tensor_c_size.cpp)
+- ⬜ [cutlass::conv::GroupMode · 标识 CTA 如何覆盖卷积分组](cutlass/conv/group_mode.cpp)
+- ⬜ [cutlass::conv::StrideSupport · 选择支持的卷积步长模式](cutlass/conv/stride_support.cpp)
 
 </details>

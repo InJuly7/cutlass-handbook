@@ -81,3 +81,13 @@
   - `cutlass::platform::bit_cast` 以目标类型解释同等宽度的输入位. 此处展示 CUDA 设备端使用方式.
   - 在设备上取得 1.0f 的 IEEE 754 位模式，再按 float 解释后得到 1.0f.
   - 先修 无
+
+- [ ] [cutlass::half_t::bitcast · 按原始位构造半精度数](half_bitcast.cpp)
+  - `cutlass::half_t::bitcast` 直接解释 16 位 IEEE binary16 编码，无需先构造 float 数值。
+  - 编码 0x3e00 表示 1.5，0xc000 表示 -2。
+  - 先修 [half_t.cpp](half_t.cpp)
+
+- [ ] [cutlass::constants::negative_zero · 构造保留符号位的零](negative_zero.cpp)
+  - `cutlass::constants::negative_zero` 为所选 CUTLASS 元素类型构造负零，可用作区分正负零的标记值。
+  - FP32 与 FP16 的负零均与 0 数值相等；转成 FP32 后符号检查均为负。
+  - 先修 [half_t.cpp](half_t.cpp)

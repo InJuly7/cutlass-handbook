@@ -11,7 +11,7 @@
     "GemmUniversalMode": "控制设备算子如何解释问题数量和批次跨度."
   },
   "knowledge_points": [
-    "kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状."
+    "kGemm 用于单问题, kBatched 用批次跨度, kArray 用指针数组, kGrouped 允许每组问题各自的形状, kGemmSplitKParallel 让 K 切片分别产生部分和并再归约."
   ],
   "prerequisites": []
 }
@@ -23,6 +23,7 @@
 int main() {
     using Mode = cutlass::gemm::GemmUniversalMode;
     static_assert(Mode::kGemm != Mode::kBatched);
+    static_assert(Mode::kGemm != Mode::kGemmSplitKParallel);
     static_assert(Mode::kBatched != Mode::kArray);
     static_assert(Mode::kArray != Mode::kGrouped);
 }
