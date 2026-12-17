@@ -8413,6 +8413,102 @@
     "cuda_arch": "sm_100a"
   },
   {
+    "id": "cutlass.gemm.sm100_mixed_tma_cpasync_1sm",
+    "learned": false,
+    "title": "KernelMixedTmaCpAsyncWarpSpecialized1SmSm100 · 为 1 SM 构造稠密混合加载",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelMixedTmaCpAsyncWarpSpecialized1SmSm100": "通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度."
+    },
+    "knowledge_points": [
+      "核对 MMA atom 使用 1 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 128 个线程."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cute.layout.size",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cute.arch.float_e4m3"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sm100_mixed_tma_cpasync_2sm",
+    "learned": false,
+    "title": "KernelMixedTmaCpAsyncWarpSpecialized2SmSm100 · 为 2 SM 构造稠密混合加载",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelMixedTmaCpAsyncWarpSpecialized2SmSm100": "通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度."
+    },
+    "knowledge_points": [
+      "核对 MMA atom 使用 2 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 64 个线程."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cute.layout.size",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cute.arch.float_e4m3"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sm100_mixed_tma_cpasync_block_scaled_1sm",
+    "learned": false,
+    "title": "KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100 · 为 1 SM 构造块缩放混合加载",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100": "通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度."
+    },
+    "knowledge_points": [
+      "核对 MMA atom 使用 1 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 128 个线程."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cute.layout.size",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.float_e2m1_t"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sm100_mixed_tma_cpasync_block_scaled_2sm",
+    "learned": false,
+    "title": "KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_100a",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100": "通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度."
+    },
+    "knowledge_points": [
+      "核对 MMA atom 使用 2 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 64 个线程."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.stage_auto",
+      "cute.layout.size",
+      "cutlass.layout.row_major",
+      "cutlass.layout.column_major",
+      "cutlass.numeric.float_e2m1_t"
+    ]
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",

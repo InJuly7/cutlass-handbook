@@ -1,4 +1,4 @@
-# 学习进度 0/468
+# 学习进度 0/472
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -453,7 +453,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/85</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/89</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -542,6 +542,10 @@
 - ⬜ [KernelPtrArrayTmaWarpSpecializedBlockwise2SmSm100 · 构造 2 SM 指针数组缩放主循环](cutlass/gemm/sm100_ptr_array_blockwise_2sm.cu)
 - ⬜ [KernelTmaWarpSpecialized2SmMixedInputSm100 · 构造 2 SM 混合位宽主循环](cutlass/gemm/sm100_mixed_input_2sm.cu)
 - ⬜ [TmaWarpSpecialized2SmMxf8f6f4 · 选择 2 SM MX 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_2sm.cu)
+- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized1SmSm100 · 为 1 SM 构造稠密混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_1sm.cu)
+- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmSm100 · 为 2 SM 构造稠密混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_2sm.cu)
+- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100 · 为 1 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_1sm.cu)
+- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_2sm.cu)
 
 </details>
 

@@ -539,7 +539,11 @@
       "sm100_ptr_array_blockwise_1sm.cu",
       "sm100_ptr_array_blockwise_2sm.cu",
       "sm100_mixed_input_2sm.cu",
-      "sm100_epilogue_mxf8f6f4_2sm.cu"
+      "sm100_epilogue_mxf8f6f4_2sm.cu",
+      "sm100_mixed_tma_cpasync_1sm.cu",
+      "sm100_mixed_tma_cpasync_2sm.cu",
+      "sm100_mixed_tma_cpasync_block_scaled_1sm.cu",
+      "sm100_mixed_tma_cpasync_block_scaled_2sm.cu"
     ]
   },
   {
