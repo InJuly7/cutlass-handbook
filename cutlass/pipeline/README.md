@@ -134,3 +134,8 @@
   - 两个 warp 的指定 lane 分别进入分支并验证得到 0 或 1.
   - 对照同一线程块的两个 warp, 验证分支中返回各自的编号.
   - 先修 [warp_idx.cu](warp_idx.cu)
+
+- [ ] [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](reserved_named_barriers.cpp)
+  - `ReservedNamedBarriers` 枚举列出 CUTLASS 各子系统使用的命名屏障以及用户编号的起点.
+  - 核对 TMEM 分配和尾处理选择不同保留编号, 两者都在用户起点之前.
+  - 先修 [named_barrier.cu](named_barrier.cu)

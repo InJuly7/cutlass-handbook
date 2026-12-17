@@ -1,4 +1,4 @@
-# 学习进度 0/397
+# 学习进度 0/415
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -183,7 +183,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/39</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/44</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -226,10 +226,15 @@
 - ⬜ [cp_async_zfill · 按谓词加载或清零一个向量](cute/arch/cutlass_cp_async_zfill.cu)
 - ⬜ [cpasync_barrier_arrive · 把异步复制完成接到 mbarrier](cute/arch/cpasync_barrier_arrive.cu)
 - ⬜ [cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制](cute/arch/cpasync_barrier_arrive_noinc.cu)
+- ⬜ [umma_arrive · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive.cu)
+- ⬜ [umma_arrive_multicast · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive_multicast.cu)
+- ⬜ [umma_arrive_multicast_2x1SM · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive_multicast_2x1sm.cu)
+- ⬜ [fence_view_async_tmem_load · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_load.cu)
+- ⬜ [fence_view_async_tmem_store · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_store.cu)
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/8</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/9</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -241,6 +246,7 @@
 - ⬜ [canonical_lane_idx · 取得 warp 内的 lane 编号](cutlass/runtime/canonical_lane_idx.cu)
 - ⬜ [launch_dependent_grids · 在生产者内发出依赖启动信号](cutlass/runtime/launch_dependent_grids.cu)
 - ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
+- ⬜ [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](cutlass/runtime/device_kernel.cu)
 
 </details>
 
@@ -297,7 +303,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 主机张量参考工具 · 0/6</summary>
+<details><summary>cutlass/reference · 主机张量参考工具 · 0/9</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -307,10 +313,13 @@
 - ⬜ [TensorCopy · 在两种内存布局间按坐标复制](cutlass/reference/tensor_copy.cpp)
 - ⬜ [BlockFillSequential · 在设备缓冲区生成等差数列](cutlass/reference/block_fill_sequential.cu)
 - ⬜ [relatively_equal · 比较数值时同时考虑尺度和近零区间](cutlass/reference/relatively_equal.cpp)
+- ⬜ [GettMainloopParams · 装配主机参考 GEMM 的输入视图](cutlass/reference/gett_mainloop_params.cu)
+- ⬜ [GettEpilogueParams · 装配参考 Gemm3x 的尾处理参数](cutlass/reference/gett_epilogue_params.cu)
+- ⬜ [Gemm3x · 在主机生成 CUTLASS 3.x 的 GEMM 参考值](cutlass/reference/gemm3x.cu)
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/25</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/26</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -339,6 +348,7 @@
 - ⬜ [wait_eq_reset · 消费到达计数并清零](cutlass/pipeline/global_barrier_wait_eq_reset.cu)
 - ⬜ [NamedBarrier::arrive · 让生产 warp 到达后继续](cutlass/pipeline/named_barrier_arrive.cu)
 - ⬜ [canonical_warp_idx · 分支中读取块内的 warp 编号](cutlass/pipeline/canonical_warp_idx.cu)
+- ⬜ [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](cutlass/pipeline/reserved_named_barriers.cpp)
 
 </details>
 
@@ -406,7 +416,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/65</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/73</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -475,6 +485,14 @@
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环](cutlass/gemm/kernel_ptr_array_fp8_fast_accum.cu)
 - ⬜ [组合 · 将 INT4 权重按 K 分组解量化后做 GEMM](cutlass/gemm/mixed_int4_group_scale.cu)
 - ⬜ [cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本](cutlass/gemm/status_string.cpp)
+- ⬜ [KernelTmaWarpSpecialized1SmSm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_dense_1sm.cu)
+- ⬜ [KernelTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_dense_2sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmSm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_dense_1sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_dense_2sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_nvf4_1sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmNvf4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_nvf4_2sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmMxf8f6f4Sm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_mxf8f6f4_1sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmMxf8f6f4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_mxf8f6f4_2sm.cu)
 
 </details>
 

@@ -122,6 +122,13 @@ def sync(root, action, targets=()):
                 or not isinstance(meta.get("primitives"), dict)
                 or not all(k.strip() and v.strip() for k, v in meta["primitives"].items())
                 or "references" in meta
+                or ("cuda_arch" in meta and (
+                    meta["kind"] != "cuda"
+                    or re.fullmatch(r"sm_\d+[af]?", str(meta["cuda_arch"])) is None
+                ))
+                or ("compile_only" in meta and (
+                    meta["kind"] != "cuda" or type(meta["compile_only"]) is not bool
+                ))
                 or "lesson" not in meta
                 or not all(
                     meta[k]
@@ -172,6 +179,8 @@ def sync(root, action, targets=()):
                 *[f"  - `{api}` {meaning}" for api, meaning in m["primitives"].items()],
                 *["  - " + point for point in m["knowledge_points"]],
                 *(["  - " + m["warp_reason"]] if m.get("warp_reason") else []),
+                *([f"  - CUDA 目标架构 `{m['cuda_arch']}`"] if m.get("cuda_arch") else []),
+                *(["  - 验证方式为编译生成 PTX."] if m.get("compile_only") else []),
                 "  - 先修 " + (links or "无"),
                 "",
             ]

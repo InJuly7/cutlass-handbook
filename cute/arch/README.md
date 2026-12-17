@@ -198,3 +198,38 @@
   - `cpasync_barrier_arrive_noinc` 完成事件消耗已登记的到达计数.
   - 用 32 个已登记的到达等待整个 warp 的异步复制完成.
   - 先修 [cp_async_load.cu](cp_async_load.cu), [transaction_barrier.cu](transaction_barrier.cu), [cpasync_barrier_arrive.cu](cpasync_barrier_arrive.cu)
+
+- [ ] [umma_arrive · 把 UMMA 完成连接到屏障](umma_arrive.cu)
+  - `umma_arrive` 为调用方已发出的 UMMA 操作登记完成到达. 调用方提供已初始化的共享屏障.
+  - 编译设备函数, 检查生成 tcgen05.commit.cta_group::1.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [umma_arrive_multicast · 把 UMMA 完成连接到屏障](umma_arrive_multicast.cu)
+  - `umma_arrive_multicast` 为调用方已发出的 UMMA 操作登记完成到达. 调用方提供已初始化的共享屏障与目标 CTA 掩码.
+  - 编译设备函数, 检查生成 tcgen05.commit.cta_group::1 且带 cluster 多播掩码.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [umma_arrive_multicast_2x1SM · 把 UMMA 完成连接到屏障](umma_arrive_multicast_2x1sm.cu)
+  - `umma_arrive_multicast_2x1SM` 为调用方已发出的 UMMA 操作登记完成到达. 调用方提供已初始化的共享屏障与目标 CTA 掩码.
+  - 编译设备函数, 检查生成 tcgen05.commit.cta_group::2 且带 cluster 多播掩码.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [fence_view_async_tmem_load · 等待 TMEM 传输完成](fence_view_async_tmem_load.cu)
+  - `fence_view_async_tmem_load` 在设备函数中等待调用线程已发出的 TMEM 加载再读取结果.
+  - 编译设备函数, 检查生成 tcgen05.wait::ld.sync.aligned.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 无
+
+- [ ] [fence_view_async_tmem_store · 等待 TMEM 传输完成](fence_view_async_tmem_store.cu)
+  - `fence_view_async_tmem_store` 在设备函数中等待调用线程已发出的 TMEM 存储完成再释放缓冲.
+  - 编译设备函数, 检查生成 tcgen05.wait::st.sync.aligned.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 无

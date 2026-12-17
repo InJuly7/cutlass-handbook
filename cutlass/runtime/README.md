@@ -41,3 +41,8 @@
   - `wait_on_dependent_grids` 允许启用提前启动的后继网格在访问全局数据前等待前驱完成.
   - 后继先算 lane 对应的偏移, 然后等待依赖网格再读取生产者写入的 32 个值.
   - 先修 [launch_dependent_grids.cu](launch_dependent_grids.cu)
+
+- [ ] [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](device_kernel.cu)
+  - `device_kernel` 把 Params 及动态共享内存传给可调用的 Operator.
+  - 一个 warp 通过动态共享内存交换数据, 验证传进的 Params 和共享内存可用.
+  - 先修 无

@@ -223,7 +223,12 @@
       "cp_async_cacheglobal_zfill.cu",
       "cutlass_cp_async_zfill.cu",
       "cpasync_barrier_arrive.cu",
-      "cpasync_barrier_arrive_noinc.cu"
+      "cpasync_barrier_arrive_noinc.cu",
+      "umma_arrive.cu",
+      "umma_arrive_multicast.cu",
+      "umma_arrive_multicast_2x1sm.cu",
+      "fence_view_async_tmem_load.cu",
+      "fence_view_async_tmem_store.cu"
     ]
   },
   {
@@ -238,7 +243,8 @@
       "block_fill_uniform.cu",
       "canonical_lane_idx.cu",
       "launch_dependent_grids.cu",
-      "wait_on_dependent_grids.cu"
+      "wait_on_dependent_grids.cu",
+      "device_kernel.cu"
     ]
   },
   {
@@ -304,7 +310,10 @@
       "tensor_equals.cpp",
       "tensor_copy.cpp",
       "block_fill_sequential.cu",
-      "relatively_equal.cpp"
+      "relatively_equal.cpp",
+      "gett_mainloop_params.cu",
+      "gett_epilogue_params.cu",
+      "gemm3x.cu"
     ]
   },
   {
@@ -336,7 +345,8 @@
       "ordered_sequence_barrier.cu",
       "global_barrier_wait_eq_reset.cu",
       "named_barrier_arrive.cu",
-      "canonical_warp_idx.cu"
+      "canonical_warp_idx.cu",
+      "reserved_named_barriers.cpp"
     ]
   },
   {
@@ -472,7 +482,15 @@
       "kernel_pingpong_fp8_fast_accum.cu",
       "kernel_ptr_array_fp8_fast_accum.cu",
       "mixed_int4_group_scale.cu",
-      "status_string.cpp"
+      "status_string.cpp",
+      "sm100_dense_1sm.cu",
+      "sm100_dense_2sm.cu",
+      "sm100_ptr_array_dense_1sm.cu",
+      "sm100_ptr_array_dense_2sm.cu",
+      "sm100_ptr_array_nvf4_1sm.cu",
+      "sm100_ptr_array_nvf4_2sm.cu",
+      "sm100_ptr_array_mxf8f6f4_1sm.cu",
+      "sm100_ptr_array_mxf8f6f4_2sm.cu"
     ]
   },
   {
