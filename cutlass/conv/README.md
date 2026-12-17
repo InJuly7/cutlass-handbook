@@ -75,6 +75,11 @@
   - 在 16 通道一组的 1×1 滤波器中核对组内、输出通道及跨组地址差.
   - 先修 [tensor4d_coord.cpp](tensor4d_coord.cpp)
 
+- [ ] [TensorNCxHWx · 交错存储卷积激活的通道](tensor_ncxhwx.cpp)
+  - `TensorNCxHWx` 输入坐标按 N、H、W、C 给出. 将 C 拆成组号和组内通道, 按 N、通道组、H、W、组内通道存储.
+  - 用 packed 核对每个坐标的偏移并验证完整覆盖. 再用显式步长检查通道跨组和含填充的偏移.
+  - 先修 [tensor4d_coord.cpp](tensor4d_coord.cpp)
+
 - [ ] [cutlass::reorder_convK · 重排交错滤波器的输出通道](reorder_conv_k.cu)
   - `cutlass::reorder_convK` 把卷积滤波器引用映射为交错矩阵, 对映射后的输出通道执行列重排.
   - 1×1 滤波器使用交错宽度 16, 对每个输入通道核对同一组输出通道置换.

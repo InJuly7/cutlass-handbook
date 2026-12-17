@@ -47,6 +47,16 @@
   - 独立以标量循环核对每个结果, 包含非零 beta.
   - 先修 [gett_mainloop_params.cu](gett_mainloop_params.cu), [gett_epilogue_params.cu](gett_epilogue_params.cu)
 
+- [ ] [GettBlockScalingMainloopParams · 给主机参考 GEMM 传入分块缩放](gett_block_scaling_mainloop_params.cu)
+  - `GettBlockScalingMainloopParams` 按 A、SfA、B、SfB 的顺序传入操作数和缩放视图. 示例按 A 的 M 和 B 的 N 取各自的缩放因子, 在 K 轴广播.
+  - 分别使用 float 操作数和 double 缩放因子, 用标量乘加核对 Gemm3x 写出的每项结果.
+  - 先修 [gemm3x.cu](gemm3x.cu), [make_stride.cpp](../../cute/layout/make_stride.cpp)
+
+- [ ] [GettCommandLine · 从轴名解析 GETT 问题](gett_commandline.cpp)
+  - `GettCommandLine` parse 从 A、B、C 的轴名交集区分行、列、归约及批次轴. 按各操作数的轴顺序计算连续步长.
+  - 为 A 指定 m,k,l, 为 B 指定 n,k,l, 为 C 指定 m,n,l. 核对四类轴的长度与三个张量的步长.
+  - 先修 无
+
 - [ ] [TensorNorm · 求逻辑张量的二范数](tensor_norm.cu)
   - `TensorNorm` 在主机端累加视图中元素的模平方并开方. 布局决定哪些存储位置被纳入计算.
   - 两行两列的视图只包含 3、4、0、-12, 跳过行尾填充后范数为 13.

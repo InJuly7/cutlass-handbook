@@ -1,4 +1,4 @@
-# 学习进度 0/1457
+# 学习进度 0/1460
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -726,7 +726,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/35</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/37</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -739,6 +739,8 @@
 - ⬜ [GettMainloopParams · 装配主机参考 GEMM 的输入视图](cutlass/reference/gett_mainloop_params.cu)
 - ⬜ [GettEpilogueParams · 装配参考 Gemm3x 的尾处理参数](cutlass/reference/gett_epilogue_params.cu)
 - ⬜ [Gemm3x · 在主机生成 CUTLASS 3.x 的 GEMM 参考值](cutlass/reference/gemm3x.cu)
+- ⬜ [GettBlockScalingMainloopParams · 给主机参考 GEMM 传入分块缩放](cutlass/reference/gett_block_scaling_mainloop_params.cu)
+- ⬜ [GettCommandLine · 从轴名解析 GETT 问题](cutlass/reference/gett_commandline.cpp)
 - ⬜ [TensorNorm · 求逻辑张量的二范数](cutlass/reference/tensor_norm.cu)
 - ⬜ [TensorRelativeErrorMetric · 按参考张量范数归一化误差](cutlass/reference/tensor_relative_error_metric.cu)
 - ⬜ [TensorReLu · 对设备张量原地应用阈值](cutlass/reference/tensor_relu.cu)
@@ -1344,7 +1346,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/65</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/66</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1362,6 +1364,7 @@
 - ⬜ [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](cutlass/conv/split_k_mode.cu)
 - ⬜ [cutlass::reference::device::Conv2d · 运行可核对的二维卷积](cutlass/conv/reference_conv2d.cu)
 - ⬜ [TensorCxRSKx · 交错存储卷积滤波器的输入通道](cutlass/conv/tensor_cxrskx.cpp)
+- ⬜ [TensorNCxHWx · 交错存储卷积激活的通道](cutlass/conv/tensor_ncxhwx.cpp)
 - ⬜ [cutlass::reorder_convK · 重排交错滤波器的输出通道](cutlass/conv/reorder_conv_k.cu)
 - ⬜ [cutlass::reference::host::Conv2dFprop · 在主机端生成前向卷积参考结果](cutlass/conv/reference_host_conv2d_fprop.cu)
 - ⬜ [implicit_gemm_tensor_c_size · 按卷积方向确定 GEMM 输出大小](cutlass/conv/implicit_gemm_tensor_c_size.cpp)
