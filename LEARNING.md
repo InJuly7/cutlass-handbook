@@ -1,4 +1,4 @@
-# 学习进度 0/363
+# 学习进度 0/367
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -40,7 +40,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/7</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/9</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -51,6 +51,8 @@
 - ⬜ [sizeof_bits · 按位计算访问宽度](cutlass/numeric/sizeof_bits.cpp)
 - ⬜ [bfloat16_t · 浮点元素的存储宽度](cutlass/numeric/bf16.cpp)
 - ⬜ [float_e5m2_t · 浮点元素的存储宽度](cutlass/numeric/fp8_e5m2.cpp)
+- ⬜ [int4b_t · 用 4 位表示量化权重](cutlass/numeric/int4.cpp)
+- ⬜ [uint4b_t · 用 4 位表示量化权重](cutlass/numeric/uint4.cpp)
 
 </details>
 
@@ -341,7 +343,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/27</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/28</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -372,10 +374,11 @@
 - ⬜ [NumericConverter · 转换一个元素并选择舍入方式](cutlass/epilogue/numeric_converter.cu)
 - ⬜ [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](cutlass/epilogue/sm90_tma_dispatch.cu)
 - ⬜ [Sm90RowBroadcast · 沿 M 轴复用同一行参数](cutlass/epilogue/row_broadcast.cu)
+- ⬜ [LinearCombinationSilu · 对线性组合应用 SiLU 激活](cutlass/epilogue/linear_combination_silu.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/63</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/64</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -442,6 +445,7 @@
 - ⬜ [KernelTmaWarpSpecializedCooperativeFP8FastAccum · 为 FP8 GEMM 选择 fast accumulation 调度](cutlass/gemm/kernel_cooperative_fp8_fast_accum.cu)
 - ⬜ [KernelTmaWarpSpecializedPingpongFP8FastAccum · 选择 FP8 ping-pong 主循环](cutlass/gemm/kernel_pingpong_fp8_fast_accum.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环](cutlass/gemm/kernel_ptr_array_fp8_fast_accum.cu)
+- ⬜ [组合 · 将 INT4 权重按 K 分组解量化后做 GEMM](cutlass/gemm/mixed_int4_group_scale.cu)
 
 </details>
 

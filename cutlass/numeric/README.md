@@ -36,3 +36,13 @@
   - `float_e5m2_t` 使用 5 位指数和 2 位尾数的八位浮点类型。
   - 数值 1.5 可以精确表示. 分别验证字节数和转换后的值.
   - 先修 无
+
+- [ ] [int4b_t · 用 4 位表示量化权重](int4.cpp)
+  - `int4b_t` 用 CUTLASS 的亚字节标量表示量化值. Array 按逻辑位宽紧凑存储多个值.
+  - 核对逻辑位宽和 8 个值的打包字节数. 改写中间位置后, 核对相邻量化值保持.
+  - 先修 [array.cpp](array.cpp), [sizeof_bits.cpp](sizeof_bits.cpp)
+
+- [ ] [uint4b_t · 用 4 位表示量化权重](uint4.cpp)
+  - `uint4b_t` 用 CUTLASS 的亚字节标量表示量化值. Array 按逻辑位宽紧凑存储多个值.
+  - 核对逻辑位宽和 8 个值的打包字节数. 改写中间位置后, 核对相邻量化值保持.
+  - 先修 [array.cpp](array.cpp), [sizeof_bits.cpp](sizeof_bits.cpp)

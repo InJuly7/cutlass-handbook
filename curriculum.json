@@ -48,7 +48,9 @@
       "numeric_array_converter.cu",
       "sizeof_bits.cpp",
       "bf16.cpp",
-      "fp8_e5m2.cpp"
+      "fp8_e5m2.cpp",
+      "int4.cpp",
+      "uint4.cpp"
     ]
   },
   {
@@ -369,7 +371,8 @@
       "silu.cu",
       "numeric_converter.cu",
       "sm90_tma_dispatch.cu",
-      "row_broadcast.cu"
+      "row_broadcast.cu",
+      "linear_combination_silu.cu"
     ]
   },
   {
@@ -439,7 +442,8 @@
       "stage_count_fixed.cu",
       "kernel_cooperative_fp8_fast_accum.cu",
       "kernel_pingpong_fp8_fast_accum.cu",
-      "kernel_ptr_array_fp8_fast_accum.cu"
+      "kernel_ptr_array_fp8_fast_accum.cu",
+      "mixed_int4_group_scale.cu"
     ]
   },
   {

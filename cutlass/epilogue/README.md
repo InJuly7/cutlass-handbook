@@ -136,3 +136,8 @@
   - `Sm90RowBroadcast` 每列读取 N 对应的参数, 可通过指针为空时的默认标量处理缺省输入.
   - 由默认 stride 构造参数视图. 核对跨行取同一元素、跨列取不同值, 以及默认为零时节点标记为零.
   - 先修 [col_broadcast.cu](col_broadcast.cu), [underlying.cu](underlying.cu), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp)
+
+- [ ] [LinearCombinationSilu · 对线性组合应用 SiLU 激活](linear_combination_silu.cu)
+  - `LinearCombinationSilu` 先计算 alpha 乘累加片段加 beta 乘源片段, 再逐元素应用 SiLU.
+  - 同一向量同时包含负、零、正的线性组合结果. 用独立的 sigmoid 表达式核对每项输出.
+  - 先修 [silu.cu](silu.cu), [array.cpp](../numeric/array.cpp)
