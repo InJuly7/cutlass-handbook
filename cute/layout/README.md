@@ -162,3 +162,18 @@
   - `coalesce` 简化布局层次, 保持按逻辑线性索引访问时的偏移.
   - 紧凑的 4×2 视图合成一轴. 第二轴带填充时保留两轴, 每个逻辑索引仍映射到原地址.
   - 先修 [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp), [make_stride.cpp](make_stride.cpp)
+
+- [ ] [make_identity_layout · 保留多维坐标本身](identity_layout.cpp)
+  - `make_identity_layout` 用基向量创建坐标到坐标的映射. 每个轴的输出保留其原来的坐标.
+  - 二维布局返回 (M,N) 坐标, 用同一输入对照紧凑布局给出的线性编号.
+  - 先修 [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp)
+
+- [ ] [right_inverse · 反求紧凑偏移对应的输入编号](right_inverse.cpp)
+  - `right_inverse` 为原布局可连续覆盖的偏移段构造右逆, 使 layout(inverse(i)) 等于 i.
+  - 紧凑行主布局对所有偏移可逆. 行间存在填充时, 右逆只覆盖起始的连续段.
+  - 先修 [make_stride.cpp](make_stride.cpp), [size.cpp](size.cpp), [coalesce.cpp](coalesce.cpp)
+
+- [ ] [conditional_return · 按布局条件选择不同返回类型](conditional_return.cpp)
+  - `conditional_return` 用编译期布尔条件选择一个返回值, 允许两个分支拥有不同的类型.
+  - 为零步长选择静态零, 为普通步长保留运行时整数. 核对选出的值与类型.
+  - 先修 [int.cpp](int.cpp), [make_stride.cpp](make_stride.cpp)

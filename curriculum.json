@@ -34,7 +34,10 @@
       "layout_right.cpp",
       "layout_left.cpp",
       "get_nonswizzle_portion.cpp",
-      "coalesce.cpp"
+      "coalesce.cpp",
+      "identity_layout.cpp",
+      "right_inverse.cpp",
+      "conditional_return.cpp"
     ]
   },
   {
@@ -86,7 +89,8 @@
       "elem_less.cpp",
       "lazy_transform.cpp",
       "array_engine.cpp",
-      "domain_offset.cpp"
+      "domain_offset.cpp",
+      "zipped_divide.cpp"
     ]
   },
   {
@@ -162,7 +166,9 @@
       "sm80_mma_f16_f32.cu",
       "sm80_mma_bf16_f32.cu",
       "ldsm_transpose_x4.cu",
-      "partition_shape_a.cpp"
+      "partition_shape_a.cpp",
+      "partition_shape_b.cpp",
+      "partition_shape_c.cpp"
     ]
   },
   {
@@ -205,7 +211,8 @@
       "layout_mn_sw32_atom.cpp",
       "layout_mn_sw64_atom.cpp",
       "cast_smem_ptr_to_uint.cu",
-      "cp_async_cacheglobal_zfill.cu"
+      "cp_async_cacheglobal_zfill.cu",
+      "cutlass_cp_async_zfill.cu"
     ]
   },
   {
@@ -243,7 +250,8 @@
       "tma_desc_commit_group.cu",
       "tma_desc_wait_group.cu",
       "make_tma_copy_a_sm90.cu",
-      "make_tma_copy_b_sm90.cu"
+      "make_tma_copy_b_sm90.cu",
+      "make_tma_copy_c_sm90.cu"
     ]
   },
   {

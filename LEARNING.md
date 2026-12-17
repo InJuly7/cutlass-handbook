@@ -1,8 +1,8 @@
-# 学习进度 0/367
+# 学习进度 0/375
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/31</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/34</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -37,6 +37,9 @@
 - ⬜ [LayoutLeft · 首轴连续的紧凑布局](cute/layout/layout_left.cpp)
 - ⬜ [get_nonswizzle_portion · 取出重排之前的布局](cute/layout/get_nonswizzle_portion.cpp)
 - ⬜ [coalesce · 合并可线性表达的相邻模式](cute/layout/coalesce.cpp)
+- ⬜ [make_identity_layout · 保留多维坐标本身](cute/layout/identity_layout.cpp)
+- ⬜ [right_inverse · 反求紧凑偏移对应的输入编号](cute/layout/right_inverse.cpp)
+- ⬜ [conditional_return · 按布局条件选择不同返回类型](cute/layout/conditional_return.cpp)
 
 </details>
 
@@ -56,7 +59,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/29</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/30</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -89,6 +92,7 @@
 - ⬜ [lazy::transform · 按需生成坐标谓词](cute/tensor/lazy_transform.cpp)
 - ⬜ [ArrayEngine · 查看张量的自有元素存储](cute/tensor/array_engine.cpp)
 - ⬜ [domain_offset · 从共享缓冲区切到某条序列的起点](cute/tensor/domain_offset.cpp)
+- ⬜ [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cpp)
 
 </details>
 
@@ -115,7 +119,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/46</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/48</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -165,10 +169,12 @@
 - ⬜ [SM80_16x8x16_F32BF16BF16F32_TN · BF16 输入与 FP32 累加](cute/atom/sm80_mma_bf16_f32.cu)
 - ⬜ [SM75_U16x8_LDSM_T · 按转置映射读取四块共享矩阵](cute/atom/ldsm_transpose_x4.cu)
 - ⬜ [partition_shape_A · 预先计算 A 的线程分片形状](cute/atom/partition_shape_a.cpp)
+- ⬜ [partition_shape_B · 按 MMA 计划推导 B 的分片形状](cute/atom/partition_shape_b.cpp)
+- ⬜ [partition_shape_C · 按 MMA 计划推导 C 的分片形状](cute/atom/partition_shape_c.cpp)
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/36</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/37</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -208,6 +214,7 @@
 - ⬜ [Layout_MN_SW64_Atom · MN 连续的 64 字节基本布局](cute/arch/layout_mn_sw64_atom.cpp)
 - ⬜ [cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址](cute/arch/cast_smem_ptr_to_uint.cu)
 - ⬜ [SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零](cute/arch/cp_async_cacheglobal_zfill.cu)
+- ⬜ [cp_async_zfill · 按谓词加载或清零一个向量](cute/arch/cutlass_cp_async_zfill.cu)
 
 </details>
 
@@ -223,7 +230,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/19</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/20</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -246,6 +253,7 @@
 - ⬜ [tma_desc_wait_group · 等待已提交组的源读取结束](cute/tma/tma_desc_wait_group.cu)
 - ⬜ [make_tma_copy_A_sm90 · 从 MNK 构造 A 操作数的 TMA 计划](cute/tma/make_tma_copy_a_sm90.cu)
 - ⬜ [make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划](cute/tma/make_tma_copy_b_sm90.cu)
+- ⬜ [make_tma_copy_C_sm90 · 为 C/D 矩阵建立二维 TMA 计划](cute/tma/make_tma_copy_c_sm90.cu)
 
 </details>
 

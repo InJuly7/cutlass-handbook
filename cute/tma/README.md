@@ -96,3 +96,8 @@
   - `make_tma_copy_B_sm90` 保留 N 和 K 两轴生成 tile, 多播参与者取自集群 M 轴.
   - 对于 MNK = (8, 4, 16), 提取 4×16 的 tile. 改变集群 M 轴后, 计划参与者数量从 1 变为 2.
   - 先修 [multicast.cu](multicast.cu), [tile_size.cpp](../atom/tile_size.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)
+
+- [ ] [make_tma_copy_C_sm90 · 为 C/D 矩阵建立二维 TMA 计划](make_tma_copy_c_sm90.cu)
+  - `make_tma_copy_C_sm90` 从 CTA 形状 MNK 中取 M、N 两轴构造 C/D TMA 计划.
+  - 保持 M、N 相同并改变 K, 核对两个写出计划的 tile 形状与参与者数量一致.
+  - 先修 [make_tma_copy_a_sm90.cu](make_tma_copy_a_sm90.cu), [make_tma_copy_b_sm90.cu](make_tma_copy_b_sm90.cu), [sm90_tma_store.cu](../arch/sm90_tma_store.cu)

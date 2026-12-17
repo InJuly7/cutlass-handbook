@@ -236,3 +236,13 @@
   - `partition_shape_A` 只给定 TiledMMA 和 A 的逻辑形状, 计算每个线程的 A 子视图形状.
   - 比较带 3 个 stage 的三维 tile 与实际 partition_A. 逐线程核对形状, K 轴缩短时每线程分片变小.
   - 先修 [partition_a.cpp](partition_a.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [shape_of.cpp](../layout/shape_of.cpp)
+
+- [ ] [partition_shape_B · 按 MMA 计划推导 B 的分片形状](partition_shape_b.cpp)
+  - `partition_shape_B` 输入逻辑形状, 保留额外模式并返回线程分片形状.
+  - 对带两个附加槽的 B 视图, 逐个核对一个 warp 各线程实际分片与预计算结果.
+  - 先修 [partition_b.cpp](partition_b.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [shape_of.cpp](../layout/shape_of.cpp), [partition_shape_a.cpp](partition_shape_a.cpp)
+
+- [ ] [partition_shape_C · 按 MMA 计划推导 C 的分片形状](partition_shape_c.cpp)
+  - `partition_shape_C` 输入逻辑形状, 保留额外模式并返回线程分片形状.
+  - 对带两个附加槽的 C 视图, 逐个核对一个 warp 各线程实际分片与预计算结果.
+  - 先修 [partition_c.cpp](partition_c.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [shape_of.cpp](../layout/shape_of.cpp), [partition_shape_a.cpp](partition_shape_a.cpp)

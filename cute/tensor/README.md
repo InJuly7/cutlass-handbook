@@ -151,3 +151,8 @@
   - `domain_offset` 从给定坐标移动张量视图的原点, 保留视图形状. 有效访问范围由调用者控制.
   - 原点移动到 (2, 0) 后, 用 local_tile 只访问剩余的两行. 读写仍作用在原来的存储.
   - 先修 [local_tile.cpp](local_tile.cpp), [data.cpp](data.cpp)
+
+- [ ] [zipped_divide · 把块内坐标与块编号分成两个模式](zipped_divide.cpp)
+  - `zipped_divide` 将多个轴的块内坐标归到同一模式, 将块间编号归到第二个模式.
+  - 将 4×6 视图按 2×3 切成四块. 用两个坐标元组逐项核对原始偏移.
+  - 先修 [logical_divide.cpp](../layout/logical_divide.cpp), [local_tile.cpp](local_tile.cpp), [rank.cpp](../layout/rank.cpp)

@@ -183,3 +183,8 @@
   - `SM80_CP_ASYNC_CACHEGLOBAL_ZFILL` 用同一条 16 字节异步指令选择读取源向量或向共享内存写零.
   - 源数据始终非零, 共享目的预填哨兵. 等待异步组后, 偶数 lane 读到输入, 奇数 lane 读到四个零.
   - 先修 [cp_async.cu](cp_async.cu), [cp_async_cacheglobal.cu](cp_async_cacheglobal.cu)
+
+- [ ] [cp_async_zfill · 按谓词加载或清零一个向量](cutlass_cp_async_zfill.cu)
+  - `cp_async_zfill` CUTLASS 低级接口以字节数和缓存策略为模板参数, 以谓词决定是否加载
+  - 同一个 warp 验证两个路径. 当谓词为假, 原先非零的共享内存被整向量清零.
+  - 先修 [cp_async_cacheglobal_zfill.cu](cp_async_cacheglobal_zfill.cu)
