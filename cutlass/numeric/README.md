@@ -91,3 +91,9 @@
   - `cutlass::constants::negative_zero` 为所选 CUTLASS 元素类型构造负零，可用作区分正负零的标记值。
   - FP32 与 FP16 的负零均与 0 数值相等；转成 FP32 后符号检查均为负。
   - 先修 [half_t.cpp](half_t.cpp)
+
+- [ ] [cutlass::fast_tanh · 计算设备端近似双曲正切](fast_tanh.cu)
+  - `cutlass::fast_tanh` Hopper 上的 float 版本使用近似指令，结果可用容差与主机双曲正切比较。
+  - 一个 warp 同时计算 -0.5、0 和 0.5，验证容差、奇对称与零点。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无

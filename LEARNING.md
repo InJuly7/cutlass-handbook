@@ -1,4 +1,4 @@
-# 学习进度 0/505
+# 学习进度 0/512
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -48,7 +48,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/18</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/19</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -70,6 +70,7 @@
 - ⬜ [cutlass::platform::bit_cast · 按同位宽类型解释存储位](cutlass/numeric/platform_bit_cast.cu)
 - ⬜ [cutlass::half_t::bitcast · 按原始位构造半精度数](cutlass/numeric/half_bitcast.cpp)
 - ⬜ [cutlass::constants::negative_zero · 构造保留符号位的零](cutlass/numeric/negative_zero.cpp)
+- ⬜ [cutlass::fast_tanh · 计算设备端近似双曲正切](cutlass/numeric/fast_tanh.cu)
 
 </details>
 
@@ -255,12 +256,13 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/13</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/16</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
 - ⬜ [CommandLine · 读取命令行参数](cutlass/runtime/command_line.cpp)
 - ⬜ [DeviceAllocation · 持有可重置的设备存储](cutlass/runtime/device_allocation.cu)
+- ⬜ [cutlass::device_memory::copy_device_to_device · 按元素数复制设备缓冲区](cutlass/runtime/copy_device_to_device.cu)
 - ⬜ [KernelHardwareInfo · 读取设备的 SM 数量](cutlass/runtime/kernel_info.cu)
 - ⬜ [BlockCompareEqual · 验证设备缓冲区的逐位相等](cutlass/runtime/block_compare_equal.cu)
 - ⬜ [BlockCompareRelativelyEqual · 按容差比较设备缓冲区](cutlass/runtime/block_compare_relatively_equal.cu)
@@ -272,6 +274,8 @@
 - ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
 - ⬜ [device_kernel · 从 CUTLASS Operator 生成 CUDA 入口](cutlass/runtime/device_kernel.cu)
 - ⬜ [cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator](cutlass/runtime/kernel_launch.cu)
+- ⬜ [cutlass::debug::dump_fragment · 打印选定线程的寄存器片段](cutlass/runtime/dump_fragment.cu)
+- ⬜ [cutlass::debug::dump_shmem · 按步长打印共享内存](cutlass/runtime/dump_shmem.cu)
 
 </details>
 
@@ -337,7 +341,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/26</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/29</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -367,6 +371,9 @@
 - ⬜ [cutlass::uncompress · 还原 2:4 稀疏矩阵](cutlass/reference/uncompress.cu)
 - ⬜ [GettBlockScalingEpilogueParams · 装配分块缩放参考尾处理参数](cutlass/reference/gett_block_scaling_epilogue_params.cu)
 - ⬜ [SfStrategy · 选择是否生成输出缩放因子](cutlass/reference/sf_strategy.cu)
+- ⬜ [cutlass::reference::host::TensorForEachLambda · 遍历张量的逻辑坐标](cutlass/reference/tensor_foreach_lambda.cpp)
+- ⬜ [cutlass::reference::host::TensorFillRandomEllIdx · 生成 ELL 块位置表](cutlass/reference/tensor_fill_random_ell_idx.cpp)
+- ⬜ [cutlass::uncompress_ell_block_sparse · 将 ELL 块散布到稠密矩阵](cutlass/reference/uncompress_ell_block_sparse.cu)
 
 </details>
 

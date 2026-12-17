@@ -12,6 +12,12 @@
   - 先分配 4 个元素, 重置为 8 个, 最后释放并核对空指针.
   - 先修 无
 
+- [ ] [cutlass::device_memory::copy_device_to_device · 按元素数复制设备缓冲区](copy_device_to_device.cu)
+  - `cutlass::device_memory::copy_device_to_device` 把指定数量的元素从一个设备地址复制到另一设备地址，可传入缓冲区内部的有效地址。
+  - 源第 2、3 个整数覆盖目标第 2、3 个整数，目标首尾保留原值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [device_allocation.cu](device_allocation.cu)
+
 - [ ] [KernelHardwareInfo · 读取设备的 SM 数量](kernel_info.cu)
   - `KernelHardwareInfo` 保存传给设备调度器的设备编号和 SM 数量. 提供查询当前设备属性的入口.
   - 从 CUDA 查询设备编号, 两种入口返回相同的 SM 数.
@@ -69,3 +75,15 @@
   - 在同一非默认 stream 分别运行两种启动方式. 核对 operator 收到的参数和动态共享内存均有效.
   - CUDA 目标架构 `sm_90a`
   - 先修 [device_kernel.cu](device_kernel.cu)
+
+- [ ] [cutlass::debug::dump_fragment · 打印选定线程的寄存器片段](dump_fragment.cu)
+  - `cutlass::debug::dump_fragment` 用线程数量、元素上限和步长选择参与打印的片段元素。函数内部有块同步，整个 CTA 都要进入。
+  - 一个 warp 共同调用。日志包含 lane 0 和 lane 1 的第 0、第 2 个元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../numeric/array.cpp)
+
+- [ ] [cutlass::debug::dump_shmem · 按步长打印共享内存](dump_shmem.cu)
+  - `cutlass::debug::dump_shmem` 以共享缓冲区的起始地址和元素数选择要打印的行。固定版本读取整行 128 字节，缓冲区须覆盖整行。
+  - 一个 warp 写入 32 个整数。打印日志按步长 2 显示 1 到 31 之间的奇数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无

@@ -67,7 +67,8 @@
       "float_ue8m0_t.cpp",
       "platform_bit_cast.cu",
       "half_bitcast.cpp",
-      "negative_zero.cpp"
+      "negative_zero.cpp",
+      "fast_tanh.cu"
     ]
   },
   {
@@ -259,6 +260,7 @@
     "demos": [
       "command_line.cpp",
       "device_allocation.cu",
+      "copy_device_to_device.cu",
       "kernel_info.cu",
       "block_compare_equal.cu",
       "block_compare_relatively_equal.cu",
@@ -269,7 +271,9 @@
       "launch_dependent_grids.cu",
       "wait_on_dependent_grids.cu",
       "device_kernel.cu",
-      "kernel_launch.cu"
+      "kernel_launch.cu",
+      "dump_fragment.cu",
+      "dump_shmem.cu"
     ]
   },
   {
@@ -364,7 +368,10 @@
       "reorder_meta.cu",
       "uncompress.cu",
       "gett_block_scaling_epilogue_params.cu",
-      "sf_strategy.cu"
+      "sf_strategy.cu",
+      "tensor_foreach_lambda.cpp",
+      "tensor_fill_random_ell_idx.cpp",
+      "uncompress_ell_block_sparse.cu"
     ]
   },
   {

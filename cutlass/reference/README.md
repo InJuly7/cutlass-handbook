@@ -139,3 +139,19 @@
   - 核对同一类块缩放参考参数可在编译期选择 None 或 SfDGen, 并保留缩放向量宽度.
   - CUDA 目标架构 `sm_90a`
   - 先修 [gett_block_scaling_epilogue_params.cu](gett_block_scaling_epilogue_params.cu)
+
+- [ ] [cutlass::reference::host::TensorForEachLambda · 遍历张量的逻辑坐标](tensor_foreach_lambda.cpp)
+  - `cutlass::reference::host::TensorForEachLambda` 按给定 extent 调用 lambda，坐标的最后一维变化最快。
+  - 遍历 2×3 坐标，用访问顺序核对六个逻辑位置。
+  - 先修 [matrix_coord.cpp](../layout/matrix_coord.cpp)
+
+- [ ] [cutlass::reference::host::TensorFillRandomEllIdx · 生成 ELL 块位置表](tensor_fill_random_ell_idx.cpp)
+  - `cutlass::reference::host::TensorFillRandomEllIdx` 为每行生成严格递增的有效块列索引，达到最后一列后用 -1 标记空槽。
+  - 为两行各生成四个槽。每行有效索引在 0 到 2 内，后续槽全部为 -1。
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp), [row_major.cpp](../layout/row_major.cpp), [matrix_coord.cpp](../layout/matrix_coord.cpp)
+
+- [ ] [cutlass::uncompress_ell_block_sparse · 将 ELL 块散布到稠密矩阵](uncompress_ell_block_sparse.cu)
+  - `cutlass::uncompress_ell_block_sparse` 依据 ELL 表把有效块复制到相应的稠密块列，忽略 -1 空槽，保留未写入的目标位置。
+  - 大小为 2×2 的有效块写入末列块，源缓冲区的空槽内容不进入结果。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_fill_random_ell_idx.cpp](tensor_fill_random_ell_idx.cpp), [tensor_ref.cpp](../layout/tensor_ref.cpp), [row_major.cpp](../layout/row_major.cpp)

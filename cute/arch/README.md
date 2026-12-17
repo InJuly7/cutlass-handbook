@@ -135,7 +135,7 @@
 
 - [ ] [LayoutType · 共享内存布局的编码](layout_type.cpp)
   - `LayoutType` 选择 GMMA 描述符采用的地址排列方式.
-  - B128 对应编码 1, B64 对应 2.
+  - INTERLEAVE 对应 0，B128、B64、B32 分别对应 1、2、3。
   - 先修 无
 
 - [ ] [UMMA::LayoutType · 编码 Blackwell 共享布局](umma_layout_type.cpp)
