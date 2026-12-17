@@ -781,3 +781,9 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
   - WGMMA 由四个 warp 共同提供操作数并发出指令.
   - CUDA 目标架构 `sm_90a`
   - 先修 [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp)
+
+- [ ] [SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵](stsm_transpose_x1.cu)
+  - `SM90_U16x2_STSM_T` 把 warp 寄存器转置存成一个共享矩阵
+  - 每个 lane 提交一个含两个半字的寄存器, 逐项验证 8×8 目的矩阵的转置位置.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm75_u16x2_ldsm_t.cu](../arch/sm75_u16x2_ldsm_t.cu), [stsm_transpose_x2.cu](stsm_transpose_x2.cu)

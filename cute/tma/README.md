@@ -178,3 +178,63 @@ SM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度
   - CUDA 目标架构 `sm_100a`
   - 验证方式为编译生成 PTX.
   - 先修 [make_tma_atom.cu](make_tma_atom.cu)
+
+- [ ] [SM90_TMA_LOAD_4D · 加载 4 维张量的一块](load_4d.cu)
+  - `SM90_TMA_LOAD_4D` 加载 4 维张量的一块
+  - 通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1) 加载 16 个 float, 核对全局偏移 672 开始的元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_3d.cu](load_3d.cu)
+
+- [ ] [SM90_TMA_LOAD_5D · 加载 5 维张量的一块](load_5d.cu)
+  - `SM90_TMA_LOAD_5D` 加载 5 维张量的一块
+  - 通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1, 1) 加载 16 个 float, 核对全局偏移 2720 开始的元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_4d.cu](load_4d.cu)
+
+- [ ] [SM90_TMA_REDUCE_ADD · 按坐标参数个数选择张量累加指令](reduce_add.cu)
+  - `SM90_TMA_REDUCE_ADD` 按坐标参数个数选择张量累加指令
+  - 传入三个坐标选择 3D 路径. 全局目标初值为 5, 逐项确认目标 tile 累加且邻接元素仍为 5.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [reduce_add_3d.cu](reduce_add_3d.cu)
+
+- [ ] [SM90_BULK_COPY_AUTO · 根据张量地址空间选择 bulk copy 方向](bulk_copy_auto.cu)
+  - `SM90_BULK_COPY_AUTO` 根据张量地址空间选择 bulk copy 方向
+  - 同一操作类型根据源和目的张量的地址空间切换方向, 以共同的连续布局选择传输宽度. 加载绑定事务屏障, 写回提交并等待 bulk group.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [bulk_copy_g2s.cu](bulk_copy_g2s.cu), [bulk_copy_s2g.cu](bulk_copy_s2g.cu), [with.cu](../arch/with.cu), [copy_traits.cpp](../atom/copy_traits.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)
+
+- [ ] [tma_descriptor_fence_acquire · 取得全局描述符的可见性](descriptor_acquire.cu)
+  - `tma_descriptor_fence_acquire` 取得全局描述符的可见性
+  - 从全局内存的描述符地址执行 128 字节 acquire. 随后读取坐标 (0, 1), 验证两个轴及 tile 数据.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_2d.cu](load_2d.cu)
+
+- [ ] [tma_descriptor_cp_fence_release · 复制并发布共享内存中的描述符](descriptor_publish.cu)
+  - `tma_descriptor_cp_fence_release` 复制并发布共享内存中的描述符
+  - 一个 warp 从共享内存向全局复制并发布 128 字节描述符, 发出加载的 lane 先 acquire, 再检查 tile.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_2d.cu](load_2d.cu), [descriptor_acquire.cu](descriptor_acquire.cu)
+
+- [ ] [tma_descriptor_replace_addr_in_shared_mem · 替换共享描述符的全局基址](descriptor_replace_address.cu)
+  - `tma_descriptor_replace_addr_in_shared_mem` 替换共享描述符的全局基址
+  - 将基址改为同一分配的后半部分. 发布和 acquire 后, 坐标 (0, 1) 读取新基址的第二行.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_2d.cu](load_2d.cu), [descriptor_publish.cu](descriptor_publish.cu)
+
+- [ ] [tma_descriptor_replace_dims_strides_in_shared_mem · 替换共享描述符的形状和字节步长](descriptor_replace_shape_stride.cu)
+  - `tma_descriptor_replace_dims_strides_in_shared_mem` 替换共享描述符的形状和字节步长
+  - 将行数从 4 改为 2, 行步长从 64 字节改为 128 字节. 保持坐标 (0, 1) 不变, 校验它现从元素 32 开始.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_2d.cu](load_2d.cu), [descriptor_publish.cu](descriptor_publish.cu), [array.cpp](../../cutlass/numeric/array.cpp)
+
+- [ ] [SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块](load_im2col.cu)
+  - `SM90_TMA_LOAD_IM2COL` 以 im2col 坐标读取通道块
+  - 用 im2col 描述符对 (通道 0, 宽度 1, 批次 1) 读取 16 个连续通道, 校验全局偏移 80 对应的 tile.卷积窗口的宽度偏移单独传入, 本例取零.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [load_3d.cu](load_3d.cu)
+
+- [ ] [SM90_TMA_STORE_IM2COL · 以 im2col 坐标写回通道块](store_im2col.cu)
+  - `SM90_TMA_STORE_IM2COL` 以 im2col 坐标写回通道块
+  - 用 im2col 描述符对 (通道 0, 宽度 1, 批次 1) 写回 16 个连续通道, 校验全局偏移 80 对应的 tile.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [store_3d.cu](store_3d.cu)

@@ -608,3 +608,33 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
   - CUDA 目标架构 `sm_120a`
   - 验证方式为编译生成 PTX.
   - 先修 [a_registers.cpp](../atom/a_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [gmma_fma.cpp](gmma_fma.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp)
+
+- [ ] [SM75_U32x1_LDSM_N · 按行映射加载 1 个共享内存矩阵](sm75_u32x1_ldsm_n.cu)
+  - `SM75_U32x1_LDSM_N` 按行映射加载 1 个共享内存矩阵
+  - 一个 warp 读 1 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同行的两个元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [SM75_U16x2_LDSM_T · 按转置映射加载 1 个共享内存矩阵](sm75_u16x2_ldsm_t.cu)
+  - `SM75_U16x2_LDSM_T` 按转置映射加载 1 个共享内存矩阵
+  - 一个 warp 读 1 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同列的两个元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [SM75_U32x2_LDSM_N · 按行映射加载 2 个共享内存矩阵](sm75_u32x2_ldsm_n.cu)
+  - `SM75_U32x2_LDSM_N` 按行映射加载 2 个共享内存矩阵
+  - 一个 warp 读 2 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同行的两个元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [copy.cpp](../algorithm/copy.cpp), [sm75_u32x1_ldsm_n.cu](sm75_u32x1_ldsm_n.cu)
+
+- [ ] [SM75_U16x4_LDSM_T · 按转置映射加载 2 个共享内存矩阵](sm75_u16x4_ldsm_t.cu)
+  - `SM75_U16x4_LDSM_T` 按转置映射加载 2 个共享内存矩阵
+  - 一个 warp 读 2 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同列的两个元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [s_registers.cu](s_registers.cu), [d_registers.cpp](../atom/d_registers.cpp), [copy.cpp](../algorithm/copy.cpp), [sm75_u16x2_ldsm_t.cu](sm75_u16x2_ldsm_t.cu)
+
+- [ ] [SM80_CP_ASYNC_CACHEALWAYS_ZFILL · 在缓存全层级的异步加载中补零](cp_async_cachealways_zfill.cu)
+  - `SM80_CP_ASYNC_CACHEALWAYS_ZFILL` 在缓存全层级的异步加载中补零
+  - 每 lane 请求 4 字节. 提交并等待异步组后, 偶数 lane 读到源值, 奇数 lane 的共享位置从哨兵变为零.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [cp_async_cacheglobal_zfill.cu](cp_async_cacheglobal_zfill.cu)

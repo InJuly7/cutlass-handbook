@@ -1,4 +1,4 @@
-# 学习进度 0/822
+# 学习进度 0/840
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -300,7 +300,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/98</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/103</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -402,6 +402,11 @@
 - ⬜ [SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA](cute/arch/sm120_sparse_16x8x128_tn_vs.cu)
 - ⬜ [SM120_SPARSE_16x8x64_TN · 结构化稀疏 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn.cu)
 - ⬜ [SM120_SPARSE_16x8x64_TN_VS · 结构化稀疏 块缩放 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn_vs.cu)
+- ⬜ [SM75_U32x1_LDSM_N · 按行映射加载 1 个共享内存矩阵](cute/arch/sm75_u32x1_ldsm_n.cu)
+- ⬜ [SM75_U16x2_LDSM_T · 按转置映射加载 1 个共享内存矩阵](cute/arch/sm75_u16x2_ldsm_t.cu)
+- ⬜ [SM75_U32x2_LDSM_N · 按行映射加载 2 个共享内存矩阵](cute/arch/sm75_u32x2_ldsm_n.cu)
+- ⬜ [SM75_U16x4_LDSM_T · 按转置映射加载 2 个共享内存矩阵](cute/arch/sm75_u16x4_ldsm_t.cu)
+- ⬜ [SM80_CP_ASYNC_CACHEALWAYS_ZFILL · 在缓存全层级的异步加载中补零](cute/arch/cp_async_cachealways_zfill.cu)
 
 </details>
 
@@ -429,7 +434,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/31</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/41</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -464,6 +469,16 @@
 - ⬜ [SM100_TMA_2SM_LOAD_4D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_4d.cu)
 - ⬜ [SM100_TMA_2SM_LOAD_5D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_5d.cu)
 - ⬜ [SM100_TMA_2SM_LOAD_MULTICAST · 多播双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_multicast.cu)
+- ⬜ [SM90_TMA_LOAD_4D · 加载 4 维张量的一块](cute/tma/load_4d.cu)
+- ⬜ [SM90_TMA_LOAD_5D · 加载 5 维张量的一块](cute/tma/load_5d.cu)
+- ⬜ [SM90_TMA_REDUCE_ADD · 按坐标参数个数选择张量累加指令](cute/tma/reduce_add.cu)
+- ⬜ [SM90_BULK_COPY_AUTO · 根据张量地址空间选择 bulk copy 方向](cute/tma/bulk_copy_auto.cu)
+- ⬜ [tma_descriptor_fence_acquire · 取得全局描述符的可见性](cute/tma/descriptor_acquire.cu)
+- ⬜ [tma_descriptor_cp_fence_release · 复制并发布共享内存中的描述符](cute/tma/descriptor_publish.cu)
+- ⬜ [tma_descriptor_replace_addr_in_shared_mem · 替换共享描述符的全局基址](cute/tma/descriptor_replace_address.cu)
+- ⬜ [tma_descriptor_replace_dims_strides_in_shared_mem · 替换共享描述符的形状和字节步长](cute/tma/descriptor_replace_shape_stride.cu)
+- ⬜ [SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块](cute/tma/load_im2col.cu)
+- ⬜ [SM90_TMA_STORE_IM2COL · 以 im2col 坐标写回通道块](cute/tma/store_im2col.cu)
 
 </details>
 
@@ -602,7 +617,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/104</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/105</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -710,6 +725,7 @@
 - ⬜ [MMA_64x64x8_F32TF32TF32_RS_TN · 64×64×8 TF32 与 FP32 累加](cute/gmma/mma_64x64x8_f32tf32tf32_rs_tn.cu)
 - ⬜ [MMA_64x128x8_F32TF32TF32_RS_TN · 64×128×8 TF32 与 FP32 累加](cute/gmma/mma_64x128x8_f32tf32tf32_rs_tn.cu)
 - ⬜ [MMA_64x256x8_F32TF32TF32_RS_TN · 64×256×8 TF32 与 FP32 累加](cute/gmma/mma_64x256x8_f32tf32tf32_rs_tn.cu)
+- ⬜ [SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵](cute/gmma/stsm_transpose_x1.cu)
 
 </details>
 
@@ -879,7 +895,7 @@
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/13</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/15</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -896,6 +912,8 @@
 - ⬜ [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](cute/cluster/tmem_allocator_2sm.cu)
 - ⬜ [cute::set_block_rank · 映射到集群内指定 CTA 的共享地址](cute/cluster/set_block_rank.cu)
 - ⬜ [cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数](cute/cluster/cluster_launcher_launch.cu)
+- ⬜ [SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块](cute/cluster/tma_multicast_4d.cu)
+- ⬜ [SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块](cute/cluster/tma_multicast_5d.cu)
 
 </details>
 

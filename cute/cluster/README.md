@@ -71,3 +71,17 @@
   - `cutlass::ClusterLauncher::launch` 用宿主端参数地址数组提交 CUDA kernel, 并指定 grid、block、cluster 与流.
   - 由包含两个 block 的集群写出参数与 block 编号, 核对传入的标量与指针.
   - 先修 [cluster_launch.cu](cluster_launch.cu), [device_allocation.cu](../../cutlass/runtime/device_allocation.cu)
+
+- [ ] [SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块](tma_multicast_4d.cu)
+  - `SM90_TMA_LOAD_MULTICAST_4D` 向两个块多播 4 维张量的一块
+  - 通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1) 加载 16 个 float, 核对全局偏移 672 开始的元素.掩码 0b11 指定的两个线程块分别等待屏障并校验各自的副本.
+  - 两个多播目的块各启动一个 warp.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tma_multicast_3d.cu](tma_multicast_3d.cu), [load_4d.cu](../tma/load_4d.cu)
+
+- [ ] [SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块](tma_multicast_5d.cu)
+  - `SM90_TMA_LOAD_MULTICAST_5D` 向两个块多播 5 维张量的一块
+  - 通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1, 1) 加载 16 个 float, 核对全局偏移 2720 开始的元素.掩码 0b11 指定的两个线程块分别等待屏障并校验各自的副本.
+  - 两个多播目的块各启动一个 warp.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tma_multicast_4d.cu](tma_multicast_4d.cu), [load_5d.cu](../tma/load_5d.cu)

@@ -399,7 +399,12 @@
       "sm120_16x8x64_tn_vs.cu",
       "sm120_sparse_16x8x128_tn_vs.cu",
       "sm120_sparse_16x8x64_tn.cu",
-      "sm120_sparse_16x8x64_tn_vs.cu"
+      "sm120_sparse_16x8x64_tn_vs.cu",
+      "sm75_u32x1_ldsm_n.cu",
+      "sm75_u16x2_ldsm_t.cu",
+      "sm75_u32x2_ldsm_n.cu",
+      "sm75_u16x4_ldsm_t.cu",
+      "cp_async_cachealways_zfill.cu"
     ]
   },
   {
@@ -461,7 +466,17 @@
       "sm100_tma_2sm_load_3d.cu",
       "sm100_tma_2sm_load_4d.cu",
       "sm100_tma_2sm_load_5d.cu",
-      "sm100_tma_2sm_load_multicast.cu"
+      "sm100_tma_2sm_load_multicast.cu",
+      "load_4d.cu",
+      "load_5d.cu",
+      "reduce_add.cu",
+      "bulk_copy_auto.cu",
+      "descriptor_acquire.cu",
+      "descriptor_publish.cu",
+      "descriptor_replace_address.cu",
+      "descriptor_replace_shape_stride.cu",
+      "load_im2col.cu",
+      "store_im2col.cu"
     ]
   },
   {
@@ -707,7 +722,8 @@
       "mma_64x32x8_f32tf32tf32_rs_tn.cu",
       "mma_64x64x8_f32tf32tf32_rs_tn.cu",
       "mma_64x128x8_f32tf32tf32_rs_tn.cu",
-      "mma_64x256x8_f32tf32tf32_rs_tn.cu"
+      "mma_64x256x8_f32tf32tf32_rs_tn.cu",
+      "stsm_transpose_x1.cu"
     ]
   },
   {
@@ -893,7 +909,9 @@
       "cluster_shape.cu",
       "tmem_allocator_2sm.cu",
       "set_block_rank.cu",
-      "cluster_launcher_launch.cu"
+      "cluster_launcher_launch.cu",
+      "tma_multicast_4d.cu",
+      "tma_multicast_5d.cu"
     ]
   },
   {

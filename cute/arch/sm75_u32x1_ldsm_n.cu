@@ -1,0 +1,50 @@
+/* demo-meta
+{
+  "id": "cute.arch.sm75_u32x1_ldsm_n",
+  "learned": false,
+  "title": "SM75_U32x1_LDSM_N · 按行映射加载 1 个共享内存矩阵",
+  "standard": "c++17",
+  "section": "cute/arch",
+  "kind": "cuda",
+  "lesson": "primitive",
+  "primitives": {
+    "SM75_U32x1_LDSM_N": "按行映射加载 1 个共享内存矩阵"
+  },
+  "knowledge_points": [
+    "一个 warp 读 1 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同行的两个元素."
+  ],
+  "prerequisites": [
+    "cute.arch.s_registers",
+    "cute.atom.d_registers",
+    "cute.algorithm.copy"
+  ],
+  "cuda_arch": "sm_90a"
+}
+*/
+#include <cassert>
+#include <cute/arch/copy_sm75.hpp>
+#include <type_traits>
+
+using Operation = cute::SM75_U32x1_LDSM_N;
+using SharedRow = std::remove_extent_t<Operation::SRegisters>;
+
+__global__ void probe() {
+    alignas(16) __shared__ uint16_t matrix[64];
+    unsigned lane = threadIdx.x;
+    for (unsigned i = lane; i < 64; i += 32)
+        matrix[i] = uint16_t(i + 1);
+    __syncwarp();
+    auto const* row = reinterpret_cast<SharedRow const*>(matrix + 8 * (lane % 8));
+    Operation::DRegisters packed;
+    Operation::copy(*row, packed[0]);
+    for (unsigned i = 0; i < 1; ++i) {
+        unsigned first = i * 64 + 2 * lane + 1;
+        assert(packed[i] == (first | ((first + 1) << 16)));
+    }
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    auto status = cudaDeviceSynchronize();
+    assert(status == cudaSuccess);
+}

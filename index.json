@@ -7159,6 +7159,111 @@
     "compile_only": true
   },
   {
+    "id": "cute.arch.sm75_u32x1_ldsm_n",
+    "learned": false,
+    "title": "SM75_U32x1_LDSM_N · 按行映射加载 1 个共享内存矩阵",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM75_U32x1_LDSM_N": "按行映射加载 1 个共享内存矩阵"
+    },
+    "knowledge_points": [
+      "一个 warp 读 1 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同行的两个元素."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.algorithm.copy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.arch.sm75_u16x2_ldsm_t",
+    "learned": false,
+    "title": "SM75_U16x2_LDSM_T · 按转置映射加载 1 个共享内存矩阵",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM75_U16x2_LDSM_T": "按转置映射加载 1 个共享内存矩阵"
+    },
+    "knowledge_points": [
+      "一个 warp 读 1 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同列的两个元素."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.algorithm.copy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.arch.sm75_u32x2_ldsm_n",
+    "learned": false,
+    "title": "SM75_U32x2_LDSM_N · 按行映射加载 2 个共享内存矩阵",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM75_U32x2_LDSM_N": "按行映射加载 2 个共享内存矩阵"
+    },
+    "knowledge_points": [
+      "一个 warp 读 2 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同行的两个元素."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.algorithm.copy",
+      "cute.arch.sm75_u32x1_ldsm_n"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.arch.sm75_u16x4_ldsm_t",
+    "learned": false,
+    "title": "SM75_U16x4_LDSM_T · 按转置映射加载 2 个共享内存矩阵",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM75_U16x4_LDSM_T": "按转置映射加载 2 个共享内存矩阵"
+    },
+    "knowledge_points": [
+      "一个 warp 读 2 个 8×8 矩阵. 各 lane 校验每个 32 位寄存器的低、高 16 位, 对应源矩阵同列的两个元素."
+    ],
+    "prerequisites": [
+      "cute.arch.s_registers",
+      "cute.atom.d_registers",
+      "cute.algorithm.copy",
+      "cute.arch.sm75_u16x2_ldsm_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.arch.cp_async_cachealways_zfill",
+    "learned": false,
+    "title": "SM80_CP_ASYNC_CACHEALWAYS_ZFILL · 在缓存全层级的异步加载中补零",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM80_CP_ASYNC_CACHEALWAYS_ZFILL": "在缓存全层级的异步加载中补零"
+    },
+    "knowledge_points": [
+      "每 lane 请求 4 字节. 提交并等待异步组后, 偶数 lane 读到源值, 奇数 lane 的共享位置从哨兵变为零."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_cacheglobal_zfill"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -8075,6 +8180,205 @@
     ],
     "cuda_arch": "sm_100a",
     "compile_only": true
+  },
+  {
+    "id": "cute.tma.load_4d",
+    "learned": false,
+    "title": "SM90_TMA_LOAD_4D · 加载 4 维张量的一块",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_LOAD_4D": "加载 4 维张量的一块"
+    },
+    "knowledge_points": [
+      "通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1) 加载 16 个 float, 核对全局偏移 672 开始的元素."
+    ],
+    "prerequisites": [
+      "cute.tma.load_3d"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.load_5d",
+    "learned": false,
+    "title": "SM90_TMA_LOAD_5D · 加载 5 维张量的一块",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_LOAD_5D": "加载 5 维张量的一块"
+    },
+    "knowledge_points": [
+      "通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1, 1) 加载 16 个 float, 核对全局偏移 2720 开始的元素."
+    ],
+    "prerequisites": [
+      "cute.tma.load_4d"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.reduce_add",
+    "learned": false,
+    "title": "SM90_TMA_REDUCE_ADD · 按坐标参数个数选择张量累加指令",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_REDUCE_ADD": "按坐标参数个数选择张量累加指令"
+    },
+    "knowledge_points": [
+      "传入三个坐标选择 3D 路径. 全局目标初值为 5, 逐项确认目标 tile 累加且邻接元素仍为 5."
+    ],
+    "prerequisites": [
+      "cute.tma.reduce_add_3d"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.bulk_copy_auto",
+    "learned": false,
+    "title": "SM90_BULK_COPY_AUTO · 根据张量地址空间选择 bulk copy 方向",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_BULK_COPY_AUTO": "根据张量地址空间选择 bulk copy 方向"
+    },
+    "knowledge_points": [
+      "同一操作类型根据源和目的张量的地址空间切换方向, 以共同的连续布局选择传输宽度. 加载绑定事务屏障, 写回提交并等待 bulk group."
+    ],
+    "prerequisites": [
+      "cute.tma.bulk_copy_g2s",
+      "cute.tma.bulk_copy_s2g",
+      "cute.arch.with",
+      "cute.atom.copy_traits",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_gmem_ptr"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.descriptor_acquire",
+    "learned": false,
+    "title": "tma_descriptor_fence_acquire · 取得全局描述符的可见性",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "tma_descriptor_fence_acquire": "取得全局描述符的可见性"
+    },
+    "knowledge_points": [
+      "从全局内存的描述符地址执行 128 字节 acquire. 随后读取坐标 (0, 1), 验证两个轴及 tile 数据."
+    ],
+    "prerequisites": [
+      "cute.tma.load_2d"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.descriptor_publish",
+    "learned": false,
+    "title": "tma_descriptor_cp_fence_release · 复制并发布共享内存中的描述符",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "tma_descriptor_cp_fence_release": "复制并发布共享内存中的描述符"
+    },
+    "knowledge_points": [
+      "一个 warp 从共享内存向全局复制并发布 128 字节描述符, 发出加载的 lane 先 acquire, 再检查 tile."
+    ],
+    "prerequisites": [
+      "cute.tma.load_2d",
+      "cute.tma.descriptor_acquire"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.descriptor_replace_address",
+    "learned": false,
+    "title": "tma_descriptor_replace_addr_in_shared_mem · 替换共享描述符的全局基址",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "tma_descriptor_replace_addr_in_shared_mem": "替换共享描述符的全局基址"
+    },
+    "knowledge_points": [
+      "将基址改为同一分配的后半部分. 发布和 acquire 后, 坐标 (0, 1) 读取新基址的第二行."
+    ],
+    "prerequisites": [
+      "cute.tma.load_2d",
+      "cute.tma.descriptor_publish"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.descriptor_replace_shape_stride",
+    "learned": false,
+    "title": "tma_descriptor_replace_dims_strides_in_shared_mem · 替换共享描述符的形状和字节步长",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "tma_descriptor_replace_dims_strides_in_shared_mem": "替换共享描述符的形状和字节步长"
+    },
+    "knowledge_points": [
+      "将行数从 4 改为 2, 行步长从 64 字节改为 128 字节. 保持坐标 (0, 1) 不变, 校验它现从元素 32 开始."
+    ],
+    "prerequisites": [
+      "cute.tma.load_2d",
+      "cute.tma.descriptor_publish",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.load_im2col",
+    "learned": false,
+    "title": "SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_LOAD_IM2COL": "以 im2col 坐标读取通道块"
+    },
+    "knowledge_points": [
+      "用 im2col 描述符对 (通道 0, 宽度 1, 批次 1) 读取 16 个连续通道, 校验全局偏移 80 对应的 tile.卷积窗口的宽度偏移单独传入, 本例取零."
+    ],
+    "prerequisites": [
+      "cute.tma.load_3d"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.store_im2col",
+    "learned": false,
+    "title": "SM90_TMA_STORE_IM2COL · 以 im2col 坐标写回通道块",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_STORE_IM2COL": "以 im2col 坐标写回通道块"
+    },
+    "knowledge_points": [
+      "用 im2col 描述符对 (通道 0, 宽度 1, 批次 1) 写回 16 个连续通道, 校验全局偏移 80 对应的 tile."
+    ],
+    "prerequisites": [
+      "cute.tma.store_3d"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.layout.gemm_coord",
@@ -12498,6 +12802,26 @@
     "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
   },
   {
+    "id": "cute.gmma.stsm_transpose_x1",
+    "learned": false,
+    "title": "SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_U16x2_STSM_T": "把 warp 寄存器转置存成一个共享矩阵"
+    },
+    "knowledge_points": [
+      "每个 lane 提交一个含两个半字的寄存器, 逐项验证 8×8 目的矩阵的转置位置."
+    ],
+    "prerequisites": [
+      "cute.arch.sm75_u16x2_ldsm_t",
+      "cute.gmma.stsm_transpose_x2"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.scalar_broadcast",
     "learned": false,
     "title": "Sm90ScalarBroadcast · 保存广播常量",
@@ -15762,6 +16086,48 @@
       "cute.cluster.cluster_launch",
       "cutlass.runtime.device_allocation"
     ]
+  },
+  {
+    "id": "cute.cluster.tma_multicast_4d",
+    "learned": false,
+    "title": "SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_LOAD_MULTICAST_4D": "向两个块多播 4 维张量的一块"
+    },
+    "knowledge_points": [
+      "通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1) 加载 16 个 float, 核对全局偏移 672 开始的元素.掩码 0b11 指定的两个线程块分别等待屏障并校验各自的副本."
+    ],
+    "prerequisites": [
+      "cute.cluster.tma_multicast_3d",
+      "cute.tma.load_4d"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "两个多播目的块各启动一个 warp."
+  },
+  {
+    "id": "cute.cluster.tma_multicast_5d",
+    "learned": false,
+    "title": "SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_TMA_LOAD_MULTICAST_5D": "向两个块多播 5 维张量的一块"
+    },
+    "knowledge_points": [
+      "通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1, 1) 加载 16 个 float, 核对全局偏移 2720 开始的元素.掩码 0b11 指定的两个线程块分别等待屏障并校验各自的副本."
+    ],
+    "prerequisites": [
+      "cute.cluster.tma_multicast_4d",
+      "cute.tma.load_5d"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "两个多播目的块各启动一个 warp."
   },
   {
     "id": "cutlass.conv.tensor4d_coord",
