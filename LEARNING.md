@@ -1,4 +1,4 @@
-# 学习进度 0/1233
+# 学习进度 0/1245
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -954,7 +954,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/207</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/219</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1165,6 +1165,18 @@
 - ⬜ [LinearCombination::ElementOutput · 确认输出片段的存储类型](cutlass/gemm/linear_combination_element_output.cu)
 - ⬜ [LinearCombination::ElementCompute · 读取缩放与加法使用的精度](cutlass/gemm/linear_combination_element_compute.cu)
 - ⬜ [LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数](cutlass/gemm/linear_combination_element_scalar.cu)
+- ⬜ [Sm1xxBlockScaledConfig · 配置 NVFP4 的尺度布局](cutlass/gemm/sm1xx_block_scaled_config.cu)
+- ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA · 生成 A 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfa.cu)
+- ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFB · 生成 B 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfb.cu)
+- ⬜ [CollectiveMma::Sm1xxBlkScaledConfig · 从 NVFP4 主循环取得尺度配置](cutlass/gemm/collective_mma_sm1xx_block_scaled_config.cu)
+- ⬜ [CollectiveMma::ElementSF · 读取主循环采用的尺度类型](cutlass/gemm/collective_mma_element_sf.cu)
+- ⬜ [Arguments::ptr_SFA · 绑定 A 的尺度存储地址](cutlass/gemm/block_scaled_arguments_ptr_sfa.cu)
+- ⬜ [Arguments::layout_SFA · 向主循环传递 A 的完整尺度布局](cutlass/gemm/block_scaled_arguments_layout_sfa.cu)
+- ⬜ [Arguments::ptr_SFB · 绑定 B 的尺度存储地址](cutlass/gemm/block_scaled_arguments_ptr_sfb.cu)
+- ⬜ [Arguments::layout_SFB · 向主循环传递 B 的完整尺度布局](cutlass/gemm/block_scaled_arguments_layout_sfb.cu)
+- ⬜ [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](cutlass/gemm/sm103_block_scaled_config.cu)
+- ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfa.cu)
+- ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfb.cu)
 
 </details>
 

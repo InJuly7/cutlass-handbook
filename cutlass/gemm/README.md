@@ -1161,3 +1161,77 @@
   - 一个 warp 为两组读取不同地址的 alpha，每组核对 16 个结果。
   - CUDA 目标架构 `sm_90a`
   - 先修 [linear_combination.cu](linear_combination.cu)
+
+- [ ] [Sm1xxBlockScaledConfig · 配置 NVFP4 的尺度布局](sm1xx_block_scaled_config.cu)
+  - `Sm1xxBlockScaledConfig` 配置 NVFP4 的尺度布局
+  - 用 16 个输入共享一个尺度，与 32 元素版本比较。两种配置都按每 128 个 M 或 N 位置、每四个 K 尺度组成基本存储块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA · 生成 A 的尺度坐标布局](sm1xx_block_scaled_tile_sfa.cu)
+  - `Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA` 生成 A 的尺度坐标布局
+  - 用不对称的 M/N 和两个批次核对偏移。A 的外轴取 M，K 每 16 个值共享一个尺度，批次间距为 3072 个尺度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm1xx_block_scaled_config.cu](sm1xx_block_scaled_config.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFB · 生成 B 的尺度坐标布局](sm1xx_block_scaled_tile_sfb.cu)
+  - `Sm1xxBlockScaledConfig::tile_atom_to_shape_SFB` 生成 B 的尺度坐标布局
+  - 用不对称的 M/N 和两个批次核对偏移。B 的外轴取 N，K 每 16 个值共享一个尺度，批次间距为 4608 个尺度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm1xx_block_scaled_config.cu](sm1xx_block_scaled_config.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [CollectiveMma::Sm1xxBlkScaledConfig · 从 NVFP4 主循环取得尺度配置](collective_mma_sm1xx_block_scaled_config.cu)
+  - `CollectiveMma::Sm1xxBlkScaledConfig` 从 NVFP4 主循环取得尺度配置
+  - 检查主循环公开的布局配置绑定到 NVFP4 的 16 元素缩放宽度。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_nvf4_1sm.cu](sm100_nvf4_1sm.cu), [sm1xx_block_scaled_config.cu](sm1xx_block_scaled_config.cu)
+
+- [ ] [CollectiveMma::ElementSF · 读取主循环采用的尺度类型](collective_mma_element_sf.cu)
+  - `CollectiveMma::ElementSF` 读取主循环采用的尺度类型
+  - 检查由 NVFP4 实例化的主循环将 UE4M3 作为 A、B 共同采用的尺度元素。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_nvf4_1sm.cu](sm100_nvf4_1sm.cu), [float_ue4m3_t.cpp](../numeric/float_ue4m3_t.cpp)
+
+- [ ] [Arguments::ptr_SFA · 绑定 A 的尺度存储地址](block_scaled_arguments_ptr_sfa.cu)
+  - `Arguments::ptr_SFA` 绑定 A 的尺度存储地址
+  - 普通主循环绑定 A 的一个尺度数组，分组主循环绑定两个独立数组的地址表。检查地址层级和两个尺度值。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_nvf4_1sm.cu](sm100_nvf4_1sm.cu), [collective_mma_element_sf.cu](collective_mma_element_sf.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [Arguments::layout_SFA · 向主循环传递 A 的完整尺度布局](block_scaled_arguments_layout_sfa.cu)
+  - `Arguments::layout_SFA` 向主循环传递 A 的完整尺度布局
+  - 将两个批次的 A 尺度坐标绑定到主循环参数，核对每组 16 个输入共享尺度，跨批次移动 3072 个尺度。
+  - 分组主循环接收 A 的布局数组。对照两个形状不同的组，检查独立的尺度批次步距。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [sm1xx_block_scaled_tile_sfa.cu](sm1xx_block_scaled_tile_sfa.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [Arguments::ptr_SFB · 绑定 B 的尺度存储地址](block_scaled_arguments_ptr_sfb.cu)
+  - `Arguments::ptr_SFB` 绑定 B 的尺度存储地址
+  - 普通主循环绑定 B 的一个尺度数组，分组主循环绑定两个独立数组的地址表。检查地址层级和两个尺度值。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [sm100_nvf4_1sm.cu](sm100_nvf4_1sm.cu), [collective_mma_element_sf.cu](collective_mma_element_sf.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [Arguments::layout_SFB · 向主循环传递 B 的完整尺度布局](block_scaled_arguments_layout_sfb.cu)
+  - `Arguments::layout_SFB` 向主循环传递 B 的完整尺度布局
+  - 将两个批次的 B 尺度坐标绑定到主循环参数，核对每组 16 个输入共享尺度，跨批次移动 4608 个尺度。
+  - 分组主循环接收 B 的布局数组。对照两个形状不同的组，检查独立的尺度批次步距。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [collective_mma_sm1xx_block_scaled_config.cu](collective_mma_sm1xx_block_scaled_config.cu), [sm1xx_block_scaled_tile_sfb.cu](sm1xx_block_scaled_tile_sfb.cu), [sm100_ptr_array_nvf4_1sm.cu](sm100_ptr_array_nvf4_1sm.cu)
+
+- [ ] [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](sm103_block_scaled_config.cu)
+  - `Sm103BlockScaledConfig` 读取 SM103 Ultra 的尺度存储块
+  - 每组仍共享 16 个 K 元素。SM103 将 128 个 M/N 位置拆为 8×4×4，核对第 8 和第 32 个位置的尺度偏移。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm1xx_block_scaled_config.cu](sm1xx_block_scaled_config.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](sm103_block_scaled_tile_sfa.cu)
+  - `Sm103BlockScaledConfig::tile_atom_to_shape_SFA` 为 SM103 Ultra 生成 A 的尺度布局
+  - 用不同的 M、N 和两个批次核对 A 的尺度布局。每 16 个 K 输入共享同一个尺度，批次间距为 3072 个尺度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm103_block_scaled_config.cu](sm103_block_scaled_config.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](sm103_block_scaled_tile_sfb.cu)
+  - `Sm103BlockScaledConfig::tile_atom_to_shape_SFB` 为 SM103 Ultra 生成 B 的尺度布局
+  - 用不同的 M、N 和两个批次核对 B 的尺度布局。每 16 个 K 输入共享同一个尺度，批次间距为 4608 个尺度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm103_block_scaled_config.cu](sm103_block_scaled_config.cu), [make_shape.cpp](../../cute/layout/make_shape.cpp)

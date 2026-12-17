@@ -1162,7 +1162,19 @@
       "adapter_epilogue_output_op.cu",
       "linear_combination_element_output.cu",
       "linear_combination_element_compute.cu",
-      "linear_combination_element_scalar.cu"
+      "linear_combination_element_scalar.cu",
+      "sm1xx_block_scaled_config.cu",
+      "sm1xx_block_scaled_tile_sfa.cu",
+      "sm1xx_block_scaled_tile_sfb.cu",
+      "collective_mma_sm1xx_block_scaled_config.cu",
+      "collective_mma_element_sf.cu",
+      "block_scaled_arguments_ptr_sfa.cu",
+      "block_scaled_arguments_layout_sfa.cu",
+      "block_scaled_arguments_ptr_sfb.cu",
+      "block_scaled_arguments_layout_sfb.cu",
+      "sm103_block_scaled_config.cu",
+      "sm103_block_scaled_tile_sfa.cu",
+      "sm103_block_scaled_tile_sfb.cu"
     ]
   },
   {
