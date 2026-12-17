@@ -26,6 +26,12 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 用二维线程布局 (8,4) 配合值布局 (1,8). 每个线程沿第二轴取 8 个连续 half, 总线程数仍为 32.
   - 先修 [copy_atom.cpp](copy_atom.cpp), [size.cpp](../layout/size.cpp), [uint128.cpp](../tensor/uint128.cpp)
 
+- [ ] [Copy_Atom::NumValSrc · 读取单次复制的源向量宽度](copy_atom_num_val_src.cpp)
+  - `Copy_Atom::NumValSrc` 以源元素数表示每个原子线程的操作宽度
+  - 16 字节操作以 half_t 为复制元素时读取 8 个值。
+  - TiledCopy 继承原子的宽度。32 个线程的分工在此仍保留每个原子线程 8 个源值。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp)
+
 - [ ] [get_slice · 选取编号对应的线程对象](get_slice.cpp)
   - `get_slice` 按编号选取线程对应的操作对象
   - 编号 0 和 3 得到相同类型的对象, 各自保存传入的线程号.
@@ -275,6 +281,31 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - `TiledCopy` 用复制 atom、线程和值到坐标的布局、tile 形状描述整体复制计划.
   - 显式构造复制计划, 对照 make_tiled_copy 返回类型, 验证切片覆盖整个 2×2 tile.
   - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [get_slice.cpp](get_slice.cpp), [partition_s.cpp](partition_s.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
+
+- [ ] [TiledCopy::AtomLayoutSrc · 读取原子源布局](tiled_copy_atom_layout_src.cpp)
+  - `TiledCopy::AtomLayoutSrc` 返回原子内部从线程和值到源元素偏移的 CuTe 布局
+  - 对同一个 32 线程分块计划，标量原子的源布局为 1 线程 × 1 值，16 字节原子的源布局为 1 线程 × 8 个 half_t。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [tiled_copy_type.cpp](tiled_copy_type.cpp)
+
+- [ ] [TiledCopy::AtomLayoutDst · 读取原子目标布局](tiled_copy_atom_layout_dst.cpp)
+  - `TiledCopy::AtomLayoutDst` 返回原子内部从线程和值到目标元素偏移的 CuTe 布局
+  - 对同一个 32 线程分块计划，标量原子的目标布局为 1 线程 × 1 值，16 字节原子的目标布局为 1 线程 × 8 个 half_t。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [tiled_copy_type.cpp](tiled_copy_type.cpp)
+
+- [ ] [TiledCopy::AtomLayoutRef · 读取原子参考布局](tiled_copy_atom_layout_ref.cpp)
+  - `TiledCopy::AtomLayoutRef` 返回原子内部从线程和值到参考元素偏移的 CuTe 布局
+  - 对同一个 32 线程分块计划，标量原子的参考布局为 1 线程 × 1 值，16 字节原子的参考布局为 1 线程 × 8 个 half_t。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [tiled_copy_type.cpp](tiled_copy_type.cpp)
+
+- [ ] [TiledCopy::AtomNumThr · 读取原子的参与线程数](tiled_copy_atom_num_thr.cpp)
+  - `TiledCopy::AtomNumThr` 从复制原子的参考布局取得参与线程数，用静态整数类型表示
+  - 标量和 16 字节原子各由一个逻辑线程执行。组织成 32 线程的分块计划后，每个原子的线程数仍为 1。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [tiled_copy_type.cpp](tiled_copy_type.cpp)
+
+- [ ] [TiledCopy::AtomNumVal · 读取原子的参考布局的值轴长度](tiled_copy_atom_num_val.cpp)
+  - `TiledCopy::AtomNumVal` 从复制原子的参考布局取得参考布局的值轴长度，用静态整数类型表示
+  - 参考布局的值数由操作宽度和元素类型确定。标量原子对应 1 个 half_t，16 字节原子对应 8 个。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [tiled_copy_type.cpp](tiled_copy_type.cpp)
 
 - [ ] [ThrCopy · 显式表达复制计划中某个线程的视图](thr_copy.cpp)
   - `ThrCopy` 以整体 TiledCopy 与线程索引为类型参数, 从线程视角获取源或目标分片.
@@ -691,9 +722,11 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
 - [ ] [TiledCopy::Tiler_MN · 读取复制 tile 的坐标范围](tiled_copy_tiler_mn.cpp)
   - `TiledCopy::Tiler_MN` 读取复制 tile 的坐标范围
   - 2×2 的线程布局与 2×1 的每线程值布局共同复制 4×2 的坐标区域。
+  - 同一个 32 线程布局配合 (1,1) 和 (1,2) 两种每线程值布局，分别覆盖 (8,4) 和 (8,8)。
   - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [size.cpp](../layout/size.cpp)
 
 - [ ] [TiledCopy::TiledLayout_TV · 读取从线程和值到 tile 的布局](tiled_copy_tiled_layout_tv.cpp)
   - `TiledCopy::TiledLayout_TV` 读取从线程和值到 tile 的布局
   - 四条线程各复制两个值。验证 8 对 (线程, 值) 映射到 8 个互不重复的 tile 位置。
+  - 32 个线程各复制两个值。比较两个计划的映射可以确认它们采用同一线程和值分工。
   - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [size.cpp](../layout/size.cpp)

@@ -1,4 +1,4 @@
-# 学习进度 0/1342
+# 学习进度 0/1348
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -244,7 +244,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/124</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/130</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -252,6 +252,7 @@
 - ⬜ [Copy_Traits · 查看一次复制的线程数和位布局](cute/atom/copy_traits.cpp)
 - ⬜ [Copy_Atom · 一次操作对应多少个值](cute/atom/copy_atom.cpp)
 - ⬜ [make_tiled_copy · 把线程布局和值布局组合为复制计划](cute/atom/make_tiled_copy.cpp)
+- ⬜ [Copy_Atom::NumValSrc · 读取单次复制的源向量宽度](cute/atom/copy_atom_num_val_src.cpp)
 - ⬜ [get_slice · 选取编号对应的线程对象](cute/atom/get_slice.cpp)
 - ⬜ [get_thread_slice · 按编号取得复制对象](cute/atom/get_thread_slice.cpp)
 - ⬜ [partition_S · 线程从哪里读](cute/atom/partition_s.cpp)
@@ -301,6 +302,11 @@
 - ⬜ [make_tmem_copy · 将 TMEM view 分解为复制计划](cute/atom/make_tmem_copy.cpp)
 - ⬜ [DefaultCopy · 用默认复制策略处理动态步长](cute/atom/default_copy.cpp)
 - ⬜ [TiledCopy · 把复制计划表示为具名类型](cute/atom/tiled_copy_type.cpp)
+- ⬜ [TiledCopy::AtomLayoutSrc · 读取原子源布局](cute/atom/tiled_copy_atom_layout_src.cpp)
+- ⬜ [TiledCopy::AtomLayoutDst · 读取原子目标布局](cute/atom/tiled_copy_atom_layout_dst.cpp)
+- ⬜ [TiledCopy::AtomLayoutRef · 读取原子参考布局](cute/atom/tiled_copy_atom_layout_ref.cpp)
+- ⬜ [TiledCopy::AtomNumThr · 读取原子的参与线程数](cute/atom/tiled_copy_atom_num_thr.cpp)
+- ⬜ [TiledCopy::AtomNumVal · 读取原子的参考布局的值轴长度](cute/atom/tiled_copy_atom_num_val.cpp)
 - ⬜ [ThrCopy · 显式表达复制计划中某个线程的视图](cute/atom/thr_copy.cpp)
 - ⬜ [cute::ThrMMA · 用具名类型表示 MMA 的线程切片](cute/atom/thr_mma.cpp)
 - ⬜ [tile_shape · 查询 TiledMMA 的 M、N、K 覆盖](cute/atom/tile_shape.cpp)

@@ -11,7 +11,8 @@
     "TiledCopy::TiledLayout_TV": "读取从线程和值到 tile 的布局"
   },
   "knowledge_points": [
-    "四条线程各复制两个值。验证 8 对 (线程, 值) 映射到 8 个互不重复的 tile 位置。"
+    "四条线程各复制两个值。验证 8 对 (线程, 值) 映射到 8 个互不重复的 tile 位置。",
+    "32 个线程各复制两个值。比较两个计划的映射可以确认它们采用同一线程和值分工。"
   ],
   "prerequisites": [
     "cute.atom.tiled_copy_type",
@@ -39,5 +40,18 @@ int main() {
             assert(!used[index]);
             used[index] = true;
         }
+    }
+    {
+        auto threads = make_layout(make_shape(_8{}, _4{}));
+        auto values = make_layout(make_shape(_1{}, _2{}));
+        auto first = make_tiled_copy(Atom{}, threads, values);
+        using FloatAtom = Copy_Atom<UniversalCopy<float>, float>;
+        auto second = make_tiled_copy(FloatAtom{}, threads, values);
+        using First = decltype(first);
+        using Second = decltype(second);
+        static_assert(First::TiledLayout_TV{} == Second::TiledLayout_TV{});
+        constexpr auto tv = First::TiledLayout_TV{};
+        static_assert(size<0>(tv) == 32 && size<1>(tv) == 2);
+        static_assert(tv(0, 0) == 0 && tv(0, 1) == 8 && tv(8, 0) == 16);
     }
 }
