@@ -1,4 +1,4 @@
-# 学习进度 0/1432
+# 学习进度 0/1436
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1328,7 +1328,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/61</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/65</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1371,12 +1371,16 @@
 - ⬜ [DepthwiseDirect2dConvIdentityThreadblockSwizzle · 按深度卷积的通道分组安排 CTA](cutlass/conv/depthwise_direct_swizzle.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic · 激活解析迭代器的适用条件](cutlass/conv/activation_iterator_analytic.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic::ThreadMap · 取回卷积激活迭代器的线程映射](cutlass/conv/activation_iterator_analytic_thread_map.cu)
+- ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic::AccessType · 读取激活迭代器的单次访问类型](cutlass/conv/activation_iterator_analytic_access_type.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](cutlass/conv/activation_iterator_optimized.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorOptimized::ThreadMap · 取回卷积激活迭代器的线程映射](cutlass/conv/activation_iterator_optimized_thread_map.cu)
+- ⬜ [Conv2dFpropActivationTileAccessIteratorOptimized::AccessType · 读取激活迭代器的单次访问类型](cutlass/conv/activation_iterator_optimized_access_type.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](cutlass/conv/filter_iterator_analytic.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorAnalytic::ThreadMap · 取回卷积滤波器迭代器的线程映射](cutlass/conv/filter_iterator_analytic_thread_map.cu)
+- ⬜ [Conv2dFpropFilterTileAccessIteratorAnalytic::AccessType · 读取滤波器迭代器的单次访问类型](cutlass/conv/filter_iterator_analytic_access_type.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](cutlass/conv/filter_iterator_optimized.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap · 取回卷积滤波器迭代器的线程映射](cutlass/conv/filter_iterator_optimized_thread_map.cu)
+- ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized::AccessType · 读取滤波器迭代器的单次访问类型](cutlass/conv/filter_iterator_optimized_access_type.cu)
 - ⬜ [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](cutlass/conv/conv_tile_iterator.cu)
 - ⬜ [TileIterator::Fragment · 卷积输入 tile 的线程片段类型](cutlass/conv/conv_tile_iterator_fragment.cu)
 - ⬜ [DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核](cutlass/conv/default_dgrad.cu)

@@ -208,6 +208,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [activation_iterator_analytic.cu](activation_iterator_analytic.cu)
 
+- [ ] [Conv2dFpropActivationTileAccessIteratorAnalytic::AccessType · 读取激活迭代器的单次访问类型](activation_iterator_analytic_access_type.cu)
+  - `Conv2dFpropActivationTileAccessIteratorAnalytic::AccessType` 读取激活迭代器的单次访问类型。
+  - 线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [activation_iterator_analytic_thread_map.cu](activation_iterator_analytic_thread_map.cu), [tile_access_iterator_access_type.cu](../transform/tile_access_iterator_access_type.cu)
+
 - [ ] [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](activation_iterator_optimized.cu)
   - `Conv2dFpropActivationTileAccessIteratorOptimized` 激活预计算迭代器的适用条件
   - 检查 8 元素向量访问要求输入通道可整除 8。优化迭代器限制滤波器两轴均不超过 32。
@@ -219,6 +225,12 @@
   - 从激活迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
   - CUDA 目标架构 `sm_90a`
   - 先修 [activation_iterator_optimized.cu](activation_iterator_optimized.cu)
+
+- [ ] [Conv2dFpropActivationTileAccessIteratorOptimized::AccessType · 读取激活迭代器的单次访问类型](activation_iterator_optimized_access_type.cu)
+  - `Conv2dFpropActivationTileAccessIteratorOptimized::AccessType` 读取激活迭代器的单次访问类型。
+  - 线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [activation_iterator_optimized_thread_map.cu](activation_iterator_optimized_thread_map.cu), [tile_access_iterator_access_type.cu](../transform/tile_access_iterator_access_type.cu)
 
 - [ ] [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](filter_iterator_analytic.cu)
   - `Conv2dFpropFilterTileAccessIteratorAnalytic` 滤波器解析迭代器的适用条件
@@ -232,6 +244,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [filter_iterator_analytic.cu](filter_iterator_analytic.cu)
 
+- [ ] [Conv2dFpropFilterTileAccessIteratorAnalytic::AccessType · 读取滤波器迭代器的单次访问类型](filter_iterator_analytic_access_type.cu)
+  - `Conv2dFpropFilterTileAccessIteratorAnalytic::AccessType` 读取滤波器迭代器的单次访问类型。
+  - 线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [filter_iterator_analytic_thread_map.cu](filter_iterator_analytic_thread_map.cu), [tile_access_iterator_access_type.cu](../transform/tile_access_iterator_access_type.cu)
+
 - [ ] [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](filter_iterator_optimized.cu)
   - `Conv2dFpropFilterTileAccessIteratorOptimized` 滤波器预计算迭代器的适用条件
   - 检查滤波器的连续通道维度满足 8 元素向量访问。优化路径对滤波器 NHWC 布局执行同样的向量对齐检查。
@@ -243,6 +261,12 @@
   - 从滤波器迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
   - CUDA 目标架构 `sm_90a`
   - 先修 [filter_iterator_optimized.cu](filter_iterator_optimized.cu)
+
+- [ ] [Conv2dFpropFilterTileAccessIteratorOptimized::AccessType · 读取滤波器迭代器的单次访问类型](filter_iterator_optimized_access_type.cu)
+  - `Conv2dFpropFilterTileAccessIteratorOptimized::AccessType` 读取滤波器迭代器的单次访问类型。
+  - 线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [filter_iterator_optimized_thread_map.cu](filter_iterator_optimized_thread_map.cu), [tile_access_iterator_access_type.cu](../transform/tile_access_iterator_access_type.cu)
 
 - [ ] [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](conv_tile_iterator.cu)
   - `cutlass::conv::threadblock::TileIterator` 将访问迭代器封装成线程片段迭代器

@@ -24986,6 +24986,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.conv.activation_iterator_analytic_access_type",
+    "learned": false,
+    "title": "Conv2dFpropActivationTileAccessIteratorAnalytic::AccessType · 读取激活迭代器的单次访问类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropActivationTileAccessIteratorAnalytic::AccessType": "读取激活迭代器的单次访问类型。"
+    },
+    "knowledge_points": [
+      "线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.activation_iterator_analytic_thread_map",
+      "cutlass.transform.tile_access_iterator_access_type"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.conv.activation_iterator_optimized",
     "learned": false,
     "title": "Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件",
@@ -25029,6 +25049,26 @@
     ],
     "prerequisites": [
       "cutlass.conv.activation_iterator_optimized"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.activation_iterator_optimized_access_type",
+    "learned": false,
+    "title": "Conv2dFpropActivationTileAccessIteratorOptimized::AccessType · 读取激活迭代器的单次访问类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropActivationTileAccessIteratorOptimized::AccessType": "读取激活迭代器的单次访问类型。"
+    },
+    "knowledge_points": [
+      "线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.activation_iterator_optimized_thread_map",
+      "cutlass.transform.tile_access_iterator_access_type"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -25080,6 +25120,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.conv.filter_iterator_analytic_access_type",
+    "learned": false,
+    "title": "Conv2dFpropFilterTileAccessIteratorAnalytic::AccessType · 读取滤波器迭代器的单次访问类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropFilterTileAccessIteratorAnalytic::AccessType": "读取滤波器迭代器的单次访问类型。"
+    },
+    "knowledge_points": [
+      "线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.filter_iterator_analytic_thread_map",
+      "cutlass.transform.tile_access_iterator_access_type"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.conv.filter_iterator_optimized",
     "learned": false,
     "title": "Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件",
@@ -25123,6 +25183,26 @@
     ],
     "prerequisites": [
       "cutlass.conv.filter_iterator_optimized"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.filter_iterator_optimized_access_type",
+    "learned": false,
+    "title": "Conv2dFpropFilterTileAccessIteratorOptimized::AccessType · 读取滤波器迭代器的单次访问类型",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropFilterTileAccessIteratorOptimized::AccessType": "读取滤波器迭代器的单次访问类型。"
+    },
+    "knowledge_points": [
+      "线程图为每线程安排八个 FP16 元素。默认一次访问八个元素，显式使用四元素类型时拆成两次访问。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.filter_iterator_optimized_thread_map",
+      "cutlass.transform.tile_access_iterator_access_type"
     ],
     "cuda_arch": "sm_90a"
   },
