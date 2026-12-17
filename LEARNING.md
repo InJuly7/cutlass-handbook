@@ -1,4 +1,4 @@
-# 学习进度 0/1248
+# 学习进度 0/1249
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -574,7 +574,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/42</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/43</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -620,6 +620,7 @@
 - ⬜ [PitchLinear · 把连续坐标映射到带行间填充的地址](cutlass/layout/pitch_linear_layout.cpp)
 - ⬜ [ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射](cutlass/layout/column_major_tensor_op_congruous.cpp)
 - ⬜ [TensorRef::add_pointer_offset · 按元素调整引用的基地址](cutlass/layout/tensor_ref_add_pointer_offset.cpp)
+- ⬜ [TensorRef::reset · 重新绑定指针和布局](cutlass/layout/tensor_ref_reset.cu)
 
 </details>
 

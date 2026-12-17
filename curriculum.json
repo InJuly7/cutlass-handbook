@@ -617,7 +617,8 @@
       "pitch_linear_shape.cpp",
       "pitch_linear_layout.cpp",
       "column_major_tensor_op_congruous.cpp",
-      "tensor_ref_add_pointer_offset.cpp"
+      "tensor_ref_add_pointer_offset.cpp",
+      "tensor_ref_reset.cu"
     ]
   },
   {

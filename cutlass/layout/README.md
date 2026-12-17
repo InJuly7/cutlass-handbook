@@ -216,3 +216,9 @@
   - `TensorRef::add_pointer_offset` 按元素调整引用的基地址
   - 正负偏移都以元素计数，原行距保持有效。修改引用中的坐标会写入调整后对应的数组位置。
   - 先修 [tensor_ref.cpp](tensor_ref.cpp)
+
+- [ ] [TensorRef::reset · 重新绑定指针和布局](tensor_ref_reset.cu)
+  - `TensorRef::reset` 重绑定已有张量引用的地址，可同时替换布局
+  - 一个 warp 核对两个重载。仅传指针时保持原行距 4，再传显式布局时以行距 6 访问第二个缓冲区。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_ref.cpp](tensor_ref.cpp), [row_major.cpp](row_major.cpp), [matrix_coord.cpp](matrix_coord.cpp)

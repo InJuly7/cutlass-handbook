@@ -10893,6 +10893,27 @@
     ]
   },
   {
+    "id": "cutlass.layout.tensor_ref_reset",
+    "learned": false,
+    "title": "TensorRef::reset · 重新绑定指针和布局",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorRef::reset": "重绑定已有张量引用的地址，可同时替换布局"
+    },
+    "knowledge_points": [
+      "一个 warp 核对两个重载。仅传指针时保持原行距 4，再传显式布局时以行距 6 访问第二个缓冲区。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.row_major",
+      "cutlass.layout.matrix_coord"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
     "learned": false,
     "title": "PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问",
