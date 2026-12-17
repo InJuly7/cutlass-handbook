@@ -44,3 +44,21 @@
   - `PredicatedTileAccessIteratorParams` 预计算移到下一次访问及下一 tile 的字节增量
   - 以 32 位元素和 40 元素 pitch 比较沿两个轴推进时的字节数，包括从最后一次访问跳到下一 tile。
   - 先修 [predicated_tile_access_iterator_desc.cpp](predicated_tile_access_iterator_desc.cpp)
+
+- [ ] [PredicatedVectorAccessIterator · 从向量中取得带边界谓词的读地址](predicated_vector_access_iterator.cu)
+  - `PredicatedVectorAccessIterator` 从向量中取得带边界谓词的读地址
+  - 验证每四个 lane 共享同一列向量分工，逻辑长度 20 的偏置向量中仅有效的二元访问可读。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_shape.cpp](../layout/matrix_shape.cpp)
+
+- [ ] [VectorIterator · 把向量访问聚合为每个 lane 的寄存器片段](vector_iterator.cu)
+  - `VectorIterator` 把向量访问聚合为每个 lane 的寄存器片段
+  - 将 20 个有效值从偏置向量载入，按访问顺序重组成完整输出并核对屏蔽位置填零。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_shape.cpp](../layout/matrix_shape.cpp), [predicated_vector_access_iterator.cu](predicated_vector_access_iterator.cu)
+
+- [ ] [PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词](predicated_tile_access_iterator_predicates.cu)
+  - `PredicatedTileAccessIteratorPredicates` 独立计算每次 tile 访问的边界谓词
+  - 对 32 列 tile 的 19 列逻辑范围核对每个 lane 的掩码，然后清空并重新启用掩码。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [aligned_array.cpp](../numeric/aligned_array.cpp), [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)

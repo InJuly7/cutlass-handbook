@@ -30,3 +30,15 @@
   - 一个 warp 从 16×16 的 A tile 装入 FP16 片段，按 lane 与行八元组的关系逐项核对。
   - CUDA 目标架构 `sm_90a`
   - 先修 [matrix_shape.cpp](../../layout/matrix_shape.cpp), [operand.cpp](../operand.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](mma_simt_tile_iterator.cu)
+  - `MmaSimtTileIterator` 按 SIMT lane 布局读取每个线程的矩阵块
+  - 在 16×32 输入上逐项核对每 lane 的 4×4 累加块，列轴 lane 按两行交错。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt_policy.cpp](mma_simt_policy.cpp), [operand.cpp](../operand.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
+
+- [ ] [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](mma_tensor_op_fragment_iterator.cu)
+  - `MmaTensorOpFragmentIterator` 将第一个 GEMM 的累加片段分段变换为后续计算输入
+  - 把 16×16 warp 累加器分成两个 16×8 片段，核对每段的值乘 alpha 后按顺序读出。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../gemm_shape.cu), [linear_combination.cu](../linear_combination.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp)

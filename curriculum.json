@@ -612,7 +612,10 @@
       "regular_tile_iterator.cu",
       "predicated_tile_access_iterator_desc.cpp",
       "make_predicated_tile_access_iterator_desc.cpp",
-      "predicated_tile_access_iterator_params.cpp"
+      "predicated_tile_access_iterator_params.cpp",
+      "predicated_vector_access_iterator.cu",
+      "vector_iterator.cu",
+      "predicated_tile_access_iterator_predicates.cu"
     ]
   },
   {
@@ -1256,7 +1259,11 @@
     "summary": "从输出线程映射生成迭代器的多级读写步距。",
     "demos": [
       "make_output_tile_thread_map_desc.cu",
-      "predicated_tile_iterator_params.cu"
+      "predicated_tile_iterator_params.cu",
+      "output_predicated_tile_iterator.cu",
+      "shared_load_iterator.cu",
+      "epilogue_visitor_softmax.cu",
+      "epilogue_with_visitor_from_existing_epilogue.cu"
     ]
   },
   {
@@ -1268,7 +1275,9 @@
       "mma_tensor_op_accumulator_tile_iterator.cu",
       "mma_simt_policy.cpp",
       "mma_simt.cu",
-      "mma_tensor_op_multiplicand_tile_iterator_canonical.cu"
+      "mma_tensor_op_multiplicand_tile_iterator_canonical.cu",
+      "mma_simt_tile_iterator.cu",
+      "mma_tensor_op_fragment_iterator.cu"
     ]
   },
   {
@@ -1287,7 +1296,9 @@
       "fragment_iterator_simt.cu",
       "fragment_iterator_tensor_op.cu",
       "tile_iterator_tensor_op_canonical.cu",
-      "tile_iterator_simt_canonical.cu"
+      "tile_iterator_simt_canonical.cu",
+      "fragment_iterator_complex_tensor_op.cu",
+      "tile_iterator_tensor_op.cu"
     ]
   },
   {

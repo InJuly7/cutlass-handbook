@@ -10651,6 +10651,67 @@
     ]
   },
   {
+    "id": "cutlass.transform.predicated_vector_access_iterator",
+    "learned": false,
+    "title": "PredicatedVectorAccessIterator · 从向量中取得带边界谓词的读地址",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedVectorAccessIterator": "从向量中取得带边界谓词的读地址"
+    },
+    "knowledge_points": [
+      "验证每四个 lane 共享同一列向量分工，逻辑长度 20 的偏置向量中仅有效的二元访问可读。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.vector_iterator",
+    "learned": false,
+    "title": "VectorIterator · 把向量访问聚合为每个 lane 的寄存器片段",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VectorIterator": "把向量访问聚合为每个 lane 的寄存器片段"
+    },
+    "knowledge_points": [
+      "将 20 个有效值从偏置向量载入，按访问顺序重组成完整输出并核对屏蔽位置填零。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_shape",
+      "cutlass.transform.predicated_vector_access_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.predicated_tile_access_iterator_predicates",
+    "learned": false,
+    "title": "PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileAccessIteratorPredicates": "独立计算每次 tile 访问的边界谓词"
+    },
+    "knowledge_points": [
+      "对 32 列 tile 的 19 列逻辑范围核对每个 lane 的掩码，然后清空并重新启用掩码。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.aligned_array",
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.arch.ldsm",
     "learned": false,
     "title": "cutlass::arch::ldsm · 从共享内存加载 warp 矩阵片段",
@@ -22534,6 +22595,103 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.output_predicated_tile_iterator",
+    "learned": false,
+    "title": "cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::epilogue::threadblock::PredicatedTileIterator": "按 epilogue 线程图只写有效的输出矩阵区域"
+    },
+    "knowledge_points": [
+      "用一个 warp 写入 32×32 输出 tile 的 29×30 区域，核对保留边缘的哨兵值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.shared_load_iterator",
+    "learned": false,
+    "title": "SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SharedLoadIterator": "依输出线程映射读取 epilogue 的共享内存片段"
+    },
+    "knowledge_points": [
+      "将紧凑输出映射所需的共享 tile 写入已知值，逐 lane 比较片段在共享内存中的坐标和值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.epilogue_visitor_softmax",
+    "learned": false,
+    "title": "EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueVisitorSoftmax": "在 epilogue 中同时写出 GEMM 值及行最大值和指数和"
+    },
+    "knowledge_points": [
+      "单个 warp 调用 visitor 的行、步与片段回调，逐项验证 4×32 GEMM 片段，并独立核对每行最大值和指数和。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_kernel",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.scale_type",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t",
+      "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.epilogue_with_visitor_from_existing_epilogue",
+    "learned": false,
+    "title": "EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueWithVisitorFromExistingEpilogue": "把旧式 GEMM 的尾处理改接到 visitor"
+    },
+    "knowledge_points": [
+      "从现有 SM80 epilogue 继承累加器、共享内存迭代器及线程交换方式，并确认生成类型接受 Softmax visitor。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_kernel",
+      "cutlass.epilogue.threadblock.epilogue_visitor_softmax",
+      "cutlass.conv.identity_swizzle",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.op_multiply_add",
+      "cutlass.gemm.scale_type",
+      "cutlass.epilogue.threadblock.shared_load_iterator",
+      "cutlass.gemm.sm80",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator",
     "learned": false,
     "title": "MmaTensorOpMultiplicandTileIterator · 从乘数角色和指令 tile 确定 warp 的输入迭代器",
@@ -22640,6 +22798,50 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.warp.mma_simt_tile_iterator",
+    "learned": false,
+    "title": "MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtTileIterator": "按 SIMT lane 布局读取每个线程的矩阵块"
+    },
+    "knowledge_points": [
+      "在 16×32 输入上逐项核对每 lane 的 4×4 累加块，列轴 lane 按两行交错。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.warp.mma_simt_policy",
+      "cutlass.gemm.operand",
+      "cutlass.layout.rowmajorinterleaved"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_fragment_iterator",
+    "learned": false,
+    "title": "MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpFragmentIterator": "将第一个 GEMM 的累加片段分段变换为后续计算输入"
+    },
+    "knowledge_points": [
+      "把 16×16 warp 累加器分成两个 16×8 片段，核对每段的值乘 alpha 后按顺序读出。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.linear_combination",
+      "cutlass.layout.matrix_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.transform.warp.vector_fragment_iterator",
     "learned": false,
     "title": "VectorFragmentIterator · 从线程块向量片段中切出连续的 warp 输入切片",
@@ -22742,6 +22944,45 @@
       "cutlass.gemm.warp.mma_simt",
       "cutlass.gemm.warp.mma_simt_policy",
       "cutlass.layout.rowmajorinterleaved"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.fragment_iterator_complex_tensor_op",
+    "learned": false,
+    "title": "FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FragmentIteratorComplexTensorOp": "把独立累加的实部和虚部重新组成复数片段"
+    },
+    "knowledge_points": [
+      "在两次读取中分别核对两个输出的实部和虚部，覆盖全部四个复数累加值。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_tensor_op",
+    "learned": false,
+    "title": "TileIteratorTensorOp · 按 TensorOp 的线程分工读写带填充的共享内存 tile",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorTensorOp": "按 TensorOp 的线程分工读写带填充的共享内存 tile"
+    },
+    "knowledge_points": [
+      "用一个 warp 写入间距为 16 的 8×8 逻辑 tile，再由不同 lane 读回。核对物理填充和读取值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape"
     ],
     "cuda_arch": "sm_90a"
   },

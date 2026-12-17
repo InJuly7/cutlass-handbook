@@ -25,3 +25,15 @@
   - 一个 warp 从四个相邻行位置依次写入片段，对 16×32 行主序输出逐元素核对。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [mma_simt.cu](../../gemm/warp/mma_simt.cu), [mma_simt_policy.cpp](../../gemm/warp/mma_simt_policy.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp)
+
+- [ ] [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](fragment_iterator_complex_tensor_op.cu)
+  - `FragmentIteratorComplexTensorOp` 把独立累加的实部和虚部重新组成复数片段
+  - 在两次读取中分别核对两个输出的实部和虚部，覆盖全部四个复数累加值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../../numeric/array.cpp), [gemm_shape.cu](../../gemm/gemm_shape.cu)
+
+- [ ] [TileIteratorTensorOp · 按 TensorOp 的线程分工读写带填充的共享内存 tile](tile_iterator_tensor_op.cu)
+  - `TileIteratorTensorOp` 按 TensorOp 的线程分工读写带填充的共享内存 tile
+  - 用一个 warp 写入间距为 16 的 8×8 逻辑 tile，再由不同 lane 读回。核对物理填充和读取值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu)

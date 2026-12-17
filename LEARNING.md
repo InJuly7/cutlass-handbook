@@ -1,4 +1,4 @@
-# 学习进度 0/1140
+# 学习进度 0/1151
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -603,7 +603,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/8</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/11</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -615,6 +615,9 @@
 - ⬜ [PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状](cutlass/transform/predicated_tile_access_iterator_desc.cpp)
 - ⬜ [MakePredicatedTileAccessIteratorDesc · 从布局和线程映射生成访问迭代器描述符](cutlass/transform/make_predicated_tile_access_iterator_desc.cpp)
 - ⬜ [PredicatedTileAccessIteratorParams · 预计算移到下一次访问及下一 tile 的字节增量](cutlass/transform/predicated_tile_access_iterator_params.cpp)
+- ⬜ [PredicatedVectorAccessIterator · 从向量中取得带边界谓词的读地址](cutlass/transform/predicated_vector_access_iterator.cu)
+- ⬜ [VectorIterator · 把向量访问聚合为每个 lane 的寄存器片段](cutlass/transform/vector_iterator.cu)
+- ⬜ [PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词](cutlass/transform/predicated_tile_access_iterator_predicates.cu)
 
 </details>
 
@@ -1253,16 +1256,20 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/2</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/6</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
 - ⬜ [make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述](cutlass/epilogue/threadblock/make_output_tile_thread_map_desc.cu)
 - ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
+- ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
+- ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
+- ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
+- ⬜ [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](cutlass/epilogue/threadblock/epilogue_with_visitor_from_existing_epilogue.cu)
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/5</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/7</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1271,6 +1278,8 @@
 - ⬜ [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](cutlass/gemm/warp/mma_simt_policy.cpp)
 - ⬜ [MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算](cutlass/gemm/warp/mma_simt.cu)
 - ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical · 从标准行主序矩阵装入 TensorOp 的 A 片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical.cu)
+- ⬜ [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](cutlass/gemm/warp/mma_simt_tile_iterator.cu)
+- ⬜ [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](cutlass/gemm/warp/mma_tensor_op_fragment_iterator.cu)
 
 </details>
 
@@ -1282,7 +1291,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/4</summary>
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/6</summary>
 
 [主题说明](cutlass/epilogue/warp/README.md)
 
@@ -1290,6 +1299,8 @@
 - ⬜ [FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段](cutlass/epilogue/warp/fragment_iterator_tensor_op.cu)
 - ⬜ [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](cutlass/epilogue/warp/tile_iterator_tensor_op_canonical.cu)
 - ⬜ [TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵](cutlass/epilogue/warp/tile_iterator_simt_canonical.cu)
+- ⬜ [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.cu)
+- ⬜ [TileIteratorTensorOp · 按 TensorOp 的线程分工读写带填充的共享内存 tile](cutlass/epilogue/warp/tile_iterator_tensor_op.cu)
 
 </details>
 
