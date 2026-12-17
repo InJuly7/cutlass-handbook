@@ -47,6 +47,11 @@
   - 核对逻辑位宽和 8 个值的打包字节数. 改写中间位置后, 核对相邻量化值保持.
   - 先修 [array.cpp](array.cpp), [sizeof_bits.cpp](sizeof_bits.cpp)
 
+- [ ] [cutlass::fast_max · 取较大值](fast_max.cpp)
+  - `cutlass::fast_max` 通用模板比较两个同类型元素. float 特化调用 fmaxf.
+  - 验证整数和浮点上界. float 的一个输入为 NaN 时返回另一个数.
+  - 先修 无
+
 - [ ] [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](sizeof_bits_v.cpp)
   - `cute::sizeof_bits_v` 查询 CUTLASS 元素类型的逻辑位宽, 可用于计算打包数据或事务的字节数.
   - 16 个 int4 元素打包后占 8 字节. 16 个 half 元素占 32 字节.

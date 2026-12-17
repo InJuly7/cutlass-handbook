@@ -22,6 +22,11 @@
   - 相同输入返回 true. 只改最后一项后返回 false.
   - 先修 [device_allocation.cu](device_allocation.cu)
 
+- [ ] [BlockCompareRelativelyEqual · 按容差比较设备缓冲区](block_compare_relatively_equal.cu)
+  - `BlockCompareRelativelyEqual` 比较两个连续设备缓冲区. 浮点差值由 epsilon 与元素量级决定, 接近零时使用 nonzero_floor.
+  - 验证轻微扰动的非零元素与近零元素均可通过, 只增大近零误差后比较失败.
+  - 先修 [block_compare_equal.cu](block_compare_equal.cu)
+
 - [ ] [BlockFillRandomUniform · 生成范围内的均匀随机元素](block_fill_uniform.cu)
   - `BlockFillRandomUniform` 按指定种子、范围、元素数填充一段设备存储. 调用参数中上界在下界之前.
   - 把 [-2,3] 的 32 个结果回读主机, 逐项检查范围.

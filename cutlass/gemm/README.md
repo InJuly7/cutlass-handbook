@@ -52,6 +52,11 @@
   - kGemm 的第三个参数是拆分数. 设为 1 时不拆 K. 这里只查询工作区.
   - 先修 [run.cu](run.cu), [row_major.cpp](../layout/row_major.cpp), [universal_mode.cpp](universal_mode.cpp)
 
+- [ ] [GemmUniversal::Arguments · 绑定通用 GEMM 的批次地址](gemm_universal_arguments.cu)
+  - `GemmUniversal::Arguments` 将调用模式、问题形状、批次数和四个矩阵的地址与步长绑定到一次设备 GEMM.
+  - 验证批次步长与矩阵行步长独立保存. A 的两批数据之间留有填充, B 的零批次步长让两批引用同一地址.
+  - 先修 [gemm_universal.cu](gemm_universal.cu)
+
 - [ ] [组合 · 验证矩阵跨度与行步长](universal_call.cu)
   - kGemm 的第三个参数设为 1, 表示不拆 K. batch_stride 跨矩阵, leading dimension 跨行
   - can_implement 后查询工作区, initialize 再运行. C 和 D 分开存放, 检查 C 保持不变
@@ -135,6 +140,18 @@
 - [ ] [组合 · 绑定步长并提交适配器](adapter_call.cu)
   - A 和 B 的归约轴长度为 64. 旧 C 值为 3, 所有结果应为 2×64+3.
   - 先修 [universal_adapter.cu](universal_adapter.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp), [host_tensor.cu](host_tensor.cu), [sync_host.cu](sync_host.cu)
+
+- [ ] [GemmUniversalAdapter::initialize · 登记工作区和设备参数](adapter_initialize.cu)
+  - `GemmUniversalAdapter::initialize` 在提交 kernel 之前绑定参数、准备工作区和 kernel 属性.
+  - 对输出写入哨兵值, 验证初始化成功且同步后输出仍保持该值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [adapter_call.cu](adapter_call.cu)
+
+- [ ] [GemmUniversalAdapter::run · 启动已登记的设备操作](adapter_run.cu)
+  - `GemmUniversalAdapter::run` 使用适配器保存的参数启动 kernel. 参数有效时可重复提交.
+  - 保持形状、步长和设备指针固定, 只更新 A 缓冲区内容. 第二次 run 读到新的 A 并覆盖整个输出.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [adapter_initialize.cu](adapter_initialize.cu)
 
 - [ ] [GemmShape · 静态块的三个轴](gemm_shape.cu)
   - `GemmShape` 把 M,N,K 三个常量编码成分块类型

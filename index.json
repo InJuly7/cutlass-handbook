@@ -877,6 +877,22 @@
     ]
   },
   {
+    "id": "cutlass.numeric.fast_max",
+    "learned": false,
+    "title": "cutlass::fast_max · 取较大值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::fast_max": "通用模板比较两个同类型元素. float 特化调用 fmaxf."
+    },
+    "knowledge_points": [
+      "验证整数和浮点上界. float 的一个输入为 NaN 时返回另一个数."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.numeric.sizeof_bits_v",
     "learned": false,
     "title": "cute::sizeof_bits_v · 按逻辑位宽计算打包字节数",
@@ -3904,6 +3920,24 @@
     ]
   },
   {
+    "id": "cutlass.runtime.block_compare_relatively_equal",
+    "learned": false,
+    "title": "BlockCompareRelativelyEqual · 按容差比较设备缓冲区",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BlockCompareRelativelyEqual": "比较两个连续设备缓冲区. 浮点差值由 epsilon 与元素量级决定, 接近零时使用 nonzero_floor."
+    },
+    "knowledge_points": [
+      "验证轻微扰动的非零元素与近零元素均可通过, 只增大近零误差后比较失败."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.block_compare_equal"
+    ]
+  },
+  {
     "id": "cutlass.runtime.block_fill_uniform",
     "learned": false,
     "title": "BlockFillRandomUniform · 生成范围内的均匀随机元素",
@@ -6604,6 +6638,24 @@
     ]
   },
   {
+    "id": "cutlass.gemm.gemm_universal_arguments",
+    "learned": false,
+    "title": "GemmUniversal::Arguments · 绑定通用 GEMM 的批次地址",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::Arguments": "将调用模式、问题形状、批次数和四个矩阵的地址与步长绑定到一次设备 GEMM."
+    },
+    "knowledge_points": [
+      "验证批次步长与矩阵行步长独立保存. A 的两批数据之间留有填充, B 的零批次步长让两批引用同一地址."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_universal"
+    ]
+  },
+  {
     "id": "cutlass.gemm.universal_call",
     "learned": false,
     "title": "组合 · 验证矩阵跨度与行步长",
@@ -6904,6 +6956,44 @@
       "cutlass.layout.make_cute_packed_stride",
       "cutlass.gemm.host_tensor",
       "cutlass.gemm.sync_host"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.adapter_initialize",
+    "learned": false,
+    "title": "GemmUniversalAdapter::initialize · 登记工作区和设备参数",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter::initialize": "在提交 kernel 之前绑定参数、准备工作区和 kernel 属性."
+    },
+    "knowledge_points": [
+      "对输出写入哨兵值, 验证初始化成功且同步后输出仍保持该值."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.adapter_call"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.adapter_run",
+    "learned": false,
+    "title": "GemmUniversalAdapter::run · 启动已登记的设备操作",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter::run": "使用适配器保存的参数启动 kernel. 参数有效时可重复提交."
+    },
+    "knowledge_points": [
+      "保持形状、步长和设备指针固定, 只更新 A 缓冲区内容. 第二次 run 读到新的 A 并覆盖整个输出."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.adapter_initialize"
     ]
   },
   {

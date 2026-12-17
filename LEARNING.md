@@ -1,4 +1,4 @@
-# 学习进度 0/437
+# 学习进度 0/442
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -48,7 +48,7 @@
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/12</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/13</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -61,6 +61,7 @@
 - ⬜ [float_e5m2_t · 浮点元素的存储宽度](cutlass/numeric/fp8_e5m2.cpp)
 - ⬜ [int4b_t · 用 4 位表示量化权重](cutlass/numeric/int4.cpp)
 - ⬜ [uint4b_t · 用 4 位表示量化权重](cutlass/numeric/uint4.cpp)
+- ⬜ [cutlass::fast_max · 取较大值](cutlass/numeric/fast_max.cpp)
 - ⬜ [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](cutlass/numeric/sizeof_bits_v.cpp)
 - ⬜ [float_e2m1_t · 表示有符号的四位浮点输入](cutlass/numeric/float_e2m1_t.cpp)
 - ⬜ [float_ue8m0_t · 用八位指数表示正的缩放因子](cutlass/numeric/float_ue8m0_t.cpp)
@@ -248,7 +249,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/10</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/11</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -256,6 +257,7 @@
 - ⬜ [DeviceAllocation · 持有可重置的设备存储](cutlass/runtime/device_allocation.cu)
 - ⬜ [KernelHardwareInfo · 读取设备的 SM 数量](cutlass/runtime/kernel_info.cu)
 - ⬜ [BlockCompareEqual · 验证设备缓冲区的逐位相等](cutlass/runtime/block_compare_equal.cu)
+- ⬜ [BlockCompareRelativelyEqual · 按容差比较设备缓冲区](cutlass/runtime/block_compare_relatively_equal.cu)
 - ⬜ [BlockFillRandomUniform · 生成范围内的均匀随机元素](cutlass/runtime/block_fill_uniform.cu)
 - ⬜ [canonical_lane_idx · 取得 warp 内的 lane 编号](cutlass/runtime/canonical_lane_idx.cu)
 - ⬜ [cutlass::arch::LaneId · 读取 warp 内的硬件 lane 编号](cutlass/runtime/arch_lane_id.cu)
@@ -435,7 +437,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/75</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/78</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -449,6 +451,7 @@
 - ⬜ [run · 提交已经初始化的操作](cutlass/gemm/run.cu)
 - ⬜ [GemmUniversalMode · 选择单次、批量或分组调用](cutlass/gemm/universal_mode.cpp)
 - ⬜ [device::GemmUniversal · 配置通用调用模式](cutlass/gemm/gemm_universal.cu)
+- ⬜ [GemmUniversal::Arguments · 绑定通用 GEMM 的批次地址](cutlass/gemm/gemm_universal_arguments.cu)
 - ⬜ [组合 · 验证矩阵跨度与行步长](cutlass/gemm/universal_call.cu)
 - ⬜ [StageCountAutoCarveout · 预留共享存储容量](cutlass/gemm/stage_count.cu)
 - ⬜ [Sm80 · 目标架构标签](cutlass/gemm/sm80.cpp)
@@ -466,6 +469,8 @@
 - ⬜ [sync_device · 把主机副本复制到设备](cutlass/gemm/sync_device.cu)
 - ⬜ [sync_host · 从设备恢复主机副本](cutlass/gemm/sync_host.cu)
 - ⬜ [组合 · 绑定步长并提交适配器](cutlass/gemm/adapter_call.cu)
+- ⬜ [GemmUniversalAdapter::initialize · 登记工作区和设备参数](cutlass/gemm/adapter_initialize.cu)
+- ⬜ [GemmUniversalAdapter::run · 启动已登记的设备操作](cutlass/gemm/adapter_run.cu)
 - ⬜ [GemmShape · 静态块的三个轴](cutlass/gemm/gemm_shape.cu)
 - ⬜ [LinearCombination · 每次处理的元素数](cutlass/gemm/linear_combination.cu)
 - ⬜ [GroupScheduleMode · 分组调度发生在哪里](cutlass/gemm/group_schedule.cu)
