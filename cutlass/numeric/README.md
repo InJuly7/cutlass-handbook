@@ -122,3 +122,9 @@
   - `nv_float4_t` 为主循环构建器同时提供 NVFP4 的数据元素类型与缩放因子类型。
   - 核对 DataType 为 float_e2m1_t，ScaleFactorType 为 float_ue4m3_t。
   - 先修 [float_e2m1_t.cpp](float_e2m1_t.cpp), [float_ue4m3_t.cpp](float_ue4m3_t.cpp)
+
+- [ ] [AlignedBuffer · 保留静态容量和起始地址对齐](aligned_buffer.cu)
+  - `AlignedBuffer` 以指定字节对齐保存固定数量的元素，按逻辑元素位宽计算所占存储。
+  - 核对默认和显式对齐，并验证 5 个 4 位元素需要 3 字节的逻辑存储。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [uint4.cpp](uint4.cpp)

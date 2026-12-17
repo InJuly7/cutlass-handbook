@@ -10,11 +10,13 @@
 - [ ] [RowMajor::packed · 行主序的行距](row_major.cpp)
   - `RowMajor::packed` 由矩阵形状构造连续行主序布局, 行步长等于列数
   - 3×4 矩阵的主维步长为 4.
+  - 显式传入带填充的行距 6，核对坐标 (2, 3) 的偏移。
   - 先修 [stride.cpp](../../cute/layout/stride.cpp)
 
 - [ ] [ColumnMajor::packed · 列主序的列距](column_major.cpp)
   - `ColumnMajor::packed` 构造连续列主序布局, 列步长等于行数
   - 3×4 矩阵的主维步长为 3.
+  - 显式传入带填充的列距 6，核对坐标 (2, 3) 的偏移。
   - 先修 [stride.cpp](../../cute/layout/stride.cpp)
 
 - [ ] [组合 · 比较两种布局的对齐条件](packed.cpp)
@@ -136,4 +138,9 @@
 - [ ] [TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局](tensorop_multiplicand_crosswise.cpp)
   - `TensorOpMultiplicandCrosswise` 通过元素位宽和 Crosswise 参数选择适合 Tensor Core 加载的地址排列。
   - 核对一次 128 位访问包含 1 个元素，并检查 packed 保留连续维的长度 8 作为步长。
+  - 先修 [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [PackedVectorLayout · 表示紧凑的一维向量](packed_vector_layout.cpp)
+  - `PackedVectorLayout` 一维坐标直接映射为元素偏移，跨度固定为 1。
+  - 用长度 7 的向量核对元素偏移、跨度和所需元素数。
   - 先修 [stride.cpp](../../cute/layout/stride.cpp)

@@ -795,6 +795,24 @@
     ]
   },
   {
+    "id": "cute.layout.replace",
+    "learned": false,
+    "title": "cute::replace · 替换形状或步长的一个轴",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::replace": "按编译期下标替换一个轴，保留其他轴的值和结构。"
+    },
+    "knowledge_points": [
+      "替换第二轴的嵌套形状，核对两侧的静态轴保持原值。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_shape"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1216,6 +1234,25 @@
     "prerequisites": [
       "cutlass.numeric.float_e2m1_t",
       "cutlass.numeric.float_ue4m3_t"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.aligned_buffer",
+    "learned": false,
+    "title": "AlignedBuffer · 保留静态容量和起始地址对齐",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "AlignedBuffer": "以指定字节对齐保存固定数量的元素，按逻辑元素位宽计算所占存储。"
+    },
+    "knowledge_points": [
+      "核对默认和显式对齐，并验证 5 个 4 位元素需要 3 字节的逻辑存储。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.uint4"
     ]
   },
   {
@@ -2249,6 +2286,24 @@
       "cute.algorithm.gemm",
       "cute.algorithm.online_attention",
       "cute.layout.make_stride"
+    ]
+  },
+  {
+    "id": "cute.algorithm.auto_vectorizing_copy",
+    "learned": false,
+    "title": "AutoVectorizingCopy · 选择默认的高对齐复制策略",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AutoVectorizingCopy": "使用 128 位对齐假设，让复制算法按源和目标布局选择向量宽度。"
+    },
+    "knowledge_points": [
+      "对齐源与目标的起始地址，实际复制 8 个整数并验证结果。"
+    ],
+    "prerequisites": [
+      "cute.algorithm.auto_vector"
     ]
   },
   {
@@ -5134,7 +5189,8 @@
       "RowMajor::packed": "由矩阵形状构造连续行主序布局, 行步长等于列数"
     },
     "knowledge_points": [
-      "3×4 矩阵的主维步长为 4."
+      "3×4 矩阵的主维步长为 4.",
+      "显式传入带填充的行距 6，核对坐标 (2, 3) 的偏移。"
     ],
     "prerequisites": [
       "cute.layout.stride"
@@ -5152,7 +5208,8 @@
       "ColumnMajor::packed": "构造连续列主序布局, 列步长等于行数"
     },
     "knowledge_points": [
-      "3×4 矩阵的主维步长为 3."
+      "3×4 矩阵的主维步长为 3.",
+      "显式传入带填充的列距 6，核对坐标 (2, 3) 的偏移。"
     ],
     "prerequisites": [
       "cute.layout.stride"
@@ -5583,6 +5640,24 @@
     },
     "knowledge_points": [
       "核对一次 128 位访问包含 1 个元素，并检查 packed 保留连续维的长度 8 作为步长。"
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
+    ]
+  },
+  {
+    "id": "cutlass.layout.packed_vector_layout",
+    "learned": false,
+    "title": "PackedVectorLayout · 表示紧凑的一维向量",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "PackedVectorLayout": "一维坐标直接映射为元素偏移，跨度固定为 1。"
+    },
+    "knowledge_points": [
+      "用长度 7 的向量核对元素偏移、跨度和所需元素数。"
     ],
     "prerequisites": [
       "cute.layout.stride"
@@ -6572,6 +6647,42 @@
     ]
   },
   {
+    "id": "cutlass.pipeline.barrier_status",
+    "learned": false,
+    "title": "BarrierStatus · 表示屏障探测的结果",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "BarrierStatus": "用枚举区分当前阶段已完成和仍须等待。"
+    },
+    "knowledge_points": [
+      "把布尔探测结果转换成枚举并验证已完成和未完成两种情况。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.pipeline.consumer_token",
+    "learned": false,
+    "title": "ConsumerToken · 把探测状态交给消费者",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "ConsumerToken": "保存消费者探测某一阶段时取得的屏障状态，可传给后续等待操作。"
+    },
+    "knowledge_points": [
+      "从两种 BarrierStatus 构造令牌，分别验证其比较结果。"
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.barrier_status"
+    ]
+  },
+  {
     "id": "cutlass.pipeline.consumer_try_wait",
     "learned": false,
     "title": "consumer_try_wait · 取得槽位等待令牌",
@@ -6586,7 +6697,8 @@
       "提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接."
     ],
     "prerequisites": [
-      "cutlass.pipeline.producer_commit"
+      "cutlass.pipeline.producer_commit",
+      "cutlass.pipeline.consumer_token"
     ]
   },
   {
@@ -8755,6 +8867,23 @@
     ]
   },
   {
+    "id": "cutlass.gemm.raster_order_options",
+    "learned": false,
+    "title": "RasterOrderOptions · 选择 GEMM tile 遍历方向",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "RasterOrderOptions": "通过持久调度器的公开类型选择沿 M、沿 N 或按形状自动选择。"
+    },
+    "knowledge_points": [
+      "用 3 × 8 和 8 × 3 两个 tile 网格核对自动判断，并验证显式方向覆盖判断。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.gemm.streamk_arguments",
     "learned": false,
     "title": "TileScheduler::Arguments · 设置 K 拆分与遍历方向",
@@ -8769,7 +8898,8 @@
       "把两个拆分和沿 N 遍历写到独立的调度参数中. 这里只检查参数, 不运行 GEMM."
     ],
     "prerequisites": [
-      "cutlass.gemm.streamk_scheduler"
+      "cutlass.gemm.streamk_scheduler",
+      "cutlass.gemm.raster_order_options"
     ]
   },
   {
@@ -9026,7 +9156,8 @@
       "cutlass.gemm.kernel_pingpong",
       "cutlass.gemm.persistent_scheduler",
       "cutlass.epilogue.underlying",
-      "cutlass.runtime.kernel_info"
+      "cutlass.runtime.kernel_info",
+      "cutlass.gemm.raster_order_options"
     ]
   },
   {

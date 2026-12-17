@@ -100,10 +100,22 @@
   - 写槽、提交、等待并读取, 连续交接 3 次. 每轮核对读到的是当前值.
   - 先修 [pipeline_async.cu](pipeline_async.cu)
 
+- [ ] [BarrierStatus · 表示屏障探测的结果](barrier_status.cu)
+  - `BarrierStatus` 用枚举区分当前阶段已完成和仍须等待。
+  - 把布尔探测结果转换成枚举并验证已完成和未完成两种情况。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [ConsumerToken · 把探测状态交给消费者](consumer_token.cu)
+  - `ConsumerToken` 保存消费者探测某一阶段时取得的屏障状态，可传给后续等待操作。
+  - 从两种 BarrierStatus 构造令牌，分别验证其比较结果。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [barrier_status.cu](barrier_status.cu)
+
 - [ ] [consumer_try_wait · 取得槽位等待令牌](consumer_try_wait.cu)
   - `consumer_try_wait` 尝试等待当前读槽, 把令牌传给 consumer_wait 以保证最终可读.
   - 提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接.
-  - 先修 [producer_commit.cu](producer_commit.cu)
+  - 先修 [producer_commit.cu](producer_commit.cu), [consumer_token.cu](consumer_token.cu)
 
 - [ ] [cutlass::Barrier · 用全局计数器交接已就绪的数据](global_barrier.cu)
   - `cutlass::Barrier` 用设备全局内存中的标志在两个 CTA 之间发布和等待数据.

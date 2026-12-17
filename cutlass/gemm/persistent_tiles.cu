@@ -15,7 +15,8 @@
     "cutlass.gemm.kernel_pingpong",
     "cutlass.gemm.persistent_scheduler",
     "cutlass.epilogue.underlying",
-    "cutlass.runtime.kernel_info"
+    "cutlass.runtime.kernel_info",
+    "cutlass.gemm.raster_order_options"
   ]
 }
 */

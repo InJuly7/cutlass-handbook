@@ -222,3 +222,8 @@
   - `repeat_like` 沿给定整数元组的结构，把每个叶子替换成同一个指定值。
   - 保持 ((2, 3), 4) 的层级，并把所有叶子设为静态 1，得到可作为布局占位的 ((1, 1), 1)。
   - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [cute::replace · 替换形状或步长的一个轴](replace.cpp)
+  - `cute::replace` 按编译期下标替换一个轴，保留其他轴的值和结构。
+  - 替换第二轴的嵌套形状，核对两侧的静态轴保持原值。
+  - 先修 [make_shape.cpp](make_shape.cpp)

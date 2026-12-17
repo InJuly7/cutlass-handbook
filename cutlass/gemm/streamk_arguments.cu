@@ -14,7 +14,8 @@
     "把两个拆分和沿 N 遍历写到独立的调度参数中. 这里只检查参数, 不运行 GEMM."
   ],
   "prerequisites": [
-    "cutlass.gemm.streamk_scheduler"
+    "cutlass.gemm.streamk_scheduler",
+    "cutlass.gemm.raster_order_options"
   ]
 }
 */
@@ -33,5 +34,6 @@ int main() {
     args.raster_order = TileScheduler::RasterOrderOptions::AlongN;
     args.decomposition_mode = TileScheduler::DecompositionMode::SplitK;
     assert(args.splits == 2);
+    assert(args.decomposition_mode == TileScheduler::DecompositionMode::SplitK);
     assert(args.raster_order == TileScheduler::RasterOrderOptions::AlongN);
 }

@@ -46,7 +46,8 @@
       "underscore.cpp",
       "product.cpp",
       "idx2crd.cpp",
-      "repeat_like.cpp"
+      "repeat_like.cpp",
+      "replace.cpp"
     ]
   },
   {
@@ -77,7 +78,8 @@
       "float_ue4m3_t.cpp",
       "mx_float6_t.cpp",
       "mx_float4_t.cpp",
-      "nv_float4_t.cpp"
+      "nv_float4_t.cpp",
+      "aligned_buffer.cu"
     ]
   },
   {
@@ -146,7 +148,8 @@
       "attention_backward.cpp",
       "split_kv_combine.cpp",
       "gemm_reduce_scatter.cpp",
-      "paged_mla.cpp"
+      "paged_mla.cpp",
+      "auto_vectorizing_copy.cpp"
     ]
   },
   {
@@ -358,7 +361,8 @@
       "blas_mode.cpp",
       "diag_type.cpp",
       "tensorop_multiplicand_congruous.cpp",
-      "tensorop_multiplicand_crosswise.cpp"
+      "tensorop_multiplicand_crosswise.cpp",
+      "packed_vector_layout.cpp"
     ]
   },
   {
@@ -432,6 +436,8 @@
       "named_barrier_manager.cu",
       "pipeline_async.cu",
       "producer_commit.cu",
+      "barrier_status.cu",
+      "consumer_token.cu",
       "consumer_try_wait.cu",
       "global_barrier.cu",
       "ordered_sequence_barrier.cu",
@@ -569,6 +575,7 @@
       "epi_tma_cooperative.cu",
       "persistent_scheduler.cu",
       "streamk_scheduler.cu",
+      "raster_order_options.cu",
       "streamk_arguments.cu",
       "gemm_batched.cu",
       "gemm_splitk_parallel.cu",

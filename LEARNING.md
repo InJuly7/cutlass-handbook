@@ -1,8 +1,8 @@
-# 学习进度 0/570
+# 学习进度 0/577
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/43</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/44</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -49,10 +49,11 @@
 - ⬜ [cute::product · 计算嵌套形状的总元素数](cute/layout/product.cpp)
 - ⬜ [idx2crd · 把线性索引分解成坐标](cute/layout/idx2crd.cpp)
 - ⬜ [repeat_like · 保持嵌套结构并替换叶子](cute/layout/repeat_like.cpp)
+- ⬜ [cute::replace · 替换形状或步长的一个轴](cute/layout/replace.cpp)
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/24</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/25</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -80,6 +81,7 @@
 - ⬜ [mx_float6_t · 绑定数据类型与缩放类型](cutlass/numeric/mx_float6_t.cpp)
 - ⬜ [mx_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/mx_float4_t.cpp)
 - ⬜ [nv_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/nv_float4_t.cpp)
+- ⬜ [AlignedBuffer · 保留静态容量和起始地址对齐](cutlass/numeric/aligned_buffer.cu)
 
 </details>
 
@@ -129,7 +131,7 @@
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/16</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/17</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -149,6 +151,7 @@
 - ⬜ [组合 · 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cpp)
 - ⬜ [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](cute/algorithm/gemm_reduce_scatter.cpp)
 - ⬜ [组合 · 通过页表读取压缩 KV 并完成两次乘法](cute/algorithm/paged_mla.cpp)
+- ⬜ [AutoVectorizingCopy · 选择默认的高对齐复制策略](cute/algorithm/auto_vectorizing_copy.cpp)
 
 </details>
 
@@ -330,7 +333,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/27</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/28</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -361,6 +364,7 @@
 - ⬜ [cutlass::DiagType · 声明三角矩阵的对角线语义](cutlass/layout/diag_type.cpp)
 - ⬜ [TensorOpMultiplicandCongruous · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_congruous.cpp)
 - ⬜ [TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_crosswise.cpp)
+- ⬜ [PackedVectorLayout · 表示紧凑的一维向量](cutlass/layout/packed_vector_layout.cpp)
 
 </details>
 
@@ -411,7 +415,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/38</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/40</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -434,6 +438,8 @@
 - ⬜ [NamedBarrierManager · 协调一次到达计数](cutlass/pipeline/named_barrier_manager.cu)
 - ⬜ [PipelineAsync · 用两组屏障管理普通共享内存槽](cutlass/pipeline/pipeline_async.cu)
 - ⬜ [producer_commit · 向消费者发布当前槽](cutlass/pipeline/producer_commit.cu)
+- ⬜ [BarrierStatus · 表示屏障探测的结果](cutlass/pipeline/barrier_status.cu)
+- ⬜ [ConsumerToken · 把探测状态交给消费者](cutlass/pipeline/consumer_token.cu)
 - ⬜ [consumer_try_wait · 取得槽位等待令牌](cutlass/pipeline/consumer_try_wait.cu)
 - ⬜ [cutlass::Barrier · 用全局计数器交接已就绪的数据](cutlass/pipeline/global_barrier.cu)
 - ⬜ [OrderedSequenceBarrier · 让两个 warp 按顺序交接同一个槽](cutlass/pipeline/ordered_sequence_barrier.cu)
@@ -520,7 +526,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/109</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/110</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -571,6 +577,7 @@
 - ⬜ [TmaWarpSpecializedCooperative · 选择编译期调度策略](cutlass/gemm/epi_tma_cooperative.cu)
 - ⬜ [PersistentScheduler · 选择 SM90 块调度器](cutlass/gemm/persistent_scheduler.cu)
 - ⬜ [StreamKScheduler · 选择 SM90 块调度器](cutlass/gemm/streamk_scheduler.cu)
+- ⬜ [RasterOrderOptions · 选择 GEMM tile 遍历方向](cutlass/gemm/raster_order_options.cu)
 - ⬜ [TileScheduler::Arguments · 设置 K 拆分与遍历方向](cutlass/gemm/streamk_arguments.cu)
 - ⬜ [GemmBatched · 分开设置主维步长和批次跨度](cutlass/gemm/gemm_batched.cu)
 - ⬜ [GemmSplitKParallel · 为 K 分片保留部分结果空间](cutlass/gemm/gemm_splitk_parallel.cu)

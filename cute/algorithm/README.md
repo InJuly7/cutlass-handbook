@@ -83,3 +83,8 @@
   - 页表反转两个物理页的访问顺序, 最后一页只取一个 token.
   - 内容分数与位置分数在同一累加片段相加. 归一化后对压缩 KV 做加权并与逐项参考对照.
   - 先修 [gemm.cpp](gemm.cpp), [online_attention.cpp](online_attention.cpp), [make_stride.cpp](../layout/make_stride.cpp)
+
+- [ ] [AutoVectorizingCopy · 选择默认的高对齐复制策略](auto_vectorizing_copy.cpp)
+  - `AutoVectorizingCopy` 使用 128 位对齐假设，让复制算法按源和目标布局选择向量宽度。
+  - 对齐源与目标的起始地址，实际复制 8 个整数并验证结果。
+  - 先修 [auto_vector.cpp](auto_vector.cpp)

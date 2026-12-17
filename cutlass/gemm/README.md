@@ -238,10 +238,16 @@
   - 默认 swizzle 上限为 1. 默认 splits 为 1, 仍可通过调度参数选择分解模式.
   - 先修 [sm90.cpp](sm90.cpp), [shape.cpp](../../cute/layout/shape.cpp)
 
+- [ ] [RasterOrderOptions · 选择 GEMM tile 遍历方向](raster_order_options.cu)
+  - `RasterOrderOptions` 通过持久调度器的公开类型选择沿 M、沿 N 或按形状自动选择。
+  - 用 3 × 8 和 8 × 3 两个 tile 网格核对自动判断，并验证显式方向覆盖判断。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
 - [ ] [TileScheduler::Arguments · 设置 K 拆分与遍历方向](streamk_arguments.cu)
   - `TileScheduler::Arguments` 传递拆分数、重排上限、块遍历方向和分解模式. 用明确的枚举选择沿 N 遍历与 Split-K.
   - 把两个拆分和沿 N 遍历写到独立的调度参数中. 这里只检查参数, 不运行 GEMM.
-  - 先修 [streamk_scheduler.cu](streamk_scheduler.cu)
+  - 先修 [streamk_scheduler.cu](streamk_scheduler.cu), [raster_order_options.cu](raster_order_options.cu)
 
 - [ ] [GemmBatched · 分开设置主维步长和批次跨度](gemm_batched.cu)
   - `GemmBatched` 用一个操作处理多个同形矩阵. 主维步长用于矩阵内部, 批次跨度用于跳到下一矩阵.
@@ -310,7 +316,7 @@
 
 - [ ] [组合 · 跟踪持久化 GEMM 的 tile 分派](persistent_tiles.cu)
   - 通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记.
-  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu)
+  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu)
 
 - [ ] [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](row_col_scaled_gemm.cu)
   - 尾处理用列向量按 M 缩放、行向量按 N 缩放, 复用同一列偏置.

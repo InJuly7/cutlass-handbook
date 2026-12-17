@@ -14,7 +14,8 @@
     "提交前得到 WaitAgain, 提交后用同一令牌完成等待, 再检查得到 WaitDone. 验证 2 个槽经过 3 次交接."
   ],
   "prerequisites": [
-    "cutlass.pipeline.producer_commit"
+    "cutlass.pipeline.producer_commit",
+    "cutlass.pipeline.consumer_token"
   ]
 }
 */
@@ -39,7 +40,7 @@ __global__ void probe() {
             pipe.producer_acquire(writer);
             assert(reader.index() == i % 2 && reader.phase() == i / 2);
             slots[writer.index()] = i + 7;
-            auto token = pipe.consumer_try_wait(reader);
+            cutlass::ConsumerToken token = pipe.consumer_try_wait(reader);
             assert(token == cutlass::BarrierStatus::WaitAgain);
             pipe.producer_commit(writer);
             pipe.consumer_wait(reader, token);
