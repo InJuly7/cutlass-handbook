@@ -262,7 +262,8 @@
       "umma_arrive_multicast_2x1sm_no_elect.cu",
       "umma_arrive_2x1sm_sm0.cu",
       "umma_major.cpp",
-      "sm100_mma_f16bf16_ss.cu"
+      "sm100_mma_f16bf16_ss.cu",
+      "complete_transaction.cu"
     ]
   },
   {
@@ -435,7 +436,13 @@
       "synclog_named_barrier_arrive.cu",
       "synclog_named_barrier_arrive_and_wait.cu",
       "mcast_direction.cu",
-      "tma_thread_category.cu"
+      "tma_thread_category.cu",
+      "pipeline_transaction_async.cu",
+      "producer_expect_transaction.cu",
+      "pipeline_tma_transform_async.cu",
+      "pipeline_umma_consumer_async.cu",
+      "pipeline_tma_umma_async.cu",
+      "pipeline_clc_fetch_async.cu"
     ]
   },
   {

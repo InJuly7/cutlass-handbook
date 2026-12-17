@@ -175,3 +175,39 @@
   - 分别检查 PipelineTmaAsync 和 PipelineAsync 的线程角色及默认配置。
   - CUDA 目标架构 `sm_90a`
   - 先修 [pipeline_tma_async.cu](pipeline_tma_async.cu), [pipeline_async.cu](pipeline_async.cu)
+
+- [ ] [PipelineTransactionAsync · 验证生产者到达与事务字节计数](pipeline_transaction_async.cu)
+  - `PipelineTransactionAsync` 通过事务屏障管理生产者写入，等待事务字节清零后允许消费者访问共享内存。
+  - 用两个槽交接三次，模拟共享写入的事务完成，验证尚欠字节时消费者仍需等待。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_async.cu](pipeline_async.cu), [tma_thread_category.cu](tma_thread_category.cu), [consumer_try_wait.cu](consumer_try_wait.cu), [producer_commit.cu](producer_commit.cu), [complete_transaction.cu](../../cute/arch/complete_transaction.cu)
+
+- [ ] [producer_expect_transaction · 验证生产者到达与事务字节计数](producer_expect_transaction.cu)
+  - `producer_expect_transaction` 在 PipelineTransactionAsync 上先登记本阶段的预期字节，再通过 producer_commit 提交生产者到达。
+  - 先提交到达，再显式完成字节计数，消费者在两个条件都满足后才能取走数据。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_transaction_async.cu](pipeline_transaction_async.cu)
+
+- [ ] [PipelineTmaTransformAsync · 配置 Blackwell 流水线](pipeline_tma_transform_async.cu)
+  - `PipelineTmaTransformAsync` 在 TMA 生产者和元素转换消费者之间管理共享内存槽，保留事务屏障及处理组形状。
+  - 核对阶段数、事务屏障类型和两个 CTA 的处理组形状。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](pipeline_umma_consumer_async.cu)
+  - `PipelineUmmaConsumerAsync` 在普通异步生产者与 UMMA 消费者之间交接共享槽。消费者通过 UMMA 完成通知释放槽位。
+  - 检查该流水线沿用 PipelineAsync 存储，且记录 UMMA 双 CTA 的形状。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_async.cu](pipeline_async.cu), [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [PipelineTmaUmmaAsync · 配置 Blackwell 流水线](pipeline_tma_umma_async.cu)
+  - `PipelineTmaUmmaAsync` 把 TMA 的事务完成同步给 UMMA 消费者，并按 MMA 使用的 CTA 组释放空槽。
+  - 检查双 CTA 配置的形状与事务屏障，验证循环阶段状态。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [PipelineCLCFetchAsync · 配置 Blackwell 流水线](pipeline_clc_fetch_async.cu)
+  - `PipelineCLCFetchAsync` 用事务屏障跟踪 Cluster Launch Control 异步响应，空槽屏障等待读取者释放。
+  - 核对两类共享屏障和循环阶段状态，响应处理可按槽复用。
+  - CUDA 目标架构 `sm_100a`
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [cluster_barrier.cu](cluster_barrier.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu)

@@ -1,4 +1,4 @@
-# 学习进度 0/551
+# 学习进度 0/558
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -207,7 +207,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/54</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/55</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -265,6 +265,7 @@
 - ⬜ [umma_arrive_2x1SM_sm0 · 向双 CTA 组的偶数 rank 屏障报到](cute/arch/umma_arrive_2x1sm_sm0.cu)
 - ⬜ [cute::UMMA::Major · 选择 UMMA 操作数的连续轴](cute/arch/umma_major.cpp)
 - ⬜ [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](cute/arch/sm100_mma_f16bf16_ss.cu)
+- ⬜ [complete_transaction · 扣减屏障等待的事务字节数](cute/arch/complete_transaction.cu)
 
 </details>
 
@@ -402,7 +403,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/32</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/38</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -438,6 +439,12 @@
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](cutlass/pipeline/synclog_named_barrier_arrive_and_wait.cu)
 - ⬜ [cutlass::McastDirection · 选择参与同步的行和列](cutlass/pipeline/mcast_direction.cu)
 - ⬜ [Pipeline::ThreadCategory · 标记流水线线程的参与角色](cutlass/pipeline/tma_thread_category.cu)
+- ⬜ [PipelineTransactionAsync · 验证生产者到达与事务字节计数](cutlass/pipeline/pipeline_transaction_async.cu)
+- ⬜ [producer_expect_transaction · 验证生产者到达与事务字节计数](cutlass/pipeline/producer_expect_transaction.cu)
+- ⬜ [PipelineTmaTransformAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_transform_async.cu)
+- ⬜ [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_umma_consumer_async.cu)
+- ⬜ [PipelineTmaUmmaAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_umma_async.cu)
+- ⬜ [PipelineCLCFetchAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_clc_fetch_async.cu)
 
 </details>
 

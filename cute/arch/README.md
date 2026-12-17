@@ -292,3 +292,9 @@
   - CUDA 目标架构 `sm_100a`
   - 验证方式为编译生成 PTX.
   - 先修 [bf16.cpp](../../cutlass/numeric/bf16.cpp), [umma_major.cpp](umma_major.cpp), [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [complete_transaction · 扣减屏障等待的事务字节数](complete_transaction.cu)
+  - `complete_transaction` 在模拟异步传输完成时显式扣减 ClusterTransactionBarrier 的待完成字节数；事务结束和到达计数共同推进相位。
+  - 一个 warp 协作，lane 0 先填充一个共享值，再分两次完成 8 字节，所有 lane 等待后检查该值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [transaction_barrier.cu](transaction_barrier.cu)
