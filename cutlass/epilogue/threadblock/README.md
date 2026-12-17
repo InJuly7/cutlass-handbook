@@ -14,6 +14,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu)
 
+- [ ] [OutputTileOptimalThreadMap::Delta · 读取尾处理向量访问的坐标步距](output_tile_optimal_thread_map_delta.cu)
+  - `OutputTileOptimalThreadMap::Delta` 读取尾处理向量访问的坐标步距
+  - 一个 warp 覆盖 128 列。每个 lane 访问两个相隔 64 列的双元素向量，核对第 0 和第 31 个 lane 的第二个向量起点。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [output_tile_optimal_thread_map_iterations.cu](output_tile_optimal_thread_map_iterations.cu)
+
 - [ ] [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](predicated_tile_iterator_params.cu)
   - `PredicatedTileIteratorParams` 由 epilogue 输出线程图计算字节推进量
   - 用 640 字节 pitch 对照行、组和整 tile 推进量，确认组增量扣除已完成的行访问。

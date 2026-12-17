@@ -25383,6 +25383,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.output_tile_optimal_thread_map_delta",
+    "learned": false,
+    "title": "OutputTileOptimalThreadMap::Delta · 读取尾处理向量访问的坐标步距",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileOptimalThreadMap::Delta": "读取尾处理向量访问的坐标步距"
+    },
+    "knowledge_points": [
+      "一个 warp 覆盖 128 列。每个 lane 访问两个相隔 64 列的双元素向量，核对第 0 和第 31 个 lane 的第二个向量起点。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.output_tile_optimal_thread_map_iterations"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.predicated_tile_iterator_params",
     "learned": false,
     "title": "PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量",
@@ -26172,6 +26191,25 @@
     ],
     "prerequisites": [
       "cutlass.gemm.warp.mma_simt_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_tile_iterator_delta",
+    "learned": false,
+    "title": "MmaSimtTileIterator::Delta · 读取 SIMT 累加块之间的坐标步距",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtTileIterator::Delta": "读取 SIMT 累加块之间的坐标步距"
+    },
+    "knowledge_points": [
+      "4×8 个 lane 各处理 4×4 子块。核对同一 lane 的下一组子块分别跨 16 行或 32 列。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt_tile_iterator_iterations"
     ],
     "cuda_arch": "sm_90a"
   },

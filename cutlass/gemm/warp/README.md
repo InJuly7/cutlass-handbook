@@ -97,6 +97,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_simt_tile_iterator.cu](mma_simt_tile_iterator.cu)
 
+- [ ] [MmaSimtTileIterator::Delta · 读取 SIMT 累加块之间的坐标步距](mma_simt_tile_iterator_delta.cu)
+  - `MmaSimtTileIterator::Delta` 读取 SIMT 累加块之间的坐标步距
+  - 4×8 个 lane 各处理 4×4 子块。核对同一 lane 的下一组子块分别跨 16 行或 32 列。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_tile_iterator_iterations.cu](mma_simt_tile_iterator_iterations.cu)
+
 - [ ] [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](mma_simt_tile_iterator_tensor_coord.cu)
   - `MmaSimtTileIterator::TensorCoord` 读取 SIMT 累加片段的矩阵坐标
   - 用静态断言核对构造后的类型。
