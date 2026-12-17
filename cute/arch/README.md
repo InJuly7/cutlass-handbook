@@ -303,3 +303,8 @@
   - 一个 warp 协作，lane 0 先填充一个共享值，再分两次完成 8 字节，所有 lane 等待后检查该值。
   - CUDA 目标架构 `sm_90a`
   - 先修 [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符](descriptor_iterator.cpp)
+  - `cute::SM90::GMMA::DescriptorIterator` 解引用得到硬件描述符。偏移沿其低 32 位表示递增。
+  - 对同一个起点描述符做两次位置计算，核对地址单位为 16 字节且高位的步长字段保持一致。
+  - 先修 [gmma_descriptor.cpp](gmma_descriptor.cpp)

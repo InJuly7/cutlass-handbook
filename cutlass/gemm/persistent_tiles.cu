@@ -16,7 +16,8 @@
     "cutlass.gemm.persistent_scheduler",
     "cutlass.epilogue.underlying",
     "cutlass.runtime.kernel_info",
-    "cutlass.gemm.raster_order_options"
+    "cutlass.gemm.raster_order_options",
+    "cutlass.gemm.work_tile_info"
   ]
 }
 */
@@ -51,7 +52,7 @@ __global__ void verify(Scheduler::Params params) {
     if (threadIdx.x == 0) {
         Scheduler scheduler(params);
         for (int i = 0; i < 3; ++i) {
-            auto work = scheduler.get_current_work();
+            Scheduler::WorkTileInfo work = scheduler.get_current_work();
             int linear = blockIdx.x + 2*i;
             assert(work.is_valid());
             assert(work.M_idx == linear / 3 && work.N_idx == linear % 3 && work.L_idx == 0);

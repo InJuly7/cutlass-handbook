@@ -273,7 +273,8 @@
       "umma_arrive_2x1sm_sm0.cu",
       "umma_major.cpp",
       "sm100_mma_f16bf16_ss.cu",
-      "complete_transaction.cu"
+      "complete_transaction.cu",
+      "descriptor_iterator.cpp"
     ]
   },
   {
@@ -409,7 +410,8 @@
       "uncompress_ell_block_sparse.cu",
       "unified_encode_int4b.cu",
       "pack_scale_fp8.cu",
-      "compute_gemm.cu"
+      "compute_gemm.cu",
+      "tensor_fill_random_uniform.cu"
     ]
   },
   {
@@ -576,6 +578,7 @@
       "persistent_scheduler.cu",
       "streamk_scheduler.cu",
       "raster_order_options.cu",
+      "decomposition_mode.cu",
       "streamk_arguments.cu",
       "gemm_batched.cu",
       "gemm_splitk_parallel.cu",
@@ -590,6 +593,9 @@
       "group_problem_shape.cu",
       "kernel_pingpong.cu",
       "kernel_ptr_array_cooperative.cu",
+      "work_tile_info.cu",
+      "tiled_cta_shape.cu",
+      "scheduler_grid_shape.cu",
       "persistent_tiles.cu",
       "row_col_scaled_gemm.cu",
       "adapter_grouped_call.cu",
@@ -637,7 +643,8 @@
       "sm120_blockwise_pingpong.cu",
       "sm120_nvf4.cu",
       "sm100_epilogue_mxf8f6f4_1sm.cu",
-      "sm100_epilogue_nvf4_2sm.cu"
+      "sm100_epilogue_nvf4_2sm.cu",
+      "underlying_problem_shape.cpp"
     ]
   },
   {

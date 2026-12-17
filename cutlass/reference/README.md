@@ -173,3 +173,9 @@
   - 2×2 矩阵用非零初始累加值，核对四个结果，并检查残差矩阵保持原值。
   - CUDA 目标架构 `sm_90a`
   - 先修 [row_major.cpp](../layout/row_major.cpp), [tensor_ref.cpp](../layout/tensor_ref.cpp), [gemm_coord.cpp](../layout/gemm_coord.cpp)
+
+- [ ] [TensorFillRandomUniform · 在主机视图中填充均匀分布数据](tensor_fill_random_uniform.cu)
+  - `TensorFillRandomUniform` 以给定种子生成有界随机值，只写入视图的逻辑坐标。可通过 bits 限制小数精度。
+  - 用两个相同种子的有填充矩阵核对随机值范围、结果可重复以及行末填充保留。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)

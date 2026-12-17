@@ -1,4 +1,4 @@
-# 学习进度 0/577
+# 学习进度 0/584
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -216,7 +216,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/56</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/57</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -276,6 +276,7 @@
 - ⬜ [cute::UMMA::Major · 选择 UMMA 操作数的连续轴](cute/arch/umma_major.cpp)
 - ⬜ [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](cute/arch/sm100_mma_f16bf16_ss.cu)
 - ⬜ [complete_transaction · 扣减屏障等待的事务字节数](cute/arch/complete_transaction.cu)
+- ⬜ [cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符](cute/arch/descriptor_iterator.cpp)
 
 </details>
 
@@ -376,7 +377,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/32</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/33</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -412,6 +413,7 @@
 - ⬜ [cutlass::unified_encode_int4b · 重编码打包的 INT4 权重](cutlass/reference/unified_encode_int4b.cu)
 - ⬜ [cutlass::pack_scale_fp8 · 生成 INT4 反量化的 FP8 查表值](cutlass/reference/pack_scale_fp8.cu)
 - ⬜ [cutlass::reference::host::compute_gemm · 以独立 C 和 D 计算主机参考矩阵乘](cutlass/reference/compute_gemm.cu)
+- ⬜ [TensorFillRandomUniform · 在主机视图中填充均匀分布数据](cutlass/reference/tensor_fill_random_uniform.cu)
 
 </details>
 
@@ -526,7 +528,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/110</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/115</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -578,6 +580,7 @@
 - ⬜ [PersistentScheduler · 选择 SM90 块调度器](cutlass/gemm/persistent_scheduler.cu)
 - ⬜ [StreamKScheduler · 选择 SM90 块调度器](cutlass/gemm/streamk_scheduler.cu)
 - ⬜ [RasterOrderOptions · 选择 GEMM tile 遍历方向](cutlass/gemm/raster_order_options.cu)
+- ⬜ [DecompositionMode · 选择 Stream-K 调度的分解方式](cutlass/gemm/decomposition_mode.cu)
 - ⬜ [TileScheduler::Arguments · 设置 K 拆分与遍历方向](cutlass/gemm/streamk_arguments.cu)
 - ⬜ [GemmBatched · 分开设置主维步长和批次跨度](cutlass/gemm/gemm_batched.cu)
 - ⬜ [GemmSplitKParallel · 为 K 分片保留部分结果空间](cutlass/gemm/gemm_splitk_parallel.cu)
@@ -592,6 +595,9 @@
 - ⬜ [GroupProblemShape · 传递每个专家各自的 GEMM 形状](cutlass/gemm/group_problem_shape.cu)
 - ⬜ [KernelTmaWarpSpecializedPingpong · 选择交替推进输出 tile 的主循环](cutlass/gemm/kernel_pingpong.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperative · 为异形问题选择指针数组主循环](cutlass/gemm/kernel_ptr_array_cooperative.cu)
+- ⬜ [WorkTileInfo · 表示持久调度器的当前输出 tile](cutlass/gemm/work_tile_info.cu)
+- ⬜ [get_tiled_cta_shape_mnl · 从问题形状得到逻辑 CTA 网格](cutlass/gemm/tiled_cta_shape.cu)
+- ⬜ [Scheduler::get_grid_shape · 由 SM 数确定实际启动网格](cutlass/gemm/scheduler_grid_shape.cu)
 - ⬜ [组合 · 跟踪持久化 GEMM 的 tile 分派](cutlass/gemm/persistent_tiles.cu)
 - ⬜ [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](cutlass/gemm/row_col_scaled_gemm.cu)
 - ⬜ [组合 · 用指针数组一次运行两个不同形状的 GEMM](cutlass/gemm/adapter_grouped_call.cu)
@@ -640,6 +646,7 @@
 - ⬜ [KernelTmaWarpSpecializedNvf4Sm120 · 构造矩阵乘主循环](cutlass/gemm/sm120_nvf4.cu)
 - ⬜ [TmaWarpSpecialized1SmMxf8f6f4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_1sm.cu)
 - ⬜ [TmaWarpSpecialized2SmNvf4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_nvf4_2sm.cu)
+- ⬜ [UnderlyingProblemShape · 声明分组 GEMM 中一个问题的形状类型](cutlass/gemm/underlying_problem_shape.cpp)
 
 </details>
 

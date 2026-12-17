@@ -15,7 +15,8 @@
   ],
   "prerequisites": [
     "cutlass.gemm.streamk_scheduler",
-    "cutlass.gemm.raster_order_options"
+    "cutlass.gemm.raster_order_options",
+    "cutlass.gemm.decomposition_mode"
   ]
 }
 */

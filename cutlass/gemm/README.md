@@ -244,10 +244,16 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 无
 
+- [ ] [DecompositionMode · 选择 Stream-K 调度的分解方式](decomposition_mode.cu)
+  - `DecompositionMode` 调度参数可选择由启发式决定、按输出 tile 分派、固定 Split-K 或按工作量分派 Stream-K。
+  - 核对默认选择以及三个显式模式能分别传入调度参数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_scheduler.cu](streamk_scheduler.cu)
+
 - [ ] [TileScheduler::Arguments · 设置 K 拆分与遍历方向](streamk_arguments.cu)
   - `TileScheduler::Arguments` 传递拆分数、重排上限、块遍历方向和分解模式. 用明确的枚举选择沿 N 遍历与 Split-K.
   - 把两个拆分和沿 N 遍历写到独立的调度参数中. 这里只检查参数, 不运行 GEMM.
-  - 先修 [streamk_scheduler.cu](streamk_scheduler.cu), [raster_order_options.cu](raster_order_options.cu)
+  - 先修 [streamk_scheduler.cu](streamk_scheduler.cu), [raster_order_options.cu](raster_order_options.cu), [decomposition_mode.cu](decomposition_mode.cu)
 
 - [ ] [GemmBatched · 分开设置主维步长和批次跨度](gemm_batched.cu)
   - `GemmBatched` 用一个操作处理多个同形矩阵. 主维步长用于矩阵内部, 批次跨度用于跳到下一矩阵.
@@ -314,9 +320,27 @@
   - 构建由指针布局标签驱动的 mainloop. 静态核对所选策略及 A/B 步长的指针表示.
   - 先修 [collective_builder.cu](collective_builder.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [stage_auto.cu](stage_auto.cu)
 
+- [ ] [WorkTileInfo · 表示持久调度器的当前输出 tile](work_tile_info.cu)
+  - `WorkTileInfo` SM90 静态持久调度的工作项保存 M、N、批次坐标及有效位。
+  - 检查明确分派的 tile，以及调度结束时的无效工作项。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [persistent_scheduler.cu](persistent_scheduler.cu)
+
+- [ ] [get_tiled_cta_shape_mnl · 从问题形状得到逻辑 CTA 网格](tiled_cta_shape.cu)
+  - `get_tiled_cta_shape_mnl` 按 tile 对 M 和 N 向上取整，再补齐到 cluster 形状的倍数。L 保留批次数。
+  - 核对 257 × 129 问题使用 128 × 64 tile 和 2 × 1 cluster 时得到 4 × 3 × 2。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [persistent_scheduler.cu](persistent_scheduler.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [Scheduler::get_grid_shape · 由 SM 数确定实际启动网格](scheduler_grid_shape.cu)
+  - `Scheduler::get_grid_shape` 持久调度器根据 tile 数、遍历方向、cluster 形状及硬件容量配置启动网格。
+  - 将模拟硬件上限设为 4 个 SM，核对 6 个逻辑 tile 由 4 个 CTA 负责时沿 N 的启动网格。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tiled_cta_shape.cu](tiled_cta_shape.cu), [raster_order_options.cu](raster_order_options.cu), [kernel_info.cu](../runtime/kernel_info.cu), [underlying.cu](../epilogue/underlying.cu)
+
 - [ ] [组合 · 跟踪持久化 GEMM 的 tile 分派](persistent_tiles.cu)
   - 通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记.
-  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu)
+  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu), [work_tile_info.cu](work_tile_info.cu)
 
 - [ ] [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](row_col_scaled_gemm.cu)
   - 尾处理用列向量按 M 缩放、行向量按 N 缩放, 复用同一列偏置.
@@ -586,3 +610,8 @@
   - 给定 M=256 的 tile，核对每 CTA 处理 M=128 并为输出写回分配流水线阶段。
   - CUDA 目标架构 `sm_100a`
   - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp)
+
+- [ ] [UnderlyingProblemShape · 声明分组 GEMM 中一个问题的形状类型](underlying_problem_shape.cpp)
+  - `UnderlyingProblemShape` 从分组形状取出单个问题的类型，用于声明主机镜像和设备形状缓冲区。
+  - 用同一个底层类型存储两个不同的 MNK，核对主机镜像读出各组对应的值。
+  - 先修 [group_problem_shape.cu](group_problem_shape.cu)
