@@ -982,6 +982,7 @@
       "fusion_callbacks_element_compute.cu",
       "plain_acc.cu",
       "scaled_acc.cu",
+      "fusion_operation_activation_fn.cu",
       "scaled_acc_element_output.cu",
       "scaled_acc_element_compute.cu",
       "scaled_acc_element_scalar.cu",

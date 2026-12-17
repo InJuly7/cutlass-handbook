@@ -1,4 +1,4 @@
-# 学习进度 0/1399
+# 学习进度 0/1400
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -938,7 +938,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/84</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/85</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -984,6 +984,7 @@
 - ⬜ [FusionCallbacksTraits::ElementCompute · 读取回调声明的计算类型](cutlass/epilogue/fusion_callbacks_element_compute.cu)
 - ⬜ [PlainAcc · 直接输出累加器](cutlass/epilogue/plain_acc.cu)
 - ⬜ [ScaledAcc · 给累加器乘上输出系数](cutlass/epilogue/scaled_acc.cu)
+- ⬜ [FusionOperation::ActivationFn · 读取默认激活类型](cutlass/epilogue/fusion_operation_activation_fn.cu)
 - ⬜ [ScaledAcc::ElementOutput · 取得融合尾处理的输出元素类型](cutlass/epilogue/scaled_acc_element_output.cu)
 - ⬜ [ScaledAcc::ElementCompute · 取得融合尾处理的计算类型](cutlass/epilogue/scaled_acc_element_compute.cu)
 - ⬜ [ScaledAcc::ElementScalar · 取得融合尾处理的缩放系数类型](cutlass/epilogue/scaled_acc_element_scalar.cu)

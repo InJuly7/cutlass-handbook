@@ -17476,6 +17476,27 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.fusion_operation_activation_fn",
+    "learned": false,
+    "title": "FusionOperation::ActivationFn · 读取默认激活类型",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FusionOperation::ActivationFn": "以 void 表示融合操作未声明逐元素激活类型."
+    },
+    "knowledge_points": [
+      "验证默认类型为 void, 并检查只做缩放累加或线性组合的融合标签继承同一个类型."
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.fusion_operation",
+      "cutlass.epilogue.scaled_acc",
+      "cutlass.epilogue.fusion_linear_combination"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.scaled_acc_element_output",
     "learned": false,
     "title": "ScaledAcc::ElementOutput · 取得融合尾处理的输出元素类型",

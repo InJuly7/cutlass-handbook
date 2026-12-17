@@ -226,6 +226,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [fusion_callbacks.cu](fusion_callbacks.cu)
 
+- [ ] [FusionOperation::ActivationFn · 读取默认激活类型](fusion_operation_activation_fn.cu)
+  - `FusionOperation::ActivationFn` 以 void 表示融合操作未声明逐元素激活类型.
+  - 验证默认类型为 void, 并检查只做缩放累加或线性组合的融合标签继承同一个类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_operation.cu](fusion_operation.cu), [scaled_acc.cu](scaled_acc.cu), [fusion_linear_combination.cu](fusion_linear_combination.cu)
+
 - [ ] [ScaledAcc::ElementOutput · 取得融合尾处理的输出元素类型](scaled_acc_element_output.cu)
   - `ScaledAcc::ElementOutput` 读取融合操作写入的元素类型
   - 用 half 输出、float 计算和 double 缩放的配置, 检查 ScaledAcc 与派生的融合 LinearCombination 暴露同一类型.
