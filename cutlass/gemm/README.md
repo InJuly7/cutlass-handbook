@@ -1311,6 +1311,17 @@
   - CUDA 目标架构 `sm_89`
   - 先修 [sm89_arch_tag.cpp](../arch/sm89_arch_tag.cpp), [gemm_shape.cu](gemm_shape.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [bf16.cpp](../numeric/bf16.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [device_gemm_blockwise.cu](device_gemm_blockwise.cu), [tensor_op.cu](tensor_op.cu)
 
+- [ ] [Has_SwapAB_v · 检查 GEMM 是否交换 A 和 B](has_swap_ab.cpp)
+  - `Has_SwapAB_v` 在内核分派中读取主循环类型的编译期 SwapAB 标志
+  - 缺少标志和标志为 false 时都保留 M/N 顺序。标志为 true 时交换两个问题轴。
+  - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp), [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [HasAuxiliaryLoad_v · 检测主循环策略是否需要辅助加载](has_auxiliary_load.cu)
+  - `HasAuxiliaryLoad_v` 读取分派策略的编译期特征，用于决定是否分配辅助加载角色
+  - Hopper 指针数组 FP8 块缩放策略要求辅助加载。没有匹配特化的策略返回 false。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [sm90_blockwise_scale_config.cpp](sm90_blockwise_scale_config.cpp), [blockwise_deduce_layout_sfa.cpp](blockwise_deduce_layout_sfa.cpp), [blockwise_deduce_layout_sfb.cpp](blockwise_deduce_layout_sfb.cpp), [collective_builder.cu](collective_builder.cu), [stage_count.cu](stage_count.cu), [tensor_op.cu](tensor_op.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [shape.cpp](../../cute/layout/shape.cpp), [tuple.cpp](../epilogue/tuple.cpp), [hopper_ptr_array_blockwise_cooperative.cu](hopper_ptr_array_blockwise_cooperative.cu)
+
 - [ ] [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](sm103_block_scaled_config.cu)
   - `Sm103BlockScaledConfig` 读取 SM103 Ultra 的尺度存储块
   - 每组仍共享 16 个 K 元素。SM103 将 128 个 M/N 位置拆为 8×4×4，核对第 8 和第 32 个位置的尺度偏移。

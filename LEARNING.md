@@ -1,4 +1,4 @@
-# 学习进度 0/1370
+# 学习进度 0/1372
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1014,7 +1014,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/247</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/249</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1251,6 +1251,8 @@
 - ⬜ [CollectiveMma::InternalLayoutSFB · 读取 B 的内核尺度布局类型](cutlass/gemm/collective_mma_internal_layout_sfb.cu)
 - ⬜ [GemmBlockwise · 构造 Ada FP8 块缩放 GEMM](cutlass/gemm/device_gemm_blockwise.cu)
 - ⬜ [GemmBlockwise::LayoutScale · 读取 Ada GEMM 的尺度布局](cutlass/gemm/device_gemm_blockwise_layout_scale.cu)
+- ⬜ [Has_SwapAB_v · 检查 GEMM 是否交换 A 和 B](cutlass/gemm/has_swap_ab.cpp)
+- ⬜ [HasAuxiliaryLoad_v · 检测主循环策略是否需要辅助加载](cutlass/gemm/has_auxiliary_load.cu)
 - ⬜ [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](cutlass/gemm/sm103_block_scaled_config.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfa.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfb.cu)

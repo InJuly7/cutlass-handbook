@@ -1249,6 +1249,8 @@
       "collective_mma_internal_layout_sfb.cu",
       "device_gemm_blockwise.cu",
       "device_gemm_blockwise_layout_scale.cu",
+      "has_swap_ab.cpp",
+      "has_auxiliary_load.cu",
       "sm103_block_scaled_config.cu",
       "sm103_block_scaled_tile_sfa.cu",
       "sm103_block_scaled_tile_sfb.cu",
