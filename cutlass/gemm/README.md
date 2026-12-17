@@ -1475,6 +1475,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [collective_builder.cu](collective_builder.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [tiled_mma.cpp](../../cute/atom/tiled_mma.cpp), [tile_size.cpp](../../cute/atom/tile_size.cpp)
 
+- [ ] [CollectiveMma::load_tail · 主循环结束前等待读槽释放](collective_mma_load_tail.cu)
+  - `CollectiveMma::load_tail` 主循环生产者结束前，选出的 lane 等待所有已使用的输入槽由消费者归还。
+  - 一个 warp 循环使用两个槽三次。归还后调用主循环收尾，核对写状态计数并确认设备成功退出。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_mma_tiled_mma.cu](collective_mma_tiled_mma.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [tma_pipeline.cu](../pipeline/tma_pipeline.cu)
+
 - [ ] [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](mixed_input_conversion_mode.cu)
   - `cutlass::detail::ConversionMode` 混合输入主循环用于选择直接转换、乘尺度、乘尺度后加零点的枚举。
   - 以窄值 3、尺度 2、零点 −1 为例，编译期分派分别得到 3、6、5。

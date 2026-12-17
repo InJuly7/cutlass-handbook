@@ -24489,6 +24489,28 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.collective_mma_load_tail",
+    "learned": false,
+    "title": "CollectiveMma::load_tail · 主循环结束前等待读槽释放",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "cuda_arch": "sm_90a",
+    "primitives": {
+      "CollectiveMma::load_tail": "主循环生产者结束前，选出的 lane 等待所有已使用的输入槽由消费者归还。"
+    },
+    "knowledge_points": [
+      "一个 warp 循环使用两个槽三次。归还后调用主循环收尾，核对写状态计数并确认设备成功退出。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_mma_tiled_mma",
+      "cutlass.gemm.stage_count_fixed",
+      "cutlass.gemm.kernel_tma_warp_specialized",
+      "cutlass.pipeline.tma_pipeline"
+    ]
+  },
+  {
     "id": "cutlass.gemm.mixed_input_conversion_mode",
     "learned": false,
     "title": "cutlass::detail::ConversionMode · 区分窄操作数的转换方式",
@@ -26662,6 +26684,87 @@
       "cute.layout.shape"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.collective.epilogue_load_tail",
+    "learned": false,
+    "title": "CollectiveEpilogue::load_tail · 等待 C 侧流水线槽释放",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "cuda_arch": "sm_90a",
+    "primitives": {
+      "CollectiveEpilogue::load_tail": "结束 C 侧加载前，由选出的 lane 等待读流水线的槽归还，返回原生产者状态。"
+    },
+    "knowledge_points": [
+      "一个 warp 归还已使用的槽，调用收尾接口后核对生产者位置和相位。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.epilogue_get_load_pipe_increment",
+      "cutlass.pipeline.pipeline_transaction_async",
+      "cutlass.pipeline.producer_tail"
+    ]
+  },
+  {
+    "id": "cutlass.epilogue.collective.epilogue_store_tail",
+    "learned": false,
+    "title": "CollectiveEpilogue::store_tail · 等待最后一批 TMA 写回",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "cuda_arch": "sm_90a",
+    "primitives": {
+      "CollectiveEpilogue::store_tail": "等待尾处理流水线中尚未完成的 TMA 写回，并返回读写流水线状态。"
+    },
+    "knowledge_points": [
+      "用一个 warp 写回四个整数。关闭 C/D 共享槽复用，核对收尾返回的槽编号和写回结果。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.epilogue_load_tail",
+      "cutlass.pipeline.pipeline_tma_store"
+    ]
+  },
+  {
+    "id": "cutlass.epilogue.collective.adapter_load_tail",
+    "learned": false,
+    "title": "Sm90TmaWarpSpecializedAdapter::load_tail · 保留占位读流水线状态",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "cuda_arch": "sm_90a",
+    "primitives": {
+      "Sm90TmaWarpSpecializedAdapter::load_tail": "适配器通过无共享槽的读流水线接口接入内核，收尾时按值返回传入状态。"
+    },
+    "knowledge_points": [
+      "核对一个 warp 的每个 lane 收尾前后的状态计数。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.sm90_tma_adapter",
+      "cutlass.pipeline.pipeline_transaction_async"
+    ]
+  },
+  {
+    "id": "cutlass.epilogue.collective.adapter_store_tail",
+    "learned": false,
+    "title": "Sm90TmaWarpSpecializedAdapter::store_tail · 保留占位读写流水线状态",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "cuda_arch": "sm_90a",
+    "primitives": {
+      "Sm90TmaWarpSpecializedAdapter::store_tail": "无共享槽适配器的写回收尾接口直接传回读写状态。"
+    },
+    "knowledge_points": [
+      "推进两个状态再收尾，核对返回元组的读写计数。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.adapter_load_tail",
+      "cutlass.pipeline.pipeline_tma_store"
+    ]
   },
   {
     "id": "cutlass.epilogue.collective.collective_epilogue_stride_c",

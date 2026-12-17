@@ -44,6 +44,30 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [sm90_tma_adapter.cu](sm90_tma_adapter.cu), [shape.cpp](../../../cute/layout/shape.cpp)
 
+- [ ] [CollectiveEpilogue::load_tail · 等待 C 侧流水线槽释放](epilogue_load_tail.cu)
+  - `CollectiveEpilogue::load_tail` 结束 C 侧加载前，由选出的 lane 等待读流水线的槽归还，返回原生产者状态。
+  - 一个 warp 归还已使用的槽，调用收尾接口后核对生产者位置和相位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [epilogue_get_load_pipe_increment.cu](epilogue_get_load_pipe_increment.cu), [pipeline_transaction_async.cu](../../pipeline/pipeline_transaction_async.cu), [producer_tail.cu](../../pipeline/producer_tail.cu)
+
+- [ ] [CollectiveEpilogue::store_tail · 等待最后一批 TMA 写回](epilogue_store_tail.cu)
+  - `CollectiveEpilogue::store_tail` 等待尾处理流水线中尚未完成的 TMA 写回，并返回读写流水线状态。
+  - 用一个 warp 写回四个整数。关闭 C/D 共享槽复用，核对收尾返回的槽编号和写回结果。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [epilogue_load_tail.cu](epilogue_load_tail.cu), [pipeline_tma_store.cu](../../pipeline/pipeline_tma_store.cu)
+
+- [ ] [Sm90TmaWarpSpecializedAdapter::load_tail · 保留占位读流水线状态](adapter_load_tail.cu)
+  - `Sm90TmaWarpSpecializedAdapter::load_tail` 适配器通过无共享槽的读流水线接口接入内核，收尾时按值返回传入状态。
+  - 核对一个 warp 的每个 lane 收尾前后的状态计数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm90_tma_adapter.cu](sm90_tma_adapter.cu), [pipeline_transaction_async.cu](../../pipeline/pipeline_transaction_async.cu)
+
+- [ ] [Sm90TmaWarpSpecializedAdapter::store_tail · 保留占位读写流水线状态](adapter_store_tail.cu)
+  - `Sm90TmaWarpSpecializedAdapter::store_tail` 无共享槽适配器的写回收尾接口直接传回读写状态。
+  - 推进两个状态再收尾，核对返回元组的读写计数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [adapter_load_tail.cu](adapter_load_tail.cu), [pipeline_tma_store.cu](../../pipeline/pipeline_tma_store.cu)
+
 - [ ] [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](collective_epilogue_stride_c.cu)
   - `CollectiveEpilogue::StrideC` 公开尾处理访问 C 时所用的坐标步长类型.
   - 配置 C 为行主序、D 为列主序，核对尾处理公开的 C 步长保留自身布局.

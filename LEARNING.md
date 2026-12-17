@@ -1,4 +1,4 @@
-# 学习进度 0/1491
+# 学习进度 0/1496
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1069,7 +1069,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/268</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/269</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1334,6 +1334,7 @@
 - ⬜ [CollectiveMma::StrideA · 核对主循环 A 的步长类型](cutlass/gemm/collective_mma_stride_a.cu)
 - ⬜ [CollectiveMma::StrideB · 核对主循环 B 的步长类型](cutlass/gemm/collective_mma_stride_b.cu)
 - ⬜ [CollectiveMma::TiledMma · 取得主循环选定的乘加计划](cutlass/gemm/collective_mma_tiled_mma.cu)
+- ⬜ [CollectiveMma::load_tail · 主循环结束前等待读槽释放](cutlass/gemm/collective_mma_load_tail.cu)
 - ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
 - ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
 - ⬜ [deduce_mixed_width_dtype_t · 提取操作数、尺度和零点类型](cutlass/gemm/deduce_mixed_width_dtype.cu)
@@ -1453,7 +1454,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/11</summary>
+<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/15</summary>
 
 [主题说明](cutlass/epilogue/collective/README.md)
 
@@ -1464,6 +1465,10 @@
 - ⬜ [CollectiveEpilogue::get_store_pipe_increment · 按尾处理子块数推进写回 D流水线](cutlass/epilogue/collective/epilogue_get_store_pipe_increment.cu)
 - ⬜ [Sm90TmaWarpSpecializedAdapter::get_load_pipe_increment · 读取 Hopper 适配器的读入步进](cutlass/epilogue/collective/adapter_get_load_pipe_increment.cu)
 - ⬜ [Sm90TmaWarpSpecializedAdapter::get_store_pipe_increment · 读取 Hopper 适配器的写回步进](cutlass/epilogue/collective/adapter_get_store_pipe_increment.cu)
+- ⬜ [CollectiveEpilogue::load_tail · 等待 C 侧流水线槽释放](cutlass/epilogue/collective/epilogue_load_tail.cu)
+- ⬜ [CollectiveEpilogue::store_tail · 等待最后一批 TMA 写回](cutlass/epilogue/collective/epilogue_store_tail.cu)
+- ⬜ [Sm90TmaWarpSpecializedAdapter::load_tail · 保留占位读流水线状态](cutlass/epilogue/collective/adapter_load_tail.cu)
+- ⬜ [Sm90TmaWarpSpecializedAdapter::store_tail · 保留占位读写流水线状态](cutlass/epilogue/collective/adapter_store_tail.cu)
 - ⬜ [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_c.cu)
 - ⬜ [CollectiveEpilogue::StrideD · 读取尾处理 D 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_d.cu)
 - ⬜ [Epilogue::ElementOutput · 取得向量化尾处理的输出类型](cutlass/epilogue/collective/vectorized_epilogue_element_output.cu)
