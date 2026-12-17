@@ -303,3 +303,13 @@
   - `KernelTmaWarpSpecializedCooperativeFP8FastAccum` 选择 Hopper FP8 的协作 TMA 主循环. 该标签允许内核采用 fast accumulation 路径.
   - 核对主循环的实际调度类型. 用精确可表示的 E4M3 输入运行两个 K tile, 验证 FP16 写回值.
   - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [epi_tma_cooperative.cu](epi_tma_cooperative.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
+- [ ] [KernelTmaWarpSpecializedPingpongFP8FastAccum · 选择 FP8 ping-pong 主循环](kernel_pingpong_fp8_fast_accum.cu)
+  - `KernelTmaWarpSpecializedPingpongFP8FastAccum` 为 Hopper FP8 乘加选择 ping-pong 计算调度及 fast accumulation 路径.
+  - 核对构建器实际采用该调度. 两个 K tile、四个输出 tile 的 E4M3 GEMM 按行列逐项核对.
+  - 先修 [kernel_cooperative_fp8_fast_accum.cu](kernel_cooperative_fp8_fast_accum.cu), [kernel_pingpong.cu](kernel_pingpong.cu)
+
+- [ ] [KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环](kernel_ptr_array_fp8_fast_accum.cu)
+  - `KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum` 为逐组 A/B 指针与 stride 的 E4M3 主循环选择协作及 fast accumulation 路径.
+  - 构建器同时保留 FP8 fast accumulation 调度和 A/B 的指针式步长. 静态检查 128 位输入对齐所对应的元素数量.
+  - 先修 [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [kernel_cooperative_fp8_fast_accum.cu](kernel_cooperative_fp8_fast_accum.cu), [sizeof_bits.cpp](../numeric/sizeof_bits.cpp)

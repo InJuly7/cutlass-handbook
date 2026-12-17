@@ -300,7 +300,9 @@
       "pipeline_async.cu",
       "producer_commit.cu",
       "consumer_try_wait.cu",
-      "global_barrier.cu"
+      "global_barrier.cu",
+      "ordered_sequence_barrier.cu",
+      "global_barrier_wait_eq_reset.cu"
     ]
   },
   {
@@ -431,7 +433,9 @@
       "row_col_scaled_gemm.cu",
       "adapter_grouped_call.cu",
       "stage_count_fixed.cu",
-      "kernel_cooperative_fp8_fast_accum.cu"
+      "kernel_cooperative_fp8_fast_accum.cu",
+      "kernel_pingpong_fp8_fast_accum.cu",
+      "kernel_ptr_array_fp8_fast_accum.cu"
     ]
   },
   {

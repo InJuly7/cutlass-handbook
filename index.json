@@ -4228,6 +4228,45 @@
     "warp_reason": "发布与等待分别由两个 CTA 执行. 每个 CTA 只用一个 warp."
   },
   {
+    "id": "cutlass.pipeline.ordered_sequence_barrier",
+    "learned": false,
+    "title": "OrderedSequenceBarrier · 让两个 warp 按顺序交接同一个槽",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OrderedSequenceBarrier": "按 group id 在参与组之间传递当前阶段的执行权. wait 等本组, arrive 释放下一组并推进阶段."
+    },
+    "knowledge_points": [
+      "一个共享槽连续复用三轮. warp 0 发出数据后 warp 1 才读并回写, warp 0 在下一轮看到对应回执."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.cluster_barrier",
+      "cutlass.pipeline.pipeline_state"
+    ],
+    "warp_reason": "需要两个 warp 分别模拟前后两个参与组, 才能验证交接与循环复用."
+  },
+  {
+    "id": "cutlass.pipeline.global_barrier_wait_eq_reset",
+    "learned": false,
+    "title": "wait_eq_reset · 消费到达计数并清零",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "wait_eq_reset": "CUTLASS 通用 CTA 标志在达到期望计数时原子地消费该计数, 将标志复位为 0."
+    },
+    "knowledge_points": [
+      "两个 CTA 交接两轮. 第一轮计数为 1, 第二轮计数为 2. 等待结束后两个标志都回到初始值."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.global_barrier"
+    ],
+    "warp_reason": "两个 CTA 交接独立的到达计数, 每个 CTA 一个 warp."
+  },
+  {
     "id": "cute.gmma.major",
     "learned": false,
     "title": "GMMA::Major · 选择输入连续方向",
@@ -6274,6 +6313,45 @@
       "cutlass.gemm.kernel_cooperative",
       "cutlass.gemm.epi_tma_cooperative",
       "cute.arch.float_e4m3"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.kernel_pingpong_fp8_fast_accum",
+    "learned": false,
+    "title": "KernelTmaWarpSpecializedPingpongFP8FastAccum · 选择 FP8 ping-pong 主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelTmaWarpSpecializedPingpongFP8FastAccum": "为 Hopper FP8 乘加选择 ping-pong 计算调度及 fast accumulation 路径."
+    },
+    "knowledge_points": [
+      "核对构建器实际采用该调度. 两个 K tile、四个输出 tile 的 E4M3 GEMM 按行列逐项核对."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_cooperative_fp8_fast_accum",
+      "cutlass.gemm.kernel_pingpong"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.kernel_ptr_array_fp8_fast_accum",
+    "learned": false,
+    "title": "KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum": "为逐组 A/B 指针与 stride 的 E4M3 主循环选择协作及 fast accumulation 路径."
+    },
+    "knowledge_points": [
+      "构建器同时保留 FP8 fast accumulation 调度和 A/B 的指针式步长. 静态检查 128 位输入对齐所对应的元素数量."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_ptr_array_cooperative",
+      "cutlass.gemm.kernel_cooperative_fp8_fast_accum",
+      "cutlass.numeric.sizeof_bits"
     ]
   },
   {
