@@ -322,7 +322,7 @@
 
 - [ ] [WorkTileInfo · 表示持久调度器的当前输出 tile](work_tile_info.cu)
   - `WorkTileInfo` SM90 静态持久调度的工作项保存 M、N、批次坐标及有效位。
-  - 检查明确分派的 tile，以及调度结束时的无效工作项。
+  - 检查明确分派的 tile 和无效工作项，再验证 Blackwell 动态持久调度器复用同一类型。
   - CUDA 目标架构 `sm_90a`
   - 先修 [persistent_scheduler.cu](persistent_scheduler.cu)
 
@@ -615,3 +615,27 @@
   - `UnderlyingProblemShape` 从分组形状取出单个问题的类型，用于声明主机镜像和设备形状缓冲区。
   - 用同一个底层类型存储两个不同的 MNK，核对主机镜像读出各组对应的值。
   - 先修 [group_problem_shape.cu](group_problem_shape.cu)
+
+- [ ] [GroupedScheduler::WorkTileInfo · 读取分组调度器的工作项](group_work_tile_info.cu)
+  - `GroupedScheduler::WorkTileInfo` SM90 分组工作项保存 tile 的 M、N 坐标，L 则标识问题组。有效状态由整数位记录。
+  - 验证一个分配给第 2 组的工作项和一个调度结束标记。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [work_tile_info.cu](work_tile_info.cu), [group_problem_shape.cu](group_problem_shape.cu)
+
+- [ ] [GroupParams::get_tiled_cta_shape_mnl · 把分组 CTA 计数转换为逻辑网格](grouped_tiled_cta_shape.cu)
+  - `GroupParams::get_tiled_cta_shape_mnl` 接收分组调度已算好的 M、N 方向 CTA 计数，返回单批次逻辑网格。
+  - 单 CTA cluster 时将预计算的 5 × 1 个工作单元表示成 5 × 1 × 1。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tiled_cta_shape.cu](tiled_cta_shape.cu), [group_problem_shape.cu](group_problem_shape.cu), [gemm_coord.cpp](../layout/gemm_coord.cpp)
+
+- [ ] [BlackwellScheduler::get_grid_shape · 计算 Blackwell 动态调度的启动网格](sm100_scheduler_grid_shape.cu)
+  - `BlackwellScheduler::get_grid_shape` 动态持久调度器用逻辑 CTA 网格构造启动尺寸，并在沿 N 遍历时按 cluster 维度转置。
+  - 使用 2 × 3 个逻辑 tile 检查沿 N 时网格转成 3 × 2。该断言在主机运行。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scheduler_grid_shape.cu](scheduler_grid_shape.cu)
+
+- [ ] [Adapter::get_grid_shape · 从 GEMM 适配器读取启动网格](adapter_grid_shape.cu)
+  - `Adapter::get_grid_shape` 用设备适配器从用户参数或已经转换的内核参数读取实际启动尺寸。
+  - 用相同的 GEMM 参数核对两条入口都返回 6 个 CTA。只计算网格，不发射 kernel。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [universal_adapter.cu](universal_adapter.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [underlying.cu](../epilogue/underlying.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp)

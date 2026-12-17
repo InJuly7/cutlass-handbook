@@ -6336,6 +6336,25 @@
     ]
   },
   {
+    "id": "cutlass.reference.tensor_fill_random_gaussian",
+    "learned": false,
+    "title": "TensorFillRandomGaussian · 在主机视图中填充高斯数据",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorFillRandomGaussian": "以指定种子、均值和标准差填充视图的逻辑元素。"
+    },
+    "knowledge_points": [
+      "用标准差 0 验证逻辑元素取得均值且行尾填充保留，再以非零标准差检查同种子可复现。"
+    ],
+    "prerequisites": [
+      "cutlass.reference.tensor_fill_random_uniform"
+    ]
+  },
+  {
     "id": "cutlass.pipeline.pipeline_state",
     "learned": false,
     "title": "PipelineState · 区分槽号与轮次",
@@ -9210,7 +9229,7 @@
       "WorkTileInfo": "SM90 静态持久调度的工作项保存 M、N、批次坐标及有效位。"
     },
     "knowledge_points": [
-      "检查明确分派的 tile，以及调度结束时的无效工作项。"
+      "检查明确分派的 tile 和无效工作项，再验证 Blackwell 动态持久调度器复用同一类型。"
     ],
     "prerequisites": [
       "cutlass.gemm.persistent_scheduler"
@@ -10386,6 +10405,88 @@
     ],
     "prerequisites": [
       "cutlass.gemm.group_problem_shape"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.group_work_tile_info",
+    "learned": false,
+    "title": "GroupedScheduler::WorkTileInfo · 读取分组调度器的工作项",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "GroupedScheduler::WorkTileInfo": "SM90 分组工作项保存 tile 的 M、N 坐标，L 则标识问题组。有效状态由整数位记录。"
+    },
+    "knowledge_points": [
+      "验证一个分配给第 2 组的工作项和一个调度结束标记。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.work_tile_info",
+      "cutlass.gemm.group_problem_shape"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.grouped_tiled_cta_shape",
+    "learned": false,
+    "title": "GroupParams::get_tiled_cta_shape_mnl · 把分组 CTA 计数转换为逻辑网格",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "GroupParams::get_tiled_cta_shape_mnl": "接收分组调度已算好的 M、N 方向 CTA 计数，返回单批次逻辑网格。"
+    },
+    "knowledge_points": [
+      "单 CTA cluster 时将预计算的 5 × 1 个工作单元表示成 5 × 1 × 1。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.tiled_cta_shape",
+      "cutlass.gemm.group_problem_shape",
+      "cutlass.layout.gemm_coord"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.sm100_scheduler_grid_shape",
+    "learned": false,
+    "title": "BlackwellScheduler::get_grid_shape · 计算 Blackwell 动态调度的启动网格",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "BlackwellScheduler::get_grid_shape": "动态持久调度器用逻辑 CTA 网格构造启动尺寸，并在沿 N 遍历时按 cluster 维度转置。"
+    },
+    "knowledge_points": [
+      "使用 2 × 3 个逻辑 tile 检查沿 N 时网格转成 3 × 2。该断言在主机运行。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.scheduler_grid_shape"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.adapter_grid_shape",
+    "learned": false,
+    "title": "Adapter::get_grid_shape · 从 GEMM 适配器读取启动网格",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "Adapter::get_grid_shape": "用设备适配器从用户参数或已经转换的内核参数读取实际启动尺寸。"
+    },
+    "knowledge_points": [
+      "用相同的 GEMM 参数核对两条入口都返回 6 个 CTA。只计算网格，不发射 kernel。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.universal_adapter",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.epilogue.underlying",
+      "cutlass.layout.make_cute_packed_stride"
     ]
   },
   {

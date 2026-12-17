@@ -1,4 +1,4 @@
-# 学习进度 0/584
+# 学习进度 0/589
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -377,7 +377,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/33</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/34</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -414,6 +414,7 @@
 - ⬜ [cutlass::pack_scale_fp8 · 生成 INT4 反量化的 FP8 查表值](cutlass/reference/pack_scale_fp8.cu)
 - ⬜ [cutlass::reference::host::compute_gemm · 以独立 C 和 D 计算主机参考矩阵乘](cutlass/reference/compute_gemm.cu)
 - ⬜ [TensorFillRandomUniform · 在主机视图中填充均匀分布数据](cutlass/reference/tensor_fill_random_uniform.cu)
+- ⬜ [TensorFillRandomGaussian · 在主机视图中填充高斯数据](cutlass/reference/tensor_fill_random_gaussian.cu)
 
 </details>
 
@@ -528,7 +529,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/115</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/119</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -647,6 +648,10 @@
 - ⬜ [TmaWarpSpecialized1SmMxf8f6f4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_1sm.cu)
 - ⬜ [TmaWarpSpecialized2SmNvf4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_nvf4_2sm.cu)
 - ⬜ [UnderlyingProblemShape · 声明分组 GEMM 中一个问题的形状类型](cutlass/gemm/underlying_problem_shape.cpp)
+- ⬜ [GroupedScheduler::WorkTileInfo · 读取分组调度器的工作项](cutlass/gemm/group_work_tile_info.cu)
+- ⬜ [GroupParams::get_tiled_cta_shape_mnl · 把分组 CTA 计数转换为逻辑网格](cutlass/gemm/grouped_tiled_cta_shape.cu)
+- ⬜ [BlackwellScheduler::get_grid_shape · 计算 Blackwell 动态调度的启动网格](cutlass/gemm/sm100_scheduler_grid_shape.cu)
+- ⬜ [Adapter::get_grid_shape · 从 GEMM 适配器读取启动网格](cutlass/gemm/adapter_grid_shape.cu)
 
 </details>
 

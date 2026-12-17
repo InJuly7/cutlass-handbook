@@ -179,3 +179,9 @@
   - 用两个相同种子的有填充矩阵核对随机值范围、结果可重复以及行末填充保留。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)
+
+- [ ] [TensorFillRandomGaussian · 在主机视图中填充高斯数据](tensor_fill_random_gaussian.cu)
+  - `TensorFillRandomGaussian` 以指定种子、均值和标准差填充视图的逻辑元素。
+  - 用标准差 0 验证逻辑元素取得均值且行尾填充保留，再以非零标准差检查同种子可复现。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_fill_random_uniform.cu](tensor_fill_random_uniform.cu)

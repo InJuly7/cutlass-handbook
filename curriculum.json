@@ -411,7 +411,8 @@
       "unified_encode_int4b.cu",
       "pack_scale_fp8.cu",
       "compute_gemm.cu",
-      "tensor_fill_random_uniform.cu"
+      "tensor_fill_random_uniform.cu",
+      "tensor_fill_random_gaussian.cu"
     ]
   },
   {
@@ -644,7 +645,11 @@
       "sm120_nvf4.cu",
       "sm100_epilogue_mxf8f6f4_1sm.cu",
       "sm100_epilogue_nvf4_2sm.cu",
-      "underlying_problem_shape.cpp"
+      "underlying_problem_shape.cpp",
+      "group_work_tile_info.cu",
+      "grouped_tiled_cta_shape.cu",
+      "sm100_scheduler_grid_shape.cu",
+      "adapter_grid_shape.cu"
     ]
   },
   {
