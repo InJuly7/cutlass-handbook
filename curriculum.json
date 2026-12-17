@@ -1209,7 +1209,8 @@
       "deduce_mixed_width_dtype.cu",
       "sm10x_block_scale_runtime_input.cu",
       "is_sm100_mma_f8f6f4.cu",
-      "is_sm120_f8f6f4.cu"
+      "is_sm120_f8f6f4.cu",
+      "sm100_atom_cluster_layout.cu"
     ]
   },
   {

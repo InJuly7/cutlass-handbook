@@ -1,4 +1,4 @@
-# 学习进度 0/1291
+# 学习进度 0/1292
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -979,7 +979,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/229</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/230</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1212,6 +1212,7 @@
 - ⬜ [sm10x_block_scale_runtime_input_t · 选择运行期块缩放格式类型](cutlass/gemm/sm10x_block_scale_runtime_input.cu)
 - ⬜ [is_sm100_mma_f8f6f4 · 识别 SM100 的 F8/F6/F4 MMA](cutlass/gemm/is_sm100_mma_f8f6f4.cu)
 - ⬜ [is_sm120_f8f6f4 · 识别 SM120 的 F8/F6/F4 MMA](cutlass/gemm/is_sm120_f8f6f4.cu)
+- ⬜ [组合 · 为单 CTA 和双 CTA 的 SM100 MMA 划分集群](cutlass/gemm/sm100_atom_cluster_layout.cu)
 
 </details>
 

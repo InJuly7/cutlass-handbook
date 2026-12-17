@@ -1298,3 +1298,9 @@
   - 实际 K=32 MMA 和支持的两个输入类型通过检查。替换一个输入类型为 FP16，或单独将归约轴改为 16，均返回 false。
   - CUDA 目标架构 `sm_90a`
   - 先修 [sm120_16x8x32_tn.cu](../../cute/arch/sm120_16x8x32_tn.cu), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [make_tiled_mma.cpp](../../cute/atom/make_tiled_mma.cpp), [half_t.cpp](../numeric/half_t.cpp), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [组合 · 为单 CTA 和双 CTA 的 SM100 MMA 划分集群](sm100_atom_cluster_layout.cu)
+  - 在同一个 4×2×1 CTA 集群内，单 CTA atom 的 V 轴长为 1，双 CTA atom 的 V 轴长为 2。
+  - 用 AtomThrID 划分集群后，双 CTA 的两个 V 坐标对应原 M 轴相邻的两个 CTA。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tiled_mma_atom_thr_id.cpp](../../cute/atom/tiled_mma_atom_thr_id.cpp), [sm100_mma_f16bf16_ss.cu](../../cute/arch/sm100_mma_f16bf16_ss.cu), [sm100_mma_f16bf16_2x1sm_ss.cu](../../cute/arch/sm100_mma_f16bf16_2x1sm_ss.cu), [tiled_divide.cpp](../../cute/tensor/tiled_divide.cpp), [make_tile.cpp](../../cute/tensor/make_tile.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [size.cpp](../../cute/layout/size.cpp), [half_t.cpp](../numeric/half_t.cpp)

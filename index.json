@@ -22021,6 +22021,32 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.sm100_atom_cluster_layout",
+    "learned": false,
+    "title": "组合 · 为单 CTA 和双 CTA 的 SM100 MMA 划分集群",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "在同一个 4×2×1 CTA 集群内，单 CTA atom 的 V 轴长为 1，双 CTA atom 的 V 轴长为 2。",
+      "用 AtomThrID 划分集群后，双 CTA 的两个 V 坐标对应原 M 轴相邻的两个 CTA。"
+    ],
+    "prerequisites": [
+      "cute.atom.tiled_mma_atom_thr_id",
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.sm100_mma_f16bf16_2x1sm_ss",
+      "cute.tensor.tiled_divide",
+      "cute.tensor.make_tile",
+      "cute.layout.make_layout",
+      "cute.layout.make_shape",
+      "cute.layout.size",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
