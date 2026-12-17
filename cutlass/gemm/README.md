@@ -1369,6 +1369,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [device_gemm.cu](device_gemm.cu)
 
+- [ ] [GemmBlockwise::GemmKernel · 读取设备包装器选定的内核](device_gemm_blockwise_kernel.cu)
+  - `GemmBlockwise::GemmKernel` 公开设备包装器选择的内核类型.
+  - 从 Ada 块缩放设备包装器取得内核，读取内核在启动前需要的共享存储字节数。
+  - CUDA 目标架构 `sm_89`
+  - 先修 [device_gemm_blockwise.cu](device_gemm_blockwise.cu), [device_gemm_kernel.cu](device_gemm_kernel.cu)
+
 - [ ] [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](device_gemm_universal_kernel.cu)
   - `GemmUniversal::GemmKernel` 从经典通用 GEMM 取得内核
   - 用设备层公开的 kernel 类型检查其内部参数可构造，设备 Arguments 与内核 Arguments 为同一类型。
@@ -1380,6 +1386,30 @@
   - 分组设备接口原样转发内核实参。检查由 DefaultGemmGrouped 生成的内核与设备公开的类型相同。
   - CUDA 目标架构 `sm_90a`
   - 先修 [device_grouped.cu](device_grouped.cu)
+
+- [ ] [EllGemm · 执行 Blocked-ELL 稀疏矩阵乘法](ell_gemm.cu)
+  - `EllGemm` 用稀疏 A 的压缩数值与块索引访问稠密 B.
+  - 将 A 的每个块行只指向 K 的第二块, 断言 FP16 输出使用 B 后半段的值.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [device_gemm_kernel.cu](device_gemm_kernel.cu), [host_tensor.cu](host_tensor.cu), [linear_combination.cu](linear_combination.cu), [gemm_shape.cu](gemm_shape.cu), [tensor_op.cu](tensor_op.cu), [sm80.cpp](sm80.cpp), [status.cpp](status.cpp), [device_data.cu](device_data.cu), [host_data.cu](host_data.cu), [sync_device.cu](sync_device.cu), [sync_host.cu](sync_host.cu)
+
+- [ ] [EllGemm::GemmKernel · 读取 Blocked-ELL 内核类型](ell_gemm_kernel.cu)
+  - `EllGemm::GemmKernel` 公开设备包装器选定的 Blocked-ELL 内核.
+  - 分别读取行主序和列主序输出配置的内核类型, 核对两个内核类型不同且保留同一尾处理算子.
+  - CUDA 目标架构 `sm_80`
+  - 先修 [ell_gemm.cu](ell_gemm.cu), [linear_combination_element_output.cu](linear_combination_element_output.cu)
+
+- [ ] [DefaultGemmGroupedPerGroupScale · 配置 Ada 按组缩放的分组 GEMM](default_gemm_grouped_per_group_scale.cu)
+  - `DefaultGemmGroupedPerGroupScale` 按输入布局、累加精度、分块形状和调度模式选择分组内核配置.
+  - 固定 E4M3 输入及 BF16 输出, 核对省略调度参数等于设备端调度. 核对主机预计算对应另一个配置.
+  - CUDA 目标架构 `sm_89`
+  - 先修 [default_gemm_grouped.cu](default_gemm_grouped.cu), [group_schedule.cu](group_schedule.cu), [sm89_arch_tag.cpp](../arch/sm89_arch_tag.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [bf16.cpp](../numeric/bf16.cpp)
+
+- [ ] [DefaultGemmGroupedPerGroupScale::GemmKernel · 取得 Ada 按组缩放内核类型](default_gemm_grouped_per_group_scale_kernel.cu)
+  - `DefaultGemmGroupedPerGroupScale::GemmKernel` 取得可交给分组 GEMM 设备包装器的内核类型.
+  - 从设备实时调度和主机预计算两种配置取出内核, 核对类型不同且设备包装器保留各自的内核.
+  - CUDA 目标架构 `sm_89`
+  - 先修 [default_gemm_grouped_per_group_scale.cu](default_gemm_grouped_per_group_scale.cu), [device_grouped_gemm_kernel.cu](device_grouped_gemm_kernel.cu)
 
 - [ ] [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](collective_mma_tile_shape.cu)
   - `CollectiveMma::TileShape` 读回构建器传入的 M、N、K 分块形状

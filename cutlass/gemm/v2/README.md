@@ -140,6 +140,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [linear_scaling_absmax.cu](linear_scaling_absmax.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [relu.cu](../../epilogue/relu.cu), [sm89_arch_tag.cpp](../../arch/sm89_arch_tag.cpp), [float_e4m3.cpp](../../../cute/arch/float_e4m3.cpp)
 
+- [ ] [GemmUniversalWithAbsMax::GemmKernel · 读取设备包装器选定的内核](gemm_universal_absmax_kernel.cu)
+  - `GemmUniversalWithAbsMax::GemmKernel` 公开设备包装器选择的内核类型.
+  - 验证带缩放和 amax 的设备包装器与其底层内核公开相同的参数类型。
+  - CUDA 目标架构 `sm_89`
+  - 先修 [gemm_universal_absmax.cu](gemm_universal_absmax.cu)
+
 - [ ] [OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图](output_tile_thread_layout.cu)
   - `OutputTileThreadLayout` 从 CTA tile 生成尾处理线程图
   - 使用 128×128 的块和 64×64 的 warp。检查每条向量访问含四个 FP32 元素。
@@ -182,6 +188,12 @@
   - 实例化 SM80 INT4 稀疏 GEMM，输出节点接受 INT32 累加器。核对保留下来的稀疏比例。
   - CUDA 目标架构 `sm_90a`
   - 先修 [round_style.cu](../../epilogue/round_style.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [tensor_op.cu](../tensor_op.cu), [op_saturate.cu](../op_saturate.cu), [output_tile_thread_layout.cu](output_tile_thread_layout.cu), [sm80.cpp](../sm80.cpp), [sm80_evt_tree.cu](sm80_evt_tree.cu), [stride_type.cpp](../../../cute/layout/stride_type.cpp), [sm80_visitor_acc_fetch.cu](sm80_visitor_acc_fetch.cu), [sm80_visitor_aux_store.cu](sm80_visitor_aux_store.cu), [int4.cpp](../../numeric/int4.cpp)
+
+- [ ] [SparseGemmWithVisitor::GemmKernel · 读取设备包装器选定的内核](sparse_gemm_with_visitor_kernel.cu)
+  - `SparseGemmWithVisitor::GemmKernel` 公开设备包装器选择的内核类型.
+  - 验证 INT4 稀疏内核保留设备包装器公开的 2:4 稀疏比例。
+  - CUDA 目标架构 `sm_80`
+  - 先修 [sparse_gemm_with_visitor.cu](sparse_gemm_with_visitor.cu)
 
 - [ ] [GemmComplex · 用复数 GEMM 参考实现校验实部和虚部](reference_gemm_complex.cu)
   - `GemmComplex` 用复数 GEMM 参考实现校验实部和虚部

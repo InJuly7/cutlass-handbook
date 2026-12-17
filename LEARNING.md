@@ -1,4 +1,4 @@
-# 学习进度 0/1400
+# 学习进度 0/1407
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1030,7 +1030,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/253</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/258</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1277,8 +1277,13 @@
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfa.cu)
 - ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfb.cu)
 - ⬜ [Gemm::GemmKernel · 读取经典 GEMM 实际选择的内核](cutlass/gemm/device_gemm_kernel.cu)
+- ⬜ [GemmBlockwise::GemmKernel · 读取设备包装器选定的内核](cutlass/gemm/device_gemm_blockwise_kernel.cu)
 - ⬜ [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](cutlass/gemm/device_gemm_universal_kernel.cu)
 - ⬜ [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](cutlass/gemm/device_grouped_gemm_kernel.cu)
+- ⬜ [EllGemm · 执行 Blocked-ELL 稀疏矩阵乘法](cutlass/gemm/ell_gemm.cu)
+- ⬜ [EllGemm::GemmKernel · 读取 Blocked-ELL 内核类型](cutlass/gemm/ell_gemm_kernel.cu)
+- ⬜ [DefaultGemmGroupedPerGroupScale · 配置 Ada 按组缩放的分组 GEMM](cutlass/gemm/default_gemm_grouped_per_group_scale.cu)
+- ⬜ [DefaultGemmGroupedPerGroupScale::GemmKernel · 取得 Ada 按组缩放内核类型](cutlass/gemm/default_gemm_grouped_per_group_scale_kernel.cu)
 - ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
 - ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
 - ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
@@ -1401,7 +1406,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/65</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/67</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1428,6 +1433,7 @@
 - ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementAbsmax · 取得最大绝对值统计类型](cutlass/gemm/v2/linear_scaling_absmax_element_absmax.cu)
 - ⬜ [DefaultGemmWithAbsMax · 从 FP8 GEMM 生成带 amax 的内核](cutlass/gemm/v2/default_gemm_absmax.cu)
 - ⬜ [GemmUniversalWithAbsMax · 暴露带 FP8 缩放与 amax 参数的设备接口](cutlass/gemm/v2/gemm_universal_absmax.cu)
+- ⬜ [GemmUniversalWithAbsMax::GemmKernel · 读取设备包装器选定的内核](cutlass/gemm/v2/gemm_universal_absmax_kernel.cu)
 - ⬜ [OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图](cutlass/gemm/v2/output_tile_thread_layout.cu)
 - ⬜ [VisitorAccFetch · 将累加器片段作为尾处理树的输入](cutlass/gemm/v2/sm80_visitor_acc_fetch.cu)
 - ⬜ [VisitorAuxStore · 给旧版尾处理树指定外部输出和步长](cutlass/gemm/v2/sm80_visitor_aux_store.cu)
@@ -1435,6 +1441,7 @@
 - ⬜ [DefaultGemmWithVisitor · 为旧版通用 GEMM 选择 visitor 尾处理](cutlass/gemm/v2/default_gemm_with_visitor.cu)
 - ⬜ [GemmWithEpilogueVisitor · 将主循环、visitor 尾处理和调度接成内核](cutlass/gemm/v2/gemm_with_epilogue_visitor.cu)
 - ⬜ [SparseGemmWithVisitor · 在结构化稀疏 GEMM 后连接 visitor](cutlass/gemm/v2/sparse_gemm_with_visitor.cu)
+- ⬜ [SparseGemmWithVisitor::GemmKernel · 读取设备包装器选定的内核](cutlass/gemm/v2/sparse_gemm_with_visitor_kernel.cu)
 - ⬜ [GemmComplex · 用复数 GEMM 参考实现校验实部和虚部](cutlass/gemm/v2/reference_gemm_complex.cu)
 - ⬜ [GemmPlanarComplex · 执行实部和虚部分开存放的复数 GEMM](cutlass/gemm/v2/reference_gemm_planar_complex.cu)
 - ⬜ [GemmGroupedProblemSizeHelper · 把分组 GEMM 的问题坐标换算成 tile 数](cutlass/gemm/v2/grouped_problem_size_helper.cu)

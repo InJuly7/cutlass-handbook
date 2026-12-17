@@ -23366,6 +23366,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.device_gemm_blockwise_kernel",
+    "learned": false,
+    "title": "GemmBlockwise::GemmKernel · 读取设备包装器选定的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmBlockwise::GemmKernel": "公开设备包装器选择的内核类型."
+    },
+    "knowledge_points": [
+      "从 Ada 块缩放设备包装器取得内核，读取内核在启动前需要的共享存储字节数。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_gemm_blockwise",
+      "cutlass.gemm.device_gemm_kernel"
+    ],
+    "cuda_arch": "sm_89"
+  },
+  {
     "id": "cutlass.gemm.device_gemm_universal_kernel",
     "learned": false,
     "title": "GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核",
@@ -23403,6 +23423,98 @@
       "cutlass.gemm.device_grouped"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.ell_gemm",
+    "learned": false,
+    "title": "EllGemm · 执行 Blocked-ELL 稀疏矩阵乘法",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EllGemm": "用稀疏 A 的压缩数值与块索引访问稠密 B."
+    },
+    "knowledge_points": [
+      "将 A 的每个块行只指向 K 的第二块, 断言 FP16 输出使用 B 后半段的值."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.device_gemm_kernel",
+      "cutlass.gemm.host_tensor",
+      "cutlass.gemm.linear_combination",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.tensor_op",
+      "cutlass.gemm.sm80",
+      "cutlass.gemm.status",
+      "cutlass.gemm.device_data",
+      "cutlass.gemm.host_data",
+      "cutlass.gemm.sync_device",
+      "cutlass.gemm.sync_host"
+    ],
+    "cuda_arch": "sm_80"
+  },
+  {
+    "id": "cutlass.gemm.ell_gemm_kernel",
+    "learned": false,
+    "title": "EllGemm::GemmKernel · 读取 Blocked-ELL 内核类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EllGemm::GemmKernel": "公开设备包装器选定的 Blocked-ELL 内核."
+    },
+    "knowledge_points": [
+      "分别读取行主序和列主序输出配置的内核类型, 核对两个内核类型不同且保留同一尾处理算子."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.ell_gemm",
+      "cutlass.gemm.linear_combination_element_output"
+    ],
+    "cuda_arch": "sm_80"
+  },
+  {
+    "id": "cutlass.gemm.default_gemm_grouped_per_group_scale",
+    "learned": false,
+    "title": "DefaultGemmGroupedPerGroupScale · 配置 Ada 按组缩放的分组 GEMM",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmGroupedPerGroupScale": "按输入布局、累加精度、分块形状和调度模式选择分组内核配置."
+    },
+    "knowledge_points": [
+      "固定 E4M3 输入及 BF16 输出, 核对省略调度参数等于设备端调度. 核对主机预计算对应另一个配置."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.default_gemm_grouped",
+      "cutlass.gemm.group_schedule",
+      "cutlass.arch.sm89_arch_tag",
+      "cute.arch.float_e4m3",
+      "cutlass.numeric.bf16"
+    ],
+    "cuda_arch": "sm_89"
+  },
+  {
+    "id": "cutlass.gemm.default_gemm_grouped_per_group_scale_kernel",
+    "learned": false,
+    "title": "DefaultGemmGroupedPerGroupScale::GemmKernel · 取得 Ada 按组缩放内核类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmGroupedPerGroupScale::GemmKernel": "取得可交给分组 GEMM 设备包装器的内核类型."
+    },
+    "knowledge_points": [
+      "从设备实时调度和主机预计算两种配置取出内核, 核对类型不同且设备包装器保留各自的内核."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.default_gemm_grouped_per_group_scale",
+      "cutlass.gemm.device_grouped_gemm_kernel"
+    ],
+    "cuda_arch": "sm_89"
   },
   {
     "id": "cutlass.gemm.collective_mma_tile_shape",
@@ -25928,6 +26040,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.gemm_universal_absmax_kernel",
+    "learned": false,
+    "title": "GemmUniversalWithAbsMax::GemmKernel · 读取设备包装器选定的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalWithAbsMax::GemmKernel": "公开设备包装器选择的内核类型."
+    },
+    "knowledge_points": [
+      "验证带缩放和 amax 的设备包装器与其底层内核公开相同的参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.gemm_universal_absmax"
+    ],
+    "cuda_arch": "sm_89"
+  },
+  {
     "id": "cutlass.gemm.v2.output_tile_thread_layout",
     "learned": false,
     "title": "OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图",
@@ -26112,6 +26243,25 @@
       "cutlass.numeric.int4"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.sparse_gemm_with_visitor_kernel",
+    "learned": false,
+    "title": "SparseGemmWithVisitor::GemmKernel · 读取设备包装器选定的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SparseGemmWithVisitor::GemmKernel": "公开设备包装器选择的内核类型."
+    },
+    "knowledge_points": [
+      "验证 INT4 稀疏内核保留设备包装器公开的 2:4 稀疏比例。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.sparse_gemm_with_visitor"
+    ],
+    "cuda_arch": "sm_80"
   },
   {
     "id": "cutlass.gemm.v2.reference_gemm_complex",
