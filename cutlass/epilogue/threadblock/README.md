@@ -38,6 +38,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [output_predicated_tile_iterator.cu](output_predicated_tile_iterator.cu)
 
+- [ ] [OutputTileIterator::kElementsPerAccess · 读取尾处理输出的向量长度](output_predicated_tile_iterator_elements_per_access.cu)
+  - `OutputTileIterator::kElementsPerAccess` 读取尾处理输出迭代器每次向量访问覆盖的元素数
+  - 向输出迭代器传入每次访问 4 个 FP32 元素的线程图，核对迭代器公开的元素数和对应的 16 字节对齐粒度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [output_predicated_tile_iterator_thread_map.cu](output_predicated_tile_iterator_thread_map.cu)
+
 - [ ] [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](output_predicated_tile_iterator_tensor_coord.cu)
   - `OutputTileIterator::TensorCoord` 读取输出迭代器接收的矩阵坐标
   - 用静态断言核对构造后的类型。

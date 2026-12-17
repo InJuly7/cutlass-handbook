@@ -103,6 +103,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_simt_tile_iterator_iterations.cu](mma_simt_tile_iterator_iterations.cu)
 
+- [ ] [TensorOpPolicy::kElementsPerAccess · 读取 warp 尾处理的片段宽度](tensor_op_policy_elements_per_access.cu)
+  - `TensorOpPolicy::kElementsPerAccess` 读取 TensorOp warp 尾处理策略规定的片段访问元素数
+  - 对相同的 32×32 warp tile 和 16×8 MMA 指令 tile，核对行主序策略每次取两个累加元素，列主序策略每次取一个。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../gemm_shape.cu), [row_major.cpp](../../layout/row_major.cpp), [column_major.cpp](../../layout/column_major.cpp)
+
 - [ ] [MmaSimtTileIterator::TensorCoord · 读取 SIMT 累加片段的矩阵坐标](mma_simt_tile_iterator_tensor_coord.cu)
   - `MmaSimtTileIterator::TensorCoord` 读取 SIMT 累加片段的矩阵坐标
   - 用静态断言核对构造后的类型。

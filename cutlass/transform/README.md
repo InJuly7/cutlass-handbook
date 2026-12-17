@@ -56,6 +56,11 @@
   - 用两列、四行的访问网格验证 Iterations::kCount。主循环按每线程的 8 次向量访问分配拷贝。
   - 先修 [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp)
 
+- [ ] [PitchLinearWarpRakedThreadMap::kElementsPerAccess · 读取每次向量访问的元素数](pitch_linear_warp_raked_thread_map_elements_per_access.cpp)
+  - `PitchLinearWarpRakedThreadMap::kElementsPerAccess` 读取一次向量访问覆盖的元素数
+  - FP16 线程图每次访问 8 个元素，UINT8 线程图每次访问 16 个元素，两种访问各占 16 字节。
+  - 先修 [pitch_linear_warp_raked_thread_map.cpp](pitch_linear_warp_raked_thread_map.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
 - [ ] [TransposePitchLinearThreadMap · 重排交错布局的线程访问](transpose_pitch_linear_thread_map.cpp)
   - `TransposePitchLinearThreadMap` 交换既有线程映射的连续轴与跨步轴访问次数，并用新 lane 网格计算偏移
   - 转置前每线程访问两个连续向量。转换为共享内存线程映射后，每线程访问两个跨步向量。
