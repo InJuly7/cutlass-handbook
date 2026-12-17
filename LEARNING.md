@@ -1,4 +1,4 @@
-# 学习进度 0/1436
+# 学习进度 0/1443
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -592,7 +592,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/70</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/77</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -649,16 +649,23 @@
 - ⬜ [AffineRank2RowMajor · 以行主序默认值建立二维仿射布局](cutlass/layout/affine_rank_2_row_major.cpp)
 - ⬜ [RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_index.cpp)
 - ⬜ [ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_index.cpp)
+- ⬜ [ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/column_major_long_index.cpp)
 - ⬜ [PitchLinear::Index · 读取布局的逻辑坐标类型](cutlass/layout/pitch_linear_index.cpp)
+- ⬜ [PitchLinear::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/pitch_linear_long_index.cpp)
 - ⬜ [AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_2_column_major_index.cpp)
+- ⬜ [AffineRank2ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/affine_rank_2_column_major_long_index.cpp)
 - ⬜ [AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_2_row_major_index.cpp)
+- ⬜ [AffineRank2RowMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/affine_rank_2_row_major_long_index.cpp)
 - ⬜ [RowMajorInterleaved::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_interleaved_index.cpp)
+- ⬜ [RowMajorInterleaved::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/row_major_interleaved_long_index.cpp)
 - ⬜ [ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_interleaved_index.cpp)
+- ⬜ [ColumnMajorInterleaved::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/column_major_interleaved_long_index.cpp)
 - ⬜ [RowMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/row_major_tensor_coord.cpp)
 - ⬜ [ColumnMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/column_major_tensor_coord.cpp)
 - ⬜ [PitchLinear::TensorCoord · 读取逻辑坐标类型](cutlass/layout/pitch_linear_tensor_coord.cpp)
 - ⬜ [AffineRankN::TensorCoord · 读取逻辑坐标类型](cutlass/layout/affine_rank_n_tensor_coord.cpp)
 - ⬜ [AffineRankN::Index · 读取布局的逻辑坐标类型](cutlass/layout/affine_rank_n_index.cpp)
+- ⬜ [AffineRankN::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/affine_rank_n_long_index.cpp)
 - ⬜ [AffineRank2ColumnMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/affine_rank_2_column_major_tensor_coord.cpp)
 - ⬜ [AffineRank2RowMajor::TensorCoord · 读取逻辑坐标类型](cutlass/layout/affine_rank_2_row_major_tensor_coord.cpp)
 - ⬜ [RowMajorInterleaved::TensorCoord · 读取逻辑坐标类型](cutlass/layout/row_major_interleaved_tensor_coord.cpp)

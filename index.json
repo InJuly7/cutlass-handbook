@@ -11452,6 +11452,25 @@
     ]
   },
   {
+    "id": "cutlass.layout.column_major_long_index",
+    "learned": false,
+    "title": "ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajor::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于3 × 列距 + 2，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.column_major_index",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
     "id": "cutlass.layout.pitch_linear_index",
     "learned": false,
     "title": "PitchLinear::Index · 读取布局的逻辑坐标类型",
@@ -11467,6 +11486,25 @@
     ],
     "prerequisites": [
       "cutlass.layout.pitch_linear_layout"
+    ]
+  },
+  {
+    "id": "cutlass.layout.pitch_linear_long_index",
+    "learned": false,
+    "title": "PitchLinear::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinear::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于3 × pitch + 2，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_index",
+      "cutlass.layout.pitch_linear_coord"
     ]
   },
   {
@@ -11488,6 +11526,25 @@
     ]
   },
   {
+    "id": "cutlass.layout.affine_rank_2_column_major_long_index",
+    "learned": false,
+    "title": "AffineRank2ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2ColumnMajor::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于3 × 列步长 + 2，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_column_major_index",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
     "id": "cutlass.layout.affine_rank_2_row_major_index",
     "learned": false,
     "title": "AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型",
@@ -11503,6 +11560,25 @@
     ],
     "prerequisites": [
       "cutlass.layout.affine_rank_2_row_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_2_row_major_long_index",
+    "learned": false,
+    "title": "AffineRank2RowMajor::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRank2RowMajor::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于2 × 行步长 + 3，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_row_major_index",
+      "cutlass.layout.matrix_coord"
     ]
   },
   {
@@ -11524,6 +11600,25 @@
     ]
   },
   {
+    "id": "cutlass.layout.row_major_interleaved_long_index",
+    "learned": false,
+    "title": "RowMajorInterleaved::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "RowMajorInterleaved::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于交错组的步长加组内偏移 13，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.row_major_interleaved_index",
+      "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
     "id": "cutlass.layout.column_major_interleaved_index",
     "learned": false,
     "title": "ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型",
@@ -11539,6 +11634,25 @@
     ],
     "prerequisites": [
       "cutlass.layout.columnmajorinterleaved"
+    ]
+  },
+  {
+    "id": "cutlass.layout.column_major_interleaved_long_index",
+    "learned": false,
+    "title": "ColumnMajorInterleaved::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajorInterleaved::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于交错组的步长加组内偏移 13，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.column_major_interleaved_index",
+      "cutlass.layout.matrix_coord"
     ]
   },
   {
@@ -11633,6 +11747,24 @@
     "prerequisites": [
       "cutlass.layout.affine_rank_n",
       "cutlass.layout.affine_rank_n_tensor_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_rank_n_long_index",
+    "learned": false,
+    "title": "AffineRankN::LongIndex · 读取布局线性元素偏移的宽整数类型",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "AffineRankN::LongIndex": "读取布局线性元素偏移的宽整数类型"
+    },
+    "knowledge_points": [
+      "用 64 位步长 2³² 验证线性偏移等于2 × 第一轴步长 + 9，并检查布局调用返回 LongIndex。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_n_index"
     ]
   },
   {

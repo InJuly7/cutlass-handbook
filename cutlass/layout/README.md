@@ -273,30 +273,60 @@
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [column_major.cpp](column_major.cpp)
 
+- [ ] [ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](column_major_long_index.cpp)
+  - `ColumnMajor::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于3 × 列距 + 2，并检查布局调用返回 LongIndex。
+  - 先修 [column_major_index.cpp](column_major_index.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
 - [ ] [PitchLinear::Index · 读取布局的逻辑坐标类型](pitch_linear_index.cpp)
   - `PitchLinear::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [pitch_linear_layout.cpp](pitch_linear_layout.cpp)
+
+- [ ] [PitchLinear::LongIndex · 读取布局线性元素偏移的宽整数类型](pitch_linear_long_index.cpp)
+  - `PitchLinear::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于3 × pitch + 2，并检查布局调用返回 LongIndex。
+  - 先修 [pitch_linear_index.cpp](pitch_linear_index.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
 
 - [ ] [AffineRank2ColumnMajor::Index · 读取布局的逻辑坐标类型](affine_rank_2_column_major_index.cpp)
   - `AffineRank2ColumnMajor::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [affine_rank_2_column_major.cpp](affine_rank_2_column_major.cpp)
 
+- [ ] [AffineRank2ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](affine_rank_2_column_major_long_index.cpp)
+  - `AffineRank2ColumnMajor::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于3 × 列步长 + 2，并检查布局调用返回 LongIndex。
+  - 先修 [affine_rank_2_column_major_index.cpp](affine_rank_2_column_major_index.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
 - [ ] [AffineRank2RowMajor::Index · 读取布局的逻辑坐标类型](affine_rank_2_row_major_index.cpp)
   - `AffineRank2RowMajor::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [affine_rank_2_row_major.cpp](affine_rank_2_row_major.cpp)
+
+- [ ] [AffineRank2RowMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](affine_rank_2_row_major_long_index.cpp)
+  - `AffineRank2RowMajor::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于2 × 行步长 + 3，并检查布局调用返回 LongIndex。
+  - 先修 [affine_rank_2_row_major_index.cpp](affine_rank_2_row_major_index.cpp), [matrix_coord.cpp](matrix_coord.cpp)
 
 - [ ] [RowMajorInterleaved::Index · 读取布局的逻辑坐标类型](row_major_interleaved_index.cpp)
   - `RowMajorInterleaved::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [rowmajorinterleaved.cpp](rowmajorinterleaved.cpp)
 
+- [ ] [RowMajorInterleaved::LongIndex · 读取布局线性元素偏移的宽整数类型](row_major_interleaved_long_index.cpp)
+  - `RowMajorInterleaved::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于交错组的步长加组内偏移 13，并检查布局调用返回 LongIndex。
+  - 先修 [row_major_interleaved_index.cpp](row_major_interleaved_index.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
 - [ ] [ColumnMajorInterleaved::Index · 读取布局的逻辑坐标类型](column_major_interleaved_index.cpp)
   - `ColumnMajorInterleaved::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [columnmajorinterleaved.cpp](columnmajorinterleaved.cpp)
+
+- [ ] [ColumnMajorInterleaved::LongIndex · 读取布局线性元素偏移的宽整数类型](column_major_interleaved_long_index.cpp)
+  - `ColumnMajorInterleaved::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于交错组的步长加组内偏移 13，并检查布局调用返回 LongIndex。
+  - 先修 [column_major_interleaved_index.cpp](column_major_interleaved_index.cpp), [matrix_coord.cpp](matrix_coord.cpp)
 
 - [ ] [RowMajor::TensorCoord · 读取逻辑坐标类型](row_major_tensor_coord.cpp)
   - `RowMajor::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
@@ -322,6 +352,11 @@
   - `AffineRankN::Index` 读取布局的逻辑坐标类型
   - 两个坐标分量采用 32 位索引。用 64 位步长检查所得线性地址。
   - 先修 [affine_rank_n.cpp](affine_rank_n.cpp), [affine_rank_n_tensor_coord.cpp](affine_rank_n_tensor_coord.cpp)
+
+- [ ] [AffineRankN::LongIndex · 读取布局线性元素偏移的宽整数类型](affine_rank_n_long_index.cpp)
+  - `AffineRankN::LongIndex` 读取布局线性元素偏移的宽整数类型
+  - 用 64 位步长 2³² 验证线性偏移等于2 × 第一轴步长 + 9，并检查布局调用返回 LongIndex。
+  - 先修 [affine_rank_n_index.cpp](affine_rank_n_index.cpp)
 
 - [ ] [AffineRank2ColumnMajor::TensorCoord · 读取逻辑坐标类型](affine_rank_2_column_major_tensor_coord.cpp)
   - `AffineRank2ColumnMajor::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
