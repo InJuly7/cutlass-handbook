@@ -459,7 +459,8 @@
       "pipeline_tma_transform_async.cu",
       "pipeline_umma_consumer_async.cu",
       "pipeline_tma_umma_async.cu",
-      "pipeline_clc_fetch_async.cu"
+      "pipeline_clc_fetch_async.cu",
+      "barrier_arrive_range_inc.cu"
     ]
   },
   {
@@ -649,7 +650,12 @@
       "group_work_tile_info.cu",
       "grouped_tiled_cta_shape.cu",
       "sm100_scheduler_grid_shape.cu",
-      "adapter_grid_shape.cu"
+      "adapter_grid_shape.cu",
+      "work_k_tile_count.cu",
+      "work_k_tile_start.cu",
+      "work_idx_m_and_n.cu",
+      "scheduler_initialize_workspace.cu",
+      "cuda_host_adapter.cu"
     ]
   },
   {

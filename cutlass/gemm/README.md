@@ -639,3 +639,33 @@
   - 用相同的 GEMM 参数核对两条入口都返回 6 个 CTA。只计算网格，不发射 kernel。
   - CUDA 目标架构 `sm_90a`
   - 先修 [universal_adapter.cu](universal_adapter.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [underlying.cu](../epilogue/underlying.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp)
+
+- [ ] [get_work_k_tile_count · 读取当前工作项负责的 K tile 数](work_k_tile_count.cu)
+  - `get_work_k_tile_count` 普通持久调度按问题 K 和 tile K 计算完整范围。Stream-K 从工作项取得分段长度。
+  - K 长度 160、tile 长度 64 时完整范围是 3 个 tile，另一个 Stream-K 工作项只负责 2 个。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [work_tile_info.cu](work_tile_info.cu), [decomposition_mode.cu](decomposition_mode.cu)
+
+- [ ] [get_work_k_tile_start · 定位工作项的首个 K tile](work_k_tile_start.cu)
+  - `get_work_k_tile_start` 普通持久调度从 K tile 0 开始。Stream-K 从工作项的 K_idx 取得分段起点。
+  - 用 Stream-K 的 K_idx 为 3 验证分段起点，同时核对常规路径起点为 0。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [work_k_tile_count.cu](work_k_tile_count.cu)
+
+- [ ] [get_work_idx_m_and_n · 把线性工作编号拆成 M、N tile 坐标](work_idx_m_and_n.cu)
+  - `get_work_idx_m_and_n` 持久调度器按 cluster 位置、遍历方向与 swizzle 参数还原坐标。
+  - 沿 N 遍历 2 × 3 个 tile，单 warp 中前 6 个线程验证线性编号与返回坐标。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scheduler_grid_shape.cu](scheduler_grid_shape.cu)
+
+- [ ] [Scheduler::initialize_workspace · 清零 Split-K 的屏障工作区](scheduler_initialize_workspace.cu)
+  - `Scheduler::initialize_workspace` 为 Stream-K 调度器初始化工作区。需归约时将缓冲区尾部的到达计数清零。
+  - 初始化前把整个缓冲区填为非零，核对开头归约存储保留而末尾屏障字节清零。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [decomposition_mode.cu](decomposition_mode.cu), [get_workspace_size.cu](get_workspace_size.cu), [kernel_info.cu](../runtime/kernel_info.cu), [status.cpp](status.cpp)
+
+- [ ] [CudaHostAdapter · 转发主机侧的 CUDA 操作](cuda_host_adapter.cu)
+  - `CudaHostAdapter` 库可以通过抽象适配器接入调用方的启动、TMA 映射和显存填充后端。
+  - 实现一个仅支持单字节填充的适配器，通过基类入口调用并检查 4 个设备字节。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [status.cpp](status.cpp)

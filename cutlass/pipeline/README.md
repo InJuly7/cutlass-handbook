@@ -223,3 +223,9 @@
   - 核对两类共享屏障和循环阶段状态，响应处理可按槽复用。
   - CUDA 目标架构 `sm_100a`
   - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [cluster_barrier.cu](cluster_barrier.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu)
+
+- [ ] [arrive_range_inc · 由多个线程分别更新一段到达计数](barrier_arrive_range_inc.cu)
+  - `arrive_range_inc` 同步参与线程后，选中的每个线程增加一个不同的全局标记。
+  - 单 warp 更新起始位置为 3 的四个标记，每个增加 2，范围之外保留原值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [global_barrier.cu](global_barrier.cu)

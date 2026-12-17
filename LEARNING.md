@@ -1,4 +1,4 @@
-# 学习进度 0/589
+# 学习进度 0/595
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -418,7 +418,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/40</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/41</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -462,6 +462,7 @@
 - ⬜ [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_umma_consumer_async.cu)
 - ⬜ [PipelineTmaUmmaAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_umma_async.cu)
 - ⬜ [PipelineCLCFetchAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_clc_fetch_async.cu)
+- ⬜ [arrive_range_inc · 由多个线程分别更新一段到达计数](cutlass/pipeline/barrier_arrive_range_inc.cu)
 
 </details>
 
@@ -529,7 +530,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/119</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/124</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -652,6 +653,11 @@
 - ⬜ [GroupParams::get_tiled_cta_shape_mnl · 把分组 CTA 计数转换为逻辑网格](cutlass/gemm/grouped_tiled_cta_shape.cu)
 - ⬜ [BlackwellScheduler::get_grid_shape · 计算 Blackwell 动态调度的启动网格](cutlass/gemm/sm100_scheduler_grid_shape.cu)
 - ⬜ [Adapter::get_grid_shape · 从 GEMM 适配器读取启动网格](cutlass/gemm/adapter_grid_shape.cu)
+- ⬜ [get_work_k_tile_count · 读取当前工作项负责的 K tile 数](cutlass/gemm/work_k_tile_count.cu)
+- ⬜ [get_work_k_tile_start · 定位工作项的首个 K tile](cutlass/gemm/work_k_tile_start.cu)
+- ⬜ [get_work_idx_m_and_n · 把线性工作编号拆成 M、N tile 坐标](cutlass/gemm/work_idx_m_and_n.cu)
+- ⬜ [Scheduler::initialize_workspace · 清零 Split-K 的屏障工作区](cutlass/gemm/scheduler_initialize_workspace.cu)
+- ⬜ [CudaHostAdapter · 转发主机侧的 CUDA 操作](cutlass/gemm/cuda_host_adapter.cu)
 
 </details>
 
