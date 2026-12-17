@@ -18,7 +18,8 @@
     "cutlass.gemm.epilogue_tile",
     "cute.layout.size",
     "cutlass.layout.row_major",
-    "cutlass.numeric.bf16"
+    "cutlass.numeric.bf16",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

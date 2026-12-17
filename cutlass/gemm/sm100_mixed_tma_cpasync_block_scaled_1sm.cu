@@ -21,7 +21,8 @@
     "cutlass.layout.row_major",
     "cutlass.layout.column_major",
     "cutlass.numeric.float_e2m1_t",
-    "cutlass.numeric.nv_float4_t"
+    "cutlass.numeric.nv_float4_t",
+    "cutlass.gemm.sm100"
   ]
 }
 */

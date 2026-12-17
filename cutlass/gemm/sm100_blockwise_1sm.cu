@@ -20,7 +20,8 @@
     "cutlass.layout.column_major",
     "cutlass.gemm.sm100_blockwise_scale_config",
     "cute.arch.float_e4m3",
-    "cutlass.epilogue.tuple"
+    "cutlass.epilogue.tuple",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

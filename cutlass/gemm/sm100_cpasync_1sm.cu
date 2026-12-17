@@ -20,7 +20,8 @@
     "cutlass.layout.column_major",
     "cute.arch.float_e4m3",
     "cute.layout.size",
-    "cute.atom.tiled_copy_type"
+    "cute.atom.tiled_copy_type",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

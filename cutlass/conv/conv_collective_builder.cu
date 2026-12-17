@@ -23,7 +23,8 @@
     "cutlass.gemm.stage_count",
     "cutlass.conv.tensor_ndhwc",
     "cutlass.conv.operator",
-    "cutlass.numeric.half_t"
+    "cutlass.numeric.half_t",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

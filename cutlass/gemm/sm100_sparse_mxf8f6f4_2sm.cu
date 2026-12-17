@@ -22,7 +22,8 @@
     "cutlass.numeric.float_e2m1_t",
     "cute.layout.size",
     "cutlass.numeric.mx_float4_t",
-    "cutlass.gemm.mx_float8_t"
+    "cutlass.gemm.mx_float8_t",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

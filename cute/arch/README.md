@@ -193,7 +193,7 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
 
 - [ ] [CacheOperation · 为异步复制选择缓存策略](cache_operation.cpp)
   - `CacheOperation` 以编译期策略指定复制访问全局内存时使用的缓存层级。
-  - 模拟上游按访问宽度选策略的写法。16 字节的向量读取使用 Global，4 字节读取使用 Always。
+  - 模拟上游按访问宽度选策略的写法。用 CacheOperation::Kind 作为编译期策略参数。16 字节的向量读取选择 Global，4 字节读取选择 Always。
   - 先修 无
 
 - [ ] [cp_async_zfill · 按谓词加载或清零一个向量](cutlass_cp_async_zfill.cu)

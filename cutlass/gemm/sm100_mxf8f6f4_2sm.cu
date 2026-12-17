@@ -20,7 +20,8 @@
     "cutlass.layout.row_major",
     "cutlass.layout.column_major",
     "cute.arch.float_e4m3",
-    "cutlass.gemm.mx_float8_t"
+    "cutlass.gemm.mx_float8_t",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

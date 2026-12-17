@@ -20,7 +20,8 @@
     "cute.layout.size",
     "cutlass.layout.row_major",
     "cutlass.layout.column_major",
-    "cutlass.numeric.half_t"
+    "cutlass.numeric.half_t",
+    "cutlass.gemm.sm100"
   ]
 }
 */

@@ -21,7 +21,8 @@
     "cutlass.numeric.int4",
     "cutlass.numeric.bf16",
     "cutlass.epilogue.tuple",
-    "cute.layout.size"
+    "cute.layout.size",
+    "cutlass.gemm.sm100"
   ],
   "cuda_arch": "sm_100a"
 }

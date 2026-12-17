@@ -82,6 +82,21 @@
   - kMinComputeCapability 以主版本乘 10 加次版本表示.
   - 先修 无
 
+- [ ] [Sm100 · 为 Blackwell 数据中心模板提供 SM100 资源上限](sm100.cpp)
+  - `Sm100` 为 Blackwell 数据中心模板提供 SM100 资源上限。
+  - 验证标签计算能力为 100，并读取共享内存字节数与张量内存列数。
+  - 先修 无
+
+- [ ] [Sm103 · 用独立的 SM103 类型参与模板选择](sm103.cpp)
+  - `Sm103` 用独立的 SM103 类型参与模板选择。
+  - 验证 SM103 的计算能力为 103，类型与 SM100 不同，共享内存和张量内存配额相同。
+  - 先修 [sm100.cpp](sm100.cpp)
+
+- [ ] [Sm120 · 为 Blackwell SM120 模板提供适用的共享内存上限](sm120.cpp)
+  - `Sm120` 为 Blackwell SM120 模板提供适用的共享内存上限。
+  - 验证标签计算能力为 120，且 101376 字节的共享内存配额小于 SM100。
+  - 先修 [sm100.cpp](sm100.cpp)
+
 - [ ] [OpClassTensorOp · 选择张量核心操作类别](tensor_op.cu)
   - `OpClassTensorOp` 指定使用 Tensor Core 操作类别, 具体指令由其他模板参数决定.
   - 这是不持有数值的类型标签.
@@ -484,61 +499,61 @@
   - `KernelTmaWarpSpecialized1SmSm100` 为 稠密 GEMM 选择 DENSE 输入的 TMA warp 专用主循环.
   - 传入 1 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 1 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](sm100_dense_2sm.cu)
   - `KernelTmaWarpSpecialized2SmSm100` 为 稠密 GEMM 选择 DENSE 输入的 TMA warp 专用主循环.
   - 传入 2 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 2 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecialized1SmSm100 · 为 1 SM 构造 SM100 主循环](sm100_ptr_array_dense_1sm.cu)
   - `KernelPtrArrayTmaWarpSpecialized1SmSm100` 为 指针数组 GEMM 选择 DENSE 输入的 TMA warp 专用主循环.
   - 传入 1 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 1 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](sm100_ptr_array_dense_2sm.cu)
   - `KernelPtrArrayTmaWarpSpecialized2SmSm100` 为 指针数组 GEMM 选择 DENSE 输入的 TMA warp 专用主循环.
   - 传入 2 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 2 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized1SmNvf4Sm100 · 为 1 SM 构造 SM100 主循环](sm100_nvf4_1sm.cu)
   - `KernelTmaWarpSpecialized1SmNvf4Sm100` 为单个 NVFP4 GEMM 选择 TMA warp 专用主循环.
   - 传入 1 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 1 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized2SmNvf4Sm100 · 为 2 SM 构造 SM100 主循环](sm100_nvf4_2sm.cu)
   - `KernelTmaWarpSpecialized2SmNvf4Sm100` 为单个 NVFP4 GEMM 选择 TMA warp 专用主循环.
   - 传入 2 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 2 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100 · 为 1 SM 构造 SM100 主循环](sm100_ptr_array_nvf4_1sm.cu)
   - `KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100` 为 指针数组 GEMM 选择 NVF4 输入的 TMA warp 专用主循环.
   - 传入 1 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 1 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecialized2SmNvf4Sm100 · 为 2 SM 构造 SM100 主循环](sm100_ptr_array_nvf4_2sm.cu)
   - `KernelPtrArrayTmaWarpSpecialized2SmNvf4Sm100` 为 指针数组 GEMM 选择 NVF4 输入的 TMA warp 专用主循环.
   - 传入 2 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 2 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecialized1SmMxf8f6f4Sm100 · 为 1 SM 构造 SM100 主循环](sm100_ptr_array_mxf8f6f4_1sm.cu)
   - `KernelPtrArrayTmaWarpSpecialized1SmMxf8f6f4Sm100` 为 指针数组 GEMM 选择 MXF8F6F4 输入的 TMA warp 专用主循环.
   - 传入 1 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 1 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecialized2SmMxf8f6f4Sm100 · 为 2 SM 构造 SM100 主循环](sm100_ptr_array_mxf8f6f4_2sm.cu)
   - `KernelPtrArrayTmaWarpSpecialized2SmMxf8f6f4Sm100` 为 指针数组 GEMM 选择 MXF8F6F4 输入的 TMA warp 专用主循环.
   - 传入 2 SM tile 与 cluster 形状, 编译时检查 CollectiveBuilder 生成的 MMA atom 覆盖 2 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [Sm100BlockwiseScaleConfig · 推导分块缩放布局](sm100_blockwise_scale_config.cpp)
   - `Sm100BlockwiseScaleConfig` 为 A 的 M/K 和 B 的 N/K 坐标分别设置缩放粒度.
@@ -549,61 +564,61 @@
   - `KernelTmaWarpSpecialized1SmMxf8f6f4Sm100` 在单次 GEMM 中显式选择使用 MXF8F6F4 MMA 的 TMA 主循环.
   - 用 MXFP8 实例化 CollectiveBuilder, 验证生成的 MMA atom 覆盖 1 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 2 SM MX 主循环](sm100_mxf8f6f4_2sm.cu)
   - `KernelTmaWarpSpecialized2SmMxf8f6f4Sm100` 在单次 GEMM 中显式选择使用 MXF8F6F4 MMA 的 TMA 主循环.
   - 用 MXFP8 实例化 CollectiveBuilder, 验证生成的 MMA atom 覆盖 2 个 CTA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecializedBlockwise1SmSm100 · 构造 1 SM 指针数组缩放主循环](sm100_ptr_array_blockwise_1sm.cu)
   - `KernelPtrArrayTmaWarpSpecializedBlockwise1SmSm100` 在分组 GEMM 中为每组传入输入矩阵与分块缩放布局.
   - 验证生成的 atom 覆盖 1 个 CTA, 并保留 A/B 缩放布局.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelPtrArrayTmaWarpSpecializedBlockwise2SmSm100 · 构造 2 SM 指针数组缩放主循环](sm100_ptr_array_blockwise_2sm.cu)
   - `KernelPtrArrayTmaWarpSpecializedBlockwise2SmSm100` 在分组 GEMM 中为每组传入输入矩阵与分块缩放布局.
   - 验证生成的 atom 覆盖 2 个 CTA, 并保留 A/B 缩放布局.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized2SmMixedInputSm100 · 构造 2 SM 混合位宽主循环](sm100_mixed_input_2sm.cu)
   - `KernelTmaWarpSpecialized2SmMixedInputSm100` 按输入类型指定混合位宽 TMA 主循环, 在乘加前转换窄位宽输入.
   - 用 INT4 和 BF16 实例化 2 SM 主循环, 验证窄输入转换为 BF16 并交给 MMA.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [int4.cpp](../numeric/int4.cpp), [tuple.cpp](../epilogue/tuple.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [int4.cpp](../numeric/int4.cpp), [tuple.cpp](../epilogue/tuple.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [TmaWarpSpecialized2SmMxf8f6f4 · 选择 2 SM MX 尾处理](sm100_epilogue_mxf8f6f4_2sm.cu)
   - `TmaWarpSpecialized2SmMxf8f6f4` 给尾处理构建器指定 MXF8F6F4 的 2 SM TMA 写回计划.
   - 验证两个 CTA 各自承担 M=128 的尾处理 tile, 并为 D 写回分配至少一个 stage.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelMixedTmaCpAsyncWarpSpecialized1SmSm100 · 为 1 SM 构造稠密混合加载](sm100_mixed_tma_cpasync_1sm.cu)
   - `KernelMixedTmaCpAsyncWarpSpecialized1SmSm100` 通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度.
   - 核对 MMA atom 使用 1 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 128 个线程.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelMixedTmaCpAsyncWarpSpecialized2SmSm100 · 为 2 SM 构造稠密混合加载](sm100_mixed_tma_cpasync_2sm.cu)
   - `KernelMixedTmaCpAsyncWarpSpecialized2SmSm100` 通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度.
   - 核对 MMA atom 使用 2 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 64 个线程.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100 · 为 1 SM 构造块缩放混合加载](sm100_mixed_tma_cpasync_block_scaled_1sm.cu)
   - `KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100` 通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度.
   - 核对 MMA atom 使用 1 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 128 个线程.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载](sm100_mixed_tma_cpasync_block_scaled_2sm.cu)
   - `KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100` 通过 TMA 加载 A 操作数，通过 cp.async 加载 B 操作数的 Blackwell 主循环调度.
   - 核对 MMA atom 使用 2 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 64 个线程.
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [ProducerRoleType · 选择生产者的依赖启动时机](producer_role.cpp)
   - `ProducerRoleType` 区分不发出 PDL 信号、处理完工作后发出和前置阶段就发出三种生产者配置.
@@ -624,31 +639,31 @@
   - `KernelSparseTmaWarpSpecialized2SmSm100` 为 FP16 稀疏输入与稠密 B 矩阵 选择专用 TMA 稀疏主循环。
   - 核对主循环的元数据元素类型及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [size.cpp](../../cute/layout/size.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [half_t.cpp](../numeric/half_t.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecialized2SmNvf4Sm100 · 构造 SM100 稀疏主循环](sm100_sparse_nvf4_2sm.cu)
   - `KernelSparseTmaWarpSpecialized2SmNvf4Sm100` 为 NVFP4 分块缩放 选择专用 TMA 稀疏主循环。
   - 核对主循环的元数据元素类型及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 SM100 稀疏主循环](sm100_sparse_mxf8f6f4_2sm.cu)
   - `KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100` 为 MXFP8 与 MXFP4 混合输入 选择专用 TMA 稀疏主循环。
   - 核对主循环的元数据元素类型及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [mx_float4_t.cpp](../numeric/mx_float4_t.cpp), [mx_float8_t.cpp](mx_float8_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [mx_float4_t.cpp](../numeric/mx_float4_t.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120 · 构造 SM120 稀疏主循环](sm120_sparse_mxf8f6f4_acc2x4.cu)
   - `KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120` 为 MXFP8 输入及 2×4 累加器布局 选择专用 TMA 稀疏主循环。
   - 实例化单 CTA 主循环，核对稀疏元数据元素的位宽。
   - CUDA 目标架构 `sm_120a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [mx_float8_t.cpp](mx_float8_t.cpp), [sm120.cpp](sm120.cpp)
 
 - [ ] [KernelSparseTmaWarpSpecializedNvf4Sm120 · 构造 SM120 稀疏主循环](sm120_sparse_nvf4.cu)
   - `KernelSparseTmaWarpSpecializedNvf4Sm120` 为 NVFP4 分块缩放 选择专用 TMA 稀疏主循环。
   - 实例化单 CTA 主循环，核对稀疏元数据元素的位宽。
   - CUDA 目标架构 `sm_120a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm120.cpp](sm120.cpp)
 
 - [ ] [Sm120BlockwiseScaleConfig · 构造 SM120 分组缩放坐标](sm120_blockwise_scale_config.cpp)
   - `Sm120BlockwiseScaleConfig` 为 A 和 B 分别设置沿 M 或 N 的缩放粒度，两者共用 K 分组宽度。
@@ -659,55 +674,55 @@
   - `KernelWarpSpecialized1SmSm100` 为单 SM 的稠密主循环选择 cp.async 加载。
   - 构建窄 N 的 FP8 tile，检查 MMA atom 的 CTA 数以及 A 操作数复制计划的参与线程。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [size.cpp](../../cute/layout/size.cpp), [tiled_copy_type.cpp](../../cute/atom/tiled_copy_type.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [size.cpp](../../cute/layout/size.cpp), [tiled_copy_type.cpp](../../cute/atom/tiled_copy_type.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized1SmBlockScaledSm100 · 构造矩阵乘主循环](sm100_block_scaled_1sm.cu)
   - `KernelTmaWarpSpecialized1SmBlockScaledSm100` 为单 SM 的分块缩放输入指定 TMA 主循环。
   - 用 NVFP4 元素选择对应缩放布局和 MMA 类型，核对 atom 配合一个 CTA。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [size.cpp](../../cute/layout/size.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized1SmMixedInputSm100 · 构造矩阵乘主循环](sm100_mixed_input_1sm.cu)
   - `KernelTmaWarpSpecialized1SmMixedInputSm100` 在一个 SM 内装入混合精度输入并转换窄操作数后参与乘加。
   - 核对 INT4 A 输入和 BF16 的 A 乘加类型，以及 MMA atom 的 CTA 数。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [size.cpp](../../cute/layout/size.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecialized2SmFastFP32SmemSm100 · 构造矩阵乘主循环](sm100_fast_fp32_smem_2sm.cu)
   - `KernelTmaWarpSpecialized2SmFastFP32SmemSm100` 指定 A 从共享内存读入的双 SM FastFP32 主循环，使用 BF16 Tensor Core 模拟 FP32 乘加。
   - 构建浮点输入的 256×128×16 tile，核对单次 MMA 使用两 CTA。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [size.cpp](../../cute/layout/size.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecializedBlockwise1SmSm100 · 构造矩阵乘主循环](sm100_blockwise_1sm.cu)
   - `KernelTmaWarpSpecializedBlockwise1SmSm100` 给 FP8 GEMM 配置独立的分块缩放布局。使用单 SM TMA 主循环。
   - 检查构建的主循环保留传入的 A、B 缩放布局。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm100_blockwise_scale_config.cpp](sm100_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [KernelTmaWarpSpecializedBlockwisePingpongSm120 · 构造矩阵乘主循环](sm120_blockwise_pingpong.cu)
   - `KernelTmaWarpSpecializedBlockwisePingpongSm120` 给 FP8 GEMM 配置独立的分块缩放布局。使用 SM120 Ping-Pong 调度。
   - 检查构建的主循环保留传入的 A、B 缩放布局。
   - CUDA 目标架构 `sm_120a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm120_blockwise_scale_config.cpp](sm120_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [sm120_blockwise_scale_config.cpp](sm120_blockwise_scale_config.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [tuple.cpp](../epilogue/tuple.cpp), [sm120.cpp](sm120.cpp)
 
 - [ ] [KernelTmaWarpSpecializedNvf4Sm120 · 构造矩阵乘主循环](sm120_nvf4.cu)
   - `KernelTmaWarpSpecializedNvf4Sm120` 在 SM120 对稠密 NVFP4 权重使用 TMA 协作主循环。
   - 核对构建结果的缩放因子类型与 NVFP4 声明匹配，并为加载分配流水线阶段。
   - CUDA 目标架构 `sm_120a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp), [nv_float4_t.cpp](../numeric/nv_float4_t.cpp), [sm120.cpp](sm120.cpp)
 
 - [ ] [TmaWarpSpecialized1SmMxf8f6f4 · 配置 SM100 TMA 尾处理](sm100_epilogue_mxf8f6f4_1sm.cu)
   - `TmaWarpSpecialized1SmMxf8f6f4` 为对应的分块缩放路径选择 TMA 尾处理调度。
   - 给定 M=128 的 tile，核对每 CTA 处理 M=128 并为输出写回分配流水线阶段。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [TmaWarpSpecialized2SmNvf4 · 配置 SM100 TMA 尾处理](sm100_epilogue_nvf4_2sm.cu)
   - `TmaWarpSpecialized2SmNvf4` 为对应的分块缩放路径选择 TMA 尾处理调度。
   - 给定 M=256 的 tile，核对每 CTA 处理 M=128 并为输出写回分配流水线阶段。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp)
+  - 先修 [collective_builder.cu](collective_builder.cu), [epilogue_tile.cu](epilogue_tile.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [bf16.cpp](../numeric/bf16.cpp), [sm100.cpp](sm100.cpp)
 
 - [ ] [UnderlyingProblemShape · 声明分组 GEMM 中一个问题的形状类型](underlying_problem_shape.cpp)
   - `UnderlyingProblemShape` 从分组形状取出单个问题的类型，用于声明主机镜像和设备形状缓冲区。

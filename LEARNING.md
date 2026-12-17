@@ -1,4 +1,4 @@
-# 学习进度 0/1196
+# 学习进度 0/1199
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -945,7 +945,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/196</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/199</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -965,6 +965,9 @@
 - ⬜ [StageCountAutoCarveout · 预留共享存储容量](cutlass/gemm/stage_count.cu)
 - ⬜ [Sm80 · 目标架构标签](cutlass/gemm/sm80.cpp)
 - ⬜ [Sm90 · 目标架构标签](cutlass/gemm/sm90.cpp)
+- ⬜ [Sm100 · 为 Blackwell 数据中心模板提供 SM100 资源上限](cutlass/gemm/sm100.cpp)
+- ⬜ [Sm103 · 用独立的 SM103 类型参与模板选择](cutlass/gemm/sm103.cpp)
+- ⬜ [Sm120 · 为 Blackwell SM120 模板提供适用的共享内存上限](cutlass/gemm/sm120.cpp)
 - ⬜ [OpClassTensorOp · 选择张量核心操作类别](cutlass/gemm/tensor_op.cu)
 - ⬜ [EpilogueTileAuto · 自动选择尾处理的分块形状](cutlass/gemm/epilogue_tile.cu)
 - ⬜ [EpilogueScheduleAuto · 自动选择尾处理的调度方式](cutlass/gemm/epilogue_schedule.cu)

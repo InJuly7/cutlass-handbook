@@ -268,7 +268,7 @@
   - `conv::collective::CollectiveBuilder` 由卷积方向和布局生成 SM100 集体主循环
   - 传入 NDHWC、三维输入梯度和 tile 形状，将尾处理共享内存作为自动级数计算的预留空间。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm100.cpp](../gemm/sm100.cpp)
 
 - [ ] [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](conv_universal.cu)
   - `ConvUniversal` 组装三维输入梯度的 CUTLASS 3.x 卷积内核
