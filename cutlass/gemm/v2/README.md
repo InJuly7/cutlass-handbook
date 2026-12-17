@@ -254,3 +254,57 @@
   - 根据全局问题的 K 长度区分首段、中段和尾段，单 warp 核对两个标记的所有组合。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_gemm_kernel.cu](default_gemm_kernel.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [gemm_universal_stream_k.cu](gemm_universal_stream_k.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [threadblock_swizzle_stream_k.cu](threadblock_swizzle_stream_k.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [BaseGroupedProblemVisitor · 保存分组问题和 CTA 的 tile 位置](base_grouped_problem_visitor.cu)
+  - `BaseGroupedProblemVisitor` 保存分组问题和 CTA 的 tile 位置
+  - 在一个 warp 上核对当前问题形状、初始 tile 序号以及按网格大小推进后的全局和组内序号。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_coord.cpp](../../layout/gemm_coord.cpp), [grouped_problem_size_helper.cu](grouped_problem_size_helper.cu), [gemm_shape.cu](../gemm_shape.cu)
+
+- [ ] [ProblemInfo · 记录主机预计算的组编号和该组首个 tile](grouped_problem_info.cu)
+  - `ProblemInfo` 记录主机预计算的组编号和该组首个 tile
+  - 对照显式构造的问题信息和默认的空预取项，核对全局 tile 序号减去组起点得到组内编号。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [base_grouped_problem_visitor.cu](base_grouped_problem_visitor.cu), [grouped_problem_size_helper.cu](grouped_problem_size_helper.cu), [gemm_shape.cu](../gemm_shape.cu)
+
+- [ ] [GroupedProblemVisitor · 主机预计算分组调度，设备按 CTA 预取 tile 序列](grouped_problem_visitor_host_precompute.cu)
+  - `GroupedProblemVisitor` 主机预计算分组调度，设备按 CTA 预取 tile 序列
+  - 用 2 个单 warp CTA 遍历 7 个 tile。预取深度为 2，核对交错分派、跨组切换、最后不完整的一批及提前停止。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_coord.cpp](../../layout/gemm_coord.cpp), [grouped_problem_size_helper.cu](grouped_problem_size_helper.cu), [gemm_shape.cu](../gemm_shape.cu), [group_schedule.cu](../group_schedule.cu), [grouped_problem_info.cu](grouped_problem_info.cu), [get_workspace_size.cu](../get_workspace_size.cu)
+
+- [ ] [kernel::GemmGrouped · 把 GEMM 主循环、尾处理和问题访客组装成分组内核](kernel_gemm_grouped.cu)
+  - `kernel::GemmGrouped` 把 GEMM 主循环、尾处理和问题访客组装成分组内核
+  - 显式组装设备端调度的 GEMM kernel，核对默认构建器的类型和参数中的问题数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [complex_transform.cpp](../complex_transform.cpp), [default_gemm_grouped.cu](../default_gemm_grouped.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [group_schedule.cu](../group_schedule.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [sort_problems · 按 K 降序稳定重排分组尺寸和所有配套数组](sort_grouped_problems.cu)
+  - `sort_problems` 按 K 降序稳定重排分组尺寸和所有配套数组
+  - 四个问题中有两个相同 K。逐项核对稳定顺序、四个 leading dimension 和四个偏移数组。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [complex_transform.cpp](../complex_transform.cpp), [default_gemm_grouped.cu](../default_gemm_grouped.cu), [gemm_coord.cpp](../../layout/gemm_coord.cpp), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [group_schedule.cu](../group_schedule.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [device_grouped.cu](../device_grouped.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [group_tile_count · 在主机镜像上计算整组 GEMM 的输出 tile 数](grouped_tile_count.cu)
+  - `group_tile_count` 在主机镜像上计算整组 GEMM 的输出 tile 数
+  - 核对非整除形状和 K 无关的 tile 数。缺少主机尺寸数组时返回 -1。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [complex_transform.cpp](../complex_transform.cpp), [default_gemm_grouped.cu](../default_gemm_grouped.cu), [gemm_coord.cpp](../../layout/gemm_coord.cpp), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [group_schedule.cu](../group_schedule.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [sm80.cpp](../sm80.cpp), [device_grouped.cu](../device_grouped.cu), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [Rank2KGroupedProblemVisitorOffsetHelper · 把 SYR2K 的三角宏 tile 拆成两个实际列 tile](rank_2k_grouped_offset_helper.cu)
+  - `Rank2KGroupedProblemVisitorOffsetHelper` 把 SYR2K 的三角宏 tile 拆成两个实际列 tile
+  - 使用 64×32 的 CTA tile，验证每个宏 tile 在列方向对应两个 tile，行坐标保持不变。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../gemm_shape.cu)
+
+- [ ] [Rank2KGroupedProblemSizeHelper · 统计含三角宏 tile 和补齐位置的工作量](rank_2k_grouped_size_helper.cu)
+  - `Rank2KGroupedProblemSizeHelper` 统计含三角宏 tile 和补齐位置的工作量
+  - 128×128 输出对应 2×4 tile 网格，分派 6 个三角实际 tile。132×132 输出对应 3×5 网格，补齐后分派 12 个位置。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [rank_2k_grouped_offset_helper.cu](rank_2k_grouped_offset_helper.cu)
+
+- [ ] [Rank2KGroupedProblemVisitor · 为同一个 tile 序号分别计算上三角和下三角地址](rank_2k_grouped_problem_visitor.cu)
+  - `Rank2KGroupedProblemVisitor` 为同一个 tile 序号分别计算上三角和下三角地址
+  - 一个 warp 检查 64×32 tile 的非方形映射，核对两个 FillMode 的宏 tile 转置和实际列偏移。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [rank_2k_grouped_size_helper.cu](rank_2k_grouped_size_helper.cu), [grouped_problem_visitor_host_precompute.cu](grouped_problem_visitor_host_precompute.cu), [fill_mode.cpp](../../layout/fill_mode.cpp)

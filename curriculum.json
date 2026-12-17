@@ -1258,7 +1258,16 @@
       "sm80_visitor_aux_load.cu",
       "threadblock_swizzle_stream_k.cu",
       "gemm_universal_stream_k.cu",
-      "stream_k_tile_work_desc.cu"
+      "stream_k_tile_work_desc.cu",
+      "base_grouped_problem_visitor.cu",
+      "grouped_problem_info.cu",
+      "grouped_problem_visitor_host_precompute.cu",
+      "kernel_gemm_grouped.cu",
+      "sort_grouped_problems.cu",
+      "grouped_tile_count.cu",
+      "rank_2k_grouped_offset_helper.cu",
+      "rank_2k_grouped_size_helper.cu",
+      "rank_2k_grouped_problem_visitor.cu"
     ]
   },
   {

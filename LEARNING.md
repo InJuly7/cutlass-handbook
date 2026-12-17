@@ -1,4 +1,4 @@
-# 学习进度 0/1160
+# 学习进度 0/1169
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1215,7 +1215,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/42</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/51</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1261,6 +1261,15 @@
 - ⬜ [ThreadblockSwizzleStreamK · 把一个输出 tile 的 K 迭代分给多个 CTA](cutlass/gemm/v2/threadblock_swizzle_stream_k.cu)
 - ⬜ [GemmUniversalStreamk · 为经典 GEMM 主循环接入 Stream-K 的分派和规约](cutlass/gemm/v2/gemm_universal_stream_k.cu)
 - ⬜ [TileWorkDesc · 判断一个 Stream-K CTA 是否负责 tile 在 K 轴上的首段或末段](cutlass/gemm/v2/stream_k_tile_work_desc.cu)
+- ⬜ [BaseGroupedProblemVisitor · 保存分组问题和 CTA 的 tile 位置](cutlass/gemm/v2/base_grouped_problem_visitor.cu)
+- ⬜ [ProblemInfo · 记录主机预计算的组编号和该组首个 tile](cutlass/gemm/v2/grouped_problem_info.cu)
+- ⬜ [GroupedProblemVisitor · 主机预计算分组调度，设备按 CTA 预取 tile 序列](cutlass/gemm/v2/grouped_problem_visitor_host_precompute.cu)
+- ⬜ [kernel::GemmGrouped · 把 GEMM 主循环、尾处理和问题访客组装成分组内核](cutlass/gemm/v2/kernel_gemm_grouped.cu)
+- ⬜ [sort_problems · 按 K 降序稳定重排分组尺寸和所有配套数组](cutlass/gemm/v2/sort_grouped_problems.cu)
+- ⬜ [group_tile_count · 在主机镜像上计算整组 GEMM 的输出 tile 数](cutlass/gemm/v2/grouped_tile_count.cu)
+- ⬜ [Rank2KGroupedProblemVisitorOffsetHelper · 把 SYR2K 的三角宏 tile 拆成两个实际列 tile](cutlass/gemm/v2/rank_2k_grouped_offset_helper.cu)
+- ⬜ [Rank2KGroupedProblemSizeHelper · 统计含三角宏 tile 和补齐位置的工作量](cutlass/gemm/v2/rank_2k_grouped_size_helper.cu)
+- ⬜ [Rank2KGroupedProblemVisitor · 为同一个 tile 序号分别计算上三角和下三角地址](cutlass/gemm/v2/rank_2k_grouped_problem_visitor.cu)
 
 </details>
 
