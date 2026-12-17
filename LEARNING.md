@@ -1,4 +1,4 @@
-# 学习进度 0/1334
+# 学习进度 0/1335
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1333,12 +1333,13 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/60</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/61</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
 - ⬜ [DefaultGemmConfiguration · 读取架构和类型对应的默认分块](cutlass/gemm/v2/default_gemm_configuration.cu)
 - ⬜ [DefaultGemm · 从经典 GEMM 选择 Mma、epilogue 与 swizzle](cutlass/gemm/v2/default_gemm_kernel.cu)
+- ⬜ [Gemm::kThreadCount · 读取经典 GEMM 的 CTA 启动线程数](cutlass/gemm/v2/kernel_gemm_thread_count.cu)
 - ⬜ [DefaultGemmUniversal · 选择经典通用 GEMM 的内部 kernel](cutlass/gemm/v2/default_gemm_universal_kernel.cu)
 - ⬜ [GemmUniversalBase · 为经典 GEMM 内核建立设备封装](cutlass/gemm/v2/gemm_universal_base.cu)
 - ⬜ [BaseGrouped · 用 BaseGrouped 包装有分组调度的 GEMM](cutlass/gemm/v2/base_grouped_gemm.cu)

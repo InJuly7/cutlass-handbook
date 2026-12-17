@@ -14,6 +14,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [shape.cpp](../../../cute/layout/shape.cpp), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
 
+- [ ] [Gemm::kThreadCount · 读取经典 GEMM 的 CTA 启动线程数](kernel_gemm_thread_count.cu)
+  - `Gemm::kThreadCount` 读取内核启动时每个 CTA 的线程数
+  - 保持 warp tile 为 64×64。把 CTA tile 从 64×64 扩到 128×128，核对公开的启动线程数从 32 变为 128。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_kernel.cu](default_gemm_kernel.cu)
+
 - [ ] [DefaultGemmUniversal · 选择经典通用 GEMM 的内部 kernel](default_gemm_universal_kernel.cu)
   - `DefaultGemmUniversal` 选择经典通用 GEMM 的内部 kernel
   - 以不做共轭的 A、B 配置构造通用内核。核对主循环 K 分块和可实例化的公开 Arguments。
