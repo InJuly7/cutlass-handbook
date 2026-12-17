@@ -16770,6 +16770,212 @@
     ]
   },
   {
+    "id": "cutlass.gemm.kernel_problem_shape",
+    "learned": false,
+    "title": "GemmUniversal::ProblemShape · 从内核取得问题形状类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::ProblemShape": "从内核取得问题形状类型"
+    },
+    "knowledge_points": [
+      "用内核的公开形状类型构造 (M,N,K,L)，验证运行时批次与 tile 尺寸相互独立。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal",
+      "cute.layout.get"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.kernel_collective_mainloop",
+    "learned": false,
+    "title": "GemmUniversal::CollectiveMainloop · 从内核取得主循环类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::CollectiveMainloop": "从内核取得主循环类型"
+    },
+    "knowledge_points": [
+      "用内核导出的类型取回构建器生成的主循环，并验证它携带完整的参数类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.kernel_collective_epilogue",
+    "learned": false,
+    "title": "GemmUniversal::CollectiveEpilogue · 从内核取得尾处理类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::CollectiveEpilogue": "从内核取得尾处理类型"
+    },
+    "knowledge_points": [
+      "用内核导出的类型取回构建器生成的尾处理，并验证它保留尾处理的共享内存类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.adapter_gemm_kernel",
+    "learned": false,
+    "title": "GemmUniversalAdapter::GemmKernel · 从设备适配器取得绑定的内核",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter::GemmKernel": "从设备适配器取得绑定的内核"
+    },
+    "knowledge_points": [
+      "从适配器恢复 kernel 类型，并以恢复后的类型读取问题形状。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.universal_adapter",
+      "cutlass.gemm.kernel_problem_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.adapter_collective_mainloop",
+    "learned": false,
+    "title": "GemmUniversalAdapter::CollectiveMainloop · 从设备适配器取得主循环",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter::CollectiveMainloop": "从设备适配器取得主循环"
+    },
+    "knowledge_points": [
+      "确认设备层公开的主循环与 kernel 携带的主循环属于同一个类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.universal_adapter",
+      "cutlass.gemm.kernel_collective_mainloop"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.adapter_collective_epilogue",
+    "learned": false,
+    "title": "GemmUniversalAdapter::CollectiveEpilogue · 从设备适配器取得尾处理",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversalAdapter::CollectiveEpilogue": "从设备适配器取得尾处理"
+    },
+    "knowledge_points": [
+      "确认设备层公开的尾处理与 kernel 携带的尾处理属于同一个类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.universal_adapter",
+      "cutlass.gemm.kernel_collective_epilogue"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.kernel_stride_a",
+    "learned": false,
+    "title": "GemmUniversal::StrideA · 取得 A 的内核步长类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::StrideA": "取得 A 的内核步长类型"
+    },
+    "knowledge_points": [
+      "以 M、K、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal",
+      "cutlass.layout.make_cute_packed_stride",
+      "cute.layout.make_shape",
+      "cute.layout.get"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.kernel_stride_b",
+    "learned": false,
+    "title": "GemmUniversal::StrideB · 取得 B 的内核步长类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::StrideB": "取得 B 的内核步长类型"
+    },
+    "knowledge_points": [
+      "以 N、K、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal",
+      "cutlass.layout.make_cute_packed_stride",
+      "cute.layout.make_shape",
+      "cute.layout.get"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.kernel_stride_c",
+    "learned": false,
+    "title": "GemmUniversal::StrideC · 取得 C 的内核步长类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::StrideC": "取得 C 的内核步长类型"
+    },
+    "knowledge_points": [
+      "以 M、N、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal",
+      "cutlass.layout.make_cute_packed_stride",
+      "cute.layout.make_shape",
+      "cute.layout.get"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.kernel_stride_d",
+    "learned": false,
+    "title": "GemmUniversal::StrideD · 取得 D 的内核步长类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::StrideD": "取得 D 的内核步长类型"
+    },
+    "knowledge_points": [
+      "以 M、N、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_universal",
+      "cutlass.layout.make_cute_packed_stride",
+      "cute.layout.make_shape",
+      "cute.layout.get"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.host_tensor",
     "learned": false,
     "title": "HostTensor · 同时持有主机和设备存储",

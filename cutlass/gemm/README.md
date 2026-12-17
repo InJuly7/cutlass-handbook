@@ -117,6 +117,66 @@
   - 适配器保留被包装的内核类型, 提供调用参数类型.
   - 先修 [kernel_universal.cu](kernel_universal.cu), [gemm_universal.cu](gemm_universal.cu)
 
+- [ ] [GemmUniversal::ProblemShape · 从内核取得问题形状类型](kernel_problem_shape.cu)
+  - `GemmUniversal::ProblemShape` 从内核取得问题形状类型
+  - 用内核的公开形状类型构造 (M,N,K,L)，验证运行时批次与 tile 尺寸相互独立。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [get.cpp](../../cute/layout/get.cpp)
+
+- [ ] [GemmUniversal::CollectiveMainloop · 从内核取得主循环类型](kernel_collective_mainloop.cu)
+  - `GemmUniversal::CollectiveMainloop` 从内核取得主循环类型
+  - 用内核导出的类型取回构建器生成的主循环，并验证它携带完整的参数类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu)
+
+- [ ] [GemmUniversal::CollectiveEpilogue · 从内核取得尾处理类型](kernel_collective_epilogue.cu)
+  - `GemmUniversal::CollectiveEpilogue` 从内核取得尾处理类型
+  - 用内核导出的类型取回构建器生成的尾处理，并验证它保留尾处理的共享内存类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu)
+
+- [ ] [GemmUniversalAdapter::GemmKernel · 从设备适配器取得绑定的内核](adapter_gemm_kernel.cu)
+  - `GemmUniversalAdapter::GemmKernel` 从设备适配器取得绑定的内核
+  - 从适配器恢复 kernel 类型，并以恢复后的类型读取问题形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [universal_adapter.cu](universal_adapter.cu), [kernel_problem_shape.cu](kernel_problem_shape.cu)
+
+- [ ] [GemmUniversalAdapter::CollectiveMainloop · 从设备适配器取得主循环](adapter_collective_mainloop.cu)
+  - `GemmUniversalAdapter::CollectiveMainloop` 从设备适配器取得主循环
+  - 确认设备层公开的主循环与 kernel 携带的主循环属于同一个类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [universal_adapter.cu](universal_adapter.cu), [kernel_collective_mainloop.cu](kernel_collective_mainloop.cu)
+
+- [ ] [GemmUniversalAdapter::CollectiveEpilogue · 从设备适配器取得尾处理](adapter_collective_epilogue.cu)
+  - `GemmUniversalAdapter::CollectiveEpilogue` 从设备适配器取得尾处理
+  - 确认设备层公开的尾处理与 kernel 携带的尾处理属于同一个类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [universal_adapter.cu](universal_adapter.cu), [kernel_collective_epilogue.cu](kernel_collective_epilogue.cu)
+
+- [ ] [GemmUniversal::StrideA · 取得 A 的内核步长类型](kernel_stride_a.cu)
+  - `GemmUniversal::StrideA` 取得 A 的内核步长类型
+  - 以 M、K、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [get.cpp](../../cute/layout/get.cpp)
+
+- [ ] [GemmUniversal::StrideB · 取得 B 的内核步长类型](kernel_stride_b.cu)
+  - `GemmUniversal::StrideB` 取得 B 的内核步长类型
+  - 以 N、K、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [get.cpp](../../cute/layout/get.cpp)
+
+- [ ] [GemmUniversal::StrideC · 取得 C 的内核步长类型](kernel_stride_c.cu)
+  - `GemmUniversal::StrideC` 取得 C 的内核步长类型
+  - 以 M、N、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [get.cpp](../../cute/layout/get.cpp)
+
+- [ ] [GemmUniversal::StrideD · 取得 D 的内核步长类型](kernel_stride_d.cu)
+  - `GemmUniversal::StrideD` 取得 D 的内核步长类型
+  - 以 M、N、批次 为坐标顺序构造紧密步长，分别检查三个轴的元素偏移。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [kernel_universal.cu](kernel_universal.cu), [make_cute_packed_stride.cpp](../layout/make_cute_packed_stride.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [get.cpp](../../cute/layout/get.cpp)
+
 - [ ] [HostTensor · 同时持有主机和设备存储](host_tensor.cu)
   - `HostTensor` 同时持有主机和设备存储.
   - 构造 1×1 的缓冲区, 容量为一个元素.

@@ -1,4 +1,4 @@
-# 学习进度 0/1169
+# 学习进度 0/1179
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -930,7 +930,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/184</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/194</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -957,6 +957,16 @@
 - ⬜ [CollectiveBuilder · 选择主循环和尾处理类型](cutlass/gemm/collective_builder.cu)
 - ⬜ [kernel::GemmUniversal · 组合主循环和尾处理](cutlass/gemm/kernel_universal.cu)
 - ⬜ [GemmUniversalAdapter · 包装内核类型](cutlass/gemm/universal_adapter.cu)
+- ⬜ [GemmUniversal::ProblemShape · 从内核取得问题形状类型](cutlass/gemm/kernel_problem_shape.cu)
+- ⬜ [GemmUniversal::CollectiveMainloop · 从内核取得主循环类型](cutlass/gemm/kernel_collective_mainloop.cu)
+- ⬜ [GemmUniversal::CollectiveEpilogue · 从内核取得尾处理类型](cutlass/gemm/kernel_collective_epilogue.cu)
+- ⬜ [GemmUniversalAdapter::GemmKernel · 从设备适配器取得绑定的内核](cutlass/gemm/adapter_gemm_kernel.cu)
+- ⬜ [GemmUniversalAdapter::CollectiveMainloop · 从设备适配器取得主循环](cutlass/gemm/adapter_collective_mainloop.cu)
+- ⬜ [GemmUniversalAdapter::CollectiveEpilogue · 从设备适配器取得尾处理](cutlass/gemm/adapter_collective_epilogue.cu)
+- ⬜ [GemmUniversal::StrideA · 取得 A 的内核步长类型](cutlass/gemm/kernel_stride_a.cu)
+- ⬜ [GemmUniversal::StrideB · 取得 B 的内核步长类型](cutlass/gemm/kernel_stride_b.cu)
+- ⬜ [GemmUniversal::StrideC · 取得 C 的内核步长类型](cutlass/gemm/kernel_stride_c.cu)
+- ⬜ [GemmUniversal::StrideD · 取得 D 的内核步长类型](cutlass/gemm/kernel_stride_d.cu)
 - ⬜ [HostTensor · 同时持有主机和设备存储](cutlass/gemm/host_tensor.cu)
 - ⬜ [host_data · 取得主机副本的起始指针](cutlass/gemm/host_data.cu)
 - ⬜ [device_data · 取得设备副本的起始指针](cutlass/gemm/device_data.cu)
