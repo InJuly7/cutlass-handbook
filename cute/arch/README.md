@@ -188,3 +188,13 @@
   - `cp_async_zfill` CUTLASS 低级接口以字节数和缓存策略为模板参数, 以谓词决定是否加载
   - 同一个 warp 验证两个路径. 当谓词为假, 原先非零的共享内存被整向量清零.
   - 先修 [cp_async_cacheglobal_zfill.cu](cp_async_cacheglobal_zfill.cu)
+
+- [ ] [cpasync_barrier_arrive · 把异步复制完成接到 mbarrier](cpasync_barrier_arrive.cu)
+  - `cpasync_barrier_arrive` 复制发起线程向屏障加上延迟到达, 等待该线程之前发出的异步复制.
+  - 用一个显式到达和每个 lane 的异步到达等待全 warp 的复制完成.
+  - 先修 [cp_async_load.cu](cp_async_load.cu), [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制](cpasync_barrier_arrive_noinc.cu)
+  - `cpasync_barrier_arrive_noinc` 完成事件消耗已登记的到达计数.
+  - 用 32 个已登记的到达等待整个 warp 的异步复制完成.
+  - 先修 [cp_async_load.cu](cp_async_load.cu), [transaction_barrier.cu](transaction_barrier.cu), [cpasync_barrier_arrive.cu](cpasync_barrier_arrive.cu)

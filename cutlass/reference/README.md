@@ -26,3 +26,8 @@
   - `BlockFillSequential` 参数按增量、初值的顺序给出. 生成连续区间中的元素.
   - 从 7 开始每项加 3, 得到 7,10,13,16.
   - 先修 [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [relatively_equal · 比较数值时同时考虑尺度和近零区间](relatively_equal.cpp)
+  - `relatively_equal` 浮点输入按绝对值之和计算相对容差. 近零区间使用给定的误差尺度下限.
+  - 检查常规尺度能容忍小偏差, 近零时阈值受下限控制.
+  - 先修 无

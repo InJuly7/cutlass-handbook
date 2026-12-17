@@ -3435,6 +3435,45 @@
     ]
   },
   {
+    "id": "cute.arch.cpasync_barrier_arrive",
+    "learned": false,
+    "title": "cpasync_barrier_arrive · 把异步复制完成接到 mbarrier",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cpasync_barrier_arrive": "复制发起线程向屏障加上延迟到达, 等待该线程之前发出的异步复制."
+    },
+    "knowledge_points": [
+      "用一个显式到达和每个 lane 的异步到达等待全 warp 的复制完成."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_load",
+      "cute.arch.transaction_barrier"
+    ]
+  },
+  {
+    "id": "cute.arch.cpasync_barrier_arrive_noinc",
+    "learned": false,
+    "title": "cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cpasync_barrier_arrive_noinc": "完成事件消耗已登记的到达计数."
+    },
+    "knowledge_points": [
+      "用 32 个已登记的到达等待整个 warp 的异步复制完成."
+    ],
+    "prerequisites": [
+      "cute.arch.cp_async_load",
+      "cute.arch.transaction_barrier",
+      "cute.arch.cpasync_barrier_arrive"
+    ]
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -3987,6 +4026,24 @@
     ]
   },
   {
+    "id": "cute.tma.cache_hint_sm100",
+    "learned": false,
+    "title": "CacheHintSm100 · 选择 SM100 TMA 的 L2 驱逐提示",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "CacheHintSm100": "为 Blackwell TMA 操作选择常规、优先或延后驱逐的提示编码."
+    },
+    "knowledge_points": [
+      "在主机核对三个策略的 64 位值, 执行 TMA 指令由对应设备完成."
+    ],
+    "prerequisites": [
+      "cute.tma.cache_hint_sm90"
+    ]
+  },
+  {
     "id": "cutlass.layout.gemm_coord",
     "learned": false,
     "title": "GemmCoord · 读取三个维度",
@@ -4278,6 +4335,22 @@
     ]
   },
   {
+    "id": "cutlass.layout.round_nearest",
+    "learned": false,
+    "title": "round_nearest · 向上补齐到指定倍数",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "round_nearest": "给定非负值和正的对齐单位, 返回不小于输入的最小倍数."
+    },
+    "knowledge_points": [
+      "以 16 为单位核对零、整倍数和刚超出边界的输入."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.reference.tensor_fill",
     "learned": false,
     "title": "TensorFill · 填充指定常量",
@@ -4367,6 +4440,22 @@
     "prerequisites": [
       "cutlass.runtime.device_allocation"
     ]
+  },
+  {
+    "id": "cutlass.reference.relatively_equal",
+    "learned": false,
+    "title": "relatively_equal · 比较数值时同时考虑尺度和近零区间",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "relatively_equal": "浮点输入按绝对值之和计算相对容差. 近零区间使用给定的误差尺度下限."
+    },
+    "knowledge_points": [
+      "检查常规尺度能容忍小偏差, 近零时阈值受下限控制."
+    ],
+    "prerequisites": []
   },
   {
     "id": "cutlass.pipeline.pipeline_state",
@@ -4789,6 +4878,44 @@
       "cutlass.pipeline.global_barrier"
     ],
     "warp_reason": "两个 CTA 交接独立的到达计数, 每个 CTA 一个 warp."
+  },
+  {
+    "id": "cutlass.pipeline.named_barrier_arrive",
+    "learned": false,
+    "title": "NamedBarrier::arrive · 让生产 warp 到达后继续",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "warp_reason": "生产 warp 和等待的消费 warp 各自参与同一个命名屏障.",
+    "lesson": "primitive",
+    "primitives": {
+      "NamedBarrier::arrive": "发送到达信号. 同一编号的等待方仍需满足参与线程数."
+    },
+    "knowledge_points": [
+      "生产 warp 写入共享内存, 到达后继续. 消费 warp 等待相同编号后检查数据."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.named_barrier"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.canonical_warp_idx",
+    "learned": false,
+    "title": "canonical_warp_idx · 分支中读取块内的 warp 编号",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "warp_reason": "对照同一线程块的两个 warp, 验证分支中返回各自的编号.",
+    "lesson": "primitive",
+    "primitives": {
+      "canonical_warp_idx": "按一维线程编号算 warp 编号, 无需 warp 内线程同时进入调用."
+    },
+    "knowledge_points": [
+      "两个 warp 的指定 lane 分别进入分支并验证得到 0 或 1."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.warp_idx"
+    ]
   },
   {
     "id": "cute.gmma.major",
@@ -6921,6 +7048,24 @@
     ]
   },
   {
+    "id": "cutlass.gemm.status_string",
+    "learned": false,
+    "title": "cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlassGetStatusString": "用于在主机输出运算状态对应的错误信息."
+    },
+    "knowledge_points": [
+      "检查成功、无效问题和无效状态分别产生可区分的诊断."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.status"
+    ]
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -7071,6 +7216,24 @@
       "cute.cluster.tma_multicast_2d"
     ],
     "warp_reason": "多播目的地址分布在两个线程块, 每个块只启动一个 warp."
+  },
+  {
+    "id": "cute.cluster.block_id_in_cluster",
+    "learned": false,
+    "title": "block_id_in_cluster · 读取集群内的三维块坐标",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "block_id_in_cluster": "以 dim3 返回当前 CTA 在所属 cluster 内的相对坐标."
+    },
+    "knowledge_points": [
+      "4×2 网格分成两个 2×2 集群, 验证坐标在每个集群内从零重新开始."
+    ],
+    "prerequisites": [
+      "cute.cluster.cluster_rank"
+    ]
   },
   {
     "id": "cutlass.conv.tensor4d_coord",

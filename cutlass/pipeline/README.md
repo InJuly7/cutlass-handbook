@@ -122,3 +122,15 @@
   - 两个 CTA 交接两轮. 第一轮计数为 1, 第二轮计数为 2. 等待结束后两个标志都回到初始值.
   - 两个 CTA 交接独立的到达计数, 每个 CTA 一个 warp.
   - 先修 [global_barrier.cu](global_barrier.cu)
+
+- [ ] [NamedBarrier::arrive · 让生产 warp 到达后继续](named_barrier_arrive.cu)
+  - `NamedBarrier::arrive` 发送到达信号. 同一编号的等待方仍需满足参与线程数.
+  - 生产 warp 写入共享内存, 到达后继续. 消费 warp 等待相同编号后检查数据.
+  - 生产 warp 和等待的消费 warp 各自参与同一个命名屏障.
+  - 先修 [named_barrier.cu](named_barrier.cu)
+
+- [ ] [canonical_warp_idx · 分支中读取块内的 warp 编号](canonical_warp_idx.cu)
+  - `canonical_warp_idx` 按一维线程编号算 warp 编号, 无需 warp 内线程同时进入调用.
+  - 两个 warp 的指定 lane 分别进入分支并验证得到 0 或 1.
+  - 对照同一线程块的两个 warp, 验证分支中返回各自的编号.
+  - 先修 [warp_idx.cu](warp_idx.cu)

@@ -221,7 +221,9 @@
       "layout_mn_sw64_atom.cpp",
       "cast_smem_ptr_to_uint.cu",
       "cp_async_cacheglobal_zfill.cu",
-      "cutlass_cp_async_zfill.cu"
+      "cutlass_cp_async_zfill.cu",
+      "cpasync_barrier_arrive.cu",
+      "cpasync_barrier_arrive_noinc.cu"
     ]
   },
   {
@@ -264,7 +266,8 @@
       "make_tma_copy_a_sm90.cu",
       "make_tma_copy_b_sm90.cu",
       "make_tma_copy_c_sm90.cu",
-      "create_tma_multicast_mask.cpp"
+      "create_tma_multicast_mask.cpp",
+      "cache_hint_sm100.cpp"
     ]
   },
   {
@@ -287,7 +290,8 @@
       "layout_transpose.cpp",
       "tag_stride_a.cpp",
       "tag_stride_b.cpp",
-      "tag_stride_c.cpp"
+      "tag_stride_c.cpp",
+      "round_nearest.cpp"
     ]
   },
   {
@@ -299,7 +303,8 @@
       "tensor_fill_identity.cu",
       "tensor_equals.cpp",
       "tensor_copy.cpp",
-      "block_fill_sequential.cu"
+      "block_fill_sequential.cu",
+      "relatively_equal.cpp"
     ]
   },
   {
@@ -329,7 +334,9 @@
       "consumer_try_wait.cu",
       "global_barrier.cu",
       "ordered_sequence_barrier.cu",
-      "global_barrier_wait_eq_reset.cu"
+      "global_barrier_wait_eq_reset.cu",
+      "named_barrier_arrive.cu",
+      "canonical_warp_idx.cu"
     ]
   },
   {
@@ -464,7 +471,8 @@
       "kernel_cooperative_fp8_fast_accum.cu",
       "kernel_pingpong_fp8_fast_accum.cu",
       "kernel_ptr_array_fp8_fast_accum.cu",
-      "mixed_int4_group_scale.cu"
+      "mixed_int4_group_scale.cu",
+      "status_string.cpp"
     ]
   },
   {
@@ -479,7 +487,8 @@
       "cluster_wait.cu",
       "cluster_arrive_relaxed.cu",
       "tma_multicast_2d.cu",
-      "tma_multicast_3d.cu"
+      "tma_multicast_3d.cu",
+      "block_id_in_cluster.cu"
     ]
   },
   {

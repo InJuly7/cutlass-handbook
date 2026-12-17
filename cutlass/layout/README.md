@@ -82,3 +82,8 @@
   - `TagToStrideC_t` 把布局标签转换为 C 在 CuTe 的 (M,N,L) 步长类型.
   - 使用同一个 3×4 形状, 第 1 轴连续, 另一轴取连续轴的长度作为步长.
   - 先修 [make_cute_packed_stride.cpp](make_cute_packed_stride.cpp), [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [round_nearest · 向上补齐到指定倍数](round_nearest.cpp)
+  - `round_nearest` 给定非负值和正的对齐单位, 返回不小于输入的最小倍数.
+  - 以 16 为单位核对零、整倍数和刚超出边界的输入.
+  - 先修 无

@@ -1,4 +1,4 @@
-# 学习进度 0/388
+# 学习进度 0/397
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -183,7 +183,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/37</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/39</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -224,6 +224,8 @@
 - ⬜ [cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址](cute/arch/cast_smem_ptr_to_uint.cu)
 - ⬜ [SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零](cute/arch/cp_async_cacheglobal_zfill.cu)
 - ⬜ [cp_async_zfill · 按谓词加载或清零一个向量](cute/arch/cutlass_cp_async_zfill.cu)
+- ⬜ [cpasync_barrier_arrive · 把异步复制完成接到 mbarrier](cute/arch/cpasync_barrier_arrive.cu)
+- ⬜ [cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制](cute/arch/cpasync_barrier_arrive_noinc.cu)
 
 </details>
 
@@ -242,7 +244,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/21</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/22</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -267,10 +269,11 @@
 - ⬜ [make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划](cute/tma/make_tma_copy_b_sm90.cu)
 - ⬜ [make_tma_copy_C_sm90 · 为 C/D 矩阵建立二维 TMA 计划](cute/tma/make_tma_copy_c_sm90.cu)
 - ⬜ [create_tma_multicast_mask · 从 CTA 布局计算 TMA 多播位掩码](cute/tma/create_tma_multicast_mask.cpp)
+- ⬜ [CacheHintSm100 · 选择 SM100 TMA 的 L2 驱逐提示](cute/tma/cache_hint_sm100.cpp)
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/16</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/17</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -290,10 +293,11 @@
 - ⬜ [TagToStrideA_t · A 的行主序步长](cutlass/layout/tag_stride_a.cpp)
 - ⬜ [TagToStrideB_t · B 的行主序步长](cutlass/layout/tag_stride_b.cpp)
 - ⬜ [TagToStrideC_t · C 的行主序步长](cutlass/layout/tag_stride_c.cpp)
+- ⬜ [round_nearest · 向上补齐到指定倍数](cutlass/layout/round_nearest.cpp)
 
 </details>
 
-<details><summary>cutlass/reference · 主机张量参考工具 · 0/5</summary>
+<details><summary>cutlass/reference · 主机张量参考工具 · 0/6</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -302,10 +306,11 @@
 - ⬜ [TensorEquals · 逐坐标核对结果](cutlass/reference/tensor_equals.cpp)
 - ⬜ [TensorCopy · 在两种内存布局间按坐标复制](cutlass/reference/tensor_copy.cpp)
 - ⬜ [BlockFillSequential · 在设备缓冲区生成等差数列](cutlass/reference/block_fill_sequential.cu)
+- ⬜ [relatively_equal · 比较数值时同时考虑尺度和近零区间](cutlass/reference/relatively_equal.cpp)
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/23</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/25</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -332,6 +337,8 @@
 - ⬜ [cutlass::Barrier · 用全局计数器交接已就绪的数据](cutlass/pipeline/global_barrier.cu)
 - ⬜ [OrderedSequenceBarrier · 让两个 warp 按顺序交接同一个槽](cutlass/pipeline/ordered_sequence_barrier.cu)
 - ⬜ [wait_eq_reset · 消费到达计数并清零](cutlass/pipeline/global_barrier_wait_eq_reset.cu)
+- ⬜ [NamedBarrier::arrive · 让生产 warp 到达后继续](cutlass/pipeline/named_barrier_arrive.cu)
+- ⬜ [canonical_warp_idx · 分支中读取块内的 warp 编号](cutlass/pipeline/canonical_warp_idx.cu)
 
 </details>
 
@@ -399,7 +406,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/64</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/65</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -467,10 +474,11 @@
 - ⬜ [KernelTmaWarpSpecializedPingpongFP8FastAccum · 选择 FP8 ping-pong 主循环](cutlass/gemm/kernel_pingpong_fp8_fast_accum.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8FastAccum · 构建 FP8 指针数组的协作主循环](cutlass/gemm/kernel_ptr_array_fp8_fast_accum.cu)
 - ⬜ [组合 · 将 INT4 权重按 K 分组解量化后做 GEMM](cutlass/gemm/mixed_int4_group_scale.cu)
+- ⬜ [cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本](cutlass/gemm/status_string.cpp)
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/8</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/9</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -482,6 +490,7 @@
 - ⬜ [cluster_arrive_relaxed · 把集群到达与等待拆成两步](cute/cluster/cluster_arrive_relaxed.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块](cute/cluster/tma_multicast_2d.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](cute/cluster/tma_multicast_3d.cu)
+- ⬜ [block_id_in_cluster · 读取集群内的三维块坐标](cute/cluster/block_id_in_cluster.cu)
 
 </details>
 

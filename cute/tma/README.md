@@ -106,3 +106,8 @@
   - `create_tma_multicast_mask` 给定 cluster 布局，在固定坐标上沿指定的轴枚举接收 CTA，把每个 rank 映射到一位.
   - 2×2 cluster 中分别枚举 M 和 N；验证两组接收节点的 rank 位掩码.
   - 先修 [make_layout.cpp](../layout/make_layout.cpp), [underscore.cpp](../tensor/underscore.cpp), [local_tile.cpp](../tensor/local_tile.cpp)
+
+- [ ] [CacheHintSm100 · 选择 SM100 TMA 的 L2 驱逐提示](cache_hint_sm100.cpp)
+  - `CacheHintSm100` 为 Blackwell TMA 操作选择常规、优先或延后驱逐的提示编码.
+  - 在主机核对三个策略的 64 位值, 执行 TMA 指令由对应设备完成.
+  - 先修 [cache_hint_sm90.cpp](cache_hint_sm90.cpp)

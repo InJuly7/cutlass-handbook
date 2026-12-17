@@ -318,3 +318,8 @@
   - A 用 BF16, B 用紧凑的有符号 INT4. 一个输出列沿 K 使用两个不同缩放值.
   - 用 CuTe tuple 将权重与缩放类型配对, 交换并转置乘法的描述. H20 实跑结果与逐元素参考一致.
   - 先修 [int4.cpp](../numeric/int4.cpp), [bf16.cpp](../numeric/bf16.cpp), [tuple.cpp](../epilogue/tuple.cpp), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp), [adapter_call.cu](adapter_call.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [epi_tma_cooperative.cu](epi_tma_cooperative.cu)
+
+- [ ] [cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本](status_string.cpp)
+  - `cutlassGetStatusString` 用于在主机输出运算状态对应的错误信息.
+  - 检查成功、无效问题和无效状态分别产生可区分的诊断.
+  - 先修 [status.cpp](status.cpp)

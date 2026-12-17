@@ -43,3 +43,8 @@
   - 仅 rank 0 发出指令, 掩码 0b11 选择两个块. 两个块分别等待自身屏障, 并核对坐标 (0, 2, 1) 的 16 个元素.
   - 多播目的地址分布在两个线程块, 每个块只启动一个 warp.
   - 先修 [load_3d.cu](../tma/load_3d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [tma_multicast_2d.cu](tma_multicast_2d.cu)
+
+- [ ] [block_id_in_cluster · 读取集群内的三维块坐标](block_id_in_cluster.cu)
+  - `block_id_in_cluster` 以 dim3 返回当前 CTA 在所属 cluster 内的相对坐标.
+  - 4×2 网格分成两个 2×2 集群, 验证坐标在每个集群内从零重新开始.
+  - 先修 [cluster_rank.cu](cluster_rank.cu)
