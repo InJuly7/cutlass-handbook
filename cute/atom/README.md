@@ -640,3 +640,13 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - `make_tiled_copy_C_atom` 从 MMA 的 C 布局构造最小复制 tile
   - 用单值复制原子保留每 lane 的首个 C 坐标, 检查覆盖的元素总数少于完整 C 布局.
   - 先修 [make_tiled_copy_c.cpp](make_tiled_copy_c.cpp), [universal_copy.cpp](universal_copy.cpp), [sm80_mma_f16_f32.cu](sm80_mma_f16_f32.cu), [partition_s.cpp](partition_s.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [tile_size.cpp](tile_size.cpp)
+
+- [ ] [get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局](get_thr_layout_vmnk.cpp)
+  - `get_thr_layout_vmnk` 读取 TiledMMA 的四轴线程布局
+  - 检查单个 SM80 MMA atom 对应 V 轴 32 线程、M/N/K 三个复制轴各为 1。
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [sm80_mma.cpp](sm80_mma.cpp), [make_tiled_mma.cpp](make_tiled_mma.cpp), [rank.cpp](../layout/rank.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [thr_size · 读取 TiledMMA 的总线程数和单轴线程数](thr_size.cpp)
+  - `thr_size` 读取 TiledMMA 的总线程数和单轴线程数
+  - 单 warp 的乘加布局总线程数为 32，V 轴占一个 warp，M 复制轴大小为 1。
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [sm80_mma.cpp](sm80_mma.cpp), [make_tiled_mma.cpp](make_tiled_mma.cpp)

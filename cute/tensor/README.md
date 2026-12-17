@@ -221,3 +221,39 @@
   - `unzip_tensor` 把 zip 张量还原为分量视图
   - 解包两个分量并确认仍分别引用原始的元素和因子.
   - 先修 [make_zip_tensor.cpp](make_zip_tensor.cpp)
+
+- [ ] [compose · 为布局或张量应用新的索引映射](compose.cpp)
+  - `compose` 为布局或张量应用新的索引映射
+  - 对长度 8 的张量选取 4 个偶数槽位。写入新视图会改动原数组的对应位置。对 Layout 独立验证先算内层，再算外层。
+  - 先修 [make_layout.cpp](../layout/make_layout.cpp), [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [outer_partition · 固定块内坐标并取出各块对应的元素](outer_partition.cpp)
+  - `outer_partition` 固定块内坐标并取出各块对应的元素
+  - 把 12 个槽位按 3 个元素分块，再取每块内索引 1。结果为 1、4、7、10。
+  - 先修 [make_layout.cpp](../layout/make_layout.cpp), [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [is_tmem · 识别 TMEM 指针和封装它的迭代器](is_tmem.cpp)
+  - `is_tmem` 识别 TMEM 指针和封装它的迭代器
+  - 原始 float 指针返回 false。TMEM 指针以及带 iterator 成员类型的包装返回 true。
+  - 先修 [make_tmem_ptr.cpp](make_tmem_ptr.cpp)
+
+- [ ] [subbyte_iterator · 按 4 位元素访问相邻半字节](subbyte_iterator.cu)
+  - `subbyte_iterator` 按 4 位元素访问相邻半字节
+  - 启动一个 warp，每个线程写一个独立字节的两个半字节。核对读回的两个逻辑值和最终打包字节。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [uint4.cpp](../../cutlass/numeric/uint4.cpp)
+
+- [ ] [make_step · 构造布局的步进控制元组](make_step.cpp)
+  - `make_step` 构造布局的步进控制元组
+  - 构造轴顺序 (1,0)，验证它同时保留两项的编译期常量类型和值。
+  - 先修 [step.cpp](step.cpp), [get.cpp](../layout/get.cpp)
+
+- [ ] [compact_order · 根据轴排序生成连续步长](compact_order.cpp)
+  - `compact_order` 根据轴排序生成连续步长
+  - 用三轴非默认顺序计算连续 stride。第 1 轴的单位步长为 1，第 0 轴的步长为 3，第 2 轴为 6。
+  - 先修 [shape.cpp](../layout/shape.cpp), [step.cpp](step.cpp), [get.cpp](../layout/get.cpp)
+
+- [ ] [is_underscore · 在编译期识别布局通配符](is_underscore.cpp)
+  - `is_underscore` 在编译期识别布局通配符
+  - 验证下划线可用于保留模式。普通整数常量 0 和普通运行期 int 都不会被判定为通配符。
+  - 先修 [underscore.cpp](underscore.cpp)

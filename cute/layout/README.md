@@ -362,3 +362,103 @@
   - `filter_tuple` 根据返回的子元组保留或扩展元素
   - 逐元素映射为零个或多个元素并拼接. 一个负值被过滤, 一个正值扩展为两项.
   - 先修 [make_tuple.cpp](make_tuple.cpp)
+
+- [ ] [cute::array · 固定长度容器也支持零元素模式](array.cpp)
+  - `cute::array` 固定长度容器也支持零元素模式
+  - 读取普通 CuTe 数组的元素和长度。零长度数组可参与模板实例化，begin 和 end 相等。
+  - 先修 无
+
+- [ ] [make_layout_like · 保留原访问顺序并压紧布局](make_layout_like.cpp)
+  - `make_layout_like` 保留原访问顺序并压紧布局
+  - 原布局的列步长为 4 且存在空洞。新布局保持第一轴最快变化，并把第二轴的步长收紧为 2。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [unflatten · 恢复扁平布局的分层模式](unflatten.cpp)
+  - `unflatten` 恢复扁平布局的分层模式
+  - 用形状模板把三个扁平模式括成两层，逐一比较线性偏移。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp)
+
+- [ ] [compact_col_major · 计算连续列优先步长](compact_col_major.cpp)
+  - `compact_col_major` 计算连续列优先步长
+  - 将 2×3 的形状映射为连续步长 (1,2)，逐轴比较。
+  - 先修 [shape.cpp](shape.cpp), [get.cpp](get.cpp)
+
+- [ ] [compact_row_major · 计算连续行优先步长](compact_row_major.cpp)
+  - `compact_row_major` 计算连续行优先步长
+  - 将 2×3 的形状映射为连续步长 (3,1)，逐轴比较。
+  - 先修 [shape.cpp](shape.cpp), [get.cpp](get.cpp)
+
+- [ ] [with_shape · 按线性坐标重新解释布局](with_shape.cpp)
+  - `with_shape` 按线性坐标重新解释布局
+  - 把长度 6、步长 2 的布局重解释为 2×3。新 shape 的线性坐标 i 对应相同偏移 2i。
+  - 先修 [shape.cpp](shape.cpp), [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp)
+
+- [ ] [get_hier_coord · 从紧凑布局的偏移反算分层坐标](get_hier_coord.cpp)
+  - `get_hier_coord` 从紧凑布局的偏移反算分层坐标
+  - 输入连续偏移 17，恢复分层坐标 ((1,2),2)，并用原布局映射回 17。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [get.cpp](get.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [left_inverse · 在布局像集上恢复逻辑坐标](left_inverse.cpp)
+  - `left_inverse` 在布局像集上恢复逻辑坐标
+  - 验证含空洞的静态布局满足 inverse(layout(i)) 等于 i。只遍历实际能产生的物理偏移。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [logical_product · 将基础布局按互补偏移复制到多个块](logical_product.cpp)
+  - `logical_product` 将基础布局按互补偏移复制到多个块
+  - 两个块里的元素都保持步长 2。互补偏移 1 填入第一个块留下的空位。
+  - 先修 [make_layout.cpp](make_layout.cpp)
+
+- [ ] [flat_product · 把块内模式与块间模式展开到同一层](flat_product.cpp)
+  - `flat_product` 把块内模式与块间模式展开到同一层
+  - 按两个轴复制 2×2 的块，验证结果有四个顶层模式，每个顶层模式分别表示块内或块间坐标。
+  - 先修 [shape.cpp](shape.cpp), [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp)
+
+- [ ] [blocked_product · 按轴保留块内与块间坐标的层次](blocked_product.cpp)
+  - `blocked_product` 按轴保留块内与块间坐标的层次
+  - 重复 2×2 的块，结果仍为两个顶层轴。每个轴同时含块内和块索引，验证一处非零坐标。
+  - 先修 [shape.cpp](shape.cpp), [make_layout.cpp](make_layout.cpp), [make_tuple.cpp](make_tuple.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp)
+
+- [ ] [max_common_vector · 计算两个布局共同支持的连续向量长度](max_common_vector.cpp)
+  - `max_common_vector` 计算两个布局共同支持的连续向量长度
+  - 同一个列优先布局可共同连续访问 4 个元素，改为另一布局沿第二轴连续后，只剩 1 个。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [recast_layout · 按新元素宽度重解释布局](recast_layout.cpp)
+  - `recast_layout` 按新元素宽度重解释布局
+  - 把每行 8 个 16 位元素重解释成 4 个 32 位元素。检查 shape 减半、行步长减半，字节位置保持一致。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp), [size.cpp](size.cpp)
+
+- [ ] [get_swizzle_portion · 区分组合布局的 Swizzle 和恒等重排](get_swizzle_portion.cpp)
+  - `get_swizzle_portion` 区分组合布局的 Swizzle 和恒等重排
+  - 对元布局检查偏移 64 不变。对显式 Swizzle 布局检查提取的重排把偏移 64 变为 72。
+  - 先修 [shape.cpp](shape.cpp), [swizzle.cpp](swizzle.cpp), [composition.cpp](composition.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [make_int_tuple · 从运行期数组补齐固定秩元组](make_int_tuple.cpp)
+  - `make_int_tuple` 从运行期数组补齐固定秩元组
+  - 源数组只提供 2 个元素，把结果扩展到秩 4，并验证后两个位置填默认值。
+  - 先修 [get.cpp](get.cpp)
+
+- [ ] [make_int_tuple_from · 只填充布局类型中的动态槽位](make_int_tuple_from.cpp)
+  - `make_int_tuple_from` 只填充布局类型中的动态槽位
+  - 以固定首 stride 1 的嵌套步长为模板。两个运行期参数按先深度后顺序填入，静态常量保留。
+  - 先修 [stride_type.cpp](stride_type.cpp), [get.cpp](get.cpp)
+
+- [ ] [make_basis_like · 为嵌套坐标的每个叶子构造单位基](make_basis_like.cpp)
+  - `make_basis_like` 为嵌套坐标的每个叶子构造单位基
+  - 验证不同轴的单位基可以分别写入坐标元组的第一组第二项和第二组第一项。
+  - 先修 [shape.cpp](shape.cpp), [get.cpp](get.cpp)
+
+- [ ] [is_congruent · 检查两个类型的嵌套形状是否一致](is_congruent.cpp)
+  - `is_congruent` 检查两个类型的嵌套形状是否一致
+  - 形状和 stride 的数值可以不同。只要元组各层结构一致，编译期检查就返回 true。
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp)
+
+- [ ] [is_tuple_v · 区分单个模式与 CuTe 元组](is_tuple_v.cpp)
+  - `is_tuple_v` 区分单个模式与 CuTe 元组
+  - 整数维度与只含这个维度的 rank-1 元组是两种类型，只有后者通过该判定。
+  - 先修 [shape.cpp](shape.cpp)
+
+- [ ] [make_inttuple_iter · 用坐标元组作为迭代器的元素](make_inttuple_iter.cpp)
+  - `make_inttuple_iter` 用坐标元组作为迭代器的元素
+  - 迭代器起点保存坐标 (3,5)，索引 (2,4) 按轴相加并返回 (5,9)。
+  - 先修 [get.cpp](get.cpp), [make_arithmetic_tuple.cpp](make_arithmetic_tuple.cpp)

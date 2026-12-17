@@ -225,7 +225,7 @@ SM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度
   - `tma_descriptor_replace_dims_strides_in_shared_mem` 替换共享描述符的形状和字节步长
   - 将行数从 4 改为 2, 行步长从 64 字节改为 128 字节. 保持坐标 (0, 1) 不变, 校验它现从元素 32 开始.
   - CUDA 目标架构 `sm_90a`
-  - 先修 [load_2d.cu](load_2d.cu), [descriptor_publish.cu](descriptor_publish.cu), [array.cpp](../../cutlass/numeric/array.cpp)
+  - 先修 [load_2d.cu](load_2d.cu), [descriptor_publish.cu](descriptor_publish.cu), [array.cpp](../../cutlass/numeric/array.cpp), [array.cpp](../layout/array.cpp)
 
 - [ ] [SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块](load_im2col.cu)
   - `SM90_TMA_LOAD_IM2COL` 以 im2col 坐标读取通道块

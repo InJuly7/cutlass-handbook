@@ -1,8 +1,8 @@
-# 学习进度 0/975
+# 学习进度 0/1004
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/71</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/91</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -77,6 +77,26 @@
 - ⬜ [repeat · 构造若干相同元素](cute/layout/repeat.cpp)
 - ⬜ [remove · 按索引移除一项](cute/layout/remove.cpp)
 - ⬜ [filter_tuple · 根据返回的子元组保留或扩展元素](cute/layout/filter_tuple.cpp)
+- ⬜ [cute::array · 固定长度容器也支持零元素模式](cute/layout/array.cpp)
+- ⬜ [make_layout_like · 保留原访问顺序并压紧布局](cute/layout/make_layout_like.cpp)
+- ⬜ [unflatten · 恢复扁平布局的分层模式](cute/layout/unflatten.cpp)
+- ⬜ [compact_col_major · 计算连续列优先步长](cute/layout/compact_col_major.cpp)
+- ⬜ [compact_row_major · 计算连续行优先步长](cute/layout/compact_row_major.cpp)
+- ⬜ [with_shape · 按线性坐标重新解释布局](cute/layout/with_shape.cpp)
+- ⬜ [get_hier_coord · 从紧凑布局的偏移反算分层坐标](cute/layout/get_hier_coord.cpp)
+- ⬜ [left_inverse · 在布局像集上恢复逻辑坐标](cute/layout/left_inverse.cpp)
+- ⬜ [logical_product · 将基础布局按互补偏移复制到多个块](cute/layout/logical_product.cpp)
+- ⬜ [flat_product · 把块内模式与块间模式展开到同一层](cute/layout/flat_product.cpp)
+- ⬜ [blocked_product · 按轴保留块内与块间坐标的层次](cute/layout/blocked_product.cpp)
+- ⬜ [max_common_vector · 计算两个布局共同支持的连续向量长度](cute/layout/max_common_vector.cpp)
+- ⬜ [recast_layout · 按新元素宽度重解释布局](cute/layout/recast_layout.cpp)
+- ⬜ [get_swizzle_portion · 区分组合布局的 Swizzle 和恒等重排](cute/layout/get_swizzle_portion.cpp)
+- ⬜ [make_int_tuple · 从运行期数组补齐固定秩元组](cute/layout/make_int_tuple.cpp)
+- ⬜ [make_int_tuple_from · 只填充布局类型中的动态槽位](cute/layout/make_int_tuple_from.cpp)
+- ⬜ [make_basis_like · 为嵌套坐标的每个叶子构造单位基](cute/layout/make_basis_like.cpp)
+- ⬜ [is_congruent · 检查两个类型的嵌套形状是否一致](cute/layout/is_congruent.cpp)
+- ⬜ [is_tuple_v · 区分单个模式与 CuTe 元组](cute/layout/is_tuple_v.cpp)
+- ⬜ [make_inttuple_iter · 用坐标元组作为迭代器的元素](cute/layout/make_inttuple_iter.cpp)
 
 </details>
 
@@ -114,7 +134,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/43</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/50</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -161,6 +181,13 @@
 - ⬜ [is_subbyte_v · 区分逻辑元素宽度不足一字节的类型](cute/tensor/is_subbyte_v.cpp)
 - ⬜ [make_zip_tensor · 把同形张量组成逐位置的元组](cute/tensor/make_zip_tensor.cpp)
 - ⬜ [unzip_tensor · 把 zip 张量还原为分量视图](cute/tensor/unzip_tensor.cpp)
+- ⬜ [compose · 为布局或张量应用新的索引映射](cute/tensor/compose.cpp)
+- ⬜ [outer_partition · 固定块内坐标并取出各块对应的元素](cute/tensor/outer_partition.cpp)
+- ⬜ [is_tmem · 识别 TMEM 指针和封装它的迭代器](cute/tensor/is_tmem.cpp)
+- ⬜ [subbyte_iterator · 按 4 位元素访问相邻半字节](cute/tensor/subbyte_iterator.cu)
+- ⬜ [make_step · 构造布局的步进控制元组](cute/tensor/make_step.cpp)
+- ⬜ [compact_order · 根据轴排序生成连续步长](cute/tensor/compact_order.cpp)
+- ⬜ [is_underscore · 在编译期识别布局通配符](cute/tensor/is_underscore.cpp)
 
 </details>
 
@@ -190,7 +217,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/113</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/115</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -307,6 +334,8 @@
 - ⬜ [SM89_16x8x32_F32E5M2E5M2F32_TN · 16×8×32 E5M2×E5M2 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu)
 - ⬜ [make_cotiled_copy · 从内存偏移反推复制原子的线程位置](cute/atom/make_cotiled_copy.cpp)
 - ⬜ [make_tiled_copy_C_atom · 从 MMA 的 C 布局构造最小复制 tile](cute/atom/make_tiled_copy_c_atom.cpp)
+- ⬜ [get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局](cute/atom/get_thr_layout_vmnk.cpp)
+- ⬜ [thr_size · 读取 TiledMMA 的总线程数和单轴线程数](cute/atom/thr_size.cpp)
 
 </details>
 

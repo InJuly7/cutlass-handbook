@@ -74,7 +74,27 @@
       "is_scaled_basis.cpp",
       "repeat.cpp",
       "remove.cpp",
-      "filter_tuple.cpp"
+      "filter_tuple.cpp",
+      "array.cpp",
+      "make_layout_like.cpp",
+      "unflatten.cpp",
+      "compact_col_major.cpp",
+      "compact_row_major.cpp",
+      "with_shape.cpp",
+      "get_hier_coord.cpp",
+      "left_inverse.cpp",
+      "logical_product.cpp",
+      "flat_product.cpp",
+      "blocked_product.cpp",
+      "max_common_vector.cpp",
+      "recast_layout.cpp",
+      "get_swizzle_portion.cpp",
+      "make_int_tuple.cpp",
+      "make_int_tuple_from.cpp",
+      "make_basis_like.cpp",
+      "is_congruent.cpp",
+      "is_tuple_v.cpp",
+      "make_inttuple_iter.cpp"
     ]
   },
   {
@@ -158,7 +178,14 @@
       "filter.cpp",
       "is_subbyte_v.cpp",
       "make_zip_tensor.cpp",
-      "unzip_tensor.cpp"
+      "unzip_tensor.cpp",
+      "compose.cpp",
+      "outer_partition.cpp",
+      "is_tmem.cpp",
+      "subbyte_iterator.cu",
+      "make_step.cpp",
+      "compact_order.cpp",
+      "is_underscore.cpp"
     ]
   },
   {
@@ -304,7 +331,9 @@
       "mma_sm89_16x8x32_f32e5m2e4m3f32_tn.cu",
       "mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu",
       "make_cotiled_copy.cpp",
-      "make_tiled_copy_c_atom.cpp"
+      "make_tiled_copy_c_atom.cpp",
+      "get_thr_layout_vmnk.cpp",
+      "thr_size.cpp"
     ]
   },
   {

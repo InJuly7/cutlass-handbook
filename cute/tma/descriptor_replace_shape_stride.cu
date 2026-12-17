@@ -16,7 +16,8 @@
   "prerequisites": [
     "cute.tma.load_2d",
     "cute.tma.descriptor_publish",
-    "cutlass.numeric.array"
+    "cutlass.numeric.array",
+    "cute.layout.array"
   ],
   "cuda_arch": "sm_90a"
 }

@@ -1321,6 +1321,397 @@
     ]
   },
   {
+    "id": "cute.layout.array",
+    "learned": false,
+    "title": "cute::array · 固定长度容器也支持零元素模式",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::array": "固定长度容器也支持零元素模式"
+    },
+    "knowledge_points": [
+      "读取普通 CuTe 数组的元素和长度。零长度数组可参与模板实例化，begin 和 end 相等。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.layout.make_layout_like",
+    "learned": false,
+    "title": "make_layout_like · 保留原访问顺序并压紧布局",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_layout_like": "保留原访问顺序并压紧布局"
+    },
+    "knowledge_points": [
+      "原布局的列步长为 4 且存在空洞。新布局保持第一轴最快变化，并把第二轴的步长收紧为 2。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type",
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.unflatten",
+    "learned": false,
+    "title": "unflatten · 恢复扁平布局的分层模式",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "unflatten": "恢复扁平布局的分层模式"
+    },
+    "knowledge_points": [
+      "用形状模板把三个扁平模式括成两层，逐一比较线性偏移。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type",
+      "cute.layout.make_layout",
+      "cute.layout.rank"
+    ]
+  },
+  {
+    "id": "cute.layout.compact_col_major",
+    "learned": false,
+    "title": "compact_col_major · 计算连续列优先步长",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "compact_col_major": "计算连续列优先步长"
+    },
+    "knowledge_points": [
+      "将 2×3 的形状映射为连续步长 (1,2)，逐轴比较。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.compact_row_major",
+    "learned": false,
+    "title": "compact_row_major · 计算连续行优先步长",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "compact_row_major": "计算连续行优先步长"
+    },
+    "knowledge_points": [
+      "将 2×3 的形状映射为连续步长 (3,1)，逐轴比较。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.with_shape",
+    "learned": false,
+    "title": "with_shape · 按线性坐标重新解释布局",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "with_shape": "按线性坐标重新解释布局"
+    },
+    "knowledge_points": [
+      "把长度 6、步长 2 的布局重解释为 2×3。新 shape 的线性坐标 i 对应相同偏移 2i。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.make_layout",
+      "cute.layout.rank"
+    ]
+  },
+  {
+    "id": "cute.layout.get_hier_coord",
+    "learned": false,
+    "title": "get_hier_coord · 从紧凑布局的偏移反算分层坐标",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_hier_coord": "从紧凑布局的偏移反算分层坐标"
+    },
+    "knowledge_points": [
+      "输入连续偏移 17，恢复分层坐标 ((1,2),2)，并用原布局映射回 17。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type",
+      "cute.layout.get",
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.left_inverse",
+    "learned": false,
+    "title": "left_inverse · 在布局像集上恢复逻辑坐标",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "left_inverse": "在布局像集上恢复逻辑坐标"
+    },
+    "knowledge_points": [
+      "验证含空洞的静态布局满足 inverse(layout(i)) 等于 i。只遍历实际能产生的物理偏移。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type",
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.logical_product",
+    "learned": false,
+    "title": "logical_product · 将基础布局按互补偏移复制到多个块",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "logical_product": "将基础布局按互补偏移复制到多个块"
+    },
+    "knowledge_points": [
+      "两个块里的元素都保持步长 2。互补偏移 1 填入第一个块留下的空位。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.flat_product",
+    "learned": false,
+    "title": "flat_product · 把块内模式与块间模式展开到同一层",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "flat_product": "把块内模式与块间模式展开到同一层"
+    },
+    "knowledge_points": [
+      "按两个轴复制 2×2 的块，验证结果有四个顶层模式，每个顶层模式分别表示块内或块间坐标。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.make_layout",
+      "cute.layout.rank",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.layout.blocked_product",
+    "learned": false,
+    "title": "blocked_product · 按轴保留块内与块间坐标的层次",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "blocked_product": "按轴保留块内与块间坐标的层次"
+    },
+    "knowledge_points": [
+      "重复 2×2 的块，结果仍为两个顶层轴。每个轴同时含块内和块索引，验证一处非零坐标。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.make_layout",
+      "cute.layout.make_tuple",
+      "cute.layout.rank",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.layout.max_common_vector",
+    "learned": false,
+    "title": "max_common_vector · 计算两个布局共同支持的连续向量长度",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "max_common_vector": "计算两个布局共同支持的连续向量长度"
+    },
+    "knowledge_points": [
+      "同一个列优先布局可共同连续访问 4 个元素，改为另一布局沿第二轴连续后，只剩 1 个。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type",
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.recast_layout",
+    "learned": false,
+    "title": "recast_layout · 按新元素宽度重解释布局",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "recast_layout": "按新元素宽度重解释布局"
+    },
+    "knowledge_points": [
+      "把每行 8 个 16 位元素重解释成 4 个 32 位元素。检查 shape 减半、行步长减半，字节位置保持一致。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type",
+      "cute.layout.make_layout",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.layout.get_swizzle_portion",
+    "learned": false,
+    "title": "get_swizzle_portion · 区分组合布局的 Swizzle 和恒等重排",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_swizzle_portion": "区分组合布局的 Swizzle 和恒等重排"
+    },
+    "knowledge_points": [
+      "对元布局检查偏移 64 不变。对显式 Swizzle 布局检查提取的重排把偏移 64 变为 72。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.swizzle",
+      "cute.layout.composition",
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.layout.make_int_tuple",
+    "learned": false,
+    "title": "make_int_tuple · 从运行期数组补齐固定秩元组",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_int_tuple": "从运行期数组补齐固定秩元组"
+    },
+    "knowledge_points": [
+      "源数组只提供 2 个元素，把结果扩展到秩 4，并验证后两个位置填默认值。"
+    ],
+    "prerequisites": [
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.make_int_tuple_from",
+    "learned": false,
+    "title": "make_int_tuple_from · 只填充布局类型中的动态槽位",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_int_tuple_from": "只填充布局类型中的动态槽位"
+    },
+    "knowledge_points": [
+      "以固定首 stride 1 的嵌套步长为模板。两个运行期参数按先深度后顺序填入，静态常量保留。"
+    ],
+    "prerequisites": [
+      "cute.layout.stride_type",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.make_basis_like",
+    "learned": false,
+    "title": "make_basis_like · 为嵌套坐标的每个叶子构造单位基",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_basis_like": "为嵌套坐标的每个叶子构造单位基"
+    },
+    "knowledge_points": [
+      "验证不同轴的单位基可以分别写入坐标元组的第一组第二项和第二组第一项。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.layout.is_congruent",
+    "learned": false,
+    "title": "is_congruent · 检查两个类型的嵌套形状是否一致",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_congruent": "检查两个类型的嵌套形状是否一致"
+    },
+    "knowledge_points": [
+      "形状和 stride 的数值可以不同。只要元组各层结构一致，编译期检查就返回 true。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.layout.stride_type"
+    ]
+  },
+  {
+    "id": "cute.layout.is_tuple_v",
+    "learned": false,
+    "title": "is_tuple_v · 区分单个模式与 CuTe 元组",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_tuple_v": "区分单个模式与 CuTe 元组"
+    },
+    "knowledge_points": [
+      "整数维度与只含这个维度的 rank-1 元组是两种类型，只有后者通过该判定。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape"
+    ]
+  },
+  {
+    "id": "cute.layout.make_inttuple_iter",
+    "learned": false,
+    "title": "make_inttuple_iter · 用坐标元组作为迭代器的元素",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_inttuple_iter": "用坐标元组作为迭代器的元素"
+    },
+    "knowledge_points": [
+      "迭代器起点保存坐标 (3,5)，索引 (2,4) 按轴相加并返回 (5,9)。"
+    ],
+    "prerequisites": [
+      "cute.layout.get",
+      "cute.layout.make_arithmetic_tuple"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -2598,6 +2989,138 @@
     ],
     "prerequisites": [
       "cute.tensor.make_zip_tensor"
+    ]
+  },
+  {
+    "id": "cute.tensor.compose",
+    "learned": false,
+    "title": "compose · 为布局或张量应用新的索引映射",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "compose": "为布局或张量应用新的索引映射"
+    },
+    "knowledge_points": [
+      "对长度 8 的张量选取 4 个偶数槽位。写入新视图会改动原数组的对应位置。对 Layout 独立验证先算内层，再算外层。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.tensor.outer_partition",
+    "learned": false,
+    "title": "outer_partition · 固定块内坐标并取出各块对应的元素",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "outer_partition": "固定块内坐标并取出各块对应的元素"
+    },
+    "knowledge_points": [
+      "把 12 个槽位按 3 个元素分块，再取每块内索引 1。结果为 1、4、7、10。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.tensor.is_tmem",
+    "learned": false,
+    "title": "is_tmem · 识别 TMEM 指针和封装它的迭代器",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_tmem": "识别 TMEM 指针和封装它的迭代器"
+    },
+    "knowledge_points": [
+      "原始 float 指针返回 false。TMEM 指针以及带 iterator 成员类型的包装返回 true。"
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tmem_ptr"
+    ]
+  },
+  {
+    "id": "cute.tensor.subbyte_iterator",
+    "learned": false,
+    "title": "subbyte_iterator · 按 4 位元素访问相邻半字节",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "subbyte_iterator": "按 4 位元素访问相邻半字节"
+    },
+    "knowledge_points": [
+      "启动一个 warp，每个线程写一个独立字节的两个半字节。核对读回的两个逻辑值和最终打包字节。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.uint4"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tensor.make_step",
+    "learned": false,
+    "title": "make_step · 构造布局的步进控制元组",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_step": "构造布局的步进控制元组"
+    },
+    "knowledge_points": [
+      "构造轴顺序 (1,0)，验证它同时保留两项的编译期常量类型和值。"
+    ],
+    "prerequisites": [
+      "cute.tensor.step",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.tensor.compact_order",
+    "learned": false,
+    "title": "compact_order · 根据轴排序生成连续步长",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "compact_order": "根据轴排序生成连续步长"
+    },
+    "knowledge_points": [
+      "用三轴非默认顺序计算连续 stride。第 1 轴的单位步长为 1，第 0 轴的步长为 3，第 2 轴为 6。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cute.tensor.step",
+      "cute.layout.get"
+    ]
+  },
+  {
+    "id": "cute.tensor.is_underscore",
+    "learned": false,
+    "title": "is_underscore · 在编译期识别布局通配符",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_underscore": "在编译期识别布局通配符"
+    },
+    "knowledge_points": [
+      "验证下划线可用于保留模式。普通整数常量 0 和普通运行期 int 都不会被判定为通配符。"
+    ],
+    "prerequisites": [
+      "cute.tensor.underscore"
     ]
   },
   {
@@ -5326,6 +5849,48 @@
       "cute.atom.partition_s",
       "cute.tensor.make_tensor",
       "cute.atom.tile_size"
+    ]
+  },
+  {
+    "id": "cute.atom.get_thr_layout_vmnk",
+    "learned": false,
+    "title": "get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "get_thr_layout_vmnk": "读取 TiledMMA 的四轴线程布局"
+    },
+    "knowledge_points": [
+      "检查单个 SM80 MMA atom 对应 V 轴 32 线程、M/N/K 三个复制轴各为 1。"
+    ],
+    "prerequisites": [
+      "cute.atom.mma_atom",
+      "cute.atom.sm80_mma",
+      "cute.atom.make_tiled_mma",
+      "cute.layout.rank",
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.atom.thr_size",
+    "learned": false,
+    "title": "thr_size · 读取 TiledMMA 的总线程数和单轴线程数",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "thr_size": "读取 TiledMMA 的总线程数和单轴线程数"
+    },
+    "knowledge_points": [
+      "单 warp 的乘加布局总线程数为 32，V 轴占一个 warp，M 复制轴大小为 1。"
+    ],
+    "prerequisites": [
+      "cute.atom.mma_atom",
+      "cute.atom.sm80_mma",
+      "cute.atom.make_tiled_mma"
     ]
   },
   {
@@ -8729,7 +9294,8 @@
     "prerequisites": [
       "cute.tma.load_2d",
       "cute.tma.descriptor_publish",
-      "cutlass.numeric.array"
+      "cutlass.numeric.array",
+      "cute.layout.array"
     ],
     "cuda_arch": "sm_90a"
   },
