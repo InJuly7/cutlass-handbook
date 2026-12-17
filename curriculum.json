@@ -38,7 +38,8 @@
       "identity_layout.cpp",
       "right_inverse.cpp",
       "conditional_return.cpp",
-      "get_flat_coord.cpp"
+      "get_flat_coord.cpp",
+      "flatten.cpp"
     ]
   },
   {
@@ -55,7 +56,9 @@
       "fp8_e5m2.cpp",
       "int4.cpp",
       "uint4.cpp",
-      "sizeof_bits_v.cpp"
+      "sizeof_bits_v.cpp",
+      "float_e2m1_t.cpp",
+      "float_ue8m0_t.cpp"
     ]
   },
   {
@@ -93,7 +96,8 @@
       "array_engine.cpp",
       "domain_offset.cpp",
       "zipped_divide.cpp",
-      "raw_pointer_cast.cpp"
+      "raw_pointer_cast.cpp",
+      "make_tmem_ptr.cpp"
     ]
   },
   {
@@ -171,7 +175,9 @@
       "ldsm_transpose_x4.cu",
       "partition_shape_a.cpp",
       "partition_shape_b.cpp",
-      "partition_shape_c.cpp"
+      "partition_shape_c.cpp",
+      "sm100_tmem_load_32dp32b1x.cpp",
+      "make_tmem_copy.cpp"
     ]
   },
   {
@@ -228,7 +234,9 @@
       "kernel_info.cu",
       "block_compare_equal.cu",
       "block_fill_uniform.cu",
-      "canonical_lane_idx.cu"
+      "canonical_lane_idx.cu",
+      "launch_dependent_grids.cu",
+      "wait_on_dependent_grids.cu"
     ]
   },
   {

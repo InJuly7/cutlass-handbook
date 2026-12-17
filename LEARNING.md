@@ -1,8 +1,8 @@
-# 学习进度 0/380
+# 学习进度 0/388
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/35</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/36</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -41,10 +41,11 @@
 - ⬜ [right_inverse · 反求紧凑偏移对应的输入编号](cute/layout/right_inverse.cpp)
 - ⬜ [conditional_return · 按布局条件选择不同返回类型](cute/layout/conditional_return.cpp)
 - ⬜ [get_flat_coord · 把存储偏移转换为逐轴坐标](cute/layout/get_flat_coord.cpp)
+- ⬜ [flatten · 展开层次形状和布局](cute/layout/flatten.cpp)
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/10</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/12</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -58,10 +59,12 @@
 - ⬜ [int4b_t · 用 4 位表示量化权重](cutlass/numeric/int4.cpp)
 - ⬜ [uint4b_t · 用 4 位表示量化权重](cutlass/numeric/uint4.cpp)
 - ⬜ [cute::sizeof_bits_v · 按逻辑位宽计算打包字节数](cutlass/numeric/sizeof_bits_v.cpp)
+- ⬜ [float_e2m1_t · 表示有符号的四位浮点输入](cutlass/numeric/float_e2m1_t.cpp)
+- ⬜ [float_ue8m0_t · 用八位指数表示正的缩放因子](cutlass/numeric/float_ue8m0_t.cpp)
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/31</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/32</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -96,6 +99,7 @@
 - ⬜ [domain_offset · 从共享缓冲区切到某条序列的起点](cute/tensor/domain_offset.cpp)
 - ⬜ [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cpp)
 - ⬜ [raw_pointer_cast · 从张量指针提取底层地址](cute/tensor/raw_pointer_cast.cpp)
+- ⬜ [make_tmem_ptr · 用字地址构造 TMEM 指针](cute/tensor/make_tmem_ptr.cpp)
 
 </details>
 
@@ -122,7 +126,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/48</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/50</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -174,6 +178,8 @@
 - ⬜ [partition_shape_A · 预先计算 A 的线程分片形状](cute/atom/partition_shape_a.cpp)
 - ⬜ [partition_shape_B · 按 MMA 计划推导 B 的分片形状](cute/atom/partition_shape_b.cpp)
 - ⬜ [partition_shape_C · 按 MMA 计划推导 C 的分片形状](cute/atom/partition_shape_c.cpp)
+- ⬜ [SM100_TMEM_LOAD_32dp32b1x · 识别 32 数据通道 TMEM 加载的寄存器约定](cute/atom/sm100_tmem_load_32dp32b1x.cpp)
+- ⬜ [make_tmem_copy · 将 TMEM view 分解为复制计划](cute/atom/make_tmem_copy.cpp)
 
 </details>
 
@@ -221,7 +227,7 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/6</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/8</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
@@ -231,6 +237,8 @@
 - ⬜ [BlockCompareEqual · 验证设备缓冲区的逐位相等](cutlass/runtime/block_compare_equal.cu)
 - ⬜ [BlockFillRandomUniform · 生成范围内的均匀随机元素](cutlass/runtime/block_fill_uniform.cu)
 - ⬜ [canonical_lane_idx · 取得 warp 内的 lane 编号](cutlass/runtime/canonical_lane_idx.cu)
+- ⬜ [launch_dependent_grids · 在生产者内发出依赖启动信号](cutlass/runtime/launch_dependent_grids.cu)
+- ⬜ [wait_on_dependent_grids · 在消费数据前等待依赖网格](cutlass/runtime/wait_on_dependent_grids.cu)
 
 </details>
 

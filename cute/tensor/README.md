@@ -161,3 +161,8 @@
   - `raw_pointer_cast` 解开带地址空间标记的 CuTe 指针, 返回相同位置的原始指针.
   - 张量切到第二行后取得其地址, 核对地址和切片位置相同.
   - 先修 [data.cpp](data.cpp), [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [underscore.cpp](underscore.cpp)
+
+- [ ] [make_tmem_ptr · 用字地址构造 TMEM 指针](make_tmem_ptr.cpp)
+  - `make_tmem_ptr` 把 TMEM 的整数地址解释为指定元素类型的指针. 指针偏移按元素位宽换算成 TMEM 字地址.
+  - 同一起始地址上, 4 个 float 和 8 个 half 的偏移都为 4 个 TMEM 字.
+  - 先修 [raw_pointer_cast.cpp](raw_pointer_cast.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)

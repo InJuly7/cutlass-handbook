@@ -246,3 +246,13 @@
   - `partition_shape_C` 输入逻辑形状, 保留额外模式并返回线程分片形状.
   - 对带两个附加槽的 C 视图, 逐个核对一个 warp 各线程实际分片与预计算结果.
   - 先修 [partition_c.cpp](partition_c.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [shape_of.cpp](../layout/shape_of.cpp), [partition_shape_a.cpp](partition_shape_a.cpp)
+
+- [ ] [SM100_TMEM_LOAD_32dp32b1x · 识别 32 数据通道 TMEM 加载的寄存器约定](sm100_tmem_load_32dp32b1x.cpp)
+  - `SM100_TMEM_LOAD_32dp32b1x` 一个 warp 从 32 个 TMEM 数据通道各取一个 32 位值. 每个线程产生一个 32 位目的寄存器.
+  - 在主机检查源地址和每线程目的寄存器的类型及数量. 执行加载指令需要支持 TMEM 的设备.
+  - 先修 [copy.cpp](../algorithm/copy.cpp)
+
+- [ ] [make_tmem_copy · 将 TMEM view 分解为复制计划](make_tmem_copy.cpp)
+  - `make_tmem_copy` 根据访问 atom 和 TMEM 布局生成 TiledCopy, 为每个线程给出 TMEM 源及寄存器目标的分片.
+  - 检查 128×4 累加器的 4 个 warp. 同一 warp 共享源地址组, 各 lane 对应不同的目标行. 主机只演算映射.
+  - 先修 [sm100_tmem_load_32dp32b1x.cpp](sm100_tmem_load_32dp32b1x.cpp), [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp), [copy_atom.cpp](copy_atom.cpp), [tile_size.cpp](tile_size.cpp), [partition_s.cpp](partition_s.cpp), [partition_d.cpp](partition_d.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [get_slice.cpp](get_slice.cpp)

@@ -31,3 +31,13 @@
   - `canonical_lane_idx` 返回执行线程的 warp 内编号，适合选择单 lane 发出命令.
   - 一个 warp 中每个线程验证返回值，lane 0 单独写出观察值.
   - 先修 无
+
+- [ ] [launch_dependent_grids · 在生产者内发出依赖启动信号](launch_dependent_grids.cu)
+  - `launch_dependent_grids` 给运行时发出允许后继网格提前启动的提示. 调度时机由运行时决定.
+  - 生产者提前发出信号. 后继使用 CUDA 的依赖同步, 并逐个核对一个 warp 的输出.
+  - 先修 无
+
+- [ ] [wait_on_dependent_grids · 在消费数据前等待依赖网格](wait_on_dependent_grids.cu)
+  - `wait_on_dependent_grids` 允许启用提前启动的后继网格在访问全局数据前等待前驱完成.
+  - 后继先算 lane 对应的偏移, 然后等待依赖网格再读取生产者写入的 32 个值.
+  - 先修 [launch_dependent_grids.cu](launch_dependent_grids.cu)

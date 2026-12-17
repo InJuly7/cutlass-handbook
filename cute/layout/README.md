@@ -182,3 +182,8 @@
   - `get_flat_coord` 用布局的步长反算坐标，并把层次模式压到每个顶层轴的一个整数.
   - 嵌套轴与另一轴交错，按逻辑序号遍历并核对反算的两个顶层坐标.
   - 先修 [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp), [rank.cpp](rank.cpp)
+
+- [ ] [flatten · 展开层次形状和布局](flatten.cpp)
+  - `flatten` 按原有顺序移除 mode 内的元组层次. 展开布局时形状与步长同步展开.
+  - 用三个展开后的轴核对原有的嵌套坐标, 并验证每点仍映射到原偏移.
+  - 先修 [rank.cpp](rank.cpp), [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp)

@@ -645,6 +645,26 @@
     ]
   },
   {
+    "id": "cute.layout.flatten",
+    "learned": false,
+    "title": "flatten · 展开层次形状和布局",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "flatten": "按原有顺序移除 mode 内的元组层次. 展开布局时形状与步长同步展开."
+    },
+    "knowledge_points": [
+      "用三个展开后的轴核对原有的嵌套坐标, 并验证每点仍映射到原偏移."
+    ],
+    "prerequisites": [
+      "cute.layout.rank",
+      "cute.layout.make_layout",
+      "cute.layout.get"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -818,6 +838,42 @@
     "prerequisites": [
       "cutlass.numeric.int4",
       "cutlass.numeric.half_t"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.float_e2m1_t",
+    "learned": false,
+    "title": "float_e2m1_t · 表示有符号的四位浮点输入",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_e2m1_t": "一个符号位、两个指数位和一个尾数位, 可以表示最多 6 的有限数."
+    },
+    "knowledge_points": [
+      "检查可精确表示的半步值, 以及正负输入超出范围时的饱和结果."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.sizeof_bits"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.float_ue8m0_t",
+    "learned": false,
+    "title": "float_ue8m0_t · 用八位指数表示正的缩放因子",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_ue8m0_t": "UE8M0 没有符号位和尾数位, 精确表示二的幂, 适用于块缩放因子."
+    },
+    "knowledge_points": [
+      "检查 1/2、1 和 8 的往返转换及逻辑存储位宽."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.sizeof_bits"
     ]
   },
   {
@@ -1400,6 +1456,25 @@
       "cute.tensor.data",
       "cute.tensor.make_gmem_ptr",
       "cute.tensor.underscore"
+    ]
+  },
+  {
+    "id": "cute.tensor.make_tmem_ptr",
+    "learned": false,
+    "title": "make_tmem_ptr · 用字地址构造 TMEM 指针",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tmem_ptr": "把 TMEM 的整数地址解释为指定元素类型的指针. 指针偏移按元素位宽换算成 TMEM 字地址."
+    },
+    "knowledge_points": [
+      "同一起始地址上, 4 个 float 和 8 个 half 的偏移都为 4 个 TMEM 字."
+    ],
+    "prerequisites": [
+      "cute.tensor.raw_pointer_cast",
+      "cutlass.numeric.half_t"
     ]
   },
   {
@@ -2631,6 +2706,49 @@
     ]
   },
   {
+    "id": "cute.atom.sm100_tmem_load_32dp32b1x",
+    "learned": false,
+    "title": "SM100_TMEM_LOAD_32dp32b1x · 识别 32 数据通道 TMEM 加载的寄存器约定",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_TMEM_LOAD_32dp32b1x": "一个 warp 从 32 个 TMEM 数据通道各取一个 32 位值. 每个线程产生一个 32 位目的寄存器."
+    },
+    "knowledge_points": [
+      "在主机检查源地址和每线程目的寄存器的类型及数量. 执行加载指令需要支持 TMEM 的设备."
+    ],
+    "prerequisites": [
+      "cute.algorithm.copy"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tmem_copy",
+    "learned": false,
+    "title": "make_tmem_copy · 将 TMEM view 分解为复制计划",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tmem_copy": "根据访问 atom 和 TMEM 布局生成 TiledCopy, 为每个线程给出 TMEM 源及寄存器目标的分片."
+    },
+    "knowledge_points": [
+      "检查 128×4 累加器的 4 个 warp. 同一 warp 共享源地址组, 各 lane 对应不同的目标行. 主机只演算映射."
+    ],
+    "prerequisites": [
+      "cute.atom.sm100_tmem_load_32dp32b1x",
+      "cute.tensor.make_tmem_ptr",
+      "cute.atom.copy_atom",
+      "cute.atom.tile_size",
+      "cute.atom.partition_s",
+      "cute.atom.partition_d",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.get_slice"
+    ]
+  },
+  {
     "id": "cute.arch.layout_k_sw128",
     "learned": false,
     "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
@@ -3415,6 +3533,40 @@
       "一个 warp 中每个线程验证返回值，lane 0 单独写出观察值."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.runtime.launch_dependent_grids",
+    "learned": false,
+    "title": "launch_dependent_grids · 在生产者内发出依赖启动信号",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "launch_dependent_grids": "给运行时发出允许后继网格提前启动的提示. 调度时机由运行时决定."
+    },
+    "knowledge_points": [
+      "生产者提前发出信号. 后继使用 CUDA 的依赖同步, 并逐个核对一个 warp 的输出."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.runtime.wait_on_dependent_grids",
+    "learned": false,
+    "title": "wait_on_dependent_grids · 在消费数据前等待依赖网格",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "wait_on_dependent_grids": "允许启用提前启动的后继网格在访问全局数据前等待前驱完成."
+    },
+    "knowledge_points": [
+      "后继先算 lane 对应的偏移, 然后等待依赖网格再读取生产者写入的 32 个值."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.launch_dependent_grids"
+    ]
   },
   {
     "id": "cute.tma.make_tma_atom",

@@ -51,3 +51,13 @@
   - `cute::sizeof_bits_v` 查询 CUTLASS 元素类型的逻辑位宽, 可用于计算打包数据或事务的字节数.
   - 16 个 int4 元素打包后占 8 字节. 16 个 half 元素占 32 字节.
   - 先修 [int4.cpp](int4.cpp), [half_t.cpp](half_t.cpp)
+
+- [ ] [float_e2m1_t · 表示有符号的四位浮点输入](float_e2m1_t.cpp)
+  - `float_e2m1_t` 一个符号位、两个指数位和一个尾数位, 可以表示最多 6 的有限数.
+  - 检查可精确表示的半步值, 以及正负输入超出范围时的饱和结果.
+  - 先修 [sizeof_bits.cpp](sizeof_bits.cpp)
+
+- [ ] [float_ue8m0_t · 用八位指数表示正的缩放因子](float_ue8m0_t.cpp)
+  - `float_ue8m0_t` UE8M0 没有符号位和尾数位, 精确表示二的幂, 适用于块缩放因子.
+  - 检查 1/2、1 和 8 的往返转换及逻辑存储位宽.
+  - 先修 [sizeof_bits.cpp](sizeof_bits.cpp)
