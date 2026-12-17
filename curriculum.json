@@ -103,7 +103,8 @@
       "auto_vector.cpp",
       "predicated_copy_2d.cpp",
       "online_attention.cpp",
-      "attention_backward.cpp"
+      "attention_backward.cpp",
+      "split_kv_combine.cpp"
     ]
   },
   {
@@ -308,7 +309,10 @@
       "ss_64.cpp",
       "ss_192.cpp",
       "ss_op_selector.cpp",
-      "stsm.cpp",
+      "stsm.cu",
+      "stsm_x2.cu",
+      "stsm_transpose_x2.cu",
+      "stsm_transpose_x4.cu",
       "make_fragment_a.cpp",
       "make_fragment_b.cpp",
       "warpgroup_arrive.cu",

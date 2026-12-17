@@ -68,3 +68,8 @@
   - 从 QK 和前向 log-sum-exp 重算 P. 从输出和 dO 的内积求行校正项, 再得到 softmax 对 QK 的梯度.
   - 用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对.
   - 先修 [online_attention.cpp](online_attention.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)
+
+- [ ] [组合 · 按 log-sum-exp 合并独立的 KV 分片](split_kv_combine.cpp)
+  - 每个分片保存已归一化的局部输出和局部 log-sum-exp. 合并时按分片分母占全局分母的比例加权.
+  - 验证空分片权重为零. 全部位置被遮蔽的行输出为零, log-sum-exp 为负无穷.
+  - 先修 [online_attention.cpp](online_attention.cpp), [local_tile.cpp](../tensor/local_tile.cpp), [fill.cpp](fill.cpp)
