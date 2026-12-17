@@ -1024,3 +1024,8 @@
   - 向同一个设备 GEMM 模板传入 SIMT 及 TensorOp 标签，分别核对输出的运算类别和默认指令分块。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tensor_op.cu](tensor_op.cu), [sm80.cpp](sm80.cpp), [tensor.cpp](../../cute/tensor/tensor.cpp), [device_gemm.cu](device_gemm.cu), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [Operand · 按 A、B、C、D 标记 GEMM 的角色](operand.cpp)
+  - `Operand` 按 A、B、C、D 标记 GEMM 的角色
+  - 在编译期分别选择左乘数、右乘数、输入累加矩阵和输出矩阵的形状。
+  - 先修 无

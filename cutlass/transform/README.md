@@ -18,3 +18,29 @@
   - 单 warp 逐 lane 检查谓词后读取向量地址，只允许 19 个有效访问写出结果。
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp), [aligned_array.cpp](../numeric/aligned_array.cpp)
+
+- [ ] [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](pitch_linear_warp_raked_thread_map.cpp)
+  - `PitchLinearWarpRakedThreadMap` 用二维 lane 网格分配向量访问
+  - 一个 warp 以 8×4 排列领取 8 元素向量。逐一核对 32 个线程的起始坐标和下一行组的步幅。
+  - 先修 [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp)
+
+- [ ] [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](regular_tile_iterator.cu)
+  - `RegularTileIterator` 用一个 warp 在规则 tile 与共享内存之间传入传出片段
+  - 每个 lane 写两行中的一个元素。逐项核对整块 64 个已知有效的位置，覆盖片段的存和取。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)
+
+- [ ] [PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状](predicated_tile_access_iterator_desc.cpp)
+  - `PredicatedTileAccessIteratorDesc` 保存访问迭代器计算指针增量所需的形状
+  - 显式给出元素位宽、推进轴、线程块范围、每线程迭代次数和访问间距，并核对三个坐标字段。
+  - 先修 无
+
+- [ ] [MakePredicatedTileAccessIteratorDesc · 从布局和线程映射生成访问迭代器描述符](make_predicated_tile_access_iterator_desc.cpp)
+  - `MakePredicatedTileAccessIteratorDesc` 从布局和线程映射生成访问迭代器描述符
+  - 用相同的 64×8 线程映射分别配置两个推进轴。描述符保留元素位宽、迭代次数和步距。
+  - 先修 [predicated_tile_access_iterator_desc.cpp](predicated_tile_access_iterator_desc.cpp), [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_warp_raked_thread_map.cpp](pitch_linear_warp_raked_thread_map.cpp)
+
+- [ ] [PredicatedTileAccessIteratorParams · 预计算移到下一次访问及下一 tile 的字节增量](predicated_tile_access_iterator_params.cpp)
+  - `PredicatedTileAccessIteratorParams` 预计算移到下一次访问及下一 tile 的字节增量
+  - 以 32 位元素和 40 元素 pitch 比较沿两个轴推进时的字节数，包括从最后一次访问跳到下一 tile。
+  - 先修 [predicated_tile_access_iterator_desc.cpp](predicated_tile_access_iterator_desc.cpp)

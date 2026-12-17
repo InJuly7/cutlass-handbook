@@ -176,3 +176,8 @@
   - `PitchLinear` 把连续坐标映射到带行间填充的地址
   - 对照 pitch=16 和紧密 pitch=10 的布局，验证同一坐标的偏移和反向映射。
   - 先修 [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射](column_major_tensor_op_congruous.cpp)
+  - `ColumnMajorTensorOpMultiplicandCongruous` 为 Tensor Core 的列主序输入建立共享内存地址映射
+  - 在 64×8 tile 上核对地址一一对应，并确认映射会在 tile 内重排部分坐标。
+  - 先修 无

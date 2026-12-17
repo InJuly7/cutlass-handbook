@@ -10480,6 +10480,22 @@
     ]
   },
   {
+    "id": "cutlass.layout.column_major_tensor_op_congruous",
+    "learned": false,
+    "title": "ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnMajorTensorOpMultiplicandCongruous": "为 Tensor Core 的列主序输入建立共享内存地址映射"
+    },
+    "knowledge_points": [
+      "在 64×8 tile 上核对地址一一对应，并确认映射会在 tile 内重排部分坐标。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
     "learned": false,
     "title": "PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问",
@@ -10539,6 +10555,100 @@
       "cutlass.numeric.aligned_array"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.pitch_linear_warp_raked_thread_map",
+    "learned": false,
+    "title": "PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinearWarpRakedThreadMap": "用二维 lane 网格分配向量访问"
+    },
+    "knowledge_points": [
+      "一个 warp 以 8×4 排列领取 8 元素向量。逐一核对 32 个线程的起始坐标和下一行组的步幅。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_shape"
+    ]
+  },
+  {
+    "id": "cutlass.transform.regular_tile_iterator",
+    "learned": false,
+    "title": "RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "RegularTileIterator": "用一个 warp 在规则 tile 与共享内存之间传入传出片段"
+    },
+    "knowledge_points": [
+      "每个 lane 写两行中的一个元素。逐项核对整块 64 个已知有效的位置，覆盖片段的存和取。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_stripmined_thread_map"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.predicated_tile_access_iterator_desc",
+    "learned": false,
+    "title": "PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileAccessIteratorDesc": "保存访问迭代器计算指针增量所需的形状"
+    },
+    "knowledge_points": [
+      "显式给出元素位宽、推进轴、线程块范围、每线程迭代次数和访问间距，并核对三个坐标字段。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.transform.make_predicated_tile_access_iterator_desc",
+    "learned": false,
+    "title": "MakePredicatedTileAccessIteratorDesc · 从布局和线程映射生成访问迭代器描述符",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "MakePredicatedTileAccessIteratorDesc": "从布局和线程映射生成访问迭代器描述符"
+    },
+    "knowledge_points": [
+      "用相同的 64×8 线程映射分别配置两个推进轴。描述符保留元素位宽、迭代次数和步距。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.predicated_tile_access_iterator_desc",
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_shape",
+      "cutlass.transform.pitch_linear_warp_raked_thread_map"
+    ]
+  },
+  {
+    "id": "cutlass.transform.predicated_tile_access_iterator_params",
+    "learned": false,
+    "title": "PredicatedTileAccessIteratorParams · 预计算移到下一次访问及下一 tile 的字节增量",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileAccessIteratorParams": "预计算移到下一次访问及下一 tile 的字节增量"
+    },
+    "knowledge_points": [
+      "以 32 位元素和 40 元素 pitch 比较沿两个轴推进时的字节数，包括从最后一次访问跳到下一 tile。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.predicated_tile_access_iterator_desc"
+    ]
   },
   {
     "id": "cutlass.arch.ldsm",
@@ -19943,6 +20053,22 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.operand",
+    "learned": false,
+    "title": "Operand · 按 A、B、C、D 标记 GEMM 的角色",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "Operand": "按 A、B、C、D 标记 GEMM 的角色"
+    },
+    "knowledge_points": [
+      "在编译期分别选择左乘数、右乘数、输入累加矩阵和输出矩阵的形状。"
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -22362,6 +22488,260 @@
       "cutlass.gemm.op_multiply_add",
       "cutlass.gemm.sm80",
       "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
+    "learned": false,
+    "title": "make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "make_OutputTileThreadMapDesc": "把 epilogue 的线程映射实例化为可传递的描述"
+    },
+    "knowledge_points": [
+      "从 CTA 输出线程图取得总线程数、每次访问的元素数和行方向步距。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.predicated_tile_iterator_params",
+    "learned": false,
+    "title": "PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileIteratorParams": "由 epilogue 输出线程图计算字节推进量"
+    },
+    "knowledge_points": [
+      "用 640 字节 pitch 对照行、组和整 tile 推进量，确认组增量扣除已完成的行访问。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.gemm.v2.output_tile_thread_layout",
+      "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
+      "cute.layout.stride"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator",
+    "learned": false,
+    "title": "MmaTensorOpMultiplicandTileIterator · 从乘数角色和指令 tile 确定 warp 的输入迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpMultiplicandTileIterator": "从乘数角色和指令 tile 确定 warp 的输入迭代器"
+    },
+    "knowledge_points": [
+      "显式构造 A 的迭代器类型并与 FP16 warp MMA 的 IteratorA 对照，同时核对参与线程数和片段长度。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_tensor_op",
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.operand",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_accumulator_tile_iterator",
+    "learned": false,
+    "title": "MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpAccumulatorTileIterator": "按 warp 累加器的 lane 归属写回矩阵"
+    },
+    "knowledge_points": [
+      "用 16×8 指令 tile 验证每 lane 负责上下两个各含两个元素的区块，对输出逐元素核对。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_policy",
+    "learned": false,
+    "title": "MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtPolicy": "给 warp 内的 SIMT 运算配置 lane 网格"
+    },
+    "knowledge_points": [
+      "把 32 个 lane 安排成 4×8 并采用两行交错，核对代表坐标的 lane 编号。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape",
+      "cutlass.layout.rowmajorinterleaved"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt",
+    "learned": false,
+    "title": "MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimt": "用 SIMT 的线程级矩阵乘组成 warp 运算"
+    },
+    "knowledge_points": [
+      "一个 warp 对每个 lane 检查四乘四的局部乘加结果，逐元素核对独立的乘积加初值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.warp.mma_simt_policy",
+      "cutlass.layout.rowmajorinterleaved"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator_canonical",
+    "learned": false,
+    "title": "MmaTensorOpMultiplicandTileIteratorCanonical · 从标准行主序矩阵装入 TensorOp 的 A 片段",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpMultiplicandTileIteratorCanonical": "从标准行主序矩阵装入 TensorOp 的 A 片段"
+    },
+    "knowledge_points": [
+      "一个 warp 从 16×16 的 A tile 装入 FP16 片段，按 lane 与行八元组的关系逐项核对。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.operand",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.warp.vector_fragment_iterator",
+    "learned": false,
+    "title": "VectorFragmentIterator · 从线程块向量片段中切出连续的 warp 输入切片",
+    "standard": "c++17",
+    "section": "cutlass/transform/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "VectorFragmentIterator": "从线程块向量片段中切出连续的 warp 输入切片"
+    },
+    "knowledge_points": [
+      "核对 16 个值依次以 4 个元素一组读出，并验证最后一组后回到首组。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.pitch_linear_layout",
+      "cutlass.layout.pitch_linear_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.fragment_iterator_simt",
+    "learned": false,
+    "title": "FragmentIteratorSimt · 按 epilogue 访问顺序从 SIMT 累加器读出切片",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FragmentIteratorSimt": "按 epilogue 访问顺序从 SIMT 累加器读出切片"
+    },
+    "knowledge_points": [
+      "以唯一值初始化一个 lane 的完整累加器，逐次比较切片，并核对所有元素都被覆盖。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.warp.mma_simt",
+      "cutlass.gemm.warp.mma_simt_policy",
+      "cutlass.layout.rowmajorinterleaved"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.fragment_iterator_tensor_op",
+    "learned": false,
+    "title": "FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FragmentIteratorTensorOp": "把 TensorOp 累加器切成逐次写回的行片段"
+    },
+    "knowledge_points": [
+      "用一条 16×8×16 指令的四个累加元素检查两次读取分别取前两个和后两个值。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array",
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_tensor_op_canonical",
+    "learned": false,
+    "title": "TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorTensorOpCanonical": "用 warp 将 TensorOp 的行片段写回普通行主序矩阵"
+    },
+    "knowledge_points": [
+      "逐 lane 写出两组各两个元素。比较前八行和后八行的精确归属及值。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_simt_canonical",
+    "learned": false,
+    "title": "TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorSimtCanonical": "把 SIMT 累加片段逐组写回标准矩阵"
+    },
+    "knowledge_points": [
+      "一个 warp 从四个相邻行位置依次写入片段，对 16×32 行主序输出逐元素核对。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.matrix_shape",
+      "cutlass.gemm.warp.mma_simt",
+      "cutlass.gemm.warp.mma_simt_policy",
+      "cutlass.layout.rowmajorinterleaved"
     ],
     "cuda_arch": "sm_90a"
   },

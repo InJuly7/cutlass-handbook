@@ -596,7 +596,8 @@
       "fast_divmod_u64_pow2.cu",
       "pitch_linear_coord.cpp",
       "pitch_linear_shape.cpp",
-      "pitch_linear_layout.cpp"
+      "pitch_linear_layout.cpp",
+      "column_major_tensor_op_congruous.cpp"
     ]
   },
   {
@@ -606,7 +607,12 @@
     "demos": [
       "pitch_linear_stripmined_thread_map.cpp",
       "predicated_tile_iterator.cu",
-      "predicated_tile_access_iterator.cu"
+      "predicated_tile_access_iterator.cu",
+      "pitch_linear_warp_raked_thread_map.cpp",
+      "regular_tile_iterator.cu",
+      "predicated_tile_access_iterator_desc.cpp",
+      "make_predicated_tile_access_iterator_desc.cpp",
+      "predicated_tile_access_iterator_params.cpp"
     ]
   },
   {
@@ -1105,7 +1111,8 @@
       "sm100_block_scaled_dispatch.cu",
       "sm100_mixed_input_dispatch.cu",
       "sm100_scheduler_params.cu",
-      "op_class_simt.cu"
+      "op_class_simt.cu",
+      "operand.cpp"
     ]
   },
   {
@@ -1241,6 +1248,46 @@
       "default_mma.cu",
       "mma_pipelined.cu",
       "mma_multistage.cu"
+    ]
+  },
+  {
+    "path": "cutlass/epilogue/threadblock",
+    "title": "经典 epilogue 的线程和指针参数",
+    "summary": "从输出线程映射生成迭代器的多级读写步距。",
+    "demos": [
+      "make_output_tile_thread_map_desc.cu",
+      "predicated_tile_iterator_params.cu"
+    ]
+  },
+  {
+    "path": "cutlass/gemm/warp",
+    "title": "经典 GEMM 的 warp 迭代器",
+    "summary": "用经典 SIMT 和 TensorOp 访问乘数、累加器与片段。",
+    "demos": [
+      "mma_tensor_op_multiplicand_tile_iterator.cu",
+      "mma_tensor_op_accumulator_tile_iterator.cu",
+      "mma_simt_policy.cpp",
+      "mma_simt.cu",
+      "mma_tensor_op_multiplicand_tile_iterator_canonical.cu"
+    ]
+  },
+  {
+    "path": "cutlass/transform/warp",
+    "title": "Warp 向量片段",
+    "summary": "从线程块级向量中读取 warp 使用的片段。",
+    "demos": [
+      "vector_fragment_iterator.cu"
+    ]
+  },
+  {
+    "path": "cutlass/epilogue/warp",
+    "title": "经典 epilogue 的 warp 片段与存储",
+    "summary": "把寄存器中的累加片段映射回标准矩阵。",
+    "demos": [
+      "fragment_iterator_simt.cu",
+      "fragment_iterator_tensor_op.cu",
+      "tile_iterator_tensor_op_canonical.cu",
+      "tile_iterator_simt_canonical.cu"
     ]
   },
   {

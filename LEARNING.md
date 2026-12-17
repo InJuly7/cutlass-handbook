@@ -1,4 +1,4 @@
-# 学习进度 0/1121
+# 学习进度 0/1140
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -561,7 +561,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/34</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/35</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -599,16 +599,22 @@
 - ⬜ [PitchLinearCoord · 用连续轴和跨步轴表示二维位置](cutlass/layout/pitch_linear_coord.cpp)
 - ⬜ [PitchLinearShape · 在类型中固定连续宽度和跨步高度](cutlass/layout/pitch_linear_shape.cpp)
 - ⬜ [PitchLinear · 把连续坐标映射到带行间填充的地址](cutlass/layout/pitch_linear_layout.cpp)
+- ⬜ [ColumnMajorTensorOpMultiplicandCongruous · 为 Tensor Core 的列主序输入建立共享内存地址映射](cutlass/layout/column_major_tensor_op_congruous.cpp)
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/3</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/8</summary>
 
 [主题说明](cutlass/transform/README.md)
 
 - ⬜ [PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问](cutlass/transform/pitch_linear_stripmined_thread_map.cpp)
 - ⬜ [PredicatedTileIterator · 用边界谓词加载和存回片段](cutlass/transform/predicated_tile_iterator.cu)
 - ⬜ [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](cutlass/transform/predicated_tile_access_iterator.cu)
+- ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
+- ⬜ [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](cutlass/transform/regular_tile_iterator.cu)
+- ⬜ [PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状](cutlass/transform/predicated_tile_access_iterator_desc.cpp)
+- ⬜ [MakePredicatedTileAccessIteratorDesc · 从布局和线程映射生成访问迭代器描述符](cutlass/transform/make_predicated_tile_access_iterator_desc.cpp)
+- ⬜ [PredicatedTileAccessIteratorParams · 预计算移到下一次访问及下一 tile 的字节增量](cutlass/transform/predicated_tile_access_iterator_params.cpp)
 
 </details>
 
@@ -921,7 +927,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/183</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/184</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1108,6 +1114,7 @@
 - ⬜ [MainloopSm100TmaUmmaWarpSpecializedMixedInput · 分别配置输入加载和转换的流水线](cutlass/gemm/sm100_mixed_input_dispatch.cu)
 - ⬜ [PersistentTileSchedulerSm100Params · 按 cluster 形状生成 SM100 调度参数](cutlass/gemm/sm100_scheduler_params.cu)
 - ⬜ [OpClassSimt · 为经典 GEMM 选择 SIMT 路径](cutlass/gemm/op_class_simt.cu)
+- ⬜ [Operand · 按 A、B、C、D 标记 GEMM 的角色](cutlass/gemm/operand.cpp)
 
 </details>
 
@@ -1243,6 +1250,46 @@
 - ⬜ [DefaultMma · 从架构、元素和访问对齐配置生成主循环](cutlass/gemm/v2/default_mma.cu)
 - ⬜ [MmaPipelined · 组装两级双缓冲的经典 CTA 主循环](cutlass/gemm/v2/mma_pipelined.cu)
 - ⬜ [MmaMultistage · 组装 SM80 的三级异步 CTA 主循环](cutlass/gemm/v2/mma_multistage.cu)
+
+</details>
+
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/2</summary>
+
+[主题说明](cutlass/epilogue/threadblock/README.md)
+
+- ⬜ [make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述](cutlass/epilogue/threadblock/make_output_tile_thread_map_desc.cu)
+- ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
+
+</details>
+
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/5</summary>
+
+[主题说明](cutlass/gemm/warp/README.md)
+
+- ⬜ [MmaTensorOpMultiplicandTileIterator · 从乘数角色和指令 tile 确定 warp 的输入迭代器](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator.cu)
+- ⬜ [MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator.cu)
+- ⬜ [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](cutlass/gemm/warp/mma_simt_policy.cpp)
+- ⬜ [MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算](cutlass/gemm/warp/mma_simt.cu)
+- ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical · 从标准行主序矩阵装入 TensorOp 的 A 片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical.cu)
+
+</details>
+
+<details><summary>cutlass/transform/warp · Warp 向量片段 · 0/1</summary>
+
+[主题说明](cutlass/transform/warp/README.md)
+
+- ⬜ [VectorFragmentIterator · 从线程块向量片段中切出连续的 warp 输入切片](cutlass/transform/warp/vector_fragment_iterator.cu)
+
+</details>
+
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/4</summary>
+
+[主题说明](cutlass/epilogue/warp/README.md)
+
+- ⬜ [FragmentIteratorSimt · 按 epilogue 访问顺序从 SIMT 累加器读出切片](cutlass/epilogue/warp/fragment_iterator_simt.cu)
+- ⬜ [FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段](cutlass/epilogue/warp/fragment_iterator_tensor_op.cu)
+- ⬜ [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](cutlass/epilogue/warp/tile_iterator_tensor_op_canonical.cu)
+- ⬜ [TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵](cutlass/epilogue/warp/tile_iterator_simt_canonical.cu)
 
 </details>
 
