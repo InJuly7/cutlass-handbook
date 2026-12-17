@@ -1,8 +1,8 @@
-# 学习进度 0/840
+# 学习进度 0/872
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/68</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/71</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -74,6 +74,9 @@
 - ⬜ [transform_leaf · 变换元组叶子并保留层次](cute/layout/transform_leaf.cpp)
 - ⬜ [make_arithmetic_tuple · 直接构造支持逐轴运算的坐标](cute/layout/make_arithmetic_tuple.cpp)
 - ⬜ [is_scaled_basis · 识别带坐标基底的步长](cute/layout/is_scaled_basis.cpp)
+- ⬜ [repeat · 构造若干相同元素](cute/layout/repeat.cpp)
+- ⬜ [remove · 按索引移除一项](cute/layout/remove.cpp)
+- ⬜ [filter_tuple · 根据返回的子元组保留或扩展元素](cute/layout/filter_tuple.cpp)
 
 </details>
 
@@ -111,7 +114,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/40</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/43</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -155,10 +158,13 @@
 - ⬜ [uint_bit_t · 直接取得按位宽选出的类型](cute/tensor/uint_bit_t.cpp)
 - ⬜ [uint_byte_t · 按字节数选择向量访问类型](cute/tensor/uint_byte_t.cpp)
 - ⬜ [cute::filter · 消去广播和退化轴](cute/tensor/filter.cpp)
+- ⬜ [is_subbyte_v · 区分逻辑元素宽度不足一字节的类型](cute/tensor/is_subbyte_v.cpp)
+- ⬜ [make_zip_tensor · 把同形张量组成逐位置的元组](cute/tensor/make_zip_tensor.cpp)
+- ⬜ [unzip_tensor · 把 zip 张量还原为分量视图](cute/tensor/unzip_tensor.cpp)
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/17</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/19</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -179,10 +185,12 @@
 - ⬜ [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](cute/algorithm/gemm_reduce_scatter.cpp)
 - ⬜ [组合 · 通过页表读取压缩 KV 并完成两次乘法](cute/algorithm/paged_mla.cpp)
 - ⬜ [AutoVectorizingCopy · 选择默认的高对齐复制策略](cute/algorithm/auto_vectorizing_copy.cpp)
+- ⬜ [copy_aligned · 在对齐前提下复制连续张量](cute/algorithm/copy_aligned.cpp)
+- ⬜ [cooperative_copy · 按线程编号协作搬运整个 tile](cute/algorithm/cooperative_copy.cu)
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/111</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/113</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -297,10 +305,12 @@
 - ⬜ [SM89_16x8x32_F32E4M3E5M2F32_TN · 16×8×32 E4M3×E5M2 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e4m3e5m2f32_tn.cu)
 - ⬜ [SM89_16x8x32_F32E5M2E4M3F32_TN · 16×8×32 E5M2×E4M3 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e5m2e4m3f32_tn.cu)
 - ⬜ [SM89_16x8x32_F32E5M2E5M2F32_TN · 16×8×32 E5M2×E5M2 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu)
+- ⬜ [make_cotiled_copy · 从内存偏移反推复制原子的线程位置](cute/atom/make_cotiled_copy.cpp)
+- ⬜ [make_tiled_copy_C_atom · 从 MMA 的 C 布局构造最小复制 tile](cute/atom/make_tiled_copy_c_atom.cpp)
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/103</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/114</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -407,6 +417,17 @@
 - ⬜ [SM75_U32x2_LDSM_N · 按行映射加载 2 个共享内存矩阵](cute/arch/sm75_u32x2_ldsm_n.cu)
 - ⬜ [SM75_U16x4_LDSM_T · 按转置映射加载 2 个共享内存矩阵](cute/arch/sm75_u16x4_ldsm_t.cu)
 - ⬜ [SM80_CP_ASYNC_CACHEALWAYS_ZFILL · 在缓存全层级的异步加载中补零](cute/arch/cp_async_cachealways_zfill.cu)
+- ⬜ [cute::UMMA::ScaleIn · 指定 UMMA 输入的正负号](cute/arch/umma_scale_in.cpp)
+- ⬜ [cute::UMMA::Saturate · 指定 UMMA 整数累加的饱和开关](cute/arch/umma_saturate.cpp)
+- ⬜ [SmemDescriptor · 描述 UMMA 共享内存矩阵](cute/arch/umma_smem_descriptor.cpp)
+- ⬜ [InstrDescriptor · 存放 UMMA 指令的 32 位配置](cute/arch/umma_instr_descriptor.cpp)
+- ⬜ [InstrDescriptorBlockScaled · 存放含缩放因子配置的 UMMA 指令描述符](cute/arch/umma_instr_descriptor_block_scaled.cpp)
+- ⬜ [make_instr_desc · 构造普通 UMMA 指令描述符](cute/arch/make_instr_desc.cpp)
+- ⬜ [make_instr_desc_block_scaled · 构造块缩放 UMMA 指令描述符](cute/arch/make_instr_desc_block_scaled.cpp)
+- ⬜ [make_runtime_instr_desc · 将指令配置放入运行时操作数](cute/arch/make_runtime_instr_desc.cpp)
+- ⬜ [make_runtime_instr_desc_block_scaled · 从缩放 TMEM 地址补入运行时缩放 ID](cute/arch/make_runtime_instr_desc_block_scaled.cpp)
+- ⬜ [Sm100TmemCapacityColumns · 读取 SM100 TMEM 的列容量](cute/arch/sm100_tmem_capacity_columns.cpp)
+- ⬜ [make_umma_desc · 从共享张量布局计算 UMMA 描述符](cute/arch/make_umma_desc.cu)
 
 </details>
 
@@ -434,7 +455,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/41</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/43</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -479,6 +500,8 @@
 - ⬜ [tma_descriptor_replace_dims_strides_in_shared_mem · 替换共享描述符的形状和字节步长](cute/tma/descriptor_replace_shape_stride.cu)
 - ⬜ [SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块](cute/tma/load_im2col.cu)
 - ⬜ [SM90_TMA_STORE_IM2COL · 以 im2col 坐标写回通道块](cute/tma/store_im2col.cu)
+- ⬜ [make_tma_atom_A_sm100 · 按 Blackwell MMA 的 A 分片构造 TMA atom](cute/tma/make_tma_atom_a_sm100.cu)
+- ⬜ [make_tma_atom_B_sm100 · 按 Blackwell MMA 的 B 分片构造 TMA atom](cute/tma/make_tma_atom_b_sm100.cu)
 
 </details>
 
@@ -518,13 +541,14 @@
 
 </details>
 
-<details><summary>cutlass/arch · 架构专用指令 · 0/3</summary>
+<details><summary>cutlass/arch · 架构专用指令 · 0/4</summary>
 
 [主题说明](cutlass/arch/README.md)
 
 - ⬜ [cutlass::arch::ldsm · 从共享内存加载 warp 矩阵片段](cutlass/arch/ldsm.cu)
 - ⬜ [cutlass::arch::global_load · 按谓词读取全局内存](cutlass/arch/global_load.cu)
 - ⬜ [cutlass::arch::global_store · 按谓词写入全局内存](cutlass/arch/global_store.cu)
+- ⬜ [BlockStripedReduce · 对全局数组执行条带式原子累加](cutlass/arch/block_striped_reduce.cu)
 
 </details>
 
@@ -617,7 +641,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/105</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/107</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -726,6 +750,8 @@
 - ⬜ [MMA_64x128x8_F32TF32TF32_RS_TN · 64×128×8 TF32 与 FP32 累加](cute/gmma/mma_64x128x8_f32tf32tf32_rs_tn.cu)
 - ⬜ [MMA_64x256x8_F32TF32TF32_RS_TN · 64×256×8 TF32 与 FP32 累加](cute/gmma/mma_64x256x8_f32tf32tf32_rs_tn.cu)
 - ⬜ [SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵](cute/gmma/stsm_transpose_x1.cu)
+- ⬜ [rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA](cute/gmma/rs_op_selector.cpp)
+- ⬜ [cute::GMMA::ScaleIn · 为 Hopper GMMA 选择输入的正负号](cute/gmma/scale_in.cpp)
 
 </details>
 
@@ -950,7 +976,7 @@
 
 </details>
 
-<details><summary>cute/util · CuTe 转发与调试工具 · 0/5</summary>
+<details><summary>cute/util · CuTe 转发与调试工具 · 0/11</summary>
 
 [主题说明](cute/util/README.md)
 
@@ -959,6 +985,12 @@
 - ⬜ [thread0 · 只让整个网格的首线程执行](cute/util/thread0.cu)
 - ⬜ [cute::identity · 传回输入并保留引用属性](cute/util/identity.cpp)
 - ⬜ [cute::for_each · 将同一操作应用到元组的各轴](cute/util/for_each.cpp)
+- ⬜ [make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列](cute/util/make_int_sequence.cpp)
+- ⬜ [make_seq · 给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型](cute/util/make_seq.cpp)
+- ⬜ [tuple_seq · 由三元素元组类型推导索引序列, 不读取元组值](cute/util/tuple_seq.cpp)
+- ⬜ [bool_constant · 把布尔值保留在类型中](cute/util/bool_constant.cpp)
+- ⬜ [is_any_of_v · 查询类型是否属于候选列表](cute/util/is_any_of_v.cpp)
+- ⬜ [is_std_integral · 辨别标准整数类型](cute/util/is_std_integral.cpp)
 
 </details>
 

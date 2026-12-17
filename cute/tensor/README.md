@@ -206,3 +206,18 @@
   - `cute::filter` 过滤零步长模式, 去掉长度为一的模式并合并相邻的连续模式. Tensor 重载保留同一底层存储.
   - 对比布局和张量重载, 核对有效偏移及视图写回.
   - 先修 [filter_zeros.cpp](../layout/filter_zeros.cpp), [coalesce.cpp](../layout/coalesce.cpp), [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [is_subbyte_v · 区分逻辑元素宽度不足一字节的类型](is_subbyte_v.cpp)
+  - `is_subbyte_v` 区分逻辑元素宽度不足一字节的类型
+  - 4 位整数和 E2M1 通过检查, 8 位整数与 float 不通过. 检查使用逻辑位宽.
+  - 先修 [uint4.cpp](../../cutlass/numeric/uint4.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp)
+
+- [ ] [make_zip_tensor · 把同形张量组成逐位置的元组](make_zip_tensor.cpp)
+  - `make_zip_tensor` 把同形张量组成逐位置的元组
+  - 整数数据和浮点缩放因子仍各自存储. 通过 zip 视图依次读取同一坐标的两路值.
+  - 先修 [make_tensor.cpp](make_tensor.cpp), [make_tuple.cpp](../layout/make_tuple.cpp)
+
+- [ ] [unzip_tensor · 把 zip 张量还原为分量视图](unzip_tensor.cpp)
+  - `unzip_tensor` 把 zip 张量还原为分量视图
+  - 解包两个分量并确认仍分别引用原始的元素和因子.
+  - 先修 [make_zip_tensor.cpp](make_zip_tensor.cpp)

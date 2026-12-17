@@ -88,3 +88,14 @@
   - `AutoVectorizingCopy` 使用 128 位对齐假设，让复制算法按源和目标布局选择向量宽度。
   - 对齐源与目标的起始地址，实际复制 8 个整数并验证结果。
   - 先修 [auto_vector.cpp](auto_vector.cpp)
+
+- [ ] [copy_aligned · 在对齐前提下复制连续张量](copy_aligned.cpp)
+  - `copy_aligned` 在对齐前提下复制连续张量
+  - 用 16 字节对齐的源和目的覆盖四个 int, 校验复制完成后所有目的元素等于输入.
+  - 先修 [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [cooperative_copy · 按线程编号协作搬运整个 tile](cooperative_copy.cu)
+  - `cooperative_copy` 按线程编号协作搬运整个 tile
+  - 一个 warp 合作搬运 128 个连续 int, 各 lane 校验对应的四个共享内存元素.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp)

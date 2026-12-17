@@ -1267,6 +1267,60 @@
     ]
   },
   {
+    "id": "cute.layout.repeat",
+    "learned": false,
+    "title": "repeat · 构造若干相同元素",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "repeat": "构造若干相同元素"
+    },
+    "knowledge_points": [
+      "传入一个值并在编译期指定数量. 验证三份值与长度为零的结果."
+    ],
+    "prerequisites": [
+      "cute.layout.make_tuple"
+    ]
+  },
+  {
+    "id": "cute.layout.remove",
+    "learned": false,
+    "title": "remove · 按索引移除一项",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "remove": "按索引移除一项"
+    },
+    "knowledge_points": [
+      "移除第二项, 校验幸存元素的顺序和类型."
+    ],
+    "prerequisites": [
+      "cute.layout.make_tuple"
+    ]
+  },
+  {
+    "id": "cute.layout.filter_tuple",
+    "learned": false,
+    "title": "filter_tuple · 根据返回的子元组保留或扩展元素",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "filter_tuple": "根据返回的子元组保留或扩展元素"
+    },
+    "knowledge_points": [
+      "逐元素映射为零个或多个元素并拼接. 一个负值被过滤, 一个正值扩展为两项."
+    ],
+    "prerequisites": [
+      "cute.layout.make_tuple"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -2491,6 +2545,62 @@
     ]
   },
   {
+    "id": "cute.tensor.is_subbyte_v",
+    "learned": false,
+    "title": "is_subbyte_v · 区分逻辑元素宽度不足一字节的类型",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_subbyte_v": "区分逻辑元素宽度不足一字节的类型"
+    },
+    "knowledge_points": [
+      "4 位整数和 E2M1 通过检查, 8 位整数与 float 不通过. 检查使用逻辑位宽."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.uint4",
+      "cutlass.numeric.float_e2m1_t"
+    ]
+  },
+  {
+    "id": "cute.tensor.make_zip_tensor",
+    "learned": false,
+    "title": "make_zip_tensor · 把同形张量组成逐位置的元组",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_zip_tensor": "把同形张量组成逐位置的元组"
+    },
+    "knowledge_points": [
+      "整数数据和浮点缩放因子仍各自存储. 通过 zip 视图依次读取同一坐标的两路值."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor",
+      "cute.layout.make_tuple"
+    ]
+  },
+  {
+    "id": "cute.tensor.unzip_tensor",
+    "learned": false,
+    "title": "unzip_tensor · 把 zip 张量还原为分量视图",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "unzip_tensor": "把 zip 张量还原为分量视图"
+    },
+    "knowledge_points": [
+      "解包两个分量并确认仍分别引用原始的元素和因子."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_zip_tensor"
+    ]
+  },
+  {
     "id": "cute.algorithm.fill",
     "learned": false,
     "title": "fill · 写入同一个值",
@@ -2811,6 +2921,45 @@
     "prerequisites": [
       "cute.algorithm.auto_vector"
     ]
+  },
+  {
+    "id": "cute.algorithm.copy_aligned",
+    "learned": false,
+    "title": "copy_aligned · 在对齐前提下复制连续张量",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "copy_aligned": "在对齐前提下复制连续张量"
+    },
+    "knowledge_points": [
+      "用 16 字节对齐的源和目的覆盖四个 int, 校验复制完成后所有目的元素等于输入."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_tensor"
+    ]
+  },
+  {
+    "id": "cute.algorithm.cooperative_copy",
+    "learned": false,
+    "title": "cooperative_copy · 按线程编号协作搬运整个 tile",
+    "standard": "c++17",
+    "section": "cute/algorithm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cooperative_copy": "按线程编号协作搬运整个 tile"
+    },
+    "knowledge_points": [
+      "一个 warp 合作搬运 128 个连续 int, 各 lane 校验对应的四个共享内存元素."
+    ],
+    "prerequisites": [
+      "cute.tensor.make_gmem_ptr",
+      "cute.tensor.make_smem_ptr",
+      "cute.tensor.make_tensor"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cute.atom.universal_copy",
@@ -5136,6 +5285,50 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cute.atom.make_cotiled_copy",
+    "learned": false,
+    "title": "make_cotiled_copy · 从内存偏移反推复制原子的线程位置",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_cotiled_copy": "从内存偏移反推复制原子的线程位置"
+    },
+    "knowledge_points": [
+      "把每 lane 的线程偏移附着到 8×4 行连续的布局. 检查 32 个单元素分片合起来覆盖整个 tile."
+    ],
+    "prerequisites": [
+      "cute.atom.copy_atom",
+      "cute.atom.universal_copy",
+      "cute.atom.partition_s",
+      "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.atom.make_tiled_copy_c_atom",
+    "learned": false,
+    "title": "make_tiled_copy_C_atom · 从 MMA 的 C 布局构造最小复制 tile",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tiled_copy_C_atom": "从 MMA 的 C 布局构造最小复制 tile"
+    },
+    "knowledge_points": [
+      "用单值复制原子保留每 lane 的首个 C 坐标, 检查覆盖的元素总数少于完整 C 布局."
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy_c",
+      "cute.atom.universal_copy",
+      "cute.atom.sm80_mma_f16_f32",
+      "cute.atom.partition_s",
+      "cute.tensor.make_tensor",
+      "cute.atom.tile_size"
+    ]
+  },
+  {
     "id": "cute.arch.layout_k_sw128",
     "learned": false,
     "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
@@ -7264,6 +7457,204 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cute.arch.umma_scale_in",
+    "learned": false,
+    "title": "cute::UMMA::ScaleIn · 指定 UMMA 输入的正负号",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::UMMA::ScaleIn": "指定 UMMA 输入的正负号"
+    },
+    "knowledge_points": [
+      "核对 One 和 Neg 的编码, 供构造指令描述符时分别选择 A 和 B 的乘数."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.umma_saturate",
+    "learned": false,
+    "title": "cute::UMMA::Saturate · 指定 UMMA 整数累加的饱和开关",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::UMMA::Saturate": "指定 UMMA 整数累加的饱和开关"
+    },
+    "knowledge_points": [
+      "核对 False 和 True 的两个编码. 整数累加描述符使用该位表示饱和模式."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.umma_smem_descriptor",
+    "learned": false,
+    "title": "SmemDescriptor · 描述 UMMA 共享内存矩阵",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "SmemDescriptor": "描述 UMMA 共享内存矩阵"
+    },
+    "knowledge_points": [
+      "检查 64 位描述符的 16 字节地址单位、两个步长字段以及最高 3 位的布局编码."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.umma_instr_descriptor",
+    "learned": false,
+    "title": "InstrDescriptor · 存放 UMMA 指令的 32 位配置",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "InstrDescriptor": "存放 UMMA 指令的 32 位配置"
+    },
+    "knowledge_points": [
+      "设置 M、N 和输出格式字段, 核对它们落在 32 位指令配置的指定位置."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.umma_instr_descriptor_block_scaled",
+    "learned": false,
+    "title": "InstrDescriptorBlockScaled · 存放含缩放因子配置的 UMMA 指令描述符",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "InstrDescriptorBlockScaled": "存放含缩放因子配置的 UMMA 指令描述符"
+    },
+    "knowledge_points": [
+      "分别设置 A 和 B 缩放因子 ID 及缩放格式, 检查它们各占独立的位域."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.make_instr_desc",
+    "learned": false,
+    "title": "make_instr_desc · 构造普通 UMMA 指令描述符",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_instr_desc": "构造普通 UMMA 指令描述符"
+    },
+    "knowledge_points": [
+      "从 BF16 输入、FP32 输出、64×128 指令形状及两个输入主轴生成配置, 逐项核对位域."
+    ],
+    "prerequisites": [
+      "cute.arch.umma_instr_descriptor",
+      "cute.arch.umma_major",
+      "cutlass.numeric.bf16"
+    ]
+  },
+  {
+    "id": "cute.arch.make_instr_desc_block_scaled",
+    "learned": false,
+    "title": "make_instr_desc_block_scaled · 构造块缩放 UMMA 指令描述符",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_instr_desc_block_scaled": "构造块缩放 UMMA 指令描述符"
+    },
+    "knowledge_points": [
+      "配置 E2M1 数据和 E8M0 缩放因子. 核对格式、形状与初始缩放 ID."
+    ],
+    "prerequisites": [
+      "cute.arch.umma_instr_descriptor_block_scaled",
+      "cute.arch.umma_major",
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue8m0_t"
+    ]
+  },
+  {
+    "id": "cute.arch.make_runtime_instr_desc",
+    "learned": false,
+    "title": "make_runtime_instr_desc · 将指令配置放入运行时操作数",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_runtime_instr_desc": "将指令配置放入运行时操作数"
+    },
+    "knowledge_points": [
+      "密集指令的 32 位配置放入 uint64_t 高半部, 低半部为零."
+    ],
+    "prerequisites": [
+      "cute.arch.make_instr_desc"
+    ]
+  },
+  {
+    "id": "cute.arch.make_runtime_instr_desc_block_scaled",
+    "learned": false,
+    "title": "make_runtime_instr_desc_block_scaled · 从缩放 TMEM 地址补入运行时缩放 ID",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_runtime_instr_desc_block_scaled": "从缩放 TMEM 地址补入运行时缩放 ID"
+    },
+    "knowledge_points": [
+      "构造最高两位不同的两个缩放地址, 验证 A 与 B 的 ID 写入各自位域, 其余配置保留."
+    ],
+    "prerequisites": [
+      "cute.arch.make_instr_desc_block_scaled"
+    ]
+  },
+  {
+    "id": "cute.arch.sm100_tmem_capacity_columns",
+    "learned": false,
+    "title": "Sm100TmemCapacityColumns · 读取 SM100 TMEM 的列容量",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Sm100TmemCapacityColumns": "读取 SM100 TMEM 的列容量"
+    },
+    "knowledge_points": [
+      "校验总列数为 512. 用常量检查两份 256 列的分区刚好用满容量."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.make_umma_desc",
+    "learned": false,
+    "title": "make_umma_desc · 从共享张量布局计算 UMMA 描述符",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "make_umma_desc": "从共享张量布局计算 UMMA 描述符"
+    },
+    "knowledge_points": [
+      "在 H20 构造两块 K 连续的 128 字节 swizzle 张量. 校验布局、版本和单位为 16 字节的基址差."
+    ],
+    "prerequisites": [
+      "cute.arch.umma_smem_descriptor",
+      "cute.arch.umma_major",
+      "cute.arch.umma_layout_type",
+      "cute.arch.layout_k_sw128",
+      "cute.arch.tile_to_shape",
+      "cute.tensor.make_smem_ptr",
+      "cute.layout.shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -8381,6 +8772,64 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cute.tma.make_tma_atom_a_sm100",
+    "learned": false,
+    "title": "make_tma_atom_A_sm100 · 按 Blackwell MMA 的 A 分片构造 TMA atom",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tma_atom_A_sm100": "按 Blackwell MMA 的 A 分片构造 TMA atom"
+    },
+    "knowledge_points": [
+      "一个不对称的 (128, 256, 64) tile 将 A 的全局坐标映射为 (128, 64). 在主机检查双 CTA 加载描述符和坐标视图."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_2x1sm_ss",
+      "cute.arch.umma_major",
+      "cute.arch.layout_k_sw128",
+      "cute.arch.tile_to_mma_shape",
+      "cute.atom.partition_shape_a",
+      "cute.atom.make_tiled_mma",
+      "cute.tensor.make_gmem_ptr",
+      "cute.tma.sm100_tma_2sm_load",
+      "cute.tma.get_tma_descriptor",
+      "cute.arch.get_tma_tensor",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.tma.make_tma_atom_b_sm100",
+    "learned": false,
+    "title": "make_tma_atom_B_sm100 · 按 Blackwell MMA 的 B 分片构造 TMA atom",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "make_tma_atom_B_sm100": "按 Blackwell MMA 的 B 分片构造 TMA atom"
+    },
+    "knowledge_points": [
+      "一个不对称的 (128, 256, 64) tile 将 B 的全局坐标映射为 (256, 64). 在主机检查双 CTA 加载描述符和坐标视图."
+    ],
+    "prerequisites": [
+      "cute.arch.sm100_mma_f16bf16_2x1sm_ss",
+      "cute.arch.umma_major",
+      "cute.arch.layout_k_sw128",
+      "cute.arch.tile_to_mma_shape",
+      "cute.atom.partition_shape_b",
+      "cute.atom.make_tiled_mma",
+      "cute.tensor.make_gmem_ptr",
+      "cute.tma.sm100_tma_2sm_load",
+      "cute.tma.get_tma_descriptor",
+      "cute.arch.get_tma_tensor",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.layout.gemm_coord",
     "learned": false,
     "title": "GemmCoord · 读取三个维度",
@@ -8957,6 +9406,25 @@
     "prerequisites": [
       "cutlass.runtime.device_allocation"
     ]
+  },
+  {
+    "id": "cutlass.arch.block_striped_reduce",
+    "learned": false,
+    "title": "BlockStripedReduce · 对全局数组执行条带式原子累加",
+    "standard": "c++17",
+    "section": "cutlass/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BlockStripedReduce": "对全局数组执行条带式原子累加"
+    },
+    "knowledge_points": [
+      "一个 warp 每 lane 写两个值. 两次 kernel 发射后校验第 i 条带的 lane 位置是 32i+lane."
+    ],
+    "prerequisites": [
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.reference.tensor_fill",
@@ -12820,6 +13288,44 @@
       "cute.gmma.stsm_transpose_x2"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cute.gmma.rs_op_selector",
+    "learned": false,
+    "title": "rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "rs_op_selector": "选择寄存器 A 与共享内存 B 的 GMMA"
+    },
+    "knowledge_points": [
+      "对 FP16 输入和 FP32 累加, 编译期核对 N=64 与 N=128 时的操作类型."
+    ],
+    "prerequisites": [
+      "cute.gmma.mma_64x64x16_f32f16f16_rs",
+      "cute.gmma.mma_64x128x16_f32f16f16_rs",
+      "cute.gmma.ss_op_selector"
+    ]
+  },
+  {
+    "id": "cute.gmma.scale_in",
+    "learned": false,
+    "title": "cute::GMMA::ScaleIn · 为 Hopper GMMA 选择输入的正负号",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::GMMA::ScaleIn": "为 Hopper GMMA 选择输入的正负号"
+    },
+    "knowledge_points": [
+      "同一寄存器输入 GMMA 改变 A 的 ScaleIn 后生成不同的指令类型, 默认值等同于 One."
+    ],
+    "prerequisites": [
+      "cute.gmma.rs_op_selector"
+    ]
   },
   {
     "id": "cutlass.epilogue.scalar_broadcast",
@@ -16713,6 +17219,109 @@
     ],
     "prerequisites": [
       "cute.layout.make_tuple"
+    ]
+  },
+  {
+    "id": "cute.util.make_int_sequence",
+    "learned": false,
+    "title": "make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_int_sequence": "核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列"
+    },
+    "knowledge_points": [
+      "核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.util.make_seq",
+    "learned": false,
+    "title": "make_seq · 给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "make_seq": "给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型"
+    },
+    "knowledge_points": [
+      "给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型."
+    ],
+    "prerequisites": [
+      "cute.util.make_int_sequence"
+    ]
+  },
+  {
+    "id": "cute.util.tuple_seq",
+    "learned": false,
+    "title": "tuple_seq · 由三元素元组类型推导索引序列, 不读取元组值",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "tuple_seq": "由三元素元组类型推导索引序列, 不读取元组值"
+    },
+    "knowledge_points": [
+      "由三元素元组类型推导索引序列, 不读取元组值."
+    ],
+    "prerequisites": [
+      "cute.util.make_seq",
+      "cute.layout.make_tuple"
+    ]
+  },
+  {
+    "id": "cute.util.bool_constant",
+    "learned": false,
+    "title": "bool_constant · 把布尔值保留在类型中",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "bool_constant": "把布尔值保留在类型中"
+    },
+    "knowledge_points": [
+      "以 true 和 false 实例化两个类型, 让同一个泛型 lambda 在编译期选择不同返回值."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.util.is_any_of_v",
+    "learned": false,
+    "title": "is_any_of_v · 查询类型是否属于候选列表",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_any_of_v": "查询类型是否属于候选列表"
+    },
+    "knowledge_points": [
+      "int 命中候选类型, const int 与 int 分别参与比较; 空候选列表返回 false."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.util.is_std_integral",
+    "learned": false,
+    "title": "is_std_integral · 辨别标准整数类型",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_std_integral": "辨别标准整数类型"
+    },
+    "knowledge_points": [
+      "接受普通整数和带 const 的整数. CuTe 自身的整数常量包装类型不属于该集合."
+    ],
+    "prerequisites": [
+      "cute.layout.int"
     ]
   },
   {

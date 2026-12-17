@@ -347,3 +347,18 @@
   - `is_scaled_basis` 判断类型能否按带坐标基底的步长处理. 恒等布局的轴步长携带坐标轴信息.
   - 核对恒等布局的第一轴步长和普通线性布局的第一轴步长拥有不同类型标记.
   - 先修 [identity_layout.cpp](identity_layout.cpp), [stride.cpp](stride.cpp)
+
+- [ ] [repeat · 构造若干相同元素](repeat.cpp)
+  - `repeat` 构造若干相同元素
+  - 传入一个值并在编译期指定数量. 验证三份值与长度为零的结果.
+  - 先修 [make_tuple.cpp](make_tuple.cpp)
+
+- [ ] [remove · 按索引移除一项](remove.cpp)
+  - `remove` 按索引移除一项
+  - 移除第二项, 校验幸存元素的顺序和类型.
+  - 先修 [make_tuple.cpp](make_tuple.cpp)
+
+- [ ] [filter_tuple · 根据返回的子元组保留或扩展元素](filter_tuple.cpp)
+  - `filter_tuple` 根据返回的子元组保留或扩展元素
+  - 逐元素映射为零个或多个元素并拼接. 一个负值被过滤, 一个正值扩展为两项.
+  - 先修 [make_tuple.cpp](make_tuple.cpp)

@@ -17,3 +17,9 @@
   - `cutlass::arch::global_store` 以对象类型和字节数指定全局写入宽度. 谓词为假时不修改目标.
   - 给输出预填原值, 再由一个 warp 的偶数 lane 写回并核对保留值.
   - 先修 [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [BlockStripedReduce · 对全局数组执行条带式原子累加](block_striped_reduce.cu)
+  - `BlockStripedReduce` 对全局数组执行条带式原子累加
+  - 一个 warp 每 lane 写两个值. 两次 kernel 发射后校验第 i 条带的 lane 位置是 32i+lane.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [array.cpp](../numeric/array.cpp)

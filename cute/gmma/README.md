@@ -787,3 +787,13 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
   - 每个 lane 提交一个含两个半字的寄存器, 逐项验证 8×8 目的矩阵的转置位置.
   - CUDA 目标架构 `sm_90a`
   - 先修 [sm75_u16x2_ldsm_t.cu](../arch/sm75_u16x2_ldsm_t.cu), [stsm_transpose_x2.cu](stsm_transpose_x2.cu)
+
+- [ ] [rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA](rs_op_selector.cpp)
+  - `rs_op_selector` 选择寄存器 A 与共享内存 B 的 GMMA
+  - 对 FP16 输入和 FP32 累加, 编译期核对 N=64 与 N=128 时的操作类型.
+  - 先修 [mma_64x64x16_f32f16f16_rs.cu](mma_64x64x16_f32f16f16_rs.cu), [mma_64x128x16_f32f16f16_rs.cu](mma_64x128x16_f32f16f16_rs.cu), [ss_op_selector.cpp](ss_op_selector.cpp)
+
+- [ ] [cute::GMMA::ScaleIn · 为 Hopper GMMA 选择输入的正负号](scale_in.cpp)
+  - `cute::GMMA::ScaleIn` 为 Hopper GMMA 选择输入的正负号
+  - 同一寄存器输入 GMMA 改变 A 的 ScaleIn 后生成不同的指令类型, 默认值等同于 One.
+  - 先修 [rs_op_selector.cpp](rs_op_selector.cpp)

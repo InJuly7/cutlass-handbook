@@ -27,3 +27,33 @@
   - `cute::for_each` 遍历元组的顶层元素，并按顺序调用传入的函数。
   - 分别核对每次调用收到的值和调用次数。
   - 先修 [make_tuple.cpp](../layout/make_tuple.cpp)
+
+- [ ] [make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列](make_int_sequence.cpp)
+  - `make_int_sequence` 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列
+  - 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列.
+  - 先修 无
+
+- [ ] [make_seq · 给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型](make_seq.cpp)
+  - `make_seq` 给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型
+  - 给定长度 4, 证明简写与同长度的 int 序列生成接口返回同一类型.
+  - 先修 [make_int_sequence.cpp](make_int_sequence.cpp)
+
+- [ ] [tuple_seq · 由三元素元组类型推导索引序列, 不读取元组值](tuple_seq.cpp)
+  - `tuple_seq` 由三元素元组类型推导索引序列, 不读取元组值
+  - 由三元素元组类型推导索引序列, 不读取元组值.
+  - 先修 [make_seq.cpp](make_seq.cpp), [make_tuple.cpp](../layout/make_tuple.cpp)
+
+- [ ] [bool_constant · 把布尔值保留在类型中](bool_constant.cpp)
+  - `bool_constant` 把布尔值保留在类型中
+  - 以 true 和 false 实例化两个类型, 让同一个泛型 lambda 在编译期选择不同返回值.
+  - 先修 无
+
+- [ ] [is_any_of_v · 查询类型是否属于候选列表](is_any_of_v.cpp)
+  - `is_any_of_v` 查询类型是否属于候选列表
+  - int 命中候选类型, const int 与 int 分别参与比较; 空候选列表返回 false.
+  - 先修 无
+
+- [ ] [is_std_integral · 辨别标准整数类型](is_std_integral.cpp)
+  - `is_std_integral` 辨别标准整数类型
+  - 接受普通整数和带 const 的整数. CuTe 自身的整数常量包装类型不属于该集合.
+  - 先修 [int.cpp](../layout/int.cpp)

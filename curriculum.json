@@ -71,7 +71,10 @@
       "reverse.cpp",
       "transform_leaf.cpp",
       "make_arithmetic_tuple.cpp",
-      "is_scaled_basis.cpp"
+      "is_scaled_basis.cpp",
+      "repeat.cpp",
+      "remove.cpp",
+      "filter_tuple.cpp"
     ]
   },
   {
@@ -152,7 +155,10 @@
       "uint_bit.cpp",
       "uint_bit_t.cpp",
       "uint_byte_t.cpp",
-      "filter.cpp"
+      "filter.cpp",
+      "is_subbyte_v.cpp",
+      "make_zip_tensor.cpp",
+      "unzip_tensor.cpp"
     ]
   },
   {
@@ -176,7 +182,9 @@
       "split_kv_combine.cpp",
       "gemm_reduce_scatter.cpp",
       "paged_mla.cpp",
-      "auto_vectorizing_copy.cpp"
+      "auto_vectorizing_copy.cpp",
+      "copy_aligned.cpp",
+      "cooperative_copy.cu"
     ]
   },
   {
@@ -294,7 +302,9 @@
       "mma_sm89_16x8x32_f32e4m3e4m3f32_tn.cu",
       "mma_sm89_16x8x32_f32e4m3e5m2f32_tn.cu",
       "mma_sm89_16x8x32_f32e5m2e4m3f32_tn.cu",
-      "mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu"
+      "mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu",
+      "make_cotiled_copy.cpp",
+      "make_tiled_copy_c_atom.cpp"
     ]
   },
   {
@@ -404,7 +414,18 @@
       "sm75_u16x2_ldsm_t.cu",
       "sm75_u32x2_ldsm_n.cu",
       "sm75_u16x4_ldsm_t.cu",
-      "cp_async_cachealways_zfill.cu"
+      "cp_async_cachealways_zfill.cu",
+      "umma_scale_in.cpp",
+      "umma_saturate.cpp",
+      "umma_smem_descriptor.cpp",
+      "umma_instr_descriptor.cpp",
+      "umma_instr_descriptor_block_scaled.cpp",
+      "make_instr_desc.cpp",
+      "make_instr_desc_block_scaled.cpp",
+      "make_runtime_instr_desc.cpp",
+      "make_runtime_instr_desc_block_scaled.cpp",
+      "sm100_tmem_capacity_columns.cpp",
+      "make_umma_desc.cu"
     ]
   },
   {
@@ -476,7 +497,9 @@
       "descriptor_replace_address.cu",
       "descriptor_replace_shape_stride.cu",
       "load_im2col.cu",
-      "store_im2col.cu"
+      "store_im2col.cu",
+      "make_tma_atom_a_sm100.cu",
+      "make_tma_atom_b_sm100.cu"
     ]
   },
   {
@@ -522,7 +545,8 @@
     "demos": [
       "ldsm.cu",
       "global_load.cu",
-      "global_store.cu"
+      "global_store.cu",
+      "block_striped_reduce.cu"
     ]
   },
   {
@@ -723,7 +747,9 @@
       "mma_64x64x8_f32tf32tf32_rs_tn.cu",
       "mma_64x128x8_f32tf32tf32_rs_tn.cu",
       "mma_64x256x8_f32tf32tf32_rs_tn.cu",
-      "stsm_transpose_x1.cu"
+      "stsm_transpose_x1.cu",
+      "rs_op_selector.cpp",
+      "scale_in.cpp"
     ]
   },
   {
@@ -956,7 +982,13 @@
       "move.cpp",
       "thread0.cu",
       "identity.cpp",
-      "for_each.cpp"
+      "for_each.cpp",
+      "make_int_sequence.cpp",
+      "make_seq.cpp",
+      "tuple_seq.cpp",
+      "bool_constant.cpp",
+      "is_any_of_v.cpp",
+      "is_std_integral.cpp"
     ]
   },
   {

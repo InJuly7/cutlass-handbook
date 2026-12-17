@@ -630,3 +630,13 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 按各自格式编码 0.5 和 1.5，每项 FP32 输出应为初始值 3.25 加上 32×0.75.
   - CUDA 目标架构 `sm_90a`
   - 先修 [a_registers.cpp](a_registers.cpp), [b_registers.cpp](b_registers.cpp), [c_registers.cpp](c_registers.cpp), [d_registers.cpp](d_registers.cpp)
+
+- [ ] [make_cotiled_copy · 从内存偏移反推复制原子的线程位置](make_cotiled_copy.cpp)
+  - `make_cotiled_copy` 从内存偏移反推复制原子的线程位置
+  - 把每 lane 的线程偏移附着到 8×4 行连续的布局. 检查 32 个单元素分片合起来覆盖整个 tile.
+  - 先修 [copy_atom.cpp](copy_atom.cpp), [universal_copy.cpp](universal_copy.cpp), [partition_s.cpp](partition_s.cpp), [make_layout.cpp](../layout/make_layout.cpp)
+
+- [ ] [make_tiled_copy_C_atom · 从 MMA 的 C 布局构造最小复制 tile](make_tiled_copy_c_atom.cpp)
+  - `make_tiled_copy_C_atom` 从 MMA 的 C 布局构造最小复制 tile
+  - 用单值复制原子保留每 lane 的首个 C 坐标, 检查覆盖的元素总数少于完整 C 布局.
+  - 先修 [make_tiled_copy_c.cpp](make_tiled_copy_c.cpp), [universal_copy.cpp](universal_copy.cpp), [sm80_mma_f16_f32.cu](sm80_mma_f16_f32.cu), [partition_s.cpp](partition_s.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [tile_size.cpp](tile_size.cpp)

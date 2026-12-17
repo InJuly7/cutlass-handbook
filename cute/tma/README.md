@@ -238,3 +238,15 @@ SM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度
   - 用 im2col 描述符对 (通道 0, 宽度 1, 批次 1) 写回 16 个连续通道, 校验全局偏移 80 对应的 tile.
   - CUDA 目标架构 `sm_90a`
   - 先修 [store_3d.cu](store_3d.cu)
+
+- [ ] [make_tma_atom_A_sm100 · 按 Blackwell MMA 的 A 分片构造 TMA atom](make_tma_atom_a_sm100.cu)
+  - `make_tma_atom_A_sm100` 按 Blackwell MMA 的 A 分片构造 TMA atom
+  - 一个不对称的 (128, 256, 64) tile 将 A 的全局坐标映射为 (128, 64). 在主机检查双 CTA 加载描述符和坐标视图.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm100_mma_f16bf16_2x1sm_ss.cu](../arch/sm100_mma_f16bf16_2x1sm_ss.cu), [umma_major.cpp](../arch/umma_major.cpp), [layout_k_sw128.cpp](../arch/layout_k_sw128.cpp), [tile_to_mma_shape.cpp](../arch/tile_to_mma_shape.cpp), [partition_shape_a.cpp](../atom/partition_shape_a.cpp), [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [sm100_tma_2sm_load.cu](sm100_tma_2sm_load.cu), [get_tma_descriptor.cu](get_tma_descriptor.cu), [get_tma_tensor.cu](../arch/get_tma_tensor.cu), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
+
+- [ ] [make_tma_atom_B_sm100 · 按 Blackwell MMA 的 B 分片构造 TMA atom](make_tma_atom_b_sm100.cu)
+  - `make_tma_atom_B_sm100` 按 Blackwell MMA 的 B 分片构造 TMA atom
+  - 一个不对称的 (128, 256, 64) tile 将 B 的全局坐标映射为 (256, 64). 在主机检查双 CTA 加载描述符和坐标视图.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm100_mma_f16bf16_2x1sm_ss.cu](../arch/sm100_mma_f16bf16_2x1sm_ss.cu), [umma_major.cpp](../arch/umma_major.cpp), [layout_k_sw128.cpp](../arch/layout_k_sw128.cpp), [tile_to_mma_shape.cpp](../arch/tile_to_mma_shape.cpp), [partition_shape_b.cpp](../atom/partition_shape_b.cpp), [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp), [sm100_tma_2sm_load.cu](sm100_tma_2sm_load.cu), [get_tma_descriptor.cu](get_tma_descriptor.cu), [get_tma_tensor.cu](../arch/get_tma_tensor.cu), [half_t.cpp](../../cutlass/numeric/half_t.cpp)

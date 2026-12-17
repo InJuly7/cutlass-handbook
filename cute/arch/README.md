@@ -638,3 +638,59 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
   - 每 lane 请求 4 字节. 提交并等待异步组后, 偶数 lane 读到源值, 奇数 lane 的共享位置从哨兵变为零.
   - CUDA 目标架构 `sm_90a`
   - 先修 [cp_async_cacheglobal_zfill.cu](cp_async_cacheglobal_zfill.cu)
+
+- [ ] [cute::UMMA::ScaleIn · 指定 UMMA 输入的正负号](umma_scale_in.cpp)
+  - `cute::UMMA::ScaleIn` 指定 UMMA 输入的正负号
+  - 核对 One 和 Neg 的编码, 供构造指令描述符时分别选择 A 和 B 的乘数.
+  - 先修 无
+
+- [ ] [cute::UMMA::Saturate · 指定 UMMA 整数累加的饱和开关](umma_saturate.cpp)
+  - `cute::UMMA::Saturate` 指定 UMMA 整数累加的饱和开关
+  - 核对 False 和 True 的两个编码. 整数累加描述符使用该位表示饱和模式.
+  - 先修 无
+
+- [ ] [SmemDescriptor · 描述 UMMA 共享内存矩阵](umma_smem_descriptor.cpp)
+  - `SmemDescriptor` 描述 UMMA 共享内存矩阵
+  - 检查 64 位描述符的 16 字节地址单位、两个步长字段以及最高 3 位的布局编码.
+  - 先修 无
+
+- [ ] [InstrDescriptor · 存放 UMMA 指令的 32 位配置](umma_instr_descriptor.cpp)
+  - `InstrDescriptor` 存放 UMMA 指令的 32 位配置
+  - 设置 M、N 和输出格式字段, 核对它们落在 32 位指令配置的指定位置.
+  - 先修 无
+
+- [ ] [InstrDescriptorBlockScaled · 存放含缩放因子配置的 UMMA 指令描述符](umma_instr_descriptor_block_scaled.cpp)
+  - `InstrDescriptorBlockScaled` 存放含缩放因子配置的 UMMA 指令描述符
+  - 分别设置 A 和 B 缩放因子 ID 及缩放格式, 检查它们各占独立的位域.
+  - 先修 无
+
+- [ ] [make_instr_desc · 构造普通 UMMA 指令描述符](make_instr_desc.cpp)
+  - `make_instr_desc` 构造普通 UMMA 指令描述符
+  - 从 BF16 输入、FP32 输出、64×128 指令形状及两个输入主轴生成配置, 逐项核对位域.
+  - 先修 [umma_instr_descriptor.cpp](umma_instr_descriptor.cpp), [umma_major.cpp](umma_major.cpp), [bf16.cpp](../../cutlass/numeric/bf16.cpp)
+
+- [ ] [make_instr_desc_block_scaled · 构造块缩放 UMMA 指令描述符](make_instr_desc_block_scaled.cpp)
+  - `make_instr_desc_block_scaled` 构造块缩放 UMMA 指令描述符
+  - 配置 E2M1 数据和 E8M0 缩放因子. 核对格式、形状与初始缩放 ID.
+  - 先修 [umma_instr_descriptor_block_scaled.cpp](umma_instr_descriptor_block_scaled.cpp), [umma_major.cpp](umma_major.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp), [float_ue8m0_t.cpp](../../cutlass/numeric/float_ue8m0_t.cpp)
+
+- [ ] [make_runtime_instr_desc · 将指令配置放入运行时操作数](make_runtime_instr_desc.cpp)
+  - `make_runtime_instr_desc` 将指令配置放入运行时操作数
+  - 密集指令的 32 位配置放入 uint64_t 高半部, 低半部为零.
+  - 先修 [make_instr_desc.cpp](make_instr_desc.cpp)
+
+- [ ] [make_runtime_instr_desc_block_scaled · 从缩放 TMEM 地址补入运行时缩放 ID](make_runtime_instr_desc_block_scaled.cpp)
+  - `make_runtime_instr_desc_block_scaled` 从缩放 TMEM 地址补入运行时缩放 ID
+  - 构造最高两位不同的两个缩放地址, 验证 A 与 B 的 ID 写入各自位域, 其余配置保留.
+  - 先修 [make_instr_desc_block_scaled.cpp](make_instr_desc_block_scaled.cpp)
+
+- [ ] [Sm100TmemCapacityColumns · 读取 SM100 TMEM 的列容量](sm100_tmem_capacity_columns.cpp)
+  - `Sm100TmemCapacityColumns` 读取 SM100 TMEM 的列容量
+  - 校验总列数为 512. 用常量检查两份 256 列的分区刚好用满容量.
+  - 先修 无
+
+- [ ] [make_umma_desc · 从共享张量布局计算 UMMA 描述符](make_umma_desc.cu)
+  - `make_umma_desc` 从共享张量布局计算 UMMA 描述符
+  - 在 H20 构造两块 K 连续的 128 字节 swizzle 张量. 校验布局、版本和单位为 16 字节的基址差.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [umma_smem_descriptor.cpp](umma_smem_descriptor.cpp), [umma_major.cpp](umma_major.cpp), [umma_layout_type.cpp](umma_layout_type.cpp), [layout_k_sw128.cpp](layout_k_sw128.cpp), [tile_to_shape.cpp](tile_to_shape.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [shape.cpp](../layout/shape.cpp)
