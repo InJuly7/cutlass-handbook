@@ -1,8 +1,8 @@
-# 学习进度 0/1445
+# 学习进度 0/1449
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/97</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/100</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -43,6 +43,9 @@
 - ⬜ [get_flat_coord · 把存储偏移转换为逐轴坐标](cute/layout/get_flat_coord.cpp)
 - ⬜ [flatten · 展开层次形状和布局](cute/layout/flatten.cpp)
 - ⬜ [make_tuple · 保留异构值的元组类型](cute/layout/make_tuple.cpp)
+- ⬜ [cute::tuple_element_t · 按索引提取形状元素的类型](cute/layout/tuple_element_t.cpp)
+- ⬜ [cute::tuple_size · 读取元组类型的顶层元素个数](cute/layout/tuple_size.cpp)
+- ⬜ [cute::tuple_size_v · 把元组元素个数用作编译期整数](cute/layout/tuple_size_v.cpp)
 - ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
 - ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
 - ⬜ [cute::Underscore · 切片时保留一个维度](cute/layout/underscore.cpp)
@@ -593,7 +596,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/77</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/78</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -643,6 +646,7 @@
 - ⬜ [TensorRef::reset · 重新绑定指针和布局](cutlass/layout/tensor_ref_reset.cu)
 - ⬜ [Coord::Index · 读取坐标每个分量的整数类型](cutlass/layout/coord_index.cpp)
 - ⬜ [MatrixCoord::Index · 构造有符号的行列坐标](cutlass/layout/matrix_coord_index.cpp)
+- ⬜ [MatrixCoord::column · 读取或修改列坐标](cutlass/layout/matrix_coord_column.cpp)
 - ⬜ [GemmCoord::Index · 以构造参数的类型传入 MNK](cutlass/layout/gemm_coord_index.cpp)
 - ⬜ [TensorRef::Index · 从张量引用取得布局的逻辑索引类型](cutlass/layout/tensor_ref_index.cpp)
 - ⬜ [AffineRankN · 用独立的轴步长映射坐标](cutlass/layout/affine_rank_n.cpp)

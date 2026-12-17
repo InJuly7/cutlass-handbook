@@ -193,6 +193,21 @@
   - 读取由静态常量、普通整数和嵌套元组构成的三个位置.
   - 先修 [get.cpp](get.cpp)
 
+- [ ] [cute::tuple_element_t · 按索引提取形状元素的类型](tuple_element_t.cpp)
+  - `cute::tuple_element_t` 取得元组或形状中指定位置的类型
+  - 读取 tile 的首轴和末轴类型。对嵌套的序列轴再取一层，区分静态整数和运行期整数。
+  - 先修 [make_shape.cpp](make_shape.cpp), [make_tuple.cpp](make_tuple.cpp), [int.cpp](int.cpp)
+
+- [ ] [cute::tuple_size · 读取元组类型的顶层元素个数](tuple_size.cpp)
+  - `cute::tuple_size` 读取元组类型的顶层元素个数
+  - 检查嵌套 Shape 的顶层元素数，核对 ::value 与整型常量对象的转换结果。
+  - 先修 [make_shape.cpp](make_shape.cpp), [int.cpp](int.cpp)
+
+- [ ] [cute::tuple_size_v · 把元组元素个数用作编译期整数](tuple_size_v.cpp)
+  - `cute::tuple_size_v` 把元组元素个数用作编译期整数
+  - 用四个顶层元素验证可以在跳过前两个元素后构造长度为二的数组。嵌套元素只占一个位置。
+  - 先修 [tuple_size.cpp](tuple_size.cpp), [make_tuple.cpp](make_tuple.cpp), [int.cpp](int.cpp)
+
 - [ ] [cute::is_valid · 探测某个表达式能否实例化](is_valid.cpp)
   - `cute::is_valid` 返回编译期布尔结果. 可以先创建可复用的探测器, 也可以同时传入被探测参数.
   - 检测有无 stride 成员的两个类型, 并核对单次调用与探测器结果一致.

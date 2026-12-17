@@ -238,6 +238,11 @@
   - 用两个有符号 Index 构造矩阵坐标，验证负行坐标可用于表达相对位移。
   - 先修 [matrix_coord.cpp](matrix_coord.cpp)
 
+- [ ] [MatrixCoord::column · 读取或修改列坐标](matrix_coord_column.cpp)
+  - `MatrixCoord::column` 通过列坐标访问器取得对应分量的引用
+  - 用列坐标表示卷积的宽度步长。通过可写引用更新列步长，再用只读视图核对列步长已更新且行步长保持原值。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [matrix_coord_index.cpp](matrix_coord_index.cpp)
+
 - [ ] [GemmCoord::Index · 以构造参数的类型传入 MNK](gemm_coord_index.cpp)
   - `GemmCoord::Index` 以构造参数的类型传入 MNK
   - 将三个整数分别转成 Index，并核对 M、N、K 的构造顺序。
