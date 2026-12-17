@@ -223,6 +223,7 @@
       "gmma_fma.cpp",
       "float_e4m3.cpp",
       "layout_type.cpp",
+      "umma_layout_type.cpp",
       "gmma_descriptor.cpp",
       "layout_k_inter_atom.cpp",
       "layout_k_sw32_atom.cpp",
@@ -516,7 +517,14 @@
       "sm100_ptr_array_nvf4_1sm.cu",
       "sm100_ptr_array_nvf4_2sm.cu",
       "sm100_ptr_array_mxf8f6f4_1sm.cu",
-      "sm100_ptr_array_mxf8f6f4_2sm.cu"
+      "sm100_ptr_array_mxf8f6f4_2sm.cu",
+      "sm100_blockwise_scale_config.cpp",
+      "sm100_mxf8f6f4_1sm.cu",
+      "sm100_mxf8f6f4_2sm.cu",
+      "sm100_ptr_array_blockwise_1sm.cu",
+      "sm100_ptr_array_blockwise_2sm.cu",
+      "sm100_mixed_input_2sm.cu",
+      "sm100_epilogue_mxf8f6f4_2sm.cu"
     ]
   },
   {

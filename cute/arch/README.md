@@ -138,6 +138,11 @@
   - B128 对应编码 1, B64 对应 2.
   - 先修 无
 
+- [ ] [UMMA::LayoutType · 编码 Blackwell 共享布局](umma_layout_type.cpp)
+  - `UMMA::LayoutType` 指定 UMMA 共享存储描述符中用于硬件寻址的布局编码.
+  - 验证无重排、128B 重排及其 BASE32B 变体各自的编码, 同时核对 64B 和 32B 重排.
+  - 先修 [layout_type.cpp](layout_type.cpp)
+
 - [ ] [GmmaDescriptor · 字节偏移的编码单位](gmma_descriptor.cpp)
   - `GmmaDescriptor` 编码共享内存操作数的起点、步长和排列方式
   - GmmaDescriptor 的起点和步长以 16 字节为单位

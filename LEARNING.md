@@ -1,4 +1,4 @@
-# 学习进度 0/442
+# 学习进度 0/450
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -194,7 +194,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/48</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/49</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -225,6 +225,7 @@
 - ⬜ [fma · 验证寄存器展开后的签名](cute/arch/gmma_fma.cpp)
 - ⬜ [float_e4m3_t · FP8 元素宽度](cute/arch/float_e4m3.cpp)
 - ⬜ [LayoutType · 共享内存布局的编码](cute/arch/layout_type.cpp)
+- ⬜ [UMMA::LayoutType · 编码 Blackwell 共享布局](cute/arch/umma_layout_type.cpp)
 - ⬜ [GmmaDescriptor · 字节偏移的编码单位](cute/arch/gmma_descriptor.cpp)
 - ⬜ [Layout_K_INTER_Atom · K 连续的 16 字节基本布局](cute/arch/layout_k_inter_atom.cpp)
 - ⬜ [Layout_K_SW32_Atom · K 连续的 32 字节基本布局](cute/arch/layout_k_sw32_atom.cpp)
@@ -437,7 +438,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/78</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/85</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -519,6 +520,13 @@
 - ⬜ [KernelPtrArrayTmaWarpSpecialized2SmNvf4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_nvf4_2sm.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecialized1SmMxf8f6f4Sm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_mxf8f6f4_1sm.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecialized2SmMxf8f6f4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_mxf8f6f4_2sm.cu)
+- ⬜ [Sm100BlockwiseScaleConfig · 推导分块缩放布局](cutlass/gemm/sm100_blockwise_scale_config.cpp)
+- ⬜ [KernelTmaWarpSpecialized1SmMxf8f6f4Sm100 · 构造 1 SM MX 主循环](cutlass/gemm/sm100_mxf8f6f4_1sm.cu)
+- ⬜ [KernelTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 2 SM MX 主循环](cutlass/gemm/sm100_mxf8f6f4_2sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedBlockwise1SmSm100 · 构造 1 SM 指针数组缩放主循环](cutlass/gemm/sm100_ptr_array_blockwise_1sm.cu)
+- ⬜ [KernelPtrArrayTmaWarpSpecializedBlockwise2SmSm100 · 构造 2 SM 指针数组缩放主循环](cutlass/gemm/sm100_ptr_array_blockwise_2sm.cu)
+- ⬜ [KernelTmaWarpSpecialized2SmMixedInputSm100 · 构造 2 SM 混合位宽主循环](cutlass/gemm/sm100_mixed_input_2sm.cu)
+- ⬜ [TmaWarpSpecialized2SmMxf8f6f4 · 选择 2 SM MX 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_2sm.cu)
 
 </details>
 
