@@ -1,4 +1,4 @@
-# 学习进度 0/1256
+# 学习进度 0/1263
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -624,7 +624,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/14</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/17</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -636,6 +636,9 @@
 - ⬜ [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](cutlass/transform/tile_access_iterator_access_type.cu)
 - ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
 - ⬜ [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](cutlass/transform/regular_tile_iterator.cu)
+- ⬜ [RegularTileIterator::add_tile_offset · 沿连续和跨距坐标移动规则 tile](cutlass/transform/regular_tile_iterator_add_tile_offset.cu)
+- ⬜ [RegularTileAccessIterator · 获取规则 tile 的共享内存向量地址](cutlass/transform/regular_tile_access_iterator.cu)
+- ⬜ [RegularTileAccessIterator::add_tile_offset · 沿连续和跨距坐标移动规则 tile](cutlass/transform/regular_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状](cutlass/transform/predicated_tile_access_iterator_desc.cpp)
 - ⬜ [MakePredicatedTileAccessIteratorDesc · 从布局和线程映射生成访问迭代器描述符](cutlass/transform/make_predicated_tile_access_iterator_desc.cpp)
 - ⬜ [PredicatedTileAccessIteratorParams · 预计算移到下一次访问及下一 tile 的字节增量](cutlass/transform/predicated_tile_access_iterator_params.cpp)
@@ -1380,15 +1383,19 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/7</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/11</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
 - ⬜ [MmaTensorOpMultiplicandTileIterator · 从乘数角色和指令 tile 确定 warp 的输入迭代器](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator.cu)
+- ⬜ [MmaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
+- ⬜ [MmaTensorOpMultiplicandTileAccessIterator · 按 warp 线程分工装入 A 的访问片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_access_iterator.cu)
+- ⬜ [MmaTensorOpMultiplicandTileAccessIterator::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator.cu)
 - ⬜ [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](cutlass/gemm/warp/mma_simt_policy.cpp)
 - ⬜ [MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算](cutlass/gemm/warp/mma_simt.cu)
 - ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical · 从标准行主序矩阵装入 TensorOp 的 A 片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical.cu)
+- ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical_add_tile_offset.cu)
 - ⬜ [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](cutlass/gemm/warp/mma_simt_tile_iterator.cu)
 - ⬜ [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](cutlass/gemm/warp/mma_tensor_op_fragment_iterator.cu)
 

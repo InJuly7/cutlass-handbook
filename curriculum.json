@@ -634,6 +634,9 @@
       "tile_access_iterator_access_type.cu",
       "pitch_linear_warp_raked_thread_map.cpp",
       "regular_tile_iterator.cu",
+      "regular_tile_iterator_add_tile_offset.cu",
+      "regular_tile_access_iterator.cu",
+      "regular_tile_access_iterator_add_tile_offset.cu",
       "predicated_tile_access_iterator_desc.cpp",
       "make_predicated_tile_access_iterator_desc.cpp",
       "predicated_tile_access_iterator_params.cpp",
@@ -1383,10 +1386,14 @@
     "summary": "用经典 SIMT 和 TensorOp 访问乘数、累加器与片段。",
     "demos": [
       "mma_tensor_op_multiplicand_tile_iterator.cu",
+      "mma_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu",
+      "mma_tensor_op_multiplicand_tile_access_iterator.cu",
+      "mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu",
       "mma_tensor_op_accumulator_tile_iterator.cu",
       "mma_simt_policy.cpp",
       "mma_simt.cu",
       "mma_tensor_op_multiplicand_tile_iterator_canonical.cu",
+      "mma_tensor_op_multiplicand_tile_iterator_canonical_add_tile_offset.cu",
       "mma_simt_tile_iterator.cu",
       "mma_tensor_op_fragment_iterator.cu"
     ]

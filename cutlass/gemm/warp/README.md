@@ -8,6 +8,24 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_tensor_op.cu](../v2/default_mma_tensor_op.cu), [gemm_shape.cu](../gemm_shape.cu), [matrix_shape.cpp](../../layout/matrix_shape.cpp), [operand.cpp](../operand.cpp), [half_t.cpp](../../numeric/half_t.cpp)
 
+- [ ] [MmaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 warp 的乘数 tile](mma_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
+  - `MmaTensorOpMultiplicandTileIterator::add_tile_offset` 移动 warp 的乘数 tile
+  - 一个 warp 从 2×2 个 16×16 tile 中读取带不同标记的片段，验证列移动、行移动和逆向复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_multiplicand_tile_iterator.cu](mma_tensor_op_multiplicand_tile_iterator.cu), [row_major.cpp](../../layout/row_major.cpp)
+
+- [ ] [MmaTensorOpMultiplicandTileAccessIterator · 按 warp 线程分工装入 A 的访问片段](mma_tensor_op_multiplicand_tile_access_iterator.cu)
+  - `MmaTensorOpMultiplicandTileAccessIterator` 按 warp 线程分工装入 A 的访问片段
+  - 一个 warp 加载行主序 16×16 FP16 tile，对照每个 lane 的 8 个元素坐标。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_shape.cpp](../../layout/matrix_shape.cpp), [operand.cpp](../operand.cpp), [half_t.cpp](../../numeric/half_t.cpp), [row_major.cpp](../../layout/row_major.cpp)
+
+- [ ] [MmaTensorOpMultiplicandTileAccessIterator::add_tile_offset · 移动 warp 的乘数 tile](mma_tensor_op_multiplicand_tile_access_iterator_add_tile_offset.cu)
+  - `MmaTensorOpMultiplicandTileAccessIterator::add_tile_offset` 移动 warp 的乘数 tile
+  - 一个 warp 从 2×2 个 16×16 tile 中读取带不同标记的片段，验证列移动、行移动和逆向复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_multiplicand_tile_access_iterator.cu](mma_tensor_op_multiplicand_tile_access_iterator.cu), [row_major.cpp](../../layout/row_major.cpp)
+
 - [ ] [MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵](mma_tensor_op_accumulator_tile_iterator.cu)
   - `MmaTensorOpAccumulatorTileIterator` 按 warp 累加器的 lane 归属写回矩阵
   - 用 16×8 指令 tile 验证每 lane 负责上下两个各含两个元素的区块，对输出逐元素核对。
@@ -30,6 +48,12 @@
   - 一个 warp 从 16×16 的 A tile 装入 FP16 片段，按 lane 与行八元组的关系逐项核对。
   - CUDA 目标架构 `sm_90a`
   - 先修 [matrix_shape.cpp](../../layout/matrix_shape.cpp), [operand.cpp](../operand.cpp), [half_t.cpp](../../numeric/half_t.cpp)
+
+- [ ] [MmaTensorOpMultiplicandTileIteratorCanonical::add_tile_offset · 移动 warp 的乘数 tile](mma_tensor_op_multiplicand_tile_iterator_canonical_add_tile_offset.cu)
+  - `MmaTensorOpMultiplicandTileIteratorCanonical::add_tile_offset` 移动 warp 的乘数 tile
+  - 一个 warp 从 2×2 个 16×16 tile 中读取带不同标记的片段，验证列移动、行移动和逆向复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_multiplicand_tile_iterator_canonical.cu](mma_tensor_op_multiplicand_tile_iterator_canonical.cu), [row_major.cpp](../../layout/row_major.cpp)
 
 - [ ] [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](mma_simt_tile_iterator.cu)
   - `MmaSimtTileIterator` 按 SIMT lane 布局读取每个线程的矩阵块

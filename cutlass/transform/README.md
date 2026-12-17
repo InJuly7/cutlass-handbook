@@ -48,6 +48,24 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)
 
+- [ ] [RegularTileIterator::add_tile_offset · 沿连续和跨距坐标移动规则 tile](regular_tile_iterator_add_tile_offset.cu)
+  - `RegularTileIterator::add_tile_offset` 沿连续和跨距坐标移动规则 tile
+  - 一个 warp 在行距 64 的共享内存中移动一个 2×32 tile，再倒退复位并核对读取值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [regular_tile_iterator.cu](regular_tile_iterator.cu)
+
+- [ ] [RegularTileAccessIterator · 获取规则 tile 的共享内存向量地址](regular_tile_access_iterator.cu)
+  - `RegularTileAccessIterator` 获取规则 tile 的共享内存向量地址
+  - 一个 warp 对规则 2×32 tile 的两次访问核对 lane 对应的两个位置。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)
+
+- [ ] [RegularTileAccessIterator::add_tile_offset · 沿连续和跨距坐标移动规则 tile](regular_tile_access_iterator_add_tile_offset.cu)
+  - `RegularTileAccessIterator::add_tile_offset` 沿连续和跨距坐标移动规则 tile
+  - 一个 warp 在行距 64 的共享内存中移动一个 2×32 tile，再倒退复位并核对读取值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [regular_tile_access_iterator.cu](regular_tile_access_iterator.cu)
+
 - [ ] [PredicatedTileAccessIteratorDesc · 保存访问迭代器计算指针增量所需的形状](predicated_tile_access_iterator_desc.cpp)
   - `PredicatedTileAccessIteratorDesc` 保存访问迭代器计算指针增量所需的形状
   - 显式给出元素位宽、推进轴、线程块范围、每线程迭代次数和访问间距，并核对三个坐标字段。
