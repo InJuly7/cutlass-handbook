@@ -43,6 +43,11 @@
   - 行号为 2, 列号为 5. 坐标本身不表示线性偏移.
   - 先修 无
 
+- [ ] [product · 元素数与批间步长](coord_product.cpp)
+  - `product` 相乘 CUTLASS 坐标对象的分量。可用于尺寸坐标，也可沿用到 GemmCoord 返回的二维视图。
+  - 核对 GEMM 的三个尺寸分量的乘积，并用 m、n 两轴求一个紧凑矩阵的批间步长。
+  - 先修 [gemm_coord.cpp](gemm_coord.cpp), [matrix_coord.cpp](matrix_coord.cpp)
+
 - [ ] [MatrixShape · 在类型中保存行列维度](matrix_shape.cpp)
   - `MatrixShape` 将行数和列数编码为编译期常量, 常用于分块参数.
   - 3×5 的形状有 15 个逻辑元素.

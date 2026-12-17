@@ -335,6 +335,7 @@
       "fast_divmod.cpp",
       "tensor_ref.cpp",
       "matrix_coord.cpp",
+      "coord_product.cpp",
       "matrix_shape.cpp",
       "tensor_view.cpp",
       "is_trivial_permute.cu",

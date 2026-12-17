@@ -742,13 +742,13 @@
   {
     "id": "cute.layout.product",
     "learned": false,
-    "title": "product · 计算嵌套形状的总元素数",
+    "title": "cute::product · 计算嵌套形状的总元素数",
     "standard": "c++17",
     "section": "cute/layout",
     "kind": "host",
     "lesson": "primitive",
     "primitives": {
-      "product": "递归相乘整数元组的叶子。静态输入保持编译期结果。"
+      "cute::product": "递归相乘整数元组的叶子。静态输入保持编译期结果。"
     },
     "knowledge_points": [
       "用嵌套 tile 核对元素总数能否被参与线程数整除，再用动态轴验证结果。"
@@ -5156,6 +5156,25 @@
       "行号为 2, 列号为 5. 坐标本身不表示线性偏移."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.coord_product",
+    "learned": false,
+    "title": "product · 元素数与批间步长",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "product": "相乘 CUTLASS 坐标对象的分量。可用于尺寸坐标，也可沿用到 GemmCoord 返回的二维视图。"
+    },
+    "knowledge_points": [
+      "核对 GEMM 的三个尺寸分量的乘积，并用 m、n 两轴求一个紧凑矩阵的批间步长。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.gemm_coord",
+      "cutlass.layout.matrix_coord"
+    ]
   },
   {
     "id": "cutlass.layout.matrix_shape",

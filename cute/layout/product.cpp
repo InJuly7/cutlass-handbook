@@ -2,13 +2,13 @@
 {
   "id": "cute.layout.product",
   "learned": false,
-  "title": "product · 计算嵌套形状的总元素数",
+  "title": "cute::product · 计算嵌套形状的总元素数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "product": "递归相乘整数元组的叶子。静态输入保持编译期结果。"
+    "cute::product": "递归相乘整数元组的叶子。静态输入保持编译期结果。"
   },
   "knowledge_points": [
     "用嵌套 tile 核对元素总数能否被参与线程数整除，再用动态轴验证结果。"

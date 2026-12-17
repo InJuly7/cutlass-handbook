@@ -1,4 +1,4 @@
-# 学习进度 0/561
+# 学习进度 0/562
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -46,7 +46,7 @@
 - ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
 - ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
 - ⬜ [cute::Underscore · 切片时保留一个维度](cute/layout/underscore.cpp)
-- ⬜ [product · 计算嵌套形状的总元素数](cute/layout/product.cpp)
+- ⬜ [cute::product · 计算嵌套形状的总元素数](cute/layout/product.cpp)
 
 </details>
 
@@ -325,7 +325,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/26</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/27</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -337,6 +337,7 @@
 - ⬜ [FastDivmod · 把线性编号拆成商和余数](cutlass/layout/fast_divmod.cpp)
 - ⬜ [TensorRef · 把指针与矩阵布局一起传递](cutlass/layout/tensor_ref.cpp)
 - ⬜ [MatrixCoord · 保存矩阵的行列坐标](cutlass/layout/matrix_coord.cpp)
+- ⬜ [product · 元素数与批间步长](cutlass/layout/coord_product.cpp)
 - ⬜ [MatrixShape · 在类型中保存行列维度](cutlass/layout/matrix_shape.cpp)
 - ⬜ [TensorView · 为矩阵引用加上逻辑范围](cutlass/layout/tensor_view.cpp)
 - ⬜ [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](cutlass/layout/is_trivial_permute.cu)
