@@ -1,0 +1,53 @@
+# 卷积尺寸与布局
+
+先用小形状核对张量布局、输出尺寸与 GEMM 映射.
+
+- [ ] [Tensor4DCoord · 用名称读取 NHWC 坐标](tensor4d_coord.cpp)
+  - `Tensor4DCoord` 保存 N、H、W、C 四个维度, 按批次、高度、宽度、通道访问.
+  - 形状为 2×4×5×3, 宽度为 5, 通道数为 3.
+  - 先修 无
+
+- [ ] [TensorNHWC · 计算 NHWC 布局的元素偏移](tensor_nhwc.cpp)
+  - `TensorNHWC` 按批次、高度、宽度和通道排列, 紧凑布局中通道轴连续.
+  - 对 2×4×5×3, 最后一个元素的偏移为 119. 相邻像素的起点相差 3.
+  - 先修 [tensor4d_coord.cpp](tensor4d_coord.cpp)
+
+- [ ] [cutlass::conv::Mode · 选择卷积或互相关模式](mode.cpp)
+  - `cutlass::conv::Mode` 用枚举选择滤波器空间轴的遍历方向. 互相关沿原滤波器顺序读取.
+  - 两个模式标签可在构造问题尺寸时明确区分.
+  - 先修 无
+
+- [ ] [Conv2dProblemSize · 从输入和滤波器计算输出尺寸](conv2d_size.cpp)
+  - `Conv2dProblemSize` 用输入、滤波器、填充、步幅和膨胀描述卷积问题. 可在构造时推导输出高宽.
+  - 输入 7×9, 滤波器 3×3, 双侧各填 1, 步幅为 2. 输出为 4×5.
+  - 先修 [tensor4d_coord.cpp](tensor4d_coord.cpp), [matrix_coord.cpp](../layout/matrix_coord.cpp), [mode.cpp](mode.cpp)
+
+- [ ] [cutlass::conv::Operator · 标识前向和两类反向问题](operator.cpp)
+  - `cutlass::conv::Operator` 选定卷积的输出目标, 对应前向输出、输入梯度或权重梯度.
+  - 三个计算方向使用不同的标签.
+  - 先修 无
+
+- [ ] [implicit_gemm_problem_size · 换算卷积对应的矩阵尺寸](implicit_problem_size.cpp)
+  - `implicit_gemm_problem_size` 按卷积计算方向把问题的逻辑轴折叠为 GEMM 的 M、N、K.
+  - 前向例子中 M=N批次×P×Q=40, N=8 个输出通道, K=3×3×4=36.
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [operator.cpp](operator.cpp), [gemm_coord.cpp](../layout/gemm_coord.cpp)
+
+- [ ] [IteratorAlgorithm · 选择卷积迭代器策略](iterator_algorithm.cpp)
+  - `IteratorAlgorithm` 解析策略逐项按坐标计算位置, 优化策略使用预计算状态且有适用条件.
+  - 用两个枚举标签把策略交给模板.
+  - 先修 无
+
+- [ ] [GemmIdentityThreadblockSwizzle · 将网格映射到输出块](identity_swizzle.cu)
+  - `GemmIdentityThreadblockSwizzle` 从矩阵与分块尺寸得到网格形状. 每个网格维度对应一组块坐标.
+  - 9×5 的输出按 4×4 分块得到 3×2, 第三轴为 1.
+  - 先修 [gemm_coord.cpp](../layout/gemm_coord.cpp)
+
+- [ ] [DefaultConv2dFprop · 生成前向卷积的内核类型](default_fprop.cu)
+  - `DefaultConv2dFprop` 由张量布局、目标架构、各层块形状和迭代策略选择前向卷积内核.
+  - 核对所选内核为前向, 使用解析迭代器.
+  - 先修 [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [iterator_algorithm.cpp](iterator_algorithm.cpp), [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_op.cu](../gemm/tensor_op.cu), [linear_combination.cu](../gemm/linear_combination.cu)
+
+- [ ] [ImplicitGemmConvolution · 把卷积内核包装成设备调用接口](implicit_conv.cu)
+  - `ImplicitGemmConvolution` 接收内核类型并提供参数检查与设备端执行入口.
+  - 包装后保持 NHWC 输入和前向计算方向. 只验证类型.
+  - 先修 [default_fprop.cu](default_fprop.cu)

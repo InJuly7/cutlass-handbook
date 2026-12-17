@@ -106,3 +106,23 @@
   - `fusion::LinearCombination` 为构建器描述 alpha × 乘加结果 + beta × 原输出的融合操作及元素类型.
   - 检查输出采用 half, 计算采用 float. 参数的实际数值由尾处理调用时提供.
   - 先修 [sm90_evt.cu](sm90_evt.cu), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ReLu · 应用可配置的下界](relu.cu)
+  - `ReLu` 把输入压到指定的最小值. 使用默认阈值时为 max(x,0).
+  - 负输入被截为 0, 正输入保持. 传入阈值 2 时, 1 被截为 2.
+  - 先修 无
+
+- [ ] [LinearCombinationRelu · 在线性组合后应用阈值](linear_relu.cu)
+  - `LinearCombinationRelu` 将 alpha×累加值和 beta×源值相加, 对结果应用 ReLu.
+  - 两元素的线性组合分别是 -2 和 8. 阈值为 0, 最终得到 0 和 8.
+  - 先修 [relu.cu](relu.cu), [array.cpp](../numeric/array.cpp)
+
+- [ ] [SiLu · 对输入乘上其 sigmoid](silu.cu)
+  - `SiLu` 以 x×sigmoid(x) 计算平滑激活.
+  - 输入 0 得到 0, 输入 1 的结果等于 sigmoid(1).
+  - 先修 [sigmoid.cu](sigmoid.cu)
+
+- [ ] [NumericConverter · 转换一个元素并选择舍入方式](numeric_converter.cu)
+  - `NumericConverter` 以目标类型、源类型、舍入模式实例化单元素转换.
+  - 同一个非整数 1.75 朝零得到 1, 舍入到最近整数得到 2.
+  - 先修 [round_style.cu](round_style.cu)

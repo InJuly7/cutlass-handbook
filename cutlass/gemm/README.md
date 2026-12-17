@@ -214,3 +214,53 @@
   - `TileScheduler::Arguments` 传递拆分数、重排上限、块遍历方向和分解模式. 用明确的枚举选择沿 N 遍历与 Split-K.
   - 把两个拆分和沿 N 遍历写到独立的调度参数中. 这里只检查参数, 不运行 GEMM.
   - 先修 [streamk_scheduler.cu](streamk_scheduler.cu)
+
+- [ ] [GemmBatched · 分开设置主维步长和批次跨度](gemm_batched.cu)
+  - `GemmBatched` 用一个操作处理多个同形矩阵. 主维步长用于矩阵内部, 批次跨度用于跳到下一矩阵.
+  - 计算两批 2×2 乘加. A 每批留两个空位, 第一批结果为 4, 第二批为 8.
+  - 先修 [run.cu](run.cu), [device_allocation.cu](../runtime/device_allocation.cu), [tensor_ref.cpp](../layout/tensor_ref.cpp)
+
+- [ ] [GemmSplitKParallel · 为 K 分片保留部分结果空间](gemm_splitk_parallel.cu)
+  - `GemmSplitKParallel` 将同一输出的归约轴分给多个块, 先写入部分结果, 再归约. 调用方需按参数分配工作区.
+  - 查询 2 和 4 个分片的工作区, 核对它随分片数增加. 这里只验证参数与空间.
+  - 先修 [get_workspace_size.cu](get_workspace_size.cu), [column_major.cpp](../layout/column_major.cpp)
+
+- [ ] [OpMultiplyAdd · 指定普通乘加运算类别](op_multiply_add.cu)
+  - `OpMultiplyAdd` 作为编译期标签传给模板, 选择普通乘加形式.
+  - 操作类别可以从设备 GEMM 的公开 Operator 类型取得.
+  - 先修 [device_gemm.cu](device_gemm.cu)
+
+- [ ] [GemmArray · 用指针表选择每批数据的地址](gemm_array.cu)
+  - `GemmArray` 每批矩阵的基地址由指针数组给出. 矩阵内部布局在所有批次间共享.
+  - 输入指针表反置两个批次的地址. 主机检查参数保存了指针表次序, 无需构造固定批次跨度.
+  - 先修 [gemm_batched.cu](gemm_batched.cu)
+
+- [ ] [Sm75 · 标记 Turing 架构](sm75.cpp)
+  - `Sm75` 作为模板架构标签, 标识计算能力 7.5.
+  - 检查架构标签中的数字编码.
+  - 先修 无
+
+- [ ] [OpMultiplyAddSaturate · 为整数乘加选择饱和操作](op_saturate.cu)
+  - `OpMultiplyAddSaturate` 作为编译期标签传给支持饱和运算的整数指令模板.
+  - 与普通乘加标签使用不同的类型. 这里只检查模板选择.
+  - 先修 [op_multiply_add.cu](op_multiply_add.cu)
+
+- [ ] [SparseGemm · 读取结构化稀疏操作的压缩率](sparse_gemm.cu)
+  - `SparseGemm` 设备接口为压缩 A 输入配套读取元数据, 再与稠密 B 相乘.
+  - 对 2:4 结构化稀疏, 稀疏因子是 2. 逻辑 K 为 64 时 A 的压缩 K 为 32.
+  - 先修 [sm80.cpp](sm80.cpp), [tensor_op.cu](tensor_op.cu), [device_gemm.cu](device_gemm.cu), [half_t.cpp](../numeric/half_t.cpp), [gemm_shape.cu](gemm_shape.cu)
+
+- [ ] [PtrArrayTmaWarpSpecializedPingpong · 选择尾处理调度标签](ptr_array_tma_warp_specialized_pingpong.cu)
+  - `PtrArrayTmaWarpSpecializedPingpong` 供尾处理构建器选择指针数组对应的 TMA 尾处理.
+  - 标签不保存运行时状态. 该策略声明 2 个尾处理 warpgroup.
+  - 先修 无
+
+- [ ] [PtrArrayTmaWarpSpecializedCooperative · 选择尾处理调度标签](ptr_array_tma_warp_specialized_cooperative.cu)
+  - `PtrArrayTmaWarpSpecializedCooperative` 供尾处理构建器选择指针数组对应的 TMA 尾处理.
+  - 标签不保存运行时状态. 该策略声明 2 个尾处理 warpgroup.
+  - 先修 无
+
+- [ ] [NoSmemWarpSpecialized · 选择尾处理调度标签](no_smem_warp_specialized.cu)
+  - `NoSmemWarpSpecialized` 供尾处理构建器选择不经共享内存缓存的尾处理.
+  - 标签不保存运行时状态.
+  - 先修 无

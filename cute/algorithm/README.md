@@ -54,3 +54,7 @@
   - `AutoVectorizingCopyWithAssumedAlignment` 将对齐假设按位传给复制算法, 让它在布局允许时选择向量访问. 调用者保证实际地址对齐.
   - 两个数组都按 16 字节对齐. 128 表示位数, 验证 8 个元素的复制结果, 不推断实际指令宽度.
   - 先修 [copy.cpp](copy.cpp)
+
+- [ ] [组合 · 用坐标谓词保护二维边缘块](predicated_copy_2d.cpp)
+  - 线程块形状是 4×6, 逻辑矩阵是 3×5. 只有有效坐标写入, 其余位置保留哨兵值.
+  - 先修 [copy_if.cpp](copy_if.cpp), [elem_less.cpp](../tensor/elem_less.cpp), [lazy_transform.cpp](../tensor/lazy_transform.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp)
