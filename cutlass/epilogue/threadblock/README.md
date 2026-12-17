@@ -32,6 +32,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [output_tile_thread_layout.cu](../../gemm/v2/output_tile_thread_layout.cu)
 
+- [ ] [OutputTileIterator::ThreadMap · 取回尾处理输出迭代器的线程图](output_predicated_tile_iterator_thread_map.cu)
+  - `OutputTileIterator::ThreadMap` 取回尾处理输出迭代器的线程图
+  - 从输出迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [output_predicated_tile_iterator.cu](output_predicated_tile_iterator.cu)
+
 - [ ] [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](output_predicated_tile_iterator_tensor_coord.cu)
   - `OutputTileIterator::TensorCoord` 读取输出迭代器接收的矩阵坐标
   - 用静态断言核对构造后的类型。

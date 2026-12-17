@@ -11538,6 +11538,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.transform.predicated_tile_access_iterator_thread_map",
+    "learned": false,
+    "title": "PredicatedTileAccessIterator::ThreadMap · 取回按向量访问的输入线程图",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileAccessIterator::ThreadMap": "取回按向量访问的输入线程图"
+    },
+    "knowledge_points": [
+      "从输入迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.predicated_tile_access_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.transform.predicated_tile_access_iterator_add_tile_offset",
     "learned": false,
     "title": "PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile",
@@ -23402,6 +23421,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.conv.activation_iterator_analytic_thread_map",
+    "learned": false,
+    "title": "Conv2dFpropActivationTileAccessIteratorAnalytic::ThreadMap · 取回卷积激活迭代器的线程映射",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropActivationTileAccessIteratorAnalytic::ThreadMap": "取回卷积激活迭代器的线程映射"
+    },
+    "knowledge_points": [
+      "从激活迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.activation_iterator_analytic"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.conv.activation_iterator_optimized",
     "learned": false,
     "title": "Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件",
@@ -23426,6 +23464,25 @@
       "cutlass.numeric.half_t",
       "cutlass.layout.pitch_linear_shape",
       "cutlass.transform.pitch_linear_stripmined_thread_map"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.activation_iterator_optimized_thread_map",
+    "learned": false,
+    "title": "Conv2dFpropActivationTileAccessIteratorOptimized::ThreadMap · 取回卷积激活迭代器的线程映射",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropActivationTileAccessIteratorOptimized::ThreadMap": "取回卷积激活迭代器的线程映射"
+    },
+    "knowledge_points": [
+      "从激活迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.activation_iterator_optimized"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -23458,6 +23515,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.conv.filter_iterator_analytic_thread_map",
+    "learned": false,
+    "title": "Conv2dFpropFilterTileAccessIteratorAnalytic::ThreadMap · 取回卷积滤波器迭代器的线程映射",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropFilterTileAccessIteratorAnalytic::ThreadMap": "取回卷积滤波器迭代器的线程映射"
+    },
+    "knowledge_points": [
+      "从滤波器迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.filter_iterator_analytic"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.conv.filter_iterator_optimized",
     "learned": false,
     "title": "Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件",
@@ -23482,6 +23558,25 @@
       "cutlass.numeric.half_t",
       "cutlass.layout.pitch_linear_shape",
       "cutlass.transform.pitch_linear_stripmined_thread_map"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.conv.filter_iterator_optimized_thread_map",
+    "learned": false,
+    "title": "Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap · 取回卷积滤波器迭代器的线程映射",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap": "取回卷积滤波器迭代器的线程映射"
+    },
+    "knowledge_points": [
+      "从滤波器迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.filter_iterator_optimized"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -25440,6 +25535,25 @@
     "prerequisites": [
       "cutlass.gemm.gemm_shape",
       "cutlass.gemm.v2.output_tile_thread_layout"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.output_predicated_tile_iterator_thread_map",
+    "learned": false,
+    "title": "OutputTileIterator::ThreadMap · 取回尾处理输出迭代器的线程图",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileIterator::ThreadMap": "取回尾处理输出迭代器的线程图"
+    },
+    "knowledge_points": [
+      "从输出迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.output_predicated_tile_iterator"
     ],
     "cuda_arch": "sm_90a"
   },

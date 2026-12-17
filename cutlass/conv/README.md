@@ -196,11 +196,23 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
 
+- [ ] [Conv2dFpropActivationTileAccessIteratorAnalytic::ThreadMap · 取回卷积激活迭代器的线程映射](activation_iterator_analytic_thread_map.cu)
+  - `Conv2dFpropActivationTileAccessIteratorAnalytic::ThreadMap` 取回卷积激活迭代器的线程映射
+  - 从激活迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [activation_iterator_analytic.cu](activation_iterator_analytic.cu)
+
 - [ ] [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](activation_iterator_optimized.cu)
   - `Conv2dFpropActivationTileAccessIteratorOptimized` 激活预计算迭代器的适用条件
   - 检查 8 元素向量访问要求输入通道可整除 8。优化迭代器限制滤波器两轴均不超过 32。
   - CUDA 目标架构 `sm_90a`
   - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
+
+- [ ] [Conv2dFpropActivationTileAccessIteratorOptimized::ThreadMap · 取回卷积激活迭代器的线程映射](activation_iterator_optimized_thread_map.cu)
+  - `Conv2dFpropActivationTileAccessIteratorOptimized::ThreadMap` 取回卷积激活迭代器的线程映射
+  - 从激活迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [activation_iterator_optimized.cu](activation_iterator_optimized.cu)
 
 - [ ] [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](filter_iterator_analytic.cu)
   - `Conv2dFpropFilterTileAccessIteratorAnalytic` 滤波器解析迭代器的适用条件
@@ -208,11 +220,23 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
 
+- [ ] [Conv2dFpropFilterTileAccessIteratorAnalytic::ThreadMap · 取回卷积滤波器迭代器的线程映射](filter_iterator_analytic_thread_map.cu)
+  - `Conv2dFpropFilterTileAccessIteratorAnalytic::ThreadMap` 取回卷积滤波器迭代器的线程映射
+  - 从滤波器迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [filter_iterator_analytic.cu](filter_iterator_analytic.cu)
+
 - [ ] [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](filter_iterator_optimized.cu)
   - `Conv2dFpropFilterTileAccessIteratorOptimized` 滤波器预计算迭代器的适用条件
   - 检查滤波器的连续通道维度满足 8 元素向量访问。优化路径对滤波器 NHWC 布局执行同样的向量对齐检查。
   - CUDA 目标架构 `sm_90a`
   - 先修 [conv2d_size.cpp](conv2d_size.cpp), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [status.cpp](../gemm/status.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [can_implement.cu](../gemm/can_implement.cu), [mode.cpp](mode.cpp), [half_t.cpp](../numeric/half_t.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](../transform/pitch_linear_stripmined_thread_map.cpp)
+
+- [ ] [Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap · 取回卷积滤波器迭代器的线程映射](filter_iterator_optimized_thread_map.cu)
+  - `Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap` 取回卷积滤波器迭代器的线程映射
+  - 从滤波器迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [filter_iterator_optimized.cu](filter_iterator_optimized.cu)
 
 - [ ] [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](conv_tile_iterator.cu)
   - `cutlass::conv::threadblock::TileIterator` 将访问迭代器封装成线程片段迭代器

@@ -32,6 +32,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp), [aligned_array.cpp](../numeric/aligned_array.cpp)
 
+- [ ] [PredicatedTileAccessIterator::ThreadMap · 取回按向量访问的输入线程图](predicated_tile_access_iterator_thread_map.cu)
+  - `PredicatedTileAccessIterator::ThreadMap` 取回按向量访问的输入线程图
+  - 从输入迭代器读取公开类型 ThreadMap，核对它与构造时传入的线程图类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [predicated_tile_access_iterator.cu](predicated_tile_access_iterator.cu)
+
 - [ ] [PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile](predicated_tile_access_iterator_add_tile_offset.cu)
   - `PredicatedTileAccessIterator::add_tile_offset` 按逻辑 tile 坐标移动带谓词的访问迭代器
   - 沿行主序矩阵的列推进。第一步越过先处理的 16 列余块，第二步跨越完整的 32 列。

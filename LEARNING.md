@@ -1,4 +1,4 @@
-# 学习进度 0/1320
+# 学习进度 0/1326
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -652,7 +652,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/19</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/20</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -661,6 +661,7 @@
 - ⬜ [PredicatedTileIterator::TensorCoord · 读取输入迭代器的坐标类型](cutlass/transform/predicated_tile_iterator_tensor_coord.cu)
 - ⬜ [PredicatedTileIterator::Fragment · 保存一次迭代中线程读取的完整片段](cutlass/transform/tile_iterator_fragment.cu)
 - ⬜ [PredicatedTileAccessIterator · 按有效谓词取地址并访问连续向量](cutlass/transform/predicated_tile_access_iterator.cu)
+- ⬜ [PredicatedTileAccessIterator::ThreadMap · 取回按向量访问的输入线程图](cutlass/transform/predicated_tile_access_iterator_thread_map.cu)
 - ⬜ [PredicatedTileAccessIterator::add_tile_offset · 从余块推进到完整 tile](cutlass/transform/predicated_tile_access_iterator_add_tile_offset.cu)
 - ⬜ [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](cutlass/transform/tile_access_iterator_access_type.cu)
 - ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
@@ -1255,7 +1256,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/53</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/57</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1296,9 +1297,13 @@
 - ⬜ [StridedDgradIdentityThreadblockSwizzle · 按步幅余类安排输入梯度的 CTA](cutlass/conv/strided_dgrad_swizzle.cu)
 - ⬜ [DepthwiseDirect2dConvIdentityThreadblockSwizzle · 按深度卷积的通道分组安排 CTA](cutlass/conv/depthwise_direct_swizzle.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic · 激活解析迭代器的适用条件](cutlass/conv/activation_iterator_analytic.cu)
+- ⬜ [Conv2dFpropActivationTileAccessIteratorAnalytic::ThreadMap · 取回卷积激活迭代器的线程映射](cutlass/conv/activation_iterator_analytic_thread_map.cu)
 - ⬜ [Conv2dFpropActivationTileAccessIteratorOptimized · 激活预计算迭代器的适用条件](cutlass/conv/activation_iterator_optimized.cu)
+- ⬜ [Conv2dFpropActivationTileAccessIteratorOptimized::ThreadMap · 取回卷积激活迭代器的线程映射](cutlass/conv/activation_iterator_optimized_thread_map.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorAnalytic · 滤波器解析迭代器的适用条件](cutlass/conv/filter_iterator_analytic.cu)
+- ⬜ [Conv2dFpropFilterTileAccessIteratorAnalytic::ThreadMap · 取回卷积滤波器迭代器的线程映射](cutlass/conv/filter_iterator_analytic_thread_map.cu)
 - ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized · 滤波器预计算迭代器的适用条件](cutlass/conv/filter_iterator_optimized.cu)
+- ⬜ [Conv2dFpropFilterTileAccessIteratorOptimized::ThreadMap · 取回卷积滤波器迭代器的线程映射](cutlass/conv/filter_iterator_optimized_thread_map.cu)
 - ⬜ [cutlass::conv::threadblock::TileIterator · 将访问迭代器封装成线程片段迭代器](cutlass/conv/conv_tile_iterator.cu)
 - ⬜ [DefaultConv2dDgrad · 为有步幅的二维输入梯度选择卷积内核](cutlass/conv/default_dgrad.cu)
 - ⬜ [DefaultConv2dWgrad · 为二维滤波器梯度选择卷积内核](cutlass/conv/default_wgrad.cu)
@@ -1392,7 +1397,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/20</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/21</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1401,6 +1406,7 @@
 - ⬜ [OutputTileOptimalThreadMap::Delta · 读取尾处理向量访问的坐标步距](cutlass/epilogue/threadblock/output_tile_optimal_thread_map_delta.cu)
 - ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
 - ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
+- ⬜ [OutputTileIterator::ThreadMap · 取回尾处理输出迭代器的线程图](cutlass/epilogue/threadblock/output_predicated_tile_iterator_thread_map.cu)
 - ⬜ [OutputTileIterator::TensorCoord · 读取输出迭代器接收的矩阵坐标](cutlass/epilogue/threadblock/output_predicated_tile_iterator_tensor_coord.cu)
 - ⬜ [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](cutlass/epilogue/threadblock/output_iterator_fragment.cu)
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
