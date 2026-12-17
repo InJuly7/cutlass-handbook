@@ -971,8 +971,12 @@
       "fusion_operation.cu",
       "fusion_callbacks.cu",
       "fusion_callbacks_traits.cu",
+      "fusion_callbacks_element_compute.cu",
       "plain_acc.cu",
       "scaled_acc.cu",
+      "scaled_acc_element_output.cu",
+      "scaled_acc_element_compute.cu",
+      "scaled_acc_element_scalar.cu",
       "lin_comb_elt_act.cu",
       "lin_comb_per_row_bias.cu",
       "lin_comb_per_col_bias.cu",
@@ -1368,6 +1372,16 @@
       "reduce_split_k_kernel.cu",
       "reduce_split_k_device.cu",
       "softmax_final_reduction.cu"
+    ]
+  },
+  {
+    "path": "cutlass/epilogue/collective",
+    "title": "CTA 尾处理",
+    "summary": "将线程算子和数据搬运组合成 CTA 尾处理, 并检查公开类型.",
+    "demos": [
+      "vectorized_epilogue.cu",
+      "vectorized_epilogue_element_output.cu",
+      "vectorized_epilogue_element_compute.cu"
     ]
   },
   {

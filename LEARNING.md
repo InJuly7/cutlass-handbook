@@ -1,4 +1,4 @@
-# 学习进度 0/1375
+# 学习进度 0/1382
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -938,7 +938,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/69</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/73</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -973,8 +973,12 @@
 - ⬜ [FusionOperation · 描述尾处理运算能力的默认值](cutlass/epilogue/fusion_operation.cu)
 - ⬜ [FusionCallbacks · 按调度策略选出回调和形参结构](cutlass/epilogue/fusion_callbacks.cu)
 - ⬜ [FusionCallbacksTraits · 提取融合回调对应的操作和 tile](cutlass/epilogue/fusion_callbacks_traits.cu)
+- ⬜ [FusionCallbacksTraits::ElementCompute · 读取回调声明的计算类型](cutlass/epilogue/fusion_callbacks_element_compute.cu)
 - ⬜ [PlainAcc · 直接输出累加器](cutlass/epilogue/plain_acc.cu)
 - ⬜ [ScaledAcc · 给累加器乘上输出系数](cutlass/epilogue/scaled_acc.cu)
+- ⬜ [ScaledAcc::ElementOutput · 取得融合尾处理的输出元素类型](cutlass/epilogue/scaled_acc_element_output.cu)
+- ⬜ [ScaledAcc::ElementCompute · 取得融合尾处理的计算类型](cutlass/epilogue/scaled_acc_element_compute.cu)
+- ⬜ [ScaledAcc::ElementScalar · 取得融合尾处理的缩放系数类型](cutlass/epilogue/scaled_acc_element_scalar.cu)
 - ⬜ [LinCombEltAct · 在线性组合后应用激活](cutlass/epilogue/lin_comb_elt_act.cu)
 - ⬜ [LinCombPerRowBias · 为每个输出行设置独立偏置](cutlass/epilogue/lin_comb_per_row_bias.cu)
 - ⬜ [LinCombPerColBias · 为每个输出列设置独立偏置](cutlass/epilogue/lin_comb_per_col_bias.cu)
@@ -1370,6 +1374,16 @@
 - ⬜ [cutlass::reduction::kernel::ReduceSplitK · 为 Split-K 部分结果构造归约 kernel](cutlass/reduction/reduce_split_k_kernel.cu)
 - ⬜ [cutlass::reduction::device::ReduceSplitK · 执行跨分区求和并结合 C](cutlass/reduction/reduce_split_k_device.cu)
 - ⬜ [ApplySoftmaxFinalReduction · 合并每行 tile 的最大值和指数和](cutlass/reduction/softmax_final_reduction.cu)
+
+</details>
+
+<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/3</summary>
+
+[主题说明](cutlass/epilogue/collective/README.md)
+
+- ⬜ [collective::Epilogue · 构造逐线程向量化尾处理](cutlass/epilogue/collective/vectorized_epilogue.cu)
+- ⬜ [Epilogue::ElementOutput · 取得向量化尾处理的输出类型](cutlass/epilogue/collective/vectorized_epilogue_element_output.cu)
+- ⬜ [Epilogue::ElementCompute · 取得向量化尾处理的计算类型](cutlass/epilogue/collective/vectorized_epilogue_element_compute.cu)
 
 </details>
 

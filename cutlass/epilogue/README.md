@@ -160,6 +160,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [fusion_operation.cu](fusion_operation.cu), [fusion_callbacks.cu](fusion_callbacks.cu), [acc_fetch.cu](acc_fetch.cu)
 
+- [ ] [FusionCallbacksTraits::ElementCompute · 读取回调声明的计算类型](fusion_callbacks_element_compute.cu)
+  - `FusionCallbacksTraits::ElementCompute` 提取融合操作声明的计算类型
+  - 用一个计算类型为 float 的融合操作和一个直接 visitor 检查 trait. 有融合操作标签时返回 float, 直接 visitor 返回 void.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fusion_callbacks_traits.cu](fusion_callbacks_traits.cu), [fusion_linear_combination.cu](fusion_linear_combination.cu), [shape.cpp](../../cute/layout/shape.cpp)
+
 - [ ] [PlainAcc · 直接输出累加器](plain_acc.cu)
   - `PlainAcc` 直接输出累加器
   - SM90 的 PlainAcc 参数结构为空. 以静态断言核对没有缩放与 C 输入, 输出类型按标签确定.
@@ -171,6 +177,25 @@
   - 检查 alpha 默认值为 1, 验证可传入外部缩放值, 且该标签关闭了 C 输入.
   - CUDA 目标架构 `sm_90a`
   - 先修 [fusion_callbacks.cu](fusion_callbacks.cu)
+
+- [ ] [ScaledAcc::ElementOutput · 取得融合尾处理的输出元素类型](scaled_acc_element_output.cu)
+  - `ScaledAcc::ElementOutput` 读取融合操作写入的元素类型
+  - 用 half 输出、float 计算和 double 缩放的配置, 检查 ScaledAcc 与派生的融合 LinearCombination 暴露同一类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scaled_acc.cu](scaled_acc.cu), [fusion_linear_combination.cu](fusion_linear_combination.cu), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ScaledAcc::ElementCompute · 取得融合尾处理的计算类型](scaled_acc_element_compute.cu)
+  - `ScaledAcc::ElementCompute` 读取融合算术的计算类型
+  - 用 half 输出、float 计算和 double 缩放的配置, 检查 ScaledAcc 与派生的融合 LinearCombination 暴露同一类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scaled_acc.cu](scaled_acc.cu), [fusion_linear_combination.cu](fusion_linear_combination.cu), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [ScaledAcc::ElementScalar · 取得融合尾处理的缩放系数类型](scaled_acc_element_scalar.cu)
+  - `ScaledAcc::ElementScalar` 读取 alpha 和 beta 的标量类型
+  - 用 half 输出、float 计算和 double 缩放的配置, 检查 ScaledAcc 与派生的融合 LinearCombination 暴露同一类型.
+  - 省略系数类型时, 检查 ElementScalar 默认为计算类型 float.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [scaled_acc.cu](scaled_acc.cu), [fusion_linear_combination.cu](fusion_linear_combination.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [LinCombEltAct · 在线性组合后应用激活](lin_comb_elt_act.cu)
   - `LinCombEltAct` 在线性组合后应用激活
