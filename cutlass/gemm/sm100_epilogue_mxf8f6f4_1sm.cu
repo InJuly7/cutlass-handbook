@@ -19,7 +19,8 @@
     "cute.layout.size",
     "cutlass.layout.row_major",
     "cutlass.numeric.bf16",
-    "cutlass.gemm.sm100"
+    "cutlass.gemm.sm100",
+    "cutlass.gemm.block_scaled_tensor_op"
   ],
   "cuda_arch": "sm_100a"
 }

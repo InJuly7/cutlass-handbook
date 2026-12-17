@@ -20,7 +20,8 @@
     "cutlass.layout.column_major",
     "cutlass.numeric.float_e2m1_t",
     "cutlass.numeric.nv_float4_t",
-    "cutlass.gemm.sm120"
+    "cutlass.gemm.sm120",
+    "cutlass.gemm.block_scaled_tensor_op"
   ],
   "cuda_arch": "sm_120a"
 }

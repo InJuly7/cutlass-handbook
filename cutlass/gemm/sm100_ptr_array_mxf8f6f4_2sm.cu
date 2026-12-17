@@ -22,7 +22,8 @@
     "cutlass.layout.column_major",
     "cute.arch.float_e4m3",
     "cutlass.gemm.mx_float8_t",
-    "cutlass.gemm.sm100"
+    "cutlass.gemm.sm100",
+    "cutlass.gemm.block_scaled_tensor_op"
   ]
 }
 */

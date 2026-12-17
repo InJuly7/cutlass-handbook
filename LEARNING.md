@@ -1,4 +1,4 @@
-# 学习进度 0/1454
+# 学习进度 0/1457
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -768,7 +768,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/59</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/61</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -789,6 +789,7 @@
 - ⬜ [producer_tail · 退出前等所有槽释放](cutlass/pipeline/producer_tail.cu)
 - ⬜ [组合 · 按事务完成信号复用两个槽位](cutlass/pipeline/tma_pipeline.cu)
 - ⬜ [NamedBarrierManager · 协调一次到达计数](cutlass/pipeline/named_barrier_manager.cu)
+- ⬜ [NamedBarrierManager::wait_eq · 按运行期编号选择命名屏障](cutlass/pipeline/named_barrier_manager_wait_eq.cu)
 - ⬜ [PipelineAsync · 用两组屏障管理普通共享内存槽](cutlass/pipeline/pipeline_async.cu)
 - ⬜ [producer_commit · 向消费者发布当前槽](cutlass/pipeline/producer_commit.cu)
 - ⬜ [BarrierStatus · 表示屏障探测的结果](cutlass/pipeline/barrier_status.cu)
@@ -801,6 +802,7 @@
 - ⬜ [canonical_warp_idx · 分支中读取块内的 warp 编号](cutlass/pipeline/canonical_warp_idx.cu)
 - ⬜ [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](cutlass/pipeline/reserved_named_barriers.cpp)
 - ⬜ [GenericBarrier · 选择 warp 内同步策略传递全局标志](cutlass/pipeline/generic_warp_barrier.cu)
+- ⬜ [GenericBarrier::wait_eq · 等待计数达到指定值并保留计数](cutlass/pipeline/global_barrier_wait_eq.cu)
 - ⬜ [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cutlass/pipeline/cluster_barrier_try_wait.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件](cutlass/pipeline/synclog_named_barrier_arrive.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](cutlass/pipeline/synclog_named_barrier_arrive_and_wait.cu)
@@ -1044,7 +1046,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/265</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/266</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1068,6 +1070,7 @@
 - ⬜ [Sm103 · 用独立的 SM103 类型参与模板选择](cutlass/gemm/sm103.cpp)
 - ⬜ [Sm120 · 为 Blackwell SM120 模板提供适用的共享内存上限](cutlass/gemm/sm120.cpp)
 - ⬜ [OpClassTensorOp · 选择张量核心操作类别](cutlass/gemm/tensor_op.cu)
+- ⬜ [OpClassBlockScaledTensorOp · 选择带块尺度的 Tensor Core 操作类别](cutlass/gemm/block_scaled_tensor_op.cpp)
 - ⬜ [EpilogueTileAuto · 自动选择尾处理的分块形状](cutlass/gemm/epilogue_tile.cu)
 - ⬜ [EpilogueScheduleAuto · 自动选择尾处理的调度方式](cutlass/gemm/epilogue_schedule.cu)
 - ⬜ [KernelScheduleAuto · 自动选择主循环的调度方式](cutlass/gemm/kernel_schedule.cu)

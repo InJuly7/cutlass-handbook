@@ -90,6 +90,12 @@
   - 一个 warp 共同递增标志 3 次, 每轮结束时计数增加 1.
   - 先修 [named_barrier.cu](named_barrier.cu)
 
+- [ ] [NamedBarrierManager::wait_eq · 按运行期编号选择命名屏障](named_barrier_manager_wait_eq.cu)
+  - `NamedBarrierManager::wait_eq` 按运行期编号选择命名屏障
+  - 每次由一个 warp 用运行期编号选择两个屏障之一。分别等待计数 3 和 5，核对两组读值及等待后的计数。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [named_barrier_manager.cu](named_barrier_manager.cu)
+
 - [ ] [PipelineAsync · 用两组屏障管理普通共享内存槽](pipeline_async.cu)
   - `PipelineAsync` full 屏障通知消费者可读, empty 屏障通知生产者可重用槽位.
   - 用 2 个槽交接 3 次. 验证第一次与第三次使用相同槽位, 且每轮读取对应的值.
@@ -156,6 +162,12 @@
   - `GenericBarrier` 全局标志的原子发布与读取保持不变. Sync 策略指定 CTA 内由哪些线程同步.
   - 两个 CTA 各用一个 warp. 生产 warp 写入后发布标志, 消费 warp 等待并逐项核对.
   - 先修 [global_barrier.cu](global_barrier.cu)
+
+- [ ] [GenericBarrier::wait_eq · 等待计数达到指定值并保留计数](global_barrier_wait_eq.cu)
+  - `GenericBarrier::wait_eq` 等待计数达到指定值并保留计数
+  - 一个 warp 将第二个计数从 3 加到 5。连续两次等待 5，核对全部线程读到 5，且第一个计数始终为 7。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [generic_warp_barrier.cu](generic_warp_barrier.cu)
 
 - [ ] [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cluster_barrier_try_wait.cu)
   - `ClusterBarrier::try_wait` 对给定相位发起一次带有限等待的探测并返回是否完成.
