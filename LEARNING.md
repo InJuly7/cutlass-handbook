@@ -1,4 +1,4 @@
-# 学习进度 0/1338
+# 学习进度 0/1342
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -375,7 +375,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/114</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/118</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -435,6 +435,10 @@
 - ⬜ [cute::UMMA::Major · 选择 UMMA 操作数的连续轴](cute/arch/umma_major.cpp)
 - ⬜ [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](cute/arch/sm100_mma_f16bf16_ss.cu)
 - ⬜ [complete_transaction · 扣减屏障等待的事务字节数](cute/arch/complete_transaction.cu)
+- ⬜ [initialize_barrier · 初始化原始共享内存屏障](cute/arch/initialize_barrier.cu)
+- ⬜ [arrive_barrier · 报告一次线程到达](cute/arch/arrive_barrier.cu)
+- ⬜ [wait_barrier · 等待指定奇偶相位完成](cute/arch/wait_barrier.cu)
+- ⬜ [set_barrier_transaction_bytes · 增加待完成字节数并报告到达](cute/arch/set_barrier_transaction_bytes.cu)
 - ⬜ [cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符](cute/arch/descriptor_iterator.cpp)
 - ⬜ [SM100_TMEM_LOAD_16dp256b16x · 16 条数据通道、256 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b16x.cu)
 - ⬜ [SM100_TMEM_LOAD_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b1x.cu)

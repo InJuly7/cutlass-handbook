@@ -306,6 +306,30 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
   - CUDA 目标架构 `sm_90a`
   - 先修 [transaction_barrier.cu](transaction_barrier.cu)
 
+- [ ] [initialize_barrier · 初始化原始共享内存屏障](initialize_barrier.cu)
+  - `initialize_barrier` 以指定到达数初始化一个 64 位共享内存屏障
+  - 到达数设为 32，每个 lane 上报一次，连续两个相位都完成并读回邻居写入的值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fence_barrier_init.cu](fence_barrier_init.cu), [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [arrive_barrier · 报告一次线程到达](arrive_barrier.cu)
+  - `arrive_barrier` 将当前相位的待到达计数减一
+  - 每个 lane 用原始屏障接口各到达一次，连续完成两个相位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fence_barrier_init.cu](fence_barrier_init.cu), [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [wait_barrier · 等待指定奇偶相位完成](wait_barrier.cu)
+  - `wait_barrier` 阻塞到共享内存屏障的指定奇偶相位完成
+  - 分别等待 0 和 1 两个相位，每个 lane 断言邻居已经写入该相位的数据。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fence_barrier_init.cu](fence_barrier_init.cu), [transaction_barrier.cu](transaction_barrier.cu)
+
+- [ ] [set_barrier_transaction_bytes · 增加待完成字节数并报告到达](set_barrier_transaction_bytes.cu)
+  - `set_barrier_transaction_bytes` 以字节数登记异步事务，同时报告一次到达
+  - 每个相位登记并完成 4 字节，等待结束后由整个 warp 核对共享数据。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fence_barrier_init.cu](fence_barrier_init.cu), [transaction_barrier.cu](transaction_barrier.cu), [complete_transaction.cu](complete_transaction.cu)
+
 - [ ] [cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符](descriptor_iterator.cpp)
   - `cute::SM90::GMMA::DescriptorIterator` 解引用得到硬件描述符。偏移沿其低 32 位表示递增。
   - 对同一个起点描述符做两次位置计算，核对地址单位为 16 字节且高位的步长字段保持一致。
