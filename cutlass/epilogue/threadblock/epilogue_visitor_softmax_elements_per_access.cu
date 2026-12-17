@@ -14,7 +14,8 @@
     "Softmax visitor 从原尾处理输出迭代器读取向量宽度，核对两者均为 4 个 FP32 元素。"
   ],
   "prerequisites": [
-    "cutlass.epilogue.threadblock.epilogue_visitor_softmax"
+    "cutlass.epilogue.threadblock.epilogue_visitor_softmax",
+    "cutlass.epilogue.threadblock.output_predicated_tile_iterator_elements_per_access"
   ],
   "cuda_arch": "sm_90a"
 }

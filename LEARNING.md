@@ -1,4 +1,4 @@
-# 学习进度 0/1329
+# 学习进度 0/1331
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1398,7 +1398,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/22</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/24</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1413,7 +1413,9 @@
 - ⬜ [OutputTileIterator::Fragment · 读取尾处理线程图决定的输出片段类型](cutlass/epilogue/threadblock/output_iterator_fragment.cu)
 - ⬜ [SharedLoadIterator · 依输出线程映射读取 epilogue 的共享内存片段](cutlass/epilogue/threadblock/shared_load_iterator.cu)
 - ⬜ [EpilogueBase::WarpCount · 读取尾处理的输出 warp 网格与 K 分片数](cutlass/epilogue/threadblock/epilogue_base_warp_count.cu)
+- ⬜ [Epilogue::kElementsPerAccess · 读取默认尾处理的向量宽度](cutlass/epilogue/threadblock/epilogue_elements_per_access.cu)
 - ⬜ [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](cutlass/epilogue/threadblock/epilogue_visitor_softmax.cu)
+- ⬜ [EpilogueVisitorSoftmax::kElementsPerAccess · 读取 Softmax visitor 的输出向量长度](cutlass/epilogue/threadblock/epilogue_visitor_softmax_elements_per_access.cu)
 - ⬜ [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](cutlass/epilogue/threadblock/epilogue_with_visitor_from_existing_epilogue.cu)
 - ⬜ [EpilogueWithVisitorCallbacks · 将 SM80 输出的 epilogue 数据交换接到回调树](cutlass/epilogue/threadblock/epilogue_with_visitor_callbacks.cu)
 - ⬜ [GemvEpilogueWithScalingFactor · 为 FP4 输出配置逐组缩放](cutlass/epilogue/threadblock/gemv_epilogue_with_scaling_factor.cu)

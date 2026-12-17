@@ -68,11 +68,23 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_gemm_kernel.cu](../../gemm/v2/default_gemm_kernel.cu)
 
+- [ ] [Epilogue::kElementsPerAccess · 读取默认尾处理的向量宽度](epilogue_elements_per_access.cu)
+  - `Epilogue::kElementsPerAccess` 读取默认尾处理的向量宽度
+  - 用 SM80 默认 TensorOp 尾处理核对 Epilogue 与 OutputTileIterator 公开的向量宽度均为 4。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [epilogue_base_warp_count.cu](epilogue_base_warp_count.cu), [output_predicated_tile_iterator_elements_per_access.cu](output_predicated_tile_iterator_elements_per_access.cu)
+
 - [ ] [EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和](epilogue_visitor_softmax.cu)
   - `EpilogueVisitorSoftmax` 在 epilogue 中同时写出 GEMM 值及行最大值和指数和
   - 单个 warp 调用 visitor 的行、步与片段回调，逐项验证 4×32 GEMM 片段，并独立核对每行最大值和指数和。
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_gemm_kernel.cu](../../gemm/v2/default_gemm_kernel.cu), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../../gemm/gemm_shape.cu), [linear_combination.cu](../../gemm/linear_combination.cu), [tensor_op.cu](../../gemm/tensor_op.cu), [op_multiply_add.cu](../../gemm/op_multiply_add.cu), [scale_type.cu](../../gemm/scale_type.cu), [sm80.cpp](../../gemm/sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp), [ev_visit.cu](../ev_visit.cu)
+
+- [ ] [EpilogueVisitorSoftmax::kElementsPerAccess · 读取 Softmax visitor 的输出向量长度](epilogue_visitor_softmax_elements_per_access.cu)
+  - `EpilogueVisitorSoftmax::kElementsPerAccess` 读取 Softmax visitor 的输出向量长度
+  - Softmax visitor 从原尾处理输出迭代器读取向量宽度，核对两者均为 4 个 FP32 元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [epilogue_visitor_softmax.cu](epilogue_visitor_softmax.cu), [output_predicated_tile_iterator_elements_per_access.cu](output_predicated_tile_iterator_elements_per_access.cu)
 
 - [ ] [EpilogueWithVisitorFromExistingEpilogue · 把旧式 GEMM 的尾处理改接到 visitor](epilogue_with_visitor_from_existing_epilogue.cu)
   - `EpilogueWithVisitorFromExistingEpilogue` 把旧式 GEMM 的尾处理改接到 visitor

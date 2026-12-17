@@ -14,7 +14,8 @@
     "用 SM80 默认 TensorOp 尾处理核对 Epilogue 与 OutputTileIterator 公开的向量宽度均为 4。"
   ],
   "prerequisites": [
-    "cutlass.epilogue.threadblock.epilogue_base_warp_count"
+    "cutlass.epilogue.threadblock.epilogue_base_warp_count",
+    "cutlass.epilogue.threadblock.output_predicated_tile_iterator_elements_per_access"
   ],
   "cuda_arch": "sm_90a"
 }

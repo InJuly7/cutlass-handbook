@@ -25674,6 +25674,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.epilogue_elements_per_access",
+    "learned": false,
+    "title": "Epilogue::kElementsPerAccess · 读取默认尾处理的向量宽度",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Epilogue::kElementsPerAccess": "读取默认尾处理的向量宽度"
+    },
+    "knowledge_points": [
+      "用 SM80 默认 TensorOp 尾处理核对 Epilogue 与 OutputTileIterator 公开的向量宽度均为 4。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.epilogue_base_warp_count",
+      "cutlass.epilogue.threadblock.output_predicated_tile_iterator_elements_per_access"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.epilogue_visitor_softmax",
     "learned": false,
     "title": "EpilogueVisitorSoftmax · 在 epilogue 中同时写出 GEMM 值及行最大值和指数和",
@@ -25698,6 +25718,26 @@
       "cutlass.gemm.sm80",
       "cutlass.numeric.half_t",
       "cutlass.epilogue.ev_visit"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.epilogue_visitor_softmax_elements_per_access",
+    "learned": false,
+    "title": "EpilogueVisitorSoftmax::kElementsPerAccess · 读取 Softmax visitor 的输出向量长度",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EpilogueVisitorSoftmax::kElementsPerAccess": "读取 Softmax visitor 的输出向量长度"
+    },
+    "knowledge_points": [
+      "Softmax visitor 从原尾处理输出迭代器读取向量宽度，核对两者均为 4 个 FP32 元素。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.epilogue_visitor_softmax",
+      "cutlass.epilogue.threadblock.output_predicated_tile_iterator_elements_per_access"
     ],
     "cuda_arch": "sm_90a"
   },
