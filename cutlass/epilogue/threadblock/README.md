@@ -20,6 +20,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [output_tile_optimal_thread_map_iterations.cu](output_tile_optimal_thread_map_iterations.cu)
 
+- [ ] [OutputTileOptimalThreadMap::kThreads · 读取尾处理输出线程图的参与线程数](output_tile_optimal_thread_map_threads.cu)
+  - `OutputTileOptimalThreadMap::kThreads` 读取尾处理输出线程图的参与线程数
+  - 固定 32×32 warp tile，分别用 32×32 和 64×64 的 CTA tile，核对输出线程图为每个 warp 分配 32 个线程。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [output_tile_optimal_thread_map_delta.cu](output_tile_optimal_thread_map_delta.cu)
+
 - [ ] [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](predicated_tile_iterator_params.cu)
   - `PredicatedTileIteratorParams` 由 epilogue 输出线程图计算字节推进量
   - 用 640 字节 pitch 对照行、组和整 tile 推进量，确认组增量扣除已完成的行访问。

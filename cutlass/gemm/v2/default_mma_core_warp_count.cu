@@ -14,7 +14,8 @@
     "用 128×64×64 CTA tile 和 32×64×32 warp tile 核对 (4,1,2) 及总线程数。"
   ],
   "prerequisites": [
-    "cutlass.gemm.v2.default_mma_core"
+    "cutlass.gemm.v2.default_mma_core",
+    "cutlass.gemm.v2.default_mma_core_threads"
   ],
   "cuda_arch": "sm_90a"
 }

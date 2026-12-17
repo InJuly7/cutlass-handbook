@@ -61,6 +61,11 @@
   - FP16 线程图每次访问 8 个元素，UINT8 线程图每次访问 16 个元素，两种访问各占 16 字节。
   - 先修 [pitch_linear_warp_raked_thread_map.cpp](pitch_linear_warp_raked_thread_map.cpp), [half_t.cpp](../numeric/half_t.cpp)
 
+- [ ] [PitchLinearWarpRakedThreadMap::kThreads · 读取 warp-raked 线程图的参与线程数](pitch_linear_warp_raked_thread_map_threads.cpp)
+  - `PitchLinearWarpRakedThreadMap::kThreads` 读取 warp-raked 线程图的参与线程数
+  - 对同一 tile 构造单 warp 和四 warp 的线程图，核对公开线程数分别是 32 和 128。
+  - 先修 [pitch_linear_warp_raked_thread_map_elements_per_access.cpp](pitch_linear_warp_raked_thread_map_elements_per_access.cpp)
+
 - [ ] [TransposePitchLinearThreadMap · 重排交错布局的线程访问](transpose_pitch_linear_thread_map.cpp)
   - `TransposePitchLinearThreadMap` 交换既有线程映射的连续轴与跨步轴访问次数，并用新 lane 网格计算偏移
   - 转置前每线程访问两个连续向量。转换为共享内存线程映射后，每线程访问两个跨步向量。

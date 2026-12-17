@@ -189,11 +189,17 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_mma_tensor_op.cu](default_mma_tensor_op.cu), [tensor_op.cu](../tensor_op.cu)
 
+- [ ] [DefaultMmaCore::kThreads · 读取经典 GEMM 主循环的线程数](default_mma_core_threads.cu)
+  - `DefaultMmaCore::kThreads` 读取经典 GEMM 主循环的线程数
+  - 将线程块 tile 分为 2×2×2 个 warp tile，核对 SM75 的双缓冲和 SM80 的多级流水线均有 256 个参与线程。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu)
+
 - [ ] [DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数](default_mma_core_warp_count.cu)
   - `DefaultMmaCore::WarpCount` 读取经典 GEMM 配置的 MNK warp 数
   - 用 128×64×64 CTA tile 和 32×64×32 warp tile 核对 (4,1,2) 及总线程数。
   - CUDA 目标架构 `sm_90a`
-  - 先修 [default_mma_core.cu](default_mma_core.cu)
+  - 先修 [default_mma_core.cu](default_mma_core.cu), [default_mma_core_threads.cu](default_mma_core_threads.cu)
 
 - [ ] [DefaultMmaCore::MmaPolicy · 取出经典主循环的 warp 策略](default_mma_core_mma_policy.cu)
   - `DefaultMmaCore::MmaPolicy` 取得配置选定的 warp 级乘加算子及其 K 轴分区策略。

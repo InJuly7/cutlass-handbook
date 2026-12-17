@@ -1,4 +1,4 @@
-# 学习进度 0/1331
+# 学习进度 0/1334
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -652,7 +652,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/21</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/22</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -666,6 +666,7 @@
 - ⬜ [PredicatedTileAccessIterator::AccessType · 读取一次向量访问的元素类型和对齐](cutlass/transform/tile_access_iterator_access_type.cu)
 - ⬜ [PitchLinearWarpRakedThreadMap · 用二维 lane 网格分配向量访问](cutlass/transform/pitch_linear_warp_raked_thread_map.cpp)
 - ⬜ [PitchLinearWarpRakedThreadMap::kElementsPerAccess · 读取每次向量访问的元素数](cutlass/transform/pitch_linear_warp_raked_thread_map_elements_per_access.cpp)
+- ⬜ [PitchLinearWarpRakedThreadMap::kThreads · 读取 warp-raked 线程图的参与线程数](cutlass/transform/pitch_linear_warp_raked_thread_map_threads.cpp)
 - ⬜ [TransposePitchLinearThreadMap · 重排交错布局的线程访问](cutlass/transform/transpose_pitch_linear_thread_map.cpp)
 - ⬜ [RegularTileIterator · 用一个 warp 在规则 tile 与共享内存之间传入传出片段](cutlass/transform/regular_tile_iterator.cu)
 - ⬜ [RegularTileIterator::add_tile_offset · 沿连续和跨距坐标移动规则 tile](cutlass/transform/regular_tile_iterator_add_tile_offset.cu)
@@ -1332,7 +1333,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/59</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/60</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1367,6 +1368,7 @@
 - ⬜ [GemmGroupedProblemVisitor · 在设备端把全局 tile 序号映射到分组问题](cutlass/gemm/v2/grouped_problem_visitor.cu)
 - ⬜ [DefaultMmaTensorOp · 从指令 tile 选择整 warp 的 MMA 类型](cutlass/gemm/v2/default_mma_tensor_op.cu)
 - ⬜ [DefaultMmaCore · 由分块和操作数布局生成共享迭代器与 warp 策略](cutlass/gemm/v2/default_mma_core.cu)
+- ⬜ [DefaultMmaCore::kThreads · 读取经典 GEMM 主循环的线程数](cutlass/gemm/v2/default_mma_core_threads.cu)
 - ⬜ [DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数](cutlass/gemm/v2/default_mma_core_warp_count.cu)
 - ⬜ [DefaultMmaCore::MmaPolicy · 取出经典主循环的 warp 策略](cutlass/gemm/v2/default_mma_core_mma_policy.cu)
 - ⬜ [DefaultMmaCore::SmemIteratorB · 取出写入共享内存的 B 迭代器](cutlass/gemm/v2/default_mma_core_smem_iterator_b.cu)
@@ -1398,13 +1400,14 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/24</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/25</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
 - ⬜ [make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述](cutlass/epilogue/threadblock/make_output_tile_thread_map_desc.cu)
 - ⬜ [OutputTileOptimalThreadMap::Iterations · 读出尾处理每线程的分轴访问次数](cutlass/epilogue/threadblock/output_tile_optimal_thread_map_iterations.cu)
 - ⬜ [OutputTileOptimalThreadMap::Delta · 读取尾处理向量访问的坐标步距](cutlass/epilogue/threadblock/output_tile_optimal_thread_map_delta.cu)
+- ⬜ [OutputTileOptimalThreadMap::kThreads · 读取尾处理输出线程图的参与线程数](cutlass/epilogue/threadblock/output_tile_optimal_thread_map_threads.cu)
 - ⬜ [PredicatedTileIteratorParams · 由 epilogue 输出线程图计算字节推进量](cutlass/epilogue/threadblock/predicated_tile_iterator_params.cu)
 - ⬜ [cutlass::epilogue::threadblock::PredicatedTileIterator · 按 epilogue 线程图只写有效的输出矩阵区域](cutlass/epilogue/threadblock/output_predicated_tile_iterator.cu)
 - ⬜ [OutputTileIterator::ThreadMap · 取回尾处理输出迭代器的线程图](cutlass/epilogue/threadblock/output_predicated_tile_iterator_thread_map.cu)

@@ -11635,6 +11635,24 @@
     ]
   },
   {
+    "id": "cutlass.transform.pitch_linear_warp_raked_thread_map_threads",
+    "learned": false,
+    "title": "PitchLinearWarpRakedThreadMap::kThreads · 读取 warp-raked 线程图的参与线程数",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "PitchLinearWarpRakedThreadMap::kThreads": "读取 warp-raked 线程图的参与线程数"
+    },
+    "knowledge_points": [
+      "对同一 tile 构造单 warp 和四 warp 的线程图，核对公开线程数分别是 32 和 128。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.pitch_linear_warp_raked_thread_map_elements_per_access"
+    ]
+  },
+  {
     "id": "cutlass.transform.transpose_pitch_linear_thread_map",
     "learned": false,
     "title": "TransposePitchLinearThreadMap · 重排交错布局的线程访问",
@@ -24829,6 +24847,25 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.default_mma_core_threads",
+    "learned": false,
+    "title": "DefaultMmaCore::kThreads · 读取经典 GEMM 主循环的线程数",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore::kThreads": "读取经典 GEMM 主循环的线程数"
+    },
+    "knowledge_points": [
+      "将线程块 tile 分为 2×2×2 个 warp tile，核对 SM75 的双缓冲和 SM80 的多级流水线均有 256 个参与线程。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.v2.default_mma_core_warp_count",
     "learned": false,
     "title": "DefaultMmaCore::WarpCount · 读取经典 GEMM 配置的 MNK warp 数",
@@ -24843,7 +24880,8 @@
       "用 128×64×64 CTA tile 和 32×64×32 warp tile 核对 (4,1,2) 及总线程数。"
     ],
     "prerequisites": [
-      "cutlass.gemm.v2.default_mma_core"
+      "cutlass.gemm.v2.default_mma_core",
+      "cutlass.gemm.v2.default_mma_core_threads"
     ],
     "cuda_arch": "sm_90a"
   },
@@ -25512,6 +25550,25 @@
     ],
     "prerequisites": [
       "cutlass.epilogue.threadblock.output_tile_optimal_thread_map_iterations"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.output_tile_optimal_thread_map_threads",
+    "learned": false,
+    "title": "OutputTileOptimalThreadMap::kThreads · 读取尾处理输出线程图的参与线程数",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OutputTileOptimalThreadMap::kThreads": "读取尾处理输出线程图的参与线程数"
+    },
+    "knowledge_points": [
+      "固定 32×32 warp tile，分别用 32×32 和 64×64 的 CTA tile，核对输出线程图为每个 warp 分配 32 个线程。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.output_tile_optimal_thread_map_delta"
     ],
     "cuda_arch": "sm_90a"
   },
