@@ -678,6 +678,26 @@ Blackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。
   - 检查 64 位描述符的 16 字节地址单位、两个步长字段以及最高 3 位的布局编码.
   - 先修 无
 
+- [ ] [UMMA::smem_desc · 标记 UMMA 共享内存操作数的连续轴](umma_smem_desc_tag.cpp)
+  - `UMMA::smem_desc` 以连续轴为模板参数标记共享内存操作数，其值保留描述符迭代器接口
+  - K 连续与 MN 连续是不同的标记类型。两者解引用都返回 SmemDescriptor，描述符存储本身保持 64 位。
+  - 先修 [umma_major.cpp](umma_major.cpp), [umma_smem_descriptor.cpp](umma_smem_descriptor.cpp)
+
+- [ ] [UMMA::tmem_frg_1sm · 构造单 SM 的 Tensor Memory 片段类型](umma_tmem_frg_1sm.cpp)
+  - `UMMA::tmem_frg_1sm` 为一个 SM 描述 TMEM 片段的逻辑元素类型、存储类型和布局构造方式
+  - 把一个逻辑 64×16 的 half_t 片段表示为 TMEM 张量。张量类型保留 half_t 元素类型。
+  - 先修 [is_tmem.cpp](../tensor/is_tmem.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [value_type.cpp](../tensor/value_type.cpp)
+
+- [ ] [UMMA::TmemAllocMode · 为 Tensor Memory 片段选择分配模式](umma_tmem_alloc_mode.cpp)
+  - `UMMA::TmemAllocMode` 选择允许或禁止半分区交错的 TMEM 布局策略
+  - 1SM 片段默认使用 Interleaved。显式指定 NonInterleaved 会得到另一个片段类型，用于不能交错的 A 布局。
+  - 先修 [umma_tmem_frg_1sm.cpp](umma_tmem_frg_1sm.cpp)
+
+- [ ] [UMMA::tmem_frg_base · 识别 Tensor Memory 片段类型](umma_tmem_frg_base.cpp)
+  - `UMMA::tmem_frg_base` 通过公共基类判断片段是否描述 Tensor Memory 的操作数
+  - 单 SM 的 TMEM 片段继承这个标记。共享内存操作数的描述符类型不继承该标记。
+  - 先修 [umma_tmem_frg_1sm.cpp](umma_tmem_frg_1sm.cpp), [umma_smem_desc_tag.cpp](umma_smem_desc_tag.cpp)
+
 - [ ] [InstrDescriptor · 存放 UMMA 指令的 32 位配置](umma_instr_descriptor.cpp)
   - `InstrDescriptor` 存放 UMMA 指令的 32 位配置
   - 设置 M、N 和输出格式字段, 核对它们落在 32 位指令配置的指定位置.

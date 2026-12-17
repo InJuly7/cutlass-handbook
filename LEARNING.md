@@ -1,4 +1,4 @@
-# 学习进度 0/1348
+# 学习进度 0/1355
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -244,7 +244,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/130</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/131</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -270,6 +270,7 @@
 - ⬜ [MMA_Atom · 读取乘加原子需要的线程数](cute/atom/mma_atom.cpp)
 - ⬜ [make_tiled_mma · 从单个原子构造乘加计划](cute/atom/make_tiled_mma.cpp)
 - ⬜ [TiledMMA · 从返回值推导乘加计划类型](cute/atom/tiled_mma.cpp)
+- ⬜ [TiledMMA::AtomLayoutC_TV · 读取累加原子的线程和值布局](cute/atom/tiled_mma_atom_layout_c_tv.cpp)
 - ⬜ [tile_size · 读取三个轴的覆盖范围](cute/atom/tile_size.cpp)
 - ⬜ [print · 查看乘加布局](cute/atom/print.cpp)
 - ⬜ [print_latex · 绘制线程和值的分块映射](cute/atom/print_latex.cpp)
@@ -381,7 +382,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/118</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/122</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -495,6 +496,10 @@
 - ⬜ [cute::UMMA::ScaleIn · 指定 UMMA 输入的正负号](cute/arch/umma_scale_in.cpp)
 - ⬜ [cute::UMMA::Saturate · 指定 UMMA 整数累加的饱和开关](cute/arch/umma_saturate.cpp)
 - ⬜ [SmemDescriptor · 描述 UMMA 共享内存矩阵](cute/arch/umma_smem_descriptor.cpp)
+- ⬜ [UMMA::smem_desc · 标记 UMMA 共享内存操作数的连续轴](cute/arch/umma_smem_desc_tag.cpp)
+- ⬜ [UMMA::tmem_frg_1sm · 构造单 SM 的 Tensor Memory 片段类型](cute/arch/umma_tmem_frg_1sm.cpp)
+- ⬜ [UMMA::TmemAllocMode · 为 Tensor Memory 片段选择分配模式](cute/arch/umma_tmem_alloc_mode.cpp)
+- ⬜ [UMMA::tmem_frg_base · 识别 Tensor Memory 片段类型](cute/arch/umma_tmem_frg_base.cpp)
 - ⬜ [InstrDescriptor · 存放 UMMA 指令的 32 位配置](cute/arch/umma_instr_descriptor.cpp)
 - ⬜ [InstrDescriptorBlockScaled · 存放含缩放因子配置的 UMMA 指令描述符](cute/arch/umma_instr_descriptor_block_scaled.cpp)
 - ⬜ [make_instr_desc · 构造普通 UMMA 指令描述符](cute/arch/make_instr_desc.cpp)
@@ -815,7 +820,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/109</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/111</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -926,8 +931,10 @@
 - ⬜ [SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵](cute/gmma/stsm_transpose_x1.cu)
 - ⬜ [rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA](cute/gmma/rs_op_selector.cpp)
 - ⬜ [cute::GMMA::ScaleIn · 为 Hopper GMMA 选择输入的正负号](cute/gmma/scale_in.cpp)
-- ⬜ [TiledMMA::FrgTypeA · 检查 Hopper A 片段的存储形式](cute/gmma/tiled_mma_frg_type_a.cpp)
-- ⬜ [TiledMMA::FrgTypeB · 检查 Hopper B 片段的存储形式](cute/gmma/tiled_mma_frg_type_b.cpp)
+- ⬜ [GMMA::ALayout_64x16 · 读取 Hopper 寄存器 A 的分布](cute/gmma/alayout_64x16.cpp)
+- ⬜ [TiledMMA::AtomLayoutA_TV · 核对 Hopper 寄存器 A 的映射](cute/gmma/tiled_mma_atom_layout_a_tv.cpp)
+- ⬜ [TiledMMA::FrgTypeA · 检查 A 片段的存储形式](cute/gmma/tiled_mma_frg_type_a.cpp)
+- ⬜ [TiledMMA::FrgTypeB · 检查 B 片段的存储形式](cute/gmma/tiled_mma_frg_type_b.cpp)
 
 </details>
 

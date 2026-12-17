@@ -798,12 +798,24 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
   - 同一寄存器输入 GMMA 改变 A 的 ScaleIn 后生成不同的指令类型, 默认值等同于 One.
   - 先修 [rs_op_selector.cpp](rs_op_selector.cpp)
 
-- [ ] [TiledMMA::FrgTypeA · 检查 Hopper A 片段的存储形式](tiled_mma_frg_type_a.cpp)
-  - `TiledMMA::FrgTypeA` 检查 Hopper A 片段的存储形式
-  - SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。
-  - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [mma_64x16x16_f32f16f16_ss.cu](mma_64x16x16_f32f16f16_ss.cu), [mma_64x16x16_f32f16f16_rs.cu](mma_64x16x16_f32f16f16_rs.cu), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp)
+- [ ] [GMMA::ALayout_64x16 · 读取 Hopper 寄存器 A 的分布](alayout_64x16.cpp)
+  - `GMMA::ALayout_64x16` 把寄存器 A 的 warpgroup 线程和值映射到 64×16 输入 tile 的元素偏移
+  - 128 个线程各持有八个值。线程 1 的第一个值偏移为 128，线程 0 的第二个值偏移为 64。
+  - 先修 [size.cpp](../layout/size.cpp)
 
-- [ ] [TiledMMA::FrgTypeB · 检查 Hopper B 片段的存储形式](tiled_mma_frg_type_b.cpp)
-  - `TiledMMA::FrgTypeB` 检查 Hopper B 片段的存储形式
+- [ ] [TiledMMA::AtomLayoutA_TV · 核对 Hopper 寄存器 A 的映射](tiled_mma_atom_layout_a_tv.cpp)
+  - `TiledMMA::AtomLayoutA_TV` 从分块乘加读取原子 A 的线程和值布局
+  - 64×64×16 FP16 寄存器 A 的分块乘加保留 128×8 的原子布局，类型等于 GMMA::ALayout_64x16。
+  - 先修 [tiled_mma.cpp](../atom/tiled_mma.cpp), [alayout_64x16.cpp](alayout_64x16.cpp), [major.cpp](major.cpp), [mma_64x64x16_f32f16f16_rs.cu](mma_64x64x16_f32f16f16_rs.cu)
+
+- [ ] [TiledMMA::FrgTypeA · 检查 A 片段的存储形式](tiled_mma_frg_type_a.cpp)
+  - `TiledMMA::FrgTypeA` 读取由 MMA traits 决定的 A 片段类型
+  - SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。
+  - Blackwell SM100 的 SS 使用共享内存描述符，TS 的 A 使用 Tensor Memory 片段。SM120 的 E2M1 输入以 uint8_t 保存 A 片段。
+  - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [mma_64x16x16_f32f16f16_ss.cu](mma_64x16x16_f32f16f16_ss.cu), [mma_64x16x16_f32f16f16_rs.cu](mma_64x16x16_f32f16f16_rs.cu), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp), [umma_major.cpp](../arch/umma_major.cpp), [sm100_mma_f16bf16_ss.cu](../arch/sm100_mma_f16bf16_ss.cu), [sm100_mma_f16bf16_ts.cu](../arch/sm100_mma_f16bf16_ts.cu), [sm120_16x8x32_tn.cu](../arch/sm120_16x8x32_tn.cu), [umma_tmem_frg_base.cpp](../arch/umma_tmem_frg_base.cpp)
+
+- [ ] [TiledMMA::FrgTypeB · 检查 B 片段的存储形式](tiled_mma_frg_type_b.cpp)
+  - `TiledMMA::FrgTypeB` 读取由 MMA traits 决定的 B 片段类型
   - Hopper GMMA 的 SS 与 RS 都通过描述符读取 B，改变 A 的来源不会改变 B 的片段类型。
-  - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [mma_64x16x16_f32f16f16_ss.cu](mma_64x16x16_f32f16f16_ss.cu), [mma_64x16x16_f32f16f16_rs.cu](mma_64x16x16_f32f16f16_rs.cu), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp)
+  - SM100 SS 与 TS 的 B 继续使用共享内存描述符。SM120 的 E2M1 操作以 uint8_t 保存 B 片段。
+  - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [mma_64x16x16_f32f16f16_ss.cu](mma_64x16x16_f32f16f16_ss.cu), [mma_64x16x16_f32f16f16_rs.cu](mma_64x16x16_f32f16f16_rs.cu), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp), [umma_major.cpp](../arch/umma_major.cpp), [sm100_mma_f16bf16_ss.cu](../arch/sm100_mma_f16bf16_ss.cu), [sm100_mma_f16bf16_ts.cu](../arch/sm100_mma_f16bf16_ts.cu), [sm120_16x8x32_tn.cu](../arch/sm120_16x8x32_tn.cu)

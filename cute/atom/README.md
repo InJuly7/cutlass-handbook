@@ -117,6 +117,11 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 静态计划可以按类型重新构造. 一个 warp 仍有 32 个线程, 不会因构造对象而启动设备计算.
   - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp)
 
+- [ ] [TiledMMA::AtomLayoutC_TV · 读取累加原子的线程和值布局](tiled_mma_atom_layout_c_tv.cpp)
+  - `TiledMMA::AtomLayoutC_TV` 返回累加原子内从逻辑线程和值到输出元素偏移的布局
+  - SM80 16×8 乘加的原子布局使用 32 线程，每线程持有四个输出值，同一行由四个 lane 分工。
+  - 先修 [tiled_mma.cpp](tiled_mma.cpp), [sm80_mma.cpp](sm80_mma.cpp)
+
 - [ ] [tile_size · 读取三个轴的覆盖范围](tile_size.cpp)
   - `tile_size` 读取乘加布局在指定轴上覆盖的元素数
   - 一个 warp 覆盖 16×8 的输出和长度 16 的归约轴.

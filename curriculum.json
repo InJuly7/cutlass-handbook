@@ -268,6 +268,7 @@
       "mma_atom.cpp",
       "make_tiled_mma.cpp",
       "tiled_mma.cpp",
+      "tiled_mma_atom_layout_c_tv.cpp",
       "tile_size.cpp",
       "print.cpp",
       "print_latex.cpp",
@@ -493,6 +494,10 @@
       "umma_scale_in.cpp",
       "umma_saturate.cpp",
       "umma_smem_descriptor.cpp",
+      "umma_smem_desc_tag.cpp",
+      "umma_tmem_frg_1sm.cpp",
+      "umma_tmem_alloc_mode.cpp",
+      "umma_tmem_frg_base.cpp",
       "umma_instr_descriptor.cpp",
       "umma_instr_descriptor_block_scaled.cpp",
       "make_instr_desc.cpp",
@@ -924,6 +929,8 @@
       "stsm_transpose_x1.cu",
       "rs_op_selector.cpp",
       "scale_in.cpp",
+      "alayout_64x16.cpp",
+      "tiled_mma_atom_layout_a_tv.cpp",
       "tiled_mma_frg_type_a.cpp",
       "tiled_mma_frg_type_b.cpp"
     ]

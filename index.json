@@ -4378,6 +4378,25 @@
     ]
   },
   {
+    "id": "cute.atom.tiled_mma_atom_layout_c_tv",
+    "learned": false,
+    "title": "TiledMMA::AtomLayoutC_TV · 读取累加原子的线程和值布局",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TiledMMA::AtomLayoutC_TV": "返回累加原子内从逻辑线程和值到输出元素偏移的布局"
+    },
+    "knowledge_points": [
+      "SM80 16×8 乘加的原子布局使用 32 线程，每线程持有四个输出值，同一行由四个 lane 分工。"
+    ],
+    "prerequisites": [
+      "cute.atom.tiled_mma",
+      "cute.atom.sm80_mma"
+    ]
+  },
+  {
     "id": "cute.atom.tile_size",
     "learned": false,
     "title": "tile_size · 读取三个轴的覆盖范围",
@@ -8937,6 +8956,82 @@
       "检查 64 位描述符的 16 字节地址单位、两个步长字段以及最高 3 位的布局编码."
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cute.arch.umma_smem_desc_tag",
+    "learned": false,
+    "title": "UMMA::smem_desc · 标记 UMMA 共享内存操作数的连续轴",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "UMMA::smem_desc": "以连续轴为模板参数标记共享内存操作数，其值保留描述符迭代器接口"
+    },
+    "knowledge_points": [
+      "K 连续与 MN 连续是不同的标记类型。两者解引用都返回 SmemDescriptor，描述符存储本身保持 64 位。"
+    ],
+    "prerequisites": [
+      "cute.arch.umma_major",
+      "cute.arch.umma_smem_descriptor"
+    ]
+  },
+  {
+    "id": "cute.arch.umma_tmem_frg_1sm",
+    "learned": false,
+    "title": "UMMA::tmem_frg_1sm · 构造单 SM 的 Tensor Memory 片段类型",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "UMMA::tmem_frg_1sm": "为一个 SM 描述 TMEM 片段的逻辑元素类型、存储类型和布局构造方式"
+    },
+    "knowledge_points": [
+      "把一个逻辑 64×16 的 half_t 片段表示为 TMEM 张量。张量类型保留 half_t 元素类型。"
+    ],
+    "prerequisites": [
+      "cute.tensor.is_tmem",
+      "cute.tensor.make_tensor",
+      "cute.tensor.value_type"
+    ]
+  },
+  {
+    "id": "cute.arch.umma_tmem_alloc_mode",
+    "learned": false,
+    "title": "UMMA::TmemAllocMode · 为 Tensor Memory 片段选择分配模式",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "UMMA::TmemAllocMode": "选择允许或禁止半分区交错的 TMEM 布局策略"
+    },
+    "knowledge_points": [
+      "1SM 片段默认使用 Interleaved。显式指定 NonInterleaved 会得到另一个片段类型，用于不能交错的 A 布局。"
+    ],
+    "prerequisites": [
+      "cute.arch.umma_tmem_frg_1sm"
+    ]
+  },
+  {
+    "id": "cute.arch.umma_tmem_frg_base",
+    "learned": false,
+    "title": "UMMA::tmem_frg_base · 识别 Tensor Memory 片段类型",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "UMMA::tmem_frg_base": "通过公共基类判断片段是否描述 Tensor Memory 的操作数"
+    },
+    "knowledge_points": [
+      "单 SM 的 TMEM 片段继承这个标记。共享内存操作数的描述符类型不继承该标记。"
+    ],
+    "prerequisites": [
+      "cute.arch.umma_tmem_frg_1sm",
+      "cute.arch.umma_smem_desc_tag"
+    ]
   },
   {
     "id": "cute.arch.umma_instr_descriptor",
@@ -16505,47 +16600,97 @@
     ]
   },
   {
-    "id": "cute.gmma.tiled_mma_frg_type_a",
+    "id": "cute.gmma.alayout_64x16",
     "learned": false,
-    "title": "TiledMMA::FrgTypeA · 检查 Hopper A 片段的存储形式",
+    "title": "GMMA::ALayout_64x16 · 读取 Hopper 寄存器 A 的分布",
     "standard": "c++17",
     "section": "cute/gmma",
     "kind": "host",
     "lesson": "primitive",
     "primitives": {
-      "TiledMMA::FrgTypeA": "检查 Hopper A 片段的存储形式"
+      "GMMA::ALayout_64x16": "把寄存器 A 的 warpgroup 线程和值映射到 64×16 输入 tile 的元素偏移"
     },
     "knowledge_points": [
-      "SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。"
+      "128 个线程各持有八个值。线程 1 的第一个值偏移为 128，线程 0 的第二个值偏移为 64。"
+    ],
+    "prerequisites": [
+      "cute.layout.size"
+    ]
+  },
+  {
+    "id": "cute.gmma.tiled_mma_atom_layout_a_tv",
+    "learned": false,
+    "title": "TiledMMA::AtomLayoutA_TV · 核对 Hopper 寄存器 A 的映射",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TiledMMA::AtomLayoutA_TV": "从分块乘加读取原子 A 的线程和值布局"
+    },
+    "knowledge_points": [
+      "64×64×16 FP16 寄存器 A 的分块乘加保留 128×8 的原子布局，类型等于 GMMA::ALayout_64x16。"
+    ],
+    "prerequisites": [
+      "cute.atom.tiled_mma",
+      "cute.gmma.alayout_64x16",
+      "cute.gmma.major",
+      "cute.gmma.mma_64x64x16_f32f16f16_rs"
+    ]
+  },
+  {
+    "id": "cute.gmma.tiled_mma_frg_type_a",
+    "learned": false,
+    "title": "TiledMMA::FrgTypeA · 检查 A 片段的存储形式",
+    "standard": "c++17",
+    "section": "cute/gmma",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TiledMMA::FrgTypeA": "读取由 MMA traits 决定的 A 片段类型"
+    },
+    "knowledge_points": [
+      "SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。",
+      "Blackwell SM100 的 SS 使用共享内存描述符，TS 的 A 使用 Tensor Memory 片段。SM120 的 E2M1 输入以 uint8_t 保存 A 片段。"
     ],
     "prerequisites": [
       "cute.atom.make_tiled_mma",
       "cute.gmma.mma_64x16x16_f32f16f16_ss",
       "cute.gmma.mma_64x16x16_f32f16f16_rs",
       "cute.arch.descriptor_iterator",
-      "cute.atom.tiled_mma"
+      "cute.atom.tiled_mma",
+      "cute.arch.umma_major",
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.sm100_mma_f16bf16_ts",
+      "cute.arch.sm120_16x8x32_tn",
+      "cute.arch.umma_tmem_frg_base"
     ]
   },
   {
     "id": "cute.gmma.tiled_mma_frg_type_b",
     "learned": false,
-    "title": "TiledMMA::FrgTypeB · 检查 Hopper B 片段的存储形式",
+    "title": "TiledMMA::FrgTypeB · 检查 B 片段的存储形式",
     "standard": "c++17",
     "section": "cute/gmma",
     "kind": "host",
     "lesson": "primitive",
     "primitives": {
-      "TiledMMA::FrgTypeB": "检查 Hopper B 片段的存储形式"
+      "TiledMMA::FrgTypeB": "读取由 MMA traits 决定的 B 片段类型"
     },
     "knowledge_points": [
-      "Hopper GMMA 的 SS 与 RS 都通过描述符读取 B，改变 A 的来源不会改变 B 的片段类型。"
+      "Hopper GMMA 的 SS 与 RS 都通过描述符读取 B，改变 A 的来源不会改变 B 的片段类型。",
+      "SM100 SS 与 TS 的 B 继续使用共享内存描述符。SM120 的 E2M1 操作以 uint8_t 保存 B 片段。"
     ],
     "prerequisites": [
       "cute.atom.make_tiled_mma",
       "cute.gmma.mma_64x16x16_f32f16f16_ss",
       "cute.gmma.mma_64x16x16_f32f16f16_rs",
       "cute.arch.descriptor_iterator",
-      "cute.atom.tiled_mma"
+      "cute.atom.tiled_mma",
+      "cute.arch.umma_major",
+      "cute.arch.sm100_mma_f16bf16_ss",
+      "cute.arch.sm100_mma_f16bf16_ts",
+      "cute.arch.sm120_16x8x32_tn"
     ]
   },
   {
