@@ -182,6 +182,11 @@
   - 构造 (5, 2) 的位置，核对两轴的读写不会互相影响。
   - 先修 无
 
+- [ ] [TensorOpMultiplicand · 用异或重排共享内存的向量槽](tensor_op_multiplicand.cpp)
+  - `TensorOpMultiplicand` 在一个 64×8 FP16 共享内存分块内，以所在行对连续方向的 128 位向量编号做异或。
+  - 核对 512 个元素的偏移和一一映射。一个向量内的 8 个半精度元素保持相邻。
+  - 先修 [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
 - [ ] [NoPermute · 用标记保留基础矩阵寻址](no_permute.cu)
   - `NoPermute` 用标记保留基础矩阵寻址
   - 模板收到 NoPermute 时直接使用行主序步长。两处坐标按原始行距得到不同偏移。
@@ -191,6 +196,56 @@
   - `Tensor4DPermute0213RowMajor` 交换四维分解的两个中间轴
   - 将 4×6 矩阵分解成 2×2×3×2，重排后按 6×4 行主序寻址。核对每个坐标及两种坐标接口。
   - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [Tensor4DPermute0213ColumnMajor · 按列主序交换四维张量的中间轴](tensor_4d_permute_0213_column_major.cu)
+  - `Tensor4DPermute0213ColumnMajor` 把矩阵坐标拆成四轴，交换轴 1 和轴 2，再以列主序计算目标偏移。
+  - 核对 4×12 源矩阵到 6×8 目标矩阵的每个坐标。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp), [tensor_4d_permute_0213_row_major.cu](tensor_4d_permute_0213_row_major.cu)
+
+- [ ] [Tensor4DPermute0213ColumnMajorInverse · 恢复四维中间轴置换前的列主序地址](tensor_4d_permute_0213_column_major_inverse.cu)
+  - `Tensor4DPermute0213ColumnMajorInverse` 用交换后的维长构造逆布局，将坐标映射回原矩阵的列主序地址。
+  - 逐个核对 6×8 坐标到原 4×12 的偏移。
+  - 先修 [tensor_4d_permute_0213_column_major.cu](tensor_4d_permute_0213_column_major.cu)
+
+- [ ] [Tensor4DPermuteBMM0213RowMajor · 把批次内组号合并到列坐标](tensor_4d_permute_bmm_0213_row_major.cu)
+  - `Tensor4DPermuteBMM0213RowMajor` 从 blockIdx.z 拆出外层批次和组内批次，将组内批次合并到目标矩阵的列维。
+  - 每批一个 warp，核对四批 4×5 到两批 4×10 的行主序偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [Tensor4DPermuteBMM0213RowMajorInverse · 从列坐标恢复组内批次](tensor_4d_permute_bmm_0213_row_major_inverse.cu)
+  - `Tensor4DPermuteBMM0213RowMajorInverse` 由列坐标拆出组内批次并与 blockIdx.z 合成原始批次号。
+  - 每批一个 warp，核对两批 4×10 坐标回到四批 4×5 的行主序偏移。
+  - 先修 [tensor_4d_permute_bmm_0213_row_major.cu](tensor_4d_permute_bmm_0213_row_major.cu)
+
+- [ ] [Tensor4DPermuteBMM0321ColumnMajor · 把批次内组号合并到行坐标](tensor_4d_permute_bmm_0321_column_major.cu)
+  - `Tensor4DPermuteBMM0321ColumnMajor` 从 blockIdx.z 拆出外层批次和组内批次，将组内批次合并到目标矩阵的行维。
+  - 每批一个 warp，核对四批 4×5 到两批 8×5 的列主序偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [Tensor4DPermuteBMM0321ColumnMajorInverse · 从行坐标恢复组内批次](tensor_4d_permute_bmm_0321_column_major_inverse.cu)
+  - `Tensor4DPermuteBMM0321ColumnMajorInverse` 由行坐标拆出组内批次并与 blockIdx.z 合成原始批次号。
+  - 每批一个 warp，核对两批 8×5 坐标回到四批 4×5 的列主序偏移。
+  - 先修 [tensor_4d_permute_bmm_0321_column_major.cu](tensor_4d_permute_bmm_0321_column_major.cu)
+
+- [ ] [Tensor5DPermute02413ColumnMajor · 按 0、2、4、1、3 重排五维列主序地址](tensor_5d_permute_02413_column_major.cu)
+  - `Tensor5DPermute02413ColumnMajor` 先从矩阵行列拆出五轴。目标行合并轴 0、2，列合并轴 4、1、3。
+  - 遍历非等长五轴，核对 6×120 到 8×90 列主序的每个偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [Tensor5DPermute02413ColumnMajorInverse · 恢复五维置换前的列主序地址](tensor_5d_permute_02413_column_major_inverse.cu)
+  - `Tensor5DPermute02413ColumnMajorInverse` 从置换后的矩阵恢复五轴位置，并按原布局合并成行列偏移。
+  - 逐个核对 8×90 目标坐标回到 6×120 源矩阵的位置。
+  - 先修 [tensor_5d_permute_02413_column_major.cu](tensor_5d_permute_02413_column_major.cu)
+
+- [ ] [Tensor5DPermute20314RowMajor · 按 2、0、3、1、4 重排五维行主序地址](tensor_5d_permute_20314_row_major.cu)
+  - `Tensor5DPermute20314RowMajor` 先从矩阵行列拆出五轴。目标行合并轴 2、0，列合并轴 3、1、4。
+  - 遍历非等长五轴，核对 6×120 到 8×90 行主序的每个偏移。
+  - 先修 [matrix_coord.cpp](matrix_coord.cpp), [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
+
+- [ ] [Tensor5DPermute20314RowMajorInverse · 恢复五维置换前的行主序地址](tensor_5d_permute_20314_row_major_inverse.cu)
+  - `Tensor5DPermute20314RowMajorInverse` 从置换后的矩阵恢复五轴位置，并按原布局合并成行列偏移。
+  - 逐个核对 8×90 目标坐标回到 6×120 源矩阵的位置。
+  - 先修 [tensor_5d_permute_20314_row_major.cu](tensor_5d_permute_20314_row_major.cu)
 
 - [ ] [InversePermute · 由正向重排取得逆映射类型](inverse_permute.cu)
   - `InversePermute` 由正向重排取得逆映射类型
@@ -267,6 +322,11 @@
   - `AffineRank2RowMajor` 以行主序默认值建立二维仿射布局
   - 用带填充的布局核对坐标 (2, 3) 的元素偏移。
   - 先修 [matrix_coord.cpp](matrix_coord.cpp)
+
+- [ ] [Affine2Layout_Factory · 由轴间隔生成二维仿射布局](affine_2_layout_factory.cpp)
+  - `Affine2Layout_Factory` 根据行主序或列主序公式，把两个轴的间隔和矩阵尺寸转换成布局步长。
+  - 固定 3×5 矩阵和间隔 (2,3)，核对行主序 (30,3)、列主序 (2,18) 和所有坐标的偏移。
+  - 先修 [affine_rank_2_row_major.cpp](affine_rank_2_row_major.cpp), [affine_rank_2_column_major.cpp](affine_rank_2_column_major.cpp)
 
 - [ ] [RowMajor::Index · 读取布局的逻辑坐标类型](row_major_index.cpp)
   - `RowMajor::Index` 读取布局的逻辑坐标类型

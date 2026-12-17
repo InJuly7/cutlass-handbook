@@ -1,4 +1,4 @@
-# 学习进度 0/1460
+# 学习进度 0/1476
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -516,11 +516,12 @@
 
 </details>
 
-<details><summary>cutlass/runtime · 运行时状态 · 0/23</summary>
+<details><summary>cutlass/runtime · 运行时状态 · 0/24</summary>
 
 [主题说明](cutlass/runtime/README.md)
 
 - ⬜ [CommandLine · 读取命令行参数](cutlass/runtime/command_line.cpp)
+- ⬜ [CommandLine::tokenize · 以指定分隔符拆分参数字符串](cutlass/runtime/command_line_tokenize.cpp)
 - ⬜ [DeviceAllocation · 持有可重置的设备存储](cutlass/runtime/device_allocation.cu)
 - ⬜ [cutlass::device_memory::copy_device_to_device · 按元素数复制设备缓冲区](cutlass/runtime/copy_device_to_device.cu)
 - ⬜ [KernelHardwareInfo · 读取设备的 SM 数量](cutlass/runtime/kernel_info.cu)
@@ -596,7 +597,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/78</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/90</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -635,8 +636,19 @@
 - ⬜ [FastDivmodU64 · 预计算任意正除数的 64 位商和余数](cutlass/layout/fast_divmod_u64.cu)
 - ⬜ [FastDivmodU64Pow2 · 以移位和掩码计算 2 的幂除法](cutlass/layout/fast_divmod_u64_pow2.cu)
 - ⬜ [PitchLinearCoord · 用连续轴和跨步轴表示二维位置](cutlass/layout/pitch_linear_coord.cpp)
+- ⬜ [TensorOpMultiplicand · 用异或重排共享内存的向量槽](cutlass/layout/tensor_op_multiplicand.cpp)
 - ⬜ [NoPermute · 用标记保留基础矩阵寻址](cutlass/layout/no_permute.cu)
 - ⬜ [Tensor4DPermute0213RowMajor · 交换四维分解的两个中间轴](cutlass/layout/tensor_4d_permute_0213_row_major.cu)
+- ⬜ [Tensor4DPermute0213ColumnMajor · 按列主序交换四维张量的中间轴](cutlass/layout/tensor_4d_permute_0213_column_major.cu)
+- ⬜ [Tensor4DPermute0213ColumnMajorInverse · 恢复四维中间轴置换前的列主序地址](cutlass/layout/tensor_4d_permute_0213_column_major_inverse.cu)
+- ⬜ [Tensor4DPermuteBMM0213RowMajor · 把批次内组号合并到列坐标](cutlass/layout/tensor_4d_permute_bmm_0213_row_major.cu)
+- ⬜ [Tensor4DPermuteBMM0213RowMajorInverse · 从列坐标恢复组内批次](cutlass/layout/tensor_4d_permute_bmm_0213_row_major_inverse.cu)
+- ⬜ [Tensor4DPermuteBMM0321ColumnMajor · 把批次内组号合并到行坐标](cutlass/layout/tensor_4d_permute_bmm_0321_column_major.cu)
+- ⬜ [Tensor4DPermuteBMM0321ColumnMajorInverse · 从行坐标恢复组内批次](cutlass/layout/tensor_4d_permute_bmm_0321_column_major_inverse.cu)
+- ⬜ [Tensor5DPermute02413ColumnMajor · 按 0、2、4、1、3 重排五维列主序地址](cutlass/layout/tensor_5d_permute_02413_column_major.cu)
+- ⬜ [Tensor5DPermute02413ColumnMajorInverse · 恢复五维置换前的列主序地址](cutlass/layout/tensor_5d_permute_02413_column_major_inverse.cu)
+- ⬜ [Tensor5DPermute20314RowMajor · 按 2、0、3、1、4 重排五维行主序地址](cutlass/layout/tensor_5d_permute_20314_row_major.cu)
+- ⬜ [Tensor5DPermute20314RowMajorInverse · 恢复五维置换前的行主序地址](cutlass/layout/tensor_5d_permute_20314_row_major_inverse.cu)
 - ⬜ [InversePermute · 由正向重排取得逆映射类型](cutlass/layout/inverse_permute.cu)
 - ⬜ [cutlass::layout::is_trivial_permute · 识别占位的无重排类型](cutlass/layout/is_trivial_permute.cu)
 - ⬜ [PitchLinearShape · 在类型中固定连续宽度和跨步高度](cutlass/layout/pitch_linear_shape.cpp)
@@ -652,6 +664,7 @@
 - ⬜ [AffineRankN · 用独立的轴步长映射坐标](cutlass/layout/affine_rank_n.cpp)
 - ⬜ [AffineRank2ColumnMajor · 以列主序默认值建立二维仿射布局](cutlass/layout/affine_rank_2_column_major.cpp)
 - ⬜ [AffineRank2RowMajor · 以行主序默认值建立二维仿射布局](cutlass/layout/affine_rank_2_row_major.cpp)
+- ⬜ [Affine2Layout_Factory · 由轴间隔生成二维仿射布局](cutlass/layout/affine_2_layout_factory.cpp)
 - ⬜ [RowMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/row_major_index.cpp)
 - ⬜ [ColumnMajor::Index · 读取布局的逻辑坐标类型](cutlass/layout/column_major_index.cpp)
 - ⬜ [ColumnMajor::LongIndex · 读取布局线性元素偏移的宽整数类型](cutlass/layout/column_major_long_index.cpp)
@@ -1443,7 +1456,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/72</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/75</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1451,6 +1464,9 @@
 - ⬜ [DefaultGemm · 从经典 GEMM 选择 Mma、epilogue 与 swizzle](cutlass/gemm/v2/default_gemm_kernel.cu)
 - ⬜ [Gemm::kThreadCount · 读取经典 GEMM 的 CTA 启动线程数](cutlass/gemm/v2/kernel_gemm_thread_count.cu)
 - ⬜ [DefaultGemmUniversal · 选择经典通用 GEMM 的内部 kernel](cutlass/gemm/v2/default_gemm_universal_kernel.cu)
+- ⬜ [GemmUniversal::PermuteALayout · 查看输入 A 的置换类型](cutlass/gemm/v2/gemm_universal_permute_a_layout.cu)
+- ⬜ [GemmUniversal::PermuteBLayout · 查看输入 B 的置换类型](cutlass/gemm/v2/gemm_universal_permute_b_layout.cu)
+- ⬜ [GemmUniversal::PermuteDLayout · 查看输出 D 的置换类型](cutlass/gemm/v2/gemm_universal_permute_d_layout.cu)
 - ⬜ [GemmUniversalBase · 为经典 GEMM 内核建立设备封装](cutlass/gemm/v2/gemm_universal_base.cu)
 - ⬜ [BaseGrouped · 用 BaseGrouped 包装有分组调度的 GEMM](cutlass/gemm/v2/base_grouped_gemm.cu)
 - ⬜ [RankK · 构造只更新一侧三角区的 SYRK](cutlass/gemm/v2/rank_k.cu)

@@ -7,6 +7,11 @@
   - 用数组构造两个选项, 将数字字符串读成整数.
   - 先修 无
 
+- [ ] [CommandLine::tokenize · 以指定分隔符拆分参数字符串](command_line_tokenize.cpp)
+  - `CommandLine::tokenize` 根据目标容器类型追加字段名，或追加键和值的配对。可分别指定字段分隔符和键值分隔符。
+  - 拆分 128x64x32 及 m=128,n=64,k。核对追加行为及末项缺少值时的空字符串。
+  - 先修 [command_line.cpp](command_line.cpp)
+
 - [ ] [DeviceAllocation · 持有可重置的设备存储](device_allocation.cu)
   - `DeviceAllocation` 设备内存的所有权随对象生存期管理. reset 可以替换或释放缓冲区.
   - 先分配 4 个元素, 重置为 8 个, 最后释放并核对空指针.

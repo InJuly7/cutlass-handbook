@@ -9302,6 +9302,24 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.runtime.command_line_tokenize",
+    "learned": false,
+    "title": "CommandLine::tokenize · 以指定分隔符拆分参数字符串",
+    "standard": "c++17",
+    "section": "cutlass/runtime",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "CommandLine::tokenize": "根据目标容器类型追加字段名，或追加键和值的配对。可分别指定字段分隔符和键值分隔符。"
+    },
+    "knowledge_points": [
+      "拆分 128x64x32 及 m=128,n=64,k。核对追加行为及末项缺少值时的空字符串。"
+    ],
+    "prerequisites": [
+      "cutlass.runtime.command_line"
+    ]
+  },
+  {
     "id": "cutlass.runtime.device_allocation",
     "learned": false,
     "title": "DeviceAllocation · 持有可重置的设备存储",
@@ -11203,6 +11221,24 @@
     "prerequisites": []
   },
   {
+    "id": "cutlass.layout.tensor_op_multiplicand",
+    "learned": false,
+    "title": "TensorOpMultiplicand · 用异或重排共享内存的向量槽",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorOpMultiplicand": "在一个 64×8 FP16 共享内存分块内，以所在行对连续方向的 128 位向量编号做异或。"
+    },
+    "knowledge_points": [
+      "核对 512 个元素的偏移和一一映射。一个向量内的 8 个半精度元素保持相邻。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
     "id": "cutlass.layout.no_permute",
     "learned": false,
     "title": "NoPermute · 用标记保留基础矩阵寻址",
@@ -11238,6 +11274,192 @@
     "prerequisites": [
       "cutlass.layout.matrix_coord",
       "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_4d_permute_0213_column_major",
+    "learned": false,
+    "title": "Tensor4DPermute0213ColumnMajor · 按列主序交换四维张量的中间轴",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor4DPermute0213ColumnMajor": "把矩阵坐标拆成四轴，交换轴 1 和轴 2，再以列主序计算目标偏移。"
+    },
+    "knowledge_points": [
+      "核对 4×12 源矩阵到 6×8 目标矩阵的每个坐标。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.layout.pitch_linear_coord",
+      "cutlass.layout.tensor_4d_permute_0213_row_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_4d_permute_0213_column_major_inverse",
+    "learned": false,
+    "title": "Tensor4DPermute0213ColumnMajorInverse · 恢复四维中间轴置换前的列主序地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor4DPermute0213ColumnMajorInverse": "用交换后的维长构造逆布局，将坐标映射回原矩阵的列主序地址。"
+    },
+    "knowledge_points": [
+      "逐个核对 6×8 坐标到原 4×12 的偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_4d_permute_0213_column_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_4d_permute_bmm_0213_row_major",
+    "learned": false,
+    "title": "Tensor4DPermuteBMM0213RowMajor · 把批次内组号合并到列坐标",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor4DPermuteBMM0213RowMajor": "从 blockIdx.z 拆出外层批次和组内批次，将组内批次合并到目标矩阵的列维。"
+    },
+    "knowledge_points": [
+      "每批一个 warp，核对四批 4×5 到两批 4×10 的行主序偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_4d_permute_bmm_0213_row_major_inverse",
+    "learned": false,
+    "title": "Tensor4DPermuteBMM0213RowMajorInverse · 从列坐标恢复组内批次",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor4DPermuteBMM0213RowMajorInverse": "由列坐标拆出组内批次并与 blockIdx.z 合成原始批次号。"
+    },
+    "knowledge_points": [
+      "每批一个 warp，核对两批 4×10 坐标回到四批 4×5 的行主序偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_4d_permute_bmm_0213_row_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_4d_permute_bmm_0321_column_major",
+    "learned": false,
+    "title": "Tensor4DPermuteBMM0321ColumnMajor · 把批次内组号合并到行坐标",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor4DPermuteBMM0321ColumnMajor": "从 blockIdx.z 拆出外层批次和组内批次，将组内批次合并到目标矩阵的行维。"
+    },
+    "knowledge_points": [
+      "每批一个 warp，核对四批 4×5 到两批 8×5 的列主序偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_4d_permute_bmm_0321_column_major_inverse",
+    "learned": false,
+    "title": "Tensor4DPermuteBMM0321ColumnMajorInverse · 从行坐标恢复组内批次",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor4DPermuteBMM0321ColumnMajorInverse": "由行坐标拆出组内批次并与 blockIdx.z 合成原始批次号。"
+    },
+    "knowledge_points": [
+      "每批一个 warp，核对两批 8×5 坐标回到四批 4×5 的列主序偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_4d_permute_bmm_0321_column_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_5d_permute_02413_column_major",
+    "learned": false,
+    "title": "Tensor5DPermute02413ColumnMajor · 按 0、2、4、1、3 重排五维列主序地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor5DPermute02413ColumnMajor": "先从矩阵行列拆出五轴。目标行合并轴 0、2，列合并轴 4、1、3。"
+    },
+    "knowledge_points": [
+      "遍历非等长五轴，核对 6×120 到 8×90 列主序的每个偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_5d_permute_02413_column_major_inverse",
+    "learned": false,
+    "title": "Tensor5DPermute02413ColumnMajorInverse · 恢复五维置换前的列主序地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor5DPermute02413ColumnMajorInverse": "从置换后的矩阵恢复五轴位置，并按原布局合并成行列偏移。"
+    },
+    "knowledge_points": [
+      "逐个核对 8×90 目标坐标回到 6×120 源矩阵的位置。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_5d_permute_02413_column_major"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_5d_permute_20314_row_major",
+    "learned": false,
+    "title": "Tensor5DPermute20314RowMajor · 按 2、0、3、1、4 重排五维行主序地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor5DPermute20314RowMajor": "先从矩阵行列拆出五轴。目标行合并轴 2、0，列合并轴 3、1、4。"
+    },
+    "knowledge_points": [
+      "遍历非等长五轴，核对 6×120 到 8×90 行主序的每个偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_coord",
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_5d_permute_20314_row_major_inverse",
+    "learned": false,
+    "title": "Tensor5DPermute20314RowMajorInverse · 恢复五维置换前的行主序地址",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tensor5DPermute20314RowMajorInverse": "从置换后的矩阵恢复五轴位置，并按原布局合并成行列偏移。"
+    },
+    "knowledge_points": [
+      "逐个核对 8×90 目标坐标回到 6×120 源矩阵的位置。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_5d_permute_20314_row_major"
     ]
   },
   {
@@ -11512,6 +11734,25 @@
     ],
     "prerequisites": [
       "cutlass.layout.matrix_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.affine_2_layout_factory",
+    "learned": false,
+    "title": "Affine2Layout_Factory · 由轴间隔生成二维仿射布局",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "Affine2Layout_Factory": "根据行主序或列主序公式，把两个轴的间隔和矩阵尺寸转换成布局步长。"
+    },
+    "knowledge_points": [
+      "固定 3×5 矩阵和间隔 (2,3)，核对行主序 (30,3)、列主序 (2,18) 和所有坐标的偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.affine_rank_2_row_major",
+      "cutlass.layout.affine_rank_2_column_major"
     ]
   },
   {
@@ -26308,6 +26549,69 @@
       "cutlass.numeric.half_t"
     ],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_permute_a_layout",
+    "learned": false,
+    "title": "GemmUniversal::PermuteALayout · 查看输入 A 的置换类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::PermuteALayout": "经典设备层 GemmUniversal 通过别名公开输入 A 的地址置换类型。"
+    },
+    "knowledge_points": [
+      "核对默认 NoPermute，再把输入 A 的模板参数改成四维行主序置换并核对别名。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.no_permute",
+      "cutlass.layout.tensor_4d_permute_0213_row_major",
+      "cutlass.gemm.device_gemm_universal_kernel",
+      "cutlass.gemm.v2.default_gemm_universal_kernel"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_permute_b_layout",
+    "learned": false,
+    "title": "GemmUniversal::PermuteBLayout · 查看输入 B 的置换类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::PermuteBLayout": "经典设备层 GemmUniversal 通过别名公开输入 B 的地址置换类型。"
+    },
+    "knowledge_points": [
+      "核对默认 NoPermute，再把输入 B 的模板参数改成四维行主序置换并核对别名。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.no_permute",
+      "cutlass.layout.tensor_4d_permute_0213_row_major",
+      "cutlass.gemm.device_gemm_universal_kernel",
+      "cutlass.gemm.v2.default_gemm_universal_kernel"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_universal_permute_d_layout",
+    "learned": false,
+    "title": "GemmUniversal::PermuteDLayout · 查看输出 D 的置换类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmUniversal::PermuteDLayout": "经典设备层 GemmUniversal 通过别名公开输出 D 的地址置换类型。"
+    },
+    "knowledge_points": [
+      "核对默认 NoPermute，再把输出 D 的模板参数改成四维行主序置换并核对别名。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.no_permute",
+      "cutlass.layout.tensor_4d_permute_0213_row_major",
+      "cutlass.gemm.device_gemm_universal_kernel",
+      "cutlass.gemm.v2.default_gemm_universal_kernel"
+    ]
   },
   {
     "id": "cutlass.gemm.v2.gemm_universal_base",

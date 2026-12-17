@@ -26,6 +26,21 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [complex_transform.cpp](../complex_transform.cpp), [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_shape.cu](../gemm_shape.cu), [linear_combination.cu](../linear_combination.cu), [tensor_op.cu](../tensor_op.cu), [op_multiply_add.cu](../op_multiply_add.cu), [shape.cpp](../../../cute/layout/shape.cpp), [sm80.cpp](../sm80.cpp), [half_t.cpp](../../numeric/half_t.cpp)
 
+- [ ] [GemmUniversal::PermuteALayout · 查看输入 A 的置换类型](gemm_universal_permute_a_layout.cu)
+  - `GemmUniversal::PermuteALayout` 经典设备层 GemmUniversal 通过别名公开输入 A 的地址置换类型。
+  - 核对默认 NoPermute，再把输入 A 的模板参数改成四维行主序置换并核对别名。
+  - 先修 [no_permute.cu](../../layout/no_permute.cu), [tensor_4d_permute_0213_row_major.cu](../../layout/tensor_4d_permute_0213_row_major.cu), [device_gemm_universal_kernel.cu](../device_gemm_universal_kernel.cu), [default_gemm_universal_kernel.cu](default_gemm_universal_kernel.cu)
+
+- [ ] [GemmUniversal::PermuteBLayout · 查看输入 B 的置换类型](gemm_universal_permute_b_layout.cu)
+  - `GemmUniversal::PermuteBLayout` 经典设备层 GemmUniversal 通过别名公开输入 B 的地址置换类型。
+  - 核对默认 NoPermute，再把输入 B 的模板参数改成四维行主序置换并核对别名。
+  - 先修 [no_permute.cu](../../layout/no_permute.cu), [tensor_4d_permute_0213_row_major.cu](../../layout/tensor_4d_permute_0213_row_major.cu), [device_gemm_universal_kernel.cu](../device_gemm_universal_kernel.cu), [default_gemm_universal_kernel.cu](default_gemm_universal_kernel.cu)
+
+- [ ] [GemmUniversal::PermuteDLayout · 查看输出 D 的置换类型](gemm_universal_permute_d_layout.cu)
+  - `GemmUniversal::PermuteDLayout` 经典设备层 GemmUniversal 通过别名公开输出 D 的地址置换类型。
+  - 核对默认 NoPermute，再把输出 D 的模板参数改成四维行主序置换并核对别名。
+  - 先修 [no_permute.cu](../../layout/no_permute.cu), [tensor_4d_permute_0213_row_major.cu](../../layout/tensor_4d_permute_0213_row_major.cu), [device_gemm_universal_kernel.cu](../device_gemm_universal_kernel.cu), [default_gemm_universal_kernel.cu](default_gemm_universal_kernel.cu)
+
 - [ ] [GemmUniversalBase · 为经典 GEMM 内核建立设备封装](gemm_universal_base.cu)
   - `GemmUniversalBase` 为经典 GEMM 内核建立设备封装
   - 将 DefaultGemmUniversal 生成的内核传给设备层 Base，检查公开内核和参数与原始内核一致。
