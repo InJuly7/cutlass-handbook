@@ -1,4 +1,4 @@
-# 学习进度 0/359
+# 学习进度 0/363
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -90,7 +90,7 @@
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/15</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/16</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -109,10 +109,11 @@
 - ⬜ [组合 · 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cpp)
 - ⬜ [组合 · 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cpp)
 - ⬜ [组合 · 把 GEMM 的部分和送到拥有输出行的 rank](cute/algorithm/gemm_reduce_scatter.cpp)
+- ⬜ [组合 · 通过页表读取压缩 KV 并完成两次乘法](cute/algorithm/paged_mla.cpp)
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/44</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/46</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -160,10 +161,12 @@
 - ⬜ [get_layoutC_TV · 把线程编号和槽位映射到 C 的偏移](cute/atom/get_layout_c_tv.cpp)
 - ⬜ [SM80_16x8x16_F32F16F16F32_TN · F16 输入与 FP32 累加](cute/atom/sm80_mma_f16_f32.cu)
 - ⬜ [SM80_16x8x16_F32BF16BF16F32_TN · BF16 输入与 FP32 累加](cute/atom/sm80_mma_bf16_f32.cu)
+- ⬜ [SM75_U16x8_LDSM_T · 按转置映射读取四块共享矩阵](cute/atom/ldsm_transpose_x4.cu)
+- ⬜ [partition_shape_A · 预先计算 A 的线程分片形状](cute/atom/partition_shape_a.cpp)
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/35</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/36</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -202,6 +205,7 @@
 - ⬜ [Layout_MN_SW32_Atom · MN 连续的 32 字节基本布局](cute/arch/layout_mn_sw32_atom.cpp)
 - ⬜ [Layout_MN_SW64_Atom · MN 连续的 64 字节基本布局](cute/arch/layout_mn_sw64_atom.cpp)
 - ⬜ [cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址](cute/arch/cast_smem_ptr_to_uint.cu)
+- ⬜ [SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零](cute/arch/cp_async_cacheglobal_zfill.cu)
 
 </details>
 

@@ -226,3 +226,13 @@
   - `SM80_16x8x16_F32BF16BF16F32_TN` 用一个 warp 计算 16×8×16 的矩阵乘加, 在 FP32 中读写累加器.
   - 每项输入都为 0.25. 从 4096.25 开始, 两次 K=16 的乘加分别得到 4097.25 和 4098.25, 保留 FP32 小数.
   - 先修 [mma_accumulate.cu](mma_accumulate.cu), [value_type.cpp](../tensor/value_type.cpp), [bf16.cpp](../../cutlass/numeric/bf16.cpp), [sm80_mma_f16_f32.cu](sm80_mma_f16_f32.cu)
+
+- [ ] [SM75_U16x8_LDSM_T · 按转置映射读取四块共享矩阵](ldsm_transpose_x4.cu)
+  - `SM75_U16x8_LDSM_T` 一个 warp 从共享内存加载四个 8×8 的 16 位矩阵, 转置 lane 和寄存器值之间的对应关系.
+  - 给共享矩阵填入与行列有关的值. 通过寄存器分片写入另一种物理布局, 逐项检查逻辑坐标保持.
+  - 先修 [ldsm.cpp](ldsm.cpp), [partition_s.cpp](partition_s.cpp), [partition_d.cpp](partition_d.cpp), [make_fragment_like.cpp](../algorithm/make_fragment_like.cpp), [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp), [make_gmem_ptr.cpp](../tensor/make_gmem_ptr.cpp)
+
+- [ ] [partition_shape_A · 预先计算 A 的线程分片形状](partition_shape_a.cpp)
+  - `partition_shape_A` 只给定 TiledMMA 和 A 的逻辑形状, 计算每个线程的 A 子视图形状.
+  - 比较带 3 个 stage 的三维 tile 与实际 partition_A. 逐线程核对形状, K 轴缩短时每线程分片变小.
+  - 先修 [partition_a.cpp](partition_a.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp), [shape_of.cpp](../layout/shape_of.cpp)

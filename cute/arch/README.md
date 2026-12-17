@@ -178,3 +178,8 @@
   - `cast_smem_ptr_to_uint` 为设备指令把共享存储的通用指针转换为 32 位地址.
   - 核对相邻 uint32_t 地址相差 4 字节, 并与 CUDA 的共享地址转换结果一致.
   - 先修 [make_smem_ptr.cpp](../tensor/make_smem_ptr.cpp)
+
+- [ ] [SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零](cp_async_cacheglobal_zfill.cu)
+  - `SM80_CP_ASYNC_CACHEGLOBAL_ZFILL` 用同一条 16 字节异步指令选择读取源向量或向共享内存写零.
+  - 源数据始终非零, 共享目的预填哨兵. 等待异步组后, 偶数 lane 读到输入, 奇数 lane 读到四个零.
+  - 先修 [cp_async.cu](cp_async.cu), [cp_async_cacheglobal.cu](cp_async_cacheglobal.cu)
