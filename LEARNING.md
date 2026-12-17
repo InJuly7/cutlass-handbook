@@ -1,8 +1,8 @@
-# 学习进度 0/427
+# 学习进度 0/434
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/38</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/39</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -44,6 +44,7 @@
 - ⬜ [flatten · 展开层次形状和布局](cute/layout/flatten.cpp)
 - ⬜ [make_tuple · 保留异构值的元组类型](cute/layout/make_tuple.cpp)
 - ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
+- ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
 
 </details>
 
@@ -66,7 +67,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/34</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/36</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -104,6 +105,8 @@
 - ⬜ [make_tmem_ptr · 用字地址构造 TMEM 指针](cute/tensor/make_tmem_ptr.cpp)
 - ⬜ [aligned_struct · 为自定义缓冲区声明起始对齐](cute/tensor/aligned_struct.cpp)
 - ⬜ [is_rmem · 核对寄存器张量的地址空间标签](cute/tensor/is_rmem.cpp)
+- ⬜ [is_gmem · 判断视图是否带全局内存标签](cute/tensor/is_gmem.cpp)
+- ⬜ [is_smem · 判断视图是否带共享内存标签](cute/tensor/is_smem.cpp)
 
 </details>
 
@@ -190,7 +193,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/47</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/48</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -241,6 +244,7 @@
 - ⬜ [cutlass::arch::cp_async_fence · 提交本线程发出的异步复制](cute/arch/cutlass_cp_async_fence.cu)
 - ⬜ [cutlass::arch::cp_async_wait · 等待本线程的异步复制组](cute/arch/cutlass_cp_async_wait.cu)
 - ⬜ [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](cute/arch/tmem_allocator_1sm.cu)
+- ⬜ [tile_to_mma_shape · 由 UMMA 分片形状构造共享内存布局](cute/arch/tile_to_mma_shape.cpp)
 
 </details>
 
@@ -260,7 +264,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/22</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/24</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -286,6 +290,8 @@
 - ⬜ [make_tma_copy_C_sm90 · 为 C/D 矩阵建立二维 TMA 计划](cute/tma/make_tma_copy_c_sm90.cu)
 - ⬜ [create_tma_multicast_mask · 从 CTA 布局计算 TMA 多播位掩码](cute/tma/create_tma_multicast_mask.cpp)
 - ⬜ [CacheHintSm100 · 选择 SM100 TMA 的 L2 驱逐提示](cute/tma/cache_hint_sm100.cpp)
+- ⬜ [SM90_BULK_COPY_G2S · 按字节传输连续的全局内存区间](cute/tma/bulk_copy_g2s.cu)
+- ⬜ [SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存](cute/tma/bulk_copy_s2g.cu)
 
 </details>
 
@@ -329,7 +335,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/27</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/28</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -360,6 +366,7 @@
 - ⬜ [canonical_warp_idx · 分支中读取块内的 warp 编号](cutlass/pipeline/canonical_warp_idx.cu)
 - ⬜ [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](cutlass/pipeline/reserved_named_barriers.cpp)
 - ⬜ [GenericBarrier · 选择 warp 内同步策略传递全局标志](cutlass/pipeline/generic_warp_barrier.cu)
+- ⬜ [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cutlass/pipeline/cluster_barrier_try_wait.cu)
 
 </details>
 

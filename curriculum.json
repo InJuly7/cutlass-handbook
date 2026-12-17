@@ -41,7 +41,8 @@
       "get_flat_coord.cpp",
       "flatten.cpp",
       "make_tuple.cpp",
-      "is_valid.cpp"
+      "is_valid.cpp",
+      "filter_zeros.cpp"
     ]
   },
   {
@@ -101,7 +102,9 @@
       "raw_pointer_cast.cpp",
       "make_tmem_ptr.cpp",
       "aligned_struct.cpp",
-      "is_rmem.cpp"
+      "is_rmem.cpp",
+      "is_gmem.cpp",
+      "is_smem.cpp"
     ]
   },
   {
@@ -238,7 +241,8 @@
       "fence_view_async_tmem_store.cu",
       "cutlass_cp_async_fence.cu",
       "cutlass_cp_async_wait.cu",
-      "tmem_allocator_1sm.cu"
+      "tmem_allocator_1sm.cu",
+      "tile_to_mma_shape.cpp"
     ]
   },
   {
@@ -283,7 +287,9 @@
       "make_tma_copy_b_sm90.cu",
       "make_tma_copy_c_sm90.cu",
       "create_tma_multicast_mask.cpp",
-      "cache_hint_sm100.cpp"
+      "cache_hint_sm100.cpp",
+      "bulk_copy_g2s.cu",
+      "bulk_copy_s2g.cu"
     ]
   },
   {
@@ -357,7 +363,8 @@
       "named_barrier_arrive.cu",
       "canonical_warp_idx.cu",
       "reserved_named_barriers.cpp",
-      "generic_warp_barrier.cu"
+      "generic_warp_barrier.cu",
+      "cluster_barrier_try_wait.cu"
     ]
   },
   {

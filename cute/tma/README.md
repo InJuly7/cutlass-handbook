@@ -111,3 +111,13 @@
   - `CacheHintSm100` 为 Blackwell TMA 操作选择常规、优先或延后驱逐的提示编码.
   - 在主机核对三个策略的 64 位值, 执行 TMA 指令由对应设备完成.
   - 先修 [cache_hint_sm90.cpp](cache_hint_sm90.cpp)
+
+- [ ] [SM90_BULK_COPY_G2S · 按字节传输连续的全局内存区间](bulk_copy_g2s.cu)
+  - `SM90_BULK_COPY_G2S` 发出全局到共享内存的 bulk copy. 调用方用事务屏障登记预期字节数.
+  - 一个 warp 搬运 128 字节. 每个 lane 等待同一事务相位并检查自己的值.
+  - 先修 [copy.cpp](../algorithm/copy.cpp), [transaction_barrier.cu](../arch/transaction_barrier.cu), [fence_barrier_init.cu](../arch/fence_barrier_init.cu)
+
+- [ ] [SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存](bulk_copy_s2g.cu)
+  - `SM90_BULK_COPY_S2G` 从共享地址、全局地址和大小发出 bulk copy, 由 bulk group 管理完成.
+  - 每个 lane 填一个共享值. 单 lane 发布写入并提交传输组, 主机检查全部 32 个元素.
+  - 先修 [copy.cpp](../algorithm/copy.cpp), [tma_store_fence.cu](tma_store_fence.cu), [tma_store_arrive.cu](../arch/tma_store_arrive.cu), [tma_store_wait.cu](../arch/tma_store_wait.cu)

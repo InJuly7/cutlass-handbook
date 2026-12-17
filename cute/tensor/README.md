@@ -176,3 +176,13 @@
   - `is_rmem` 通过指针或张量引擎的类型检查寄存器视图. 显式 GMEM 和 SMEM 标记会给出 false.
   - 用同一整数构造三种带标签的视图, 在编译期核对判断结果.
   - 先修 [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [make_smem_ptr.cpp](make_smem_ptr.cpp), [make_rmem_ptr.cpp](make_rmem_ptr.cpp), [make_tensor.cpp](make_tensor.cpp), [make_layout.cpp](../layout/make_layout.cpp)
+
+- [ ] [is_gmem · 判断视图是否带全局内存标签](is_gmem.cpp)
+  - `is_gmem` 从 CuTe 指针或张量类型递归检查全局内存标签.
+  - 同一底层存储包装成不同标签, 由静态断言检查类型判断.
+  - 先修 [is_rmem.cpp](is_rmem.cpp)
+
+- [ ] [is_smem · 判断视图是否带共享内存标签](is_smem.cpp)
+  - `is_smem` 从 CuTe 指针或张量类型递归检查共享内存标签.
+  - 同一底层存储包装成不同标签, 由静态断言检查类型判断.
+  - 先修 [is_rmem.cpp](is_rmem.cpp)

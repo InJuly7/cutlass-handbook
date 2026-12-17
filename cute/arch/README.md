@@ -249,3 +249,8 @@
   - 分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列.
   - CUDA 目标架构 `sm_100a`
   - 先修 [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp)
+
+- [ ] [tile_to_mma_shape · 由 UMMA 分片形状构造共享内存布局](tile_to_mma_shape.cpp)
+  - `tile_to_mma_shape` 以 MMA 内部的两维坐标和外部重复数为输入, 展开原子布局后恢复同一层次.
+  - 用两个 M 重复块和两个 K 重复块构造布局, 逐坐标核对分块视图的物理偏移.
+  - 先修 [layout_k_sw128.cpp](layout_k_sw128.cpp), [tile_to_shape.cpp](tile_to_shape.cpp), [size.cpp](../layout/size.cpp), [shape_of.cpp](../layout/shape_of.cpp), [get.cpp](../layout/get.cpp), [local_tile.cpp](../tensor/local_tile.cpp)

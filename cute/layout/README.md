@@ -197,3 +197,8 @@
   - `cute::is_valid` 返回编译期布尔结果. 可以先创建可复用的探测器, 也可以同时传入被探测参数.
   - 检测有无 stride 成员的两个类型, 并核对单次调用与探测器结果一致.
   - 先修 无
+
+- [ ] [filter_zeros · 压缩零步长广播轴](filter_zeros.cpp)
+  - `filter_zeros` 把零步长轴的长度改为一, 保留层次与其它轴的步长.
+  - 对照原布局中的三倍广播, 核对去除重复坐标后的编号.
+  - 先修 [make_layout.cpp](make_layout.cpp), [make_stride.cpp](make_stride.cpp), [shape_of.cpp](shape_of.cpp), [size.cpp](size.cpp)

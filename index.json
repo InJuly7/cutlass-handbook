@@ -699,6 +699,27 @@
     "prerequisites": []
   },
   {
+    "id": "cute.layout.filter_zeros",
+    "learned": false,
+    "title": "filter_zeros · 压缩零步长广播轴",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "filter_zeros": "把零步长轴的长度改为一, 保留层次与其它轴的步长."
+    },
+    "knowledge_points": [
+      "对照原布局中的三倍广播, 核对去除重复坐标后的编号."
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.layout.make_stride",
+      "cute.layout.shape_of",
+      "cute.layout.size"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1547,6 +1568,42 @@
       "cute.tensor.make_rmem_ptr",
       "cute.tensor.make_tensor",
       "cute.layout.make_layout"
+    ]
+  },
+  {
+    "id": "cute.tensor.is_gmem",
+    "learned": false,
+    "title": "is_gmem · 判断视图是否带全局内存标签",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_gmem": "从 CuTe 指针或张量类型递归检查全局内存标签."
+    },
+    "knowledge_points": [
+      "同一底层存储包装成不同标签, 由静态断言检查类型判断."
+    ],
+    "prerequisites": [
+      "cute.tensor.is_rmem"
+    ]
+  },
+  {
+    "id": "cute.tensor.is_smem",
+    "learned": false,
+    "title": "is_smem · 判断视图是否带共享内存标签",
+    "standard": "c++17",
+    "section": "cute/tensor",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "is_smem": "从 CuTe 指针或张量类型递归检查共享内存标签."
+    },
+    "knowledge_points": [
+      "同一底层存储包装成不同标签, 由静态断言检查类型判断."
+    ],
+    "prerequisites": [
+      "cute.tensor.is_rmem"
     ]
   },
   {
@@ -3758,6 +3815,29 @@
     ]
   },
   {
+    "id": "cute.arch.tile_to_mma_shape",
+    "learned": false,
+    "title": "tile_to_mma_shape · 由 UMMA 分片形状构造共享内存布局",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "tile_to_mma_shape": "以 MMA 内部的两维坐标和外部重复数为输入, 展开原子布局后恢复同一层次."
+    },
+    "knowledge_points": [
+      "用两个 M 重复块和两个 K 重复块构造布局, 逐坐标核对分块视图的物理偏移."
+    ],
+    "prerequisites": [
+      "cute.arch.layout_k_sw128",
+      "cute.arch.tile_to_shape",
+      "cute.layout.size",
+      "cute.layout.shape_of",
+      "cute.layout.get",
+      "cute.tensor.local_tile"
+    ]
+  },
+  {
     "id": "cutlass.runtime.command_line",
     "learned": false,
     "title": "CommandLine · 读取命令行参数",
@@ -4341,6 +4421,47 @@
     ],
     "prerequisites": [
       "cute.tma.cache_hint_sm90"
+    ]
+  },
+  {
+    "id": "cute.tma.bulk_copy_g2s",
+    "learned": false,
+    "title": "SM90_BULK_COPY_G2S · 按字节传输连续的全局内存区间",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_BULK_COPY_G2S": "发出全局到共享内存的 bulk copy. 调用方用事务屏障登记预期字节数."
+    },
+    "knowledge_points": [
+      "一个 warp 搬运 128 字节. 每个 lane 等待同一事务相位并检查自己的值."
+    ],
+    "prerequisites": [
+      "cute.algorithm.copy",
+      "cute.arch.transaction_barrier",
+      "cute.arch.fence_barrier_init"
+    ]
+  },
+  {
+    "id": "cute.tma.bulk_copy_s2g",
+    "learned": false,
+    "title": "SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存",
+    "standard": "c++17",
+    "section": "cute/tma",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM90_BULK_COPY_S2G": "从共享地址、全局地址和大小发出 bulk copy, 由 bulk group 管理完成."
+    },
+    "knowledge_points": [
+      "每个 lane 填一个共享值. 单 lane 发布写入并提交传输组, 主机检查全部 32 个元素."
+    ],
+    "prerequisites": [
+      "cute.algorithm.copy",
+      "cute.tma.tma_store_fence",
+      "cute.arch.tma_store_arrive",
+      "cute.arch.tma_store_wait"
     ]
   },
   {
@@ -5307,6 +5428,25 @@
     ],
     "prerequisites": [
       "cutlass.pipeline.global_barrier"
+    ]
+  },
+  {
+    "id": "cutlass.pipeline.cluster_barrier_try_wait",
+    "learned": false,
+    "title": "ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ClusterBarrier::try_wait": "对给定相位发起一次带有限等待的探测并返回是否完成."
+    },
+    "knowledge_points": [
+      "检查同一个屏障在唯一一次到达之前和之后返回不同结果."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.cluster_barrier",
+      "cute.arch.fence_barrier_init"
     ]
   },
   {

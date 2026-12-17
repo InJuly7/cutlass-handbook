@@ -144,3 +144,8 @@
   - `GenericBarrier` 全局标志的原子发布与读取保持不变. Sync 策略指定 CTA 内由哪些线程同步.
   - 两个 CTA 各用一个 warp. 生产 warp 写入后发布标志, 消费 warp 等待并逐项核对.
   - 先修 [global_barrier.cu](global_barrier.cu)
+
+- [ ] [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cluster_barrier_try_wait.cu)
+  - `ClusterBarrier::try_wait` 对给定相位发起一次带有限等待的探测并返回是否完成.
+  - 检查同一个屏障在唯一一次到达之前和之后返回不同结果.
+  - 先修 [cluster_barrier.cu](cluster_barrier.cu), [fence_barrier_init.cu](../../cute/arch/fence_barrier_init.cu)
