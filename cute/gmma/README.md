@@ -797,3 +797,13 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
   - `cute::GMMA::ScaleIn` 为 Hopper GMMA 选择输入的正负号
   - 同一寄存器输入 GMMA 改变 A 的 ScaleIn 后生成不同的指令类型, 默认值等同于 One.
   - 先修 [rs_op_selector.cpp](rs_op_selector.cpp)
+
+- [ ] [TiledMMA::FrgTypeA · 检查 Hopper A 片段的存储形式](tiled_mma_frg_type_a.cpp)
+  - `TiledMMA::FrgTypeA` 检查 Hopper A 片段的存储形式
+  - SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。
+  - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [mma_64x16x16_f32f16f16_ss.cu](mma_64x16x16_f32f16f16_ss.cu), [mma_64x16x16_f32f16f16_rs.cu](mma_64x16x16_f32f16f16_rs.cu), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp)
+
+- [ ] [TiledMMA::FrgTypeB · 检查 Hopper B 片段的存储形式](tiled_mma_frg_type_b.cpp)
+  - `TiledMMA::FrgTypeB` 检查 Hopper B 片段的存储形式
+  - Hopper GMMA 的 SS 与 RS 都通过描述符读取 B，改变 A 的来源不会改变 B 的片段类型。
+  - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [mma_64x16x16_f32f16f16_ss.cu](mma_64x16x16_f32f16f16_ss.cu), [mma_64x16x16_f32f16f16_rs.cu](mma_64x16x16_f32f16f16_rs.cu), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp)

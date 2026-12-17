@@ -650,3 +650,43 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - `thr_size` 读取 TiledMMA 的总线程数和单轴线程数
   - 单 warp 的乘加布局总线程数为 32，V 轴占一个 warp，M 复制轴大小为 1。
   - 先修 [mma_atom.cpp](mma_atom.cpp), [sm80_mma.cpp](sm80_mma.cpp), [make_tiled_mma.cpp](make_tiled_mma.cpp)
+
+- [ ] [MMA_Atom::ValTypeA · 读取 A 的逻辑元素类型](mma_atom_val_type_a.cpp)
+  - `MMA_Atom::ValTypeA` 读取 A 的逻辑元素类型
+  - 验证 A 的逻辑元素为有符号 8 位整数，输入寄存器的字宽为 32 位。
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [mma_sm80_16x8x32_s32s8u8s32_tn.cu](mma_sm80_16x8x32_s32s8u8s32_tn.cu), [a_registers.cpp](a_registers.cpp)
+
+- [ ] [MMA_Atom::ValTypeB · 读取 B 的逻辑元素类型](mma_atom_val_type_b.cpp)
+  - `MMA_Atom::ValTypeB` 读取 B 的逻辑元素类型
+  - 验证 B 的无符号 8 位元素可与 A 的有符号元素配对，输入寄存器的字宽仍为 32 位。
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [mma_sm80_16x8x32_s32s8u8s32_tn.cu](mma_sm80_16x8x32_s32s8u8s32_tn.cu), [b_registers.cpp](b_registers.cpp)
+
+- [ ] [MMA_Atom::ValTypeC · 读取 C 的逻辑元素类型](mma_atom_val_type_c.cpp)
+  - `MMA_Atom::ValTypeC` 读取 C 的逻辑元素类型
+  - 8 位整数输入的乘加使用 32 位有符号累加器。C 类型决定如何解释初始累加器。
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [mma_sm80_16x8x32_s32s8u8s32_tn.cu](mma_sm80_16x8x32_s32s8u8s32_tn.cu)
+
+- [ ] [TiledMMA::AtomThrID · 读取单条 MMA 的局部参与者布局](tiled_mma_atom_thr_id.cpp)
+  - `TiledMMA::AtomThrID` 读取单条 MMA 的局部参与者布局
+  - 单条 SM80 atom 的局部布局枚举 32 个 lane，复制 atom 沿 M 排列时每个 atom 仍然各有 32 个 lane。
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [sm80_mma.cpp](sm80_mma.cpp), [size.cpp](../layout/size.cpp), [make_layout.cpp](../layout/make_layout.cpp), [make_shape.cpp](../layout/make_shape.cpp), [tiled_mma.cpp](tiled_mma.cpp)
+
+- [ ] [TiledMMA::ThrLayoutVMNK · 读取完整 MMA 的四轴布局类型](tiled_mma_thr_layout_vmnk.cpp)
+  - `TiledMMA::ThrLayoutVMNK` 读取完整 MMA 的四轴布局类型
+  - 检查 (V,M,N,K) 的四个尺寸和两个 M 位置的 lane 编号，验证第二个 atom 的 lane 从 32 开始。
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [sm80_mma.cpp](sm80_mma.cpp), [size.cpp](../layout/size.cpp), [make_layout.cpp](../layout/make_layout.cpp), [make_shape.cpp](../layout/make_shape.cpp), [get_thr_layout_vmnk.cpp](get_thr_layout_vmnk.cpp), [tiled_mma.cpp](tiled_mma.cpp)
+
+- [ ] [TiledMMA::AtomShape_MNK · 读取单条 MMA 的指令形状](tiled_mma_atom_shape_mnk.cpp)
+  - `TiledMMA::AtomShape_MNK` 读取单条 MMA 的指令形状
+  - 沿 M 复制两份 atom 后，AtomShape_MNK 仍为 (16,8,16)，整体 MMA 的 M 维为 32。
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [sm80_mma.cpp](sm80_mma.cpp), [size.cpp](../layout/size.cpp), [make_layout.cpp](../layout/make_layout.cpp), [make_shape.cpp](../layout/make_shape.cpp), [tile_size.cpp](tile_size.cpp), [tiled_mma.cpp](tiled_mma.cpp)
+
+- [ ] [TiledCopy::Tiler_MN · 读取复制 tile 的坐标范围](tiled_copy_tiler_mn.cpp)
+  - `TiledCopy::Tiler_MN` 读取复制 tile 的坐标范围
+  - 2×2 的线程布局与 2×1 的每线程值布局共同复制 4×2 的坐标区域。
+  - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [TiledCopy::TiledLayout_TV · 读取从线程和值到 tile 的布局](tiled_copy_tiled_layout_tv.cpp)
+  - `TiledCopy::TiledLayout_TV` 读取从线程和值到 tile 的布局
+  - 四条线程各复制两个值。验证 8 对 (线程, 值) 映射到 8 个互不重复的 tile 位置。
+  - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [size.cpp](../layout/size.cpp)

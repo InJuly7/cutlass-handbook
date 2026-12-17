@@ -1,4 +1,4 @@
-# 学习进度 0/1179
+# 学习进度 0/1189
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -243,7 +243,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/115</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/123</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -362,6 +362,14 @@
 - ⬜ [make_tiled_copy_C_atom · 从 MMA 的 C 布局构造最小复制 tile](cute/atom/make_tiled_copy_c_atom.cpp)
 - ⬜ [get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局](cute/atom/get_thr_layout_vmnk.cpp)
 - ⬜ [thr_size · 读取 TiledMMA 的总线程数和单轴线程数](cute/atom/thr_size.cpp)
+- ⬜ [MMA_Atom::ValTypeA · 读取 A 的逻辑元素类型](cute/atom/mma_atom_val_type_a.cpp)
+- ⬜ [MMA_Atom::ValTypeB · 读取 B 的逻辑元素类型](cute/atom/mma_atom_val_type_b.cpp)
+- ⬜ [MMA_Atom::ValTypeC · 读取 C 的逻辑元素类型](cute/atom/mma_atom_val_type_c.cpp)
+- ⬜ [TiledMMA::AtomThrID · 读取单条 MMA 的局部参与者布局](cute/atom/tiled_mma_atom_thr_id.cpp)
+- ⬜ [TiledMMA::ThrLayoutVMNK · 读取完整 MMA 的四轴布局类型](cute/atom/tiled_mma_thr_layout_vmnk.cpp)
+- ⬜ [TiledMMA::AtomShape_MNK · 读取单条 MMA 的指令形状](cute/atom/tiled_mma_atom_shape_mnk.cpp)
+- ⬜ [TiledCopy::Tiler_MN · 读取复制 tile 的坐标范围](cute/atom/tiled_copy_tiler_mn.cpp)
+- ⬜ [TiledCopy::TiledLayout_TV · 读取从线程和值到 tile 的布局](cute/atom/tiled_copy_tiled_layout_tv.cpp)
 
 </details>
 
@@ -740,7 +748,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/107</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/109</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -851,6 +859,8 @@
 - ⬜ [SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵](cute/gmma/stsm_transpose_x1.cu)
 - ⬜ [rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA](cute/gmma/rs_op_selector.cpp)
 - ⬜ [cute::GMMA::ScaleIn · 为 Hopper GMMA 选择输入的正负号](cute/gmma/scale_in.cpp)
+- ⬜ [TiledMMA::FrgTypeA · 检查 Hopper A 片段的存储形式](cute/gmma/tiled_mma_frg_type_a.cpp)
+- ⬜ [TiledMMA::FrgTypeB · 检查 Hopper B 片段的存储形式](cute/gmma/tiled_mma_frg_type_b.cpp)
 
 </details>
 

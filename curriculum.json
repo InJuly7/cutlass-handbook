@@ -359,7 +359,15 @@
       "make_cotiled_copy.cpp",
       "make_tiled_copy_c_atom.cpp",
       "get_thr_layout_vmnk.cpp",
-      "thr_size.cpp"
+      "thr_size.cpp",
+      "mma_atom_val_type_a.cpp",
+      "mma_atom_val_type_b.cpp",
+      "mma_atom_val_type_c.cpp",
+      "tiled_mma_atom_thr_id.cpp",
+      "tiled_mma_thr_layout_vmnk.cpp",
+      "tiled_mma_atom_shape_mnk.cpp",
+      "tiled_copy_tiler_mn.cpp",
+      "tiled_copy_tiled_layout_tv.cpp"
     ]
   },
   {
@@ -848,7 +856,9 @@
       "mma_64x256x8_f32tf32tf32_rs_tn.cu",
       "stsm_transpose_x1.cu",
       "rs_op_selector.cpp",
-      "scale_in.cpp"
+      "scale_in.cpp",
+      "tiled_mma_frg_type_a.cpp",
+      "tiled_mma_frg_type_b.cpp"
     ]
   },
   {
