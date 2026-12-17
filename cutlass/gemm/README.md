@@ -465,3 +465,13 @@
   - 核对 MMA atom 使用 2 个 CTA，且每 CTA 的 B 操作数异步加载工作交给 64 个线程.
   - CUDA 目标架构 `sm_100a`
   - 先修 [collective_builder.cu](collective_builder.cu), [stage_auto.cu](stage_auto.cu), [size.cpp](../../cute/layout/size.cpp), [row_major.cpp](../layout/row_major.cpp), [column_major.cpp](../layout/column_major.cpp), [float_e2m1_t.cpp](../numeric/float_e2m1_t.cpp)
+
+- [ ] [ProducerRoleType · 选择生产者的依赖启动时机](producer_role.cpp)
+  - `ProducerRoleType` 区分不发出 PDL 信号、处理完工作后发出和前置阶段就发出三种生产者配置.
+  - 核对未声明角色的 kernel 使用默认 Pdl，而显式 EarlyPdl 和 None 的类型配置分别保留.
+  - 先修 [launch_dependent_grids.cu](../runtime/launch_dependent_grids.cu)
+
+- [ ] [ConsumerRoleType · 选择消费者的依赖等待策略](consumer_role.cpp)
+  - `ConsumerRoleType` 区分默认 PDL 等待、无需消费前驱输出和按输入 A 或 B 报告有效性的策略.
+  - 核对默认角色与显式 None、ReportValidA、ReportValidB 保留不同配置.
+  - 先修 [wait_on_dependent_grids.cu](../runtime/wait_on_dependent_grids.cu)

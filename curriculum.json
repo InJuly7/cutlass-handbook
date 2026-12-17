@@ -325,7 +325,9 @@
       "tag_stride_c.cpp",
       "round_nearest.cpp",
       "make_tensor_ref.cpp",
-      "reorder_column.cu"
+      "reorder_column.cu",
+      "fill_mode.cpp",
+      "side_mode.cpp"
     ]
   },
   {
@@ -353,7 +355,12 @@
       "tensor_greatest_error.cpp",
       "tensor_mre.cpp",
       "tensor_relatively_equals.cpp",
-      "compute_memory_reordering_atom.cu"
+      "compute_memory_reordering_atom.cu",
+      "tensor_fill_random_sparse_meta.cpp",
+      "reorder_meta.cu",
+      "uncompress.cu",
+      "gett_block_scaling_epilogue_params.cu",
+      "sf_strategy.cu"
     ]
   },
   {
@@ -551,7 +558,9 @@
       "sm100_mixed_tma_cpasync_1sm.cu",
       "sm100_mixed_tma_cpasync_2sm.cu",
       "sm100_mixed_tma_cpasync_block_scaled_1sm.cu",
-      "sm100_mixed_tma_cpasync_block_scaled_2sm.cu"
+      "sm100_mixed_tma_cpasync_block_scaled_2sm.cu",
+      "producer_role.cpp",
+      "consumer_role.cpp"
     ]
   },
   {
@@ -591,7 +600,8 @@
       "reference_conv2d.cu",
       "tensor_cxrskx.cpp",
       "reorder_conv_k.cu",
-      "reference_host_conv2d_fprop.cu"
+      "reference_host_conv2d_fprop.cu",
+      "implicit_gemm_tensor_c_size.cpp"
     ]
   }
 ]

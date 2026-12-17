@@ -1,4 +1,4 @@
-# 学习进度 0/483
+# 学习进度 0/493
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -304,7 +304,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/20</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/22</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -328,10 +328,12 @@
 - ⬜ [round_nearest · 向上补齐到指定倍数](cutlass/layout/round_nearest.cpp)
 - ⬜ [cutlass::make_TensorRef · 推导指针和布局对应的 TensorRef](cutlass/layout/make_tensor_ref.cpp)
 - ⬜ [cutlass::reorder_column · 重排交错 GEMM 的 B 矩阵列](cutlass/layout/reorder_column.cu)
+- ⬜ [cutlass::FillMode · 选择矩阵覆盖的三角区](cutlass/layout/fill_mode.cpp)
+- ⬜ [cutlass::SideMode · 指定三角矩阵位于乘积哪一侧](cutlass/layout/side_mode.cpp)
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/21</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/26</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -356,6 +358,11 @@
 - ⬜ [TensorMRE · 核对固定版本的逐元素误差](cutlass/reference/tensor_mre.cpp)
 - ⬜ [TensorRelativelyEquals · 逐元素验证相对误差容差](cutlass/reference/tensor_relatively_equals.cpp)
 - ⬜ [cutlass::compute_memory_reordering_atom · 按 MMA 线程布局计算存储重排](cutlass/reference/compute_memory_reordering_atom.cu)
+- ⬜ [TensorFillRandomSparseMeta · 生成结构化稀疏元数据](cutlass/reference/tensor_fill_random_sparse_meta.cpp)
+- ⬜ [cutlass::reorder_meta · 为稀疏 MMA 重排元数据](cutlass/reference/reorder_meta.cu)
+- ⬜ [cutlass::uncompress · 还原 2:4 稀疏矩阵](cutlass/reference/uncompress.cu)
+- ⬜ [GettBlockScalingEpilogueParams · 装配分块缩放参考尾处理参数](cutlass/reference/gett_block_scaling_epilogue_params.cu)
+- ⬜ [SfStrategy · 选择是否生成输出缩放因子](cutlass/reference/sf_strategy.cu)
 
 </details>
 
@@ -461,7 +468,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/89</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/91</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -554,6 +561,8 @@
 - ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmSm100 · 为 2 SM 构造稠密混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_2sm.cu)
 - ⬜ [KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100 · 为 1 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_1sm.cu)
 - ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_2sm.cu)
+- ⬜ [ProducerRoleType · 选择生产者的依赖启动时机](cutlass/gemm/producer_role.cpp)
+- ⬜ [ConsumerRoleType · 选择消费者的依赖等待策略](cutlass/gemm/consumer_role.cpp)
 
 </details>
 
@@ -575,7 +584,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/15</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/16</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -594,5 +603,6 @@
 - ⬜ [TensorCxRSKx · 交错存储卷积滤波器的输入通道](cutlass/conv/tensor_cxrskx.cpp)
 - ⬜ [cutlass::reorder_convK · 重排交错滤波器的输出通道](cutlass/conv/reorder_conv_k.cu)
 - ⬜ [cutlass::reference::host::Conv2dFprop · 在主机端生成前向卷积参考结果](cutlass/conv/reference_host_conv2d_fprop.cu)
+- ⬜ [implicit_gemm_tensor_c_size · 按卷积方向确定 GEMM 输出大小](cutlass/conv/implicit_gemm_tensor_c_size.cpp)
 
 </details>

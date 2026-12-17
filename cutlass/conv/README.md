@@ -78,3 +78,8 @@
   - `cutlass::reference::host::Conv2dFprop` 以输入、滤波器和逻辑卷积问题为参数生成参考输出, 并按 alpha、beta 合并已有输出.
   - 用 1×1 滤波器验证每个位置的缩放与累加, 主机参考调用不需要启动设备 kernel.
   - 先修 [reference_conv2d.cu](reference_conv2d.cu), [make_tensor_ref.cpp](../layout/make_tensor_ref.cpp)
+
+- [ ] [implicit_gemm_tensor_c_size · 按卷积方向确定 GEMM 输出大小](implicit_gemm_tensor_c_size.cpp)
+  - `implicit_gemm_tensor_c_size` 依据卷积方向选择卷积输出、输入梯度或滤波器梯度的逻辑元素数.
+  - 同一卷积问题分别验证 Fprop 的 NPQK、Dgrad 的 NHWC 与 Wgrad 的 KRSC 元素数.
+  - 先修 [conv2d_size.cpp](conv2d_size.cpp), [operator.cpp](operator.cpp)

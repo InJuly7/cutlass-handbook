@@ -4983,6 +4983,38 @@
     ]
   },
   {
+    "id": "cutlass.layout.fill_mode",
+    "learned": false,
+    "title": "cutlass::FillMode · 选择矩阵覆盖的三角区",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::FillMode": "在 BLAS 参数中声明覆盖完整矩阵、上三角、下三角或对角线."
+    },
+    "knowledge_points": [
+      "用库的三角边界比较器核对下三角接受行号大于列号的坐标, 上三角接受相反坐标, 两者都包含对角线."
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.side_mode",
+    "learned": false,
+    "title": "cutlass::SideMode · 指定三角矩阵位于乘积哪一侧",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::SideMode": "为 TRMM/SYMM 这类运算区分左侧或右侧的特殊矩阵."
+    },
+    "knowledge_points": [
+      "核对 CUTLASS 翻转操作数次序时将左右标签互换."
+    ],
+    "prerequisites": []
+  },
+  {
     "id": "cutlass.reference.tensor_fill",
     "learned": false,
     "title": "TensorFill · 填充指定常量",
@@ -5374,6 +5406,104 @@
       "cute.layout.size",
       "cute.layout.make_shape"
     ]
+  },
+  {
+    "id": "cutlass.reference.tensor_fill_random_sparse_meta",
+    "learned": false,
+    "title": "TensorFillRandomSparseMeta · 生成结构化稀疏元数据",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorFillRandomSparseMeta": "填充 TensorView 中用于描述保留元素位置的稀疏元数据, 每个半字节存放一组模式."
+    },
+    "knowledge_points": [
+      "分别检查 2:4 与 1:2 模式生成的编码集合, 并验证填充不覆盖 TensorView 的行尾空隙."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_view"
+    ]
+  },
+  {
+    "id": "cutlass.reference.reorder_meta",
+    "learned": false,
+    "title": "cutlass::reorder_meta · 为稀疏 MMA 重排元数据",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reorder_meta": "在主机端重排稀疏元数据行，并根据行列奇偶交换 2×2 子块中的位置."
+    },
+    "knowledge_points": [
+      "用互不相同的 16 位值核对几个已知映射，再验证整个 32×2 元数据块无重复和遗漏."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.gemm_coord",
+      "cutlass.layout.row_major"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.uncompress",
+    "learned": false,
+    "title": "cutlass::uncompress · 还原 2:4 稀疏矩阵",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::uncompress": "用元数据记录的保留位置把压缩行还原为稠密行, 被舍弃的坐标填零."
+    },
+    "knowledge_points": [
+      "用一字元数据还原 32 个 INT8 元素. 前七组与最后一组使用不同的保留位置."
+    ],
+    "prerequisites": [
+      "cutlass.layout.tensor_ref",
+      "cutlass.layout.row_major",
+      "cutlass.reference.tensor_fill_random_sparse_meta"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.gett_block_scaling_epilogue_params",
+    "learned": false,
+    "title": "GettBlockScalingEpilogueParams · 装配分块缩放参考尾处理参数",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GettBlockScalingEpilogueParams": "在参考尾处理中同时绑定 C、D、输出缩放张量 SfD 与全局归一化参数."
+    },
+    "knowledge_points": [
+      "构造分离的 D 和 SfD 视图，验证两者接到不同存储并保留归一化常量."
+    ],
+    "prerequisites": [
+      "cutlass.reference.gett_epilogue_params"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.sf_strategy",
+    "learned": false,
+    "title": "SfStrategy · 选择是否生成输出缩放因子",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SfStrategy": "参考尾处理用 SfDGen 选择生成输出缩放因子, None 选择直接写出结果."
+    },
+    "knowledge_points": [
+      "核对同一类块缩放参考参数可在编译期选择 None 或 SfDGen, 并保留缩放向量宽度."
+    ],
+    "prerequisites": [
+      "cutlass.reference.gett_block_scaling_epilogue_params"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.pipeline.pipeline_state",
@@ -8660,6 +8790,42 @@
     ]
   },
   {
+    "id": "cutlass.gemm.producer_role",
+    "learned": false,
+    "title": "ProducerRoleType · 选择生产者的依赖启动时机",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ProducerRoleType": "区分不发出 PDL 信号、处理完工作后发出和前置阶段就发出三种生产者配置."
+    },
+    "knowledge_points": [
+      "核对未声明角色的 kernel 使用默认 Pdl，而显式 EarlyPdl 和 None 的类型配置分别保留."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.launch_dependent_grids"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.consumer_role",
+    "learned": false,
+    "title": "ConsumerRoleType · 选择消费者的依赖等待策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "ConsumerRoleType": "区分默认 PDL 等待、无需消费前驱输出和按输入 A 或 B 报告有效性的策略."
+    },
+    "knowledge_points": [
+      "核对默认角色与显式 None、ReportValidA、ReportValidB 保留不同配置."
+    ],
+    "prerequisites": [
+      "cutlass.runtime.wait_on_dependent_grids"
+    ]
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -9153,6 +9319,25 @@
     "prerequisites": [
       "cutlass.conv.reference_conv2d",
       "cutlass.layout.make_tensor_ref"
+    ]
+  },
+  {
+    "id": "cutlass.conv.implicit_gemm_tensor_c_size",
+    "learned": false,
+    "title": "implicit_gemm_tensor_c_size · 按卷积方向确定 GEMM 输出大小",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "implicit_gemm_tensor_c_size": "依据卷积方向选择卷积输出、输入梯度或滤波器梯度的逻辑元素数."
+    },
+    "knowledge_points": [
+      "同一卷积问题分别验证 Fprop 的 NPQK、Dgrad 的 NHWC 与 Wgrad 的 KRSC 元素数."
+    ],
+    "prerequisites": [
+      "cutlass.conv.conv2d_size",
+      "cutlass.conv.operator"
     ]
   }
 ]

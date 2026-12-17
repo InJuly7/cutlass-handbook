@@ -110,3 +110,32 @@
   - `cutlass::compute_memory_reordering_atom` 为混合精度矩阵乘构造 warp 粒度的重排 atom, 以便同一线程连续读取其元素.
   - 核对重排 atom 的地址没有重复或空洞. 沿 K 合并两个 atom 后验证 K 范围加倍.
   - 先修 [bf16.cpp](../numeric/bf16.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [cosize.cpp](../../cute/layout/cosize.cpp), [size.cpp](../../cute/layout/size.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [TensorFillRandomSparseMeta · 生成结构化稀疏元数据](tensor_fill_random_sparse_meta.cpp)
+  - `TensorFillRandomSparseMeta` 填充 TensorView 中用于描述保留元素位置的稀疏元数据, 每个半字节存放一组模式.
+  - 分别检查 2:4 与 1:2 模式生成的编码集合, 并验证填充不覆盖 TensorView 的行尾空隙.
+  - 先修 [tensor_view.cpp](../layout/tensor_view.cpp)
+
+- [ ] [cutlass::reorder_meta · 为稀疏 MMA 重排元数据](reorder_meta.cu)
+  - `cutlass::reorder_meta` 在主机端重排稀疏元数据行，并根据行列奇偶交换 2×2 子块中的位置.
+  - 用互不相同的 16 位值核对几个已知映射，再验证整个 32×2 元数据块无重复和遗漏.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_ref.cpp](../layout/tensor_ref.cpp), [gemm_coord.cpp](../layout/gemm_coord.cpp), [row_major.cpp](../layout/row_major.cpp)
+
+- [ ] [cutlass::uncompress · 还原 2:4 稀疏矩阵](uncompress.cu)
+  - `cutlass::uncompress` 用元数据记录的保留位置把压缩行还原为稠密行, 被舍弃的坐标填零.
+  - 用一字元数据还原 32 个 INT8 元素. 前七组与最后一组使用不同的保留位置.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tensor_ref.cpp](../layout/tensor_ref.cpp), [row_major.cpp](../layout/row_major.cpp), [tensor_fill_random_sparse_meta.cpp](tensor_fill_random_sparse_meta.cpp)
+
+- [ ] [GettBlockScalingEpilogueParams · 装配分块缩放参考尾处理参数](gett_block_scaling_epilogue_params.cu)
+  - `GettBlockScalingEpilogueParams` 在参考尾处理中同时绑定 C、D、输出缩放张量 SfD 与全局归一化参数.
+  - 构造分离的 D 和 SfD 视图，验证两者接到不同存储并保留归一化常量.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gett_epilogue_params.cu](gett_epilogue_params.cu)
+
+- [ ] [SfStrategy · 选择是否生成输出缩放因子](sf_strategy.cu)
+  - `SfStrategy` 参考尾处理用 SfDGen 选择生成输出缩放因子, None 选择直接写出结果.
+  - 核对同一类块缩放参考参数可在编译期选择 None 或 SfDGen, 并保留缩放向量宽度.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gett_block_scaling_epilogue_params.cu](gett_block_scaling_epilogue_params.cu)

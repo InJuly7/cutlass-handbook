@@ -102,3 +102,13 @@
   - `cutlass::reorder_column` 用交错宽度分组重排列坐标, 保留每个元素原来的归约行.
   - 核对交错宽度 16 的整组固定置换, 并证明两行独立采用同一置换.
   - 先修 [tensor_ref.cpp](tensor_ref.cpp), [gemm_coord.cpp](gemm_coord.cpp), [row_major.cpp](row_major.cpp)
+
+- [ ] [cutlass::FillMode · 选择矩阵覆盖的三角区](fill_mode.cpp)
+  - `cutlass::FillMode` 在 BLAS 参数中声明覆盖完整矩阵、上三角、下三角或对角线.
+  - 用库的三角边界比较器核对下三角接受行号大于列号的坐标, 上三角接受相反坐标, 两者都包含对角线.
+  - 先修 无
+
+- [ ] [cutlass::SideMode · 指定三角矩阵位于乘积哪一侧](side_mode.cpp)
+  - `cutlass::SideMode` 为 TRMM/SYMM 这类运算区分左侧或右侧的特殊矩阵.
+  - 核对 CUTLASS 翻转操作数次序时将左右标签互换.
+  - 先修 无
