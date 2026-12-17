@@ -155,3 +155,15 @@
   - 大小为 2×2 的有效块写入末列块，源缓冲区的空槽内容不进入结果。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tensor_fill_random_ell_idx.cpp](tensor_fill_random_ell_idx.cpp), [tensor_ref.cpp](../layout/tensor_ref.cpp), [row_major.cpp](../layout/row_major.cpp)
+
+- [ ] [cutlass::unified_encode_int4b · 重编码打包的 INT4 权重](unified_encode_int4b.cu)
+  - `cutlass::unified_encode_int4b` 把正权重的低三位改成与对应负权重一致的查表索引，保留正负的符号位。
+  - 检查 {1,-1,2,-2,7,-7,0,-8} 的每个半字节编码，输入仍保留原来的权重。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [array.cpp](../numeric/array.cpp), [device_allocation.cu](../runtime/device_allocation.cu)
+
+- [ ] [cutlass::pack_scale_fp8 · 生成 INT4 反量化的 FP8 查表值](pack_scale_fp8.cu)
+  - `cutlass::pack_scale_fp8` 把每个设备端缩放因子扩成 8 项查找表，输出元素是一组紧凑的 FP8 数值。
+  - INT4 使用 -8 至 -1 对应的查找表。检查 0.5 和 2.0 两个缩放因子的全部条目。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [int4.cpp](../numeric/int4.cpp), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp), [array.cpp](../numeric/array.cpp), [device_allocation.cu](../runtime/device_allocation.cu)

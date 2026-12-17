@@ -1,4 +1,4 @@
-# 学习进度 0/512
+# 学习进度 0/514
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -341,7 +341,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/29</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/31</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -374,6 +374,8 @@
 - ⬜ [cutlass::reference::host::TensorForEachLambda · 遍历张量的逻辑坐标](cutlass/reference/tensor_foreach_lambda.cpp)
 - ⬜ [cutlass::reference::host::TensorFillRandomEllIdx · 生成 ELL 块位置表](cutlass/reference/tensor_fill_random_ell_idx.cpp)
 - ⬜ [cutlass::uncompress_ell_block_sparse · 将 ELL 块散布到稠密矩阵](cutlass/reference/uncompress_ell_block_sparse.cu)
+- ⬜ [cutlass::unified_encode_int4b · 重编码打包的 INT4 权重](cutlass/reference/unified_encode_int4b.cu)
+- ⬜ [cutlass::pack_scale_fp8 · 生成 INT4 反量化的 FP8 查表值](cutlass/reference/pack_scale_fp8.cu)
 
 </details>
 

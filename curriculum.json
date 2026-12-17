@@ -371,7 +371,9 @@
       "sf_strategy.cu",
       "tensor_foreach_lambda.cpp",
       "tensor_fill_random_ell_idx.cpp",
-      "uncompress_ell_block_sparse.cu"
+      "uncompress_ell_block_sparse.cu",
+      "unified_encode_int4b.cu",
+      "pack_scale_fp8.cu"
     ]
   },
   {
