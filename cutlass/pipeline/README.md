@@ -200,11 +200,23 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [pipeline_transaction_async.cu](pipeline_transaction_async.cu)
 
+- [ ] [FullBarrier · 识别流水线满槽屏障](full_barrier.cu)
+  - `FullBarrier` 识别流水线满槽屏障
+  - 普通异步流水线的满槽使用 ClusterBarrier. 支持事务的流水线用 ClusterTransactionBarrier 追踪完成字节数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_transaction_async.cu](pipeline_transaction_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [cluster_barrier.cu](cluster_barrier.cu)
+
+- [ ] [EmptyBarrier · 识别流水线空槽屏障](empty_barrier.cu)
+  - `EmptyBarrier` 识别流水线空槽屏障
+  - 普通流水线与事务流水线的空槽都用 ClusterBarrier. 每个流水线槽位各持有一个.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [full_barrier.cu](full_barrier.cu)
+
 - [ ] [PipelineTmaTransformAsync · 配置 Blackwell 流水线](pipeline_tma_transform_async.cu)
   - `PipelineTmaTransformAsync` 在 TMA 生产者和元素转换消费者之间管理共享内存槽，保留事务屏障及处理组形状。
   - 核对阶段数、事务屏障类型和两个 CTA 的处理组形状。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp)
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp), [full_barrier.cu](full_barrier.cu)
 
 - [ ] [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](pipeline_umma_consumer_async.cu)
   - `PipelineUmmaConsumerAsync` 在普通异步生产者与 UMMA 消费者之间交接共享槽。消费者通过 UMMA 完成通知释放槽位。
@@ -216,16 +228,89 @@
   - `PipelineTmaUmmaAsync` 把 TMA 的事务完成同步给 UMMA 消费者，并按 MMA 使用的 CTA 组释放空槽。
   - 检查双 CTA 配置的形状与事务屏障，验证循环阶段状态。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp)
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp), [full_barrier.cu](full_barrier.cu)
 
 - [ ] [PipelineCLCFetchAsync · 配置 Blackwell 流水线](pipeline_clc_fetch_async.cu)
   - `PipelineCLCFetchAsync` 用事务屏障跟踪 Cluster Launch Control 异步响应，空槽屏障等待读取者释放。
   - 核对两类共享屏障和循环阶段状态，响应处理可按槽复用。
   - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [cluster_barrier.cu](cluster_barrier.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu)
+  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [cluster_barrier.cu](cluster_barrier.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [empty_barrier.cu](empty_barrier.cu)
 
 - [ ] [arrive_range_inc · 由多个线程分别更新一段到达计数](barrier_arrive_range_inc.cu)
   - `arrive_range_inc` 同步参与线程后，选中的每个线程增加一个不同的全局标记。
   - 单 warp 更新起始位置为 3 的四个标记，每个增加 2，范围之外保留原值。
   - CUDA 目标架构 `sm_90a`
   - 先修 [global_barrier.cu](global_barrier.cu)
+
+- [ ] [ProducerToken · 用令牌传递生产者试等结果](producer_token.cu)
+  - `ProducerToken` 用令牌传递生产者试等结果
+  - 构造 WaitAgain 和 WaitDone 两种令牌. 核对其状态和同类令牌的比较结果.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [barrier_status.cu](barrier_status.cu)
+
+- [ ] [producer_try_acquire · 试等流水线空槽](producer_try_acquire.cu)
+  - `producer_try_acquire` 试等流水线空槽
+  - 确认初始槽可取. 写过一整圈后, 未消费的槽返回 WaitAgain, 释放后同一位置可重新取得.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [producer_commit.cu](producer_commit.cu), [producer_token.cu](producer_token.cu), [consumer_release.cu](consumer_release.cu)
+
+- [ ] [ProducerBarrierType · 查询生产者屏障的底层字类型](producer_barrier_type.cu)
+  - `ProducerBarrierType` 查询生产者屏障的底层字类型
+  - 在 TMA 流水线中, 获取生产者屏障指针的接口返回 ProducerBarrierType*, 指向 64 位事务屏障存储.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [producer_get_barrier.cu](producer_get_barrier.cu)
+
+- [ ] [ConsumerBarrierType · 查询消费者用于归还空槽的屏障字类型](consumer_barrier_type.cu)
+  - `ConsumerBarrierType` 查询消费者用于归还空槽的屏障字类型
+  - 从事务流水线读取消费者屏障的字类型并与空槽屏障声明的存储类型比较.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [empty_barrier.cu](empty_barrier.cu)
+
+- [ ] [PipelineEmpty · 在共用代码中使用零槽流水线](pipeline_empty.cu)
+  - `PipelineEmpty` 在共用代码中使用零槽流水线
+  - 实例化零槽流水线, 一个 warp 调用成对的生产与消费接口, 并验证状态始终停在初值.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [producer_commit.cu](producer_commit.cu), [consumer_release.cu](consumer_release.cu)
+
+- [ ] [PipelineUmmaAsync · 给 UMMA 生产者绑定完成通知](pipeline_umma_async.cu)
+  - `PipelineUmmaAsync` 给 UMMA 生产者绑定完成通知
+  - 比较单 CTA 和双 CTA 配置的 Atom 形状. 两者都复用同槽数的异步流水线存储.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_async.cu](pipeline_async.cu), [shape.cpp](../../cute/layout/shape.cpp), [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [init_barriers · 显式初始化流水线的屏障](init_barriers.cu)
+  - `init_barriers` 显式初始化流水线的屏障
+  - 先构造对象并关闭自动初始化, 再建立屏障. 完成一次共享槽的生产、消费与归还.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [producer_commit.cu](producer_commit.cu), [consumer_release.cu](consumer_release.cu)
+
+- [ ] [init_masks · 延迟构造 UMMA 双 CTA 完成掩码](init_umma_masks.cu)
+  - `init_masks` 延迟构造 UMMA 双 CTA 完成掩码
+  - 关闭构造时的掩码计算, 通过 2×2 集群的 CTA 坐标补齐掩码. 编译双 CTA 的生产者提交通知.
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [pipeline_umma_async.cu](pipeline_umma_async.cu), [producer_commit.cu](producer_commit.cu)
+
+- [ ] [PipelineTmaStore · 复用环形共享槽并等待 TMA 写回](pipeline_tma_store.cu)
+  - `PipelineTmaStore` 复用环形共享槽并等待 TMA 写回
+  - 连续写出五个 tile, 循环复用两个共享槽. 等待所有批次后核对五段全局内存.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [producer_commit.cu](producer_commit.cu), [producer_tail.cu](producer_tail.cu), [bulk_copy_s2g.cu](../../cute/tma/bulk_copy_s2g.cu)
+
+- [ ] [SequenceDepth · 读取有序流水线的循环槽深度](ordered_sequence_depth.cu)
+  - `SequenceDepth` 读取有序流水线的循环槽深度
+  - 同样分三个组交接时, 两种深度分别生成 2 与 4 个待轮转槽.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ordered_sequence_barrier.cu](ordered_sequence_barrier.cu)
+
+- [ ] [SequenceLength · 读取接力顺序中的组数](ordered_sequence_length.cu)
+  - `SequenceLength` 读取接力顺序中的组数
+  - 保持槽深度为 2, 将接力组数从 2 改为 3. 组数变化由 SequenceLength 反映.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ordered_sequence_depth.cu](ordered_sequence_depth.cu)
+
+- [ ] [OrderedSequenceBarrierSharedStorage · 读取有序流水线的屏障存储形状](ordered_sequence_shared_storage.cu)
+  - `OrderedSequenceBarrierSharedStorage` 读取有序流水线的屏障存储形状
+  - 用 2 个循环槽和 3 个接力组构造存储. 检查两个数组维度以及对应的 OrderedSequenceBarrier 存储类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [ordered_sequence_length.cu](ordered_sequence_length.cu)

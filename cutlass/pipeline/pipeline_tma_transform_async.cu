@@ -19,7 +19,8 @@
     "cute.layout.shape",
     "cutlass.pipeline.pipeline_tma_async",
     "cute.arch.transaction_barrier",
-    "cute.layout.size"
+    "cute.layout.size",
+    "cutlass.pipeline.full_barrier"
   ]
 }
 */

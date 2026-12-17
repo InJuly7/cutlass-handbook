@@ -18,7 +18,8 @@
     "cutlass.pipeline.pipeline_state",
     "cute.layout.shape",
     "cutlass.pipeline.cluster_barrier",
-    "cute.arch.transaction_barrier"
+    "cute.arch.transaction_barrier",
+    "cutlass.pipeline.empty_barrier"
   ]
 }
 */

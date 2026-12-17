@@ -1,4 +1,4 @@
-# 学习进度 0/872
+# 学习进度 0/901
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -593,7 +593,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/41</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/55</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -633,11 +633,25 @@
 - ⬜ [Pipeline::ThreadCategory · 标记流水线线程的参与角色](cutlass/pipeline/tma_thread_category.cu)
 - ⬜ [PipelineTransactionAsync · 验证生产者到达与事务字节计数](cutlass/pipeline/pipeline_transaction_async.cu)
 - ⬜ [producer_expect_transaction · 验证生产者到达与事务字节计数](cutlass/pipeline/producer_expect_transaction.cu)
+- ⬜ [FullBarrier · 识别流水线满槽屏障](cutlass/pipeline/full_barrier.cu)
+- ⬜ [EmptyBarrier · 识别流水线空槽屏障](cutlass/pipeline/empty_barrier.cu)
 - ⬜ [PipelineTmaTransformAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_transform_async.cu)
 - ⬜ [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_umma_consumer_async.cu)
 - ⬜ [PipelineTmaUmmaAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_umma_async.cu)
 - ⬜ [PipelineCLCFetchAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_clc_fetch_async.cu)
 - ⬜ [arrive_range_inc · 由多个线程分别更新一段到达计数](cutlass/pipeline/barrier_arrive_range_inc.cu)
+- ⬜ [ProducerToken · 用令牌传递生产者试等结果](cutlass/pipeline/producer_token.cu)
+- ⬜ [producer_try_acquire · 试等流水线空槽](cutlass/pipeline/producer_try_acquire.cu)
+- ⬜ [ProducerBarrierType · 查询生产者屏障的底层字类型](cutlass/pipeline/producer_barrier_type.cu)
+- ⬜ [ConsumerBarrierType · 查询消费者用于归还空槽的屏障字类型](cutlass/pipeline/consumer_barrier_type.cu)
+- ⬜ [PipelineEmpty · 在共用代码中使用零槽流水线](cutlass/pipeline/pipeline_empty.cu)
+- ⬜ [PipelineUmmaAsync · 给 UMMA 生产者绑定完成通知](cutlass/pipeline/pipeline_umma_async.cu)
+- ⬜ [init_barriers · 显式初始化流水线的屏障](cutlass/pipeline/init_barriers.cu)
+- ⬜ [init_masks · 延迟构造 UMMA 双 CTA 完成掩码](cutlass/pipeline/init_umma_masks.cu)
+- ⬜ [PipelineTmaStore · 复用环形共享槽并等待 TMA 写回](cutlass/pipeline/pipeline_tma_store.cu)
+- ⬜ [SequenceDepth · 读取有序流水线的循环槽深度](cutlass/pipeline/ordered_sequence_depth.cu)
+- ⬜ [SequenceLength · 读取接力顺序中的组数](cutlass/pipeline/ordered_sequence_length.cu)
+- ⬜ [OrderedSequenceBarrierSharedStorage · 读取有序流水线的屏障存储形状](cutlass/pipeline/ordered_sequence_shared_storage.cu)
 
 </details>
 
@@ -790,7 +804,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/124</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/136</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -860,7 +874,6 @@
 - ⬜ [WorkTileInfo · 表示持久调度器的当前输出 tile](cutlass/gemm/work_tile_info.cu)
 - ⬜ [get_tiled_cta_shape_mnl · 从问题形状得到逻辑 CTA 网格](cutlass/gemm/tiled_cta_shape.cu)
 - ⬜ [Scheduler::get_grid_shape · 由 SM 数确定实际启动网格](cutlass/gemm/scheduler_grid_shape.cu)
-- ⬜ [组合 · 跟踪持久化 GEMM 的 tile 分派](cutlass/gemm/persistent_tiles.cu)
 - ⬜ [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](cutlass/gemm/row_col_scaled_gemm.cu)
 - ⬜ [组合 · 用指针数组一次运行两个不同形状的 GEMM](cutlass/gemm/adapter_grouped_call.cu)
 - ⬜ [StageCount · 固定主循环的流水线深度](cutlass/gemm/stage_count_fixed.cu)
@@ -918,10 +931,23 @@
 - ⬜ [get_work_idx_m_and_n · 把线性工作编号拆成 M、N tile 坐标](cutlass/gemm/work_idx_m_and_n.cu)
 - ⬜ [Scheduler::initialize_workspace · 清零 Split-K 的屏障工作区](cutlass/gemm/scheduler_initialize_workspace.cu)
 - ⬜ [CudaHostAdapter · 转发主机侧的 CUDA 操作](cutlass/gemm/cuda_host_adapter.cu)
+- ⬜ [requires_separate_reduction · 查询是否有单独的规约工作项](cutlass/gemm/requires_separate_reduction.cu)
+- ⬜ [compute_epilogue · 判断工作项何时写最终输出](cutlass/gemm/scheduler_compute_epilogue.cu)
+- ⬜ [get_current_work_for_linear_idx · 由线性工作编号查询当前 tile](cutlass/gemm/scheduler_work_for_index.cu)
+- ⬜ [get_current_work · 读取当前 CTA 分配的工作](cutlass/gemm/scheduler_current_work.cu)
+- ⬜ [initial_work_tile_info · 启动时取得第一个 tile](cutlass/gemm/scheduler_initial_work.cu)
+- ⬜ [advance_to_next_work · 沿持久 CTA 网格跨步推进](cutlass/gemm/scheduler_advance.cu)
+- ⬜ [组合 · 跟踪持久化 GEMM 的 tile 分派](cutlass/gemm/persistent_tiles.cu)
+- ⬜ [continue_current_work · 判断当前工作是否还有剩余 K 段](cutlass/gemm/scheduler_continue_work.cu)
+- ⬜ [fetch_next_work · 由当前工作取得下一工作项](cutlass/gemm/scheduler_fetch_next_work.cu)
+- ⬜ [fixup · 合并 Split-K 产生的寄存器累加片段](cutlass/gemm/scheduler_fixup.cu)
+- ⬜ [CLCResponse · 读取动态调度响应的字节数](cutlass/gemm/scheduler_clc_response.cu)
+- ⬜ [IsDynamicPersistent · 区分静态与动态持久调度器](cutlass/gemm/scheduler_is_dynamic.cu)
+- ⬜ [ThrottlePipeline · 读取调度背压对应的流水线类型](cutlass/gemm/scheduler_throttle_pipeline.cu)
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/15</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/18</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -940,6 +966,9 @@
 - ⬜ [cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数](cute/cluster/cluster_launcher_launch.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块](cute/cluster/tma_multicast_4d.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块](cute/cluster/tma_multicast_5d.cu)
+- ⬜ [pipeline_init_arrive_relaxed · 开始等待流水线初始化同步](cute/cluster/pipeline_init_arrive_relaxed.cu)
+- ⬜ [pipeline_init_wait · 等待流水线初始化同步完成](cute/cluster/pipeline_init_wait.cu)
+- ⬜ [ColumnsPerAllocationSlice · 读取 Tensor Memory 分配粒度](cute/cluster/tmem_columns_per_slice.cu)
 
 </details>
 

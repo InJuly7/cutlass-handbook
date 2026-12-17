@@ -338,10 +338,6 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [tiled_cta_shape.cu](tiled_cta_shape.cu), [raster_order_options.cu](raster_order_options.cu), [kernel_info.cu](../runtime/kernel_info.cu), [underlying.cu](../epilogue/underlying.cu)
 
-- [ ] [组合 · 跟踪持久化 GEMM 的 tile 分派](persistent_tiles.cu)
-  - 通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记.
-  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu), [work_tile_info.cu](work_tile_info.cu)
-
 - [ ] [组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置](row_col_scaled_gemm.cu)
   - 尾处理用列向量按 M 缩放、行向量按 N 缩放, 复用同一列偏置.
   - 从 INT8 的整数累加值出发, 用独立参考值核对每个输出. 两个缩放向量互不相同.
@@ -669,3 +665,80 @@
   - 实现一个仅支持单字节填充的适配器，通过基类入口调用并检查 4 个设备字节。
   - CUDA 目标架构 `sm_90a`
   - 先修 [status.cpp](status.cpp)
+
+- [ ] [requires_separate_reduction · 查询是否有单独的规约工作项](requires_separate_reduction.cu)
+  - `requires_separate_reduction` 查询是否有单独的规约工作项
+  - 对比独立规约工作数为 0 与 3 的两份参数. 只有后者需要额外的规约工作.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu)
+
+- [ ] [compute_epilogue · 判断工作项何时写最终输出](scheduler_compute_epilogue.cu)
+  - `compute_epilogue` 判断工作项何时写最终输出
+  - 分别核对中间分片、最后分片与独立规约工作. 独立规约开启后, 最后 K 分片将尾处理交给规约工作.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [requires_separate_reduction.cu](requires_separate_reduction.cu)
+
+- [ ] [get_current_work_for_linear_idx · 由线性工作编号查询当前 tile](scheduler_work_for_index.cu)
+  - `get_current_work_for_linear_idx` 由线性工作编号查询当前 tile
+  - 对 2×3 个输出 tile 逐一校验沿 N 遍历的坐标和完整的 4 段 K. 编号等于 6 时没有有效工作.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu)
+
+- [ ] [get_current_work · 读取当前 CTA 分配的工作](scheduler_current_work.cu)
+  - `get_current_work` 读取当前 CTA 分配的工作
+  - 只启动两个 CTA. 读取初次分配的不同输出 tile, 每个 CTA 都负责完整的四段 K.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [scheduler_work_for_index.cu](scheduler_work_for_index.cu)
+
+- [ ] [initial_work_tile_info · 启动时取得第一个 tile](scheduler_initial_work.cu)
+  - `initial_work_tile_info` 启动时取得第一个 tile
+  - 两个 CTA 分别从沿 N 遍历的前两个工作项开始, 检查返回坐标及 K 迭代数.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [scheduler_current_work.cu](scheduler_current_work.cu)
+
+- [ ] [advance_to_next_work · 沿持久 CTA 网格跨步推进](scheduler_advance.cu)
+  - `advance_to_next_work` 沿持久 CTA 网格跨步推进
+  - 两 CTA 的网格每次推进两个逻辑 tile. 将每个 CTA 连续得到的三项与线性编号核对.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [scheduler_current_work.cu](scheduler_current_work.cu)
+
+- [ ] [组合 · 跟踪持久化 GEMM 的 tile 分派](persistent_tiles.cu)
+  - 通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记.
+  - 先修 [kernel_pingpong.cu](kernel_pingpong.cu), [persistent_scheduler.cu](persistent_scheduler.cu), [underlying.cu](../epilogue/underlying.cu), [kernel_info.cu](../runtime/kernel_info.cu), [raster_order_options.cu](raster_order_options.cu), [work_tile_info.cu](work_tile_info.cu), [scheduler_advance.cu](scheduler_advance.cu)
+
+- [ ] [continue_current_work · 判断当前工作是否还有剩余 K 段](scheduler_continue_work.cu)
+  - `continue_current_work` 判断当前工作是否还有剩余 K 段
+  - 对比一个数据并行工作与跨两个输出 tile 的 Stream-K 工作. 前者第一次返回 false, 后者先切换到另一个输出 tile, 再耗尽剩余 K 段.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [scheduler_current_work.cu](scheduler_current_work.cu)
+
+- [ ] [fetch_next_work · 由当前工作取得下一工作项](scheduler_fetch_next_work.cu)
+  - `fetch_next_work` 由当前工作取得下一工作项
+  - 数据并行模式下, 取得下一个 CTA 网格步长对应的坐标并检查返回的推进标志.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [scheduler_initial_work.cu](scheduler_initial_work.cu), [scheduler_advance.cu](scheduler_advance.cu), [scheduler_continue_work.cu](scheduler_continue_work.cu)
+
+- [ ] [fixup · 合并 Split-K 产生的寄存器累加片段](scheduler_fixup.cu)
+  - `fixup` 合并 Split-K 产生的寄存器累加片段
+  - 两个 K 分片依序使用同一输出 tile 的工作区. 第一片写出部分结果, 最后一片读取并加到本地, 逐元素核对总和.
+  - Stream-K fixup 使用 128 线程命名屏障和四 warp 的条带式规约.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [scheduler_initialize_workspace.cu](scheduler_initialize_workspace.cu), [scheduler_compute_epilogue.cu](scheduler_compute_epilogue.cu), [make_tensor.cpp](../../cute/tensor/make_tensor.cpp), [block_striped_reduce.cu](../arch/block_striped_reduce.cu)
+
+- [ ] [CLCResponse · 读取动态调度响应的字节数](scheduler_clc_response.cu)
+  - `CLCResponse` 读取动态调度响应的字节数
+  - 对比 SM100 动态持久调度器的 16 字节响应与 Hopper Stream-K 的占位类型.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [sm100_scheduler_grid_shape.cu](sm100_scheduler_grid_shape.cu)
+
+- [ ] [IsDynamicPersistent · 区分静态与动态持久调度器](scheduler_is_dynamic.cu)
+  - `IsDynamicPersistent` 区分静态与动态持久调度器
+  - 用类型的编译期标志区分 Hopper Stream-K 网格跨步和 SM100 CLC 动态分派.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [sm100_scheduler_grid_shape.cu](sm100_scheduler_grid_shape.cu)
+
+- [ ] [ThrottlePipeline · 读取调度背压对应的流水线类型](scheduler_throttle_pipeline.cu)
+  - `ThrottlePipeline` 读取调度背压对应的流水线类型
+  - 对比 Hopper Stream-K 的零槽占位类型与 SM100 动态调度的两槽异步背压流水线.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [streamk_arguments.cu](streamk_arguments.cu), [work_k_tile_count.cu](work_k_tile_count.cu), [scheduler_grid_shape.cu](scheduler_grid_shape.cu), [sm100_scheduler_grid_shape.cu](sm100_scheduler_grid_shape.cu), [pipeline_empty.cu](../pipeline/pipeline_empty.cu), [pipeline_async.cu](../pipeline/pipeline_async.cu)

@@ -17,7 +17,8 @@
     "cutlass.epilogue.underlying",
     "cutlass.runtime.kernel_info",
     "cutlass.gemm.raster_order_options",
-    "cutlass.gemm.work_tile_info"
+    "cutlass.gemm.work_tile_info",
+    "cutlass.gemm.scheduler_advance"
   ]
 }
 */

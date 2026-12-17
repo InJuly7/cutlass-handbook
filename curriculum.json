@@ -631,11 +631,25 @@
       "tma_thread_category.cu",
       "pipeline_transaction_async.cu",
       "producer_expect_transaction.cu",
+      "full_barrier.cu",
+      "empty_barrier.cu",
       "pipeline_tma_transform_async.cu",
       "pipeline_umma_consumer_async.cu",
       "pipeline_tma_umma_async.cu",
       "pipeline_clc_fetch_async.cu",
-      "barrier_arrive_range_inc.cu"
+      "barrier_arrive_range_inc.cu",
+      "producer_token.cu",
+      "producer_try_acquire.cu",
+      "producer_barrier_type.cu",
+      "consumer_barrier_type.cu",
+      "pipeline_empty.cu",
+      "pipeline_umma_async.cu",
+      "init_barriers.cu",
+      "init_umma_masks.cu",
+      "pipeline_tma_store.cu",
+      "ordered_sequence_depth.cu",
+      "ordered_sequence_length.cu",
+      "ordered_sequence_shared_storage.cu"
     ]
   },
   {
@@ -858,7 +872,6 @@
       "work_tile_info.cu",
       "tiled_cta_shape.cu",
       "scheduler_grid_shape.cu",
-      "persistent_tiles.cu",
       "row_col_scaled_gemm.cu",
       "adapter_grouped_call.cu",
       "stage_count_fixed.cu",
@@ -915,7 +928,20 @@
       "work_k_tile_start.cu",
       "work_idx_m_and_n.cu",
       "scheduler_initialize_workspace.cu",
-      "cuda_host_adapter.cu"
+      "cuda_host_adapter.cu",
+      "requires_separate_reduction.cu",
+      "scheduler_compute_epilogue.cu",
+      "scheduler_work_for_index.cu",
+      "scheduler_current_work.cu",
+      "scheduler_initial_work.cu",
+      "scheduler_advance.cu",
+      "persistent_tiles.cu",
+      "scheduler_continue_work.cu",
+      "scheduler_fetch_next_work.cu",
+      "scheduler_fixup.cu",
+      "scheduler_clc_response.cu",
+      "scheduler_is_dynamic.cu",
+      "scheduler_throttle_pipeline.cu"
     ]
   },
   {
@@ -937,7 +963,10 @@
       "set_block_rank.cu",
       "cluster_launcher_launch.cu",
       "tma_multicast_4d.cu",
-      "tma_multicast_5d.cu"
+      "tma_multicast_5d.cu",
+      "pipeline_init_arrive_relaxed.cu",
+      "pipeline_init_wait.cu",
+      "tmem_columns_per_slice.cu"
     ]
   },
   {

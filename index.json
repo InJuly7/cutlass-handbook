@@ -10752,6 +10752,46 @@
     ]
   },
   {
+    "id": "cutlass.pipeline.full_barrier",
+    "learned": false,
+    "title": "FullBarrier · 识别流水线满槽屏障",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FullBarrier": "识别流水线满槽屏障"
+    },
+    "knowledge_points": [
+      "普通异步流水线的满槽使用 ClusterBarrier. 支持事务的流水线用 ClusterTransactionBarrier 追踪完成字节数."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.pipeline_transaction_async",
+      "cute.arch.transaction_barrier",
+      "cutlass.pipeline.cluster_barrier"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.empty_barrier",
+    "learned": false,
+    "title": "EmptyBarrier · 识别流水线空槽屏障",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "EmptyBarrier": "识别流水线空槽屏障"
+    },
+    "knowledge_points": [
+      "普通流水线与事务流水线的空槽都用 ClusterBarrier. 每个流水线槽位各持有一个."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.full_barrier"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.pipeline.pipeline_tma_transform_async",
     "learned": false,
     "title": "PipelineTmaTransformAsync · 配置 Blackwell 流水线",
@@ -10771,7 +10811,8 @@
       "cute.layout.shape",
       "cutlass.pipeline.pipeline_tma_async",
       "cute.arch.transaction_barrier",
-      "cute.layout.size"
+      "cute.layout.size",
+      "cutlass.pipeline.full_barrier"
     ]
   },
   {
@@ -10816,7 +10857,8 @@
       "cute.layout.shape",
       "cutlass.pipeline.pipeline_tma_async",
       "cute.arch.transaction_barrier",
-      "cute.layout.size"
+      "cute.layout.size",
+      "cutlass.pipeline.full_barrier"
     ]
   },
   {
@@ -10838,7 +10880,8 @@
       "cutlass.pipeline.pipeline_state",
       "cute.layout.shape",
       "cutlass.pipeline.cluster_barrier",
-      "cute.arch.transaction_barrier"
+      "cute.arch.transaction_barrier",
+      "cutlass.pipeline.empty_barrier"
     ]
   },
   {
@@ -10859,6 +10902,244 @@
     "prerequisites": [
       "cutlass.pipeline.global_barrier"
     ]
+  },
+  {
+    "id": "cutlass.pipeline.producer_token",
+    "learned": false,
+    "title": "ProducerToken · 用令牌传递生产者试等结果",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ProducerToken": "用令牌传递生产者试等结果"
+    },
+    "knowledge_points": [
+      "构造 WaitAgain 和 WaitDone 两种令牌. 核对其状态和同类令牌的比较结果."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.barrier_status"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.producer_try_acquire",
+    "learned": false,
+    "title": "producer_try_acquire · 试等流水线空槽",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "producer_try_acquire": "试等流水线空槽"
+    },
+    "knowledge_points": [
+      "确认初始槽可取. 写过一整圈后, 未消费的槽返回 WaitAgain, 释放后同一位置可重新取得."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_commit",
+      "cutlass.pipeline.producer_token",
+      "cutlass.pipeline.consumer_release"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.producer_barrier_type",
+    "learned": false,
+    "title": "ProducerBarrierType · 查询生产者屏障的底层字类型",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ProducerBarrierType": "查询生产者屏障的底层字类型"
+    },
+    "knowledge_points": [
+      "在 TMA 流水线中, 获取生产者屏障指针的接口返回 ProducerBarrierType*, 指向 64 位事务屏障存储."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_get_barrier"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.consumer_barrier_type",
+    "learned": false,
+    "title": "ConsumerBarrierType · 查询消费者用于归还空槽的屏障字类型",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ConsumerBarrierType": "查询消费者用于归还空槽的屏障字类型"
+    },
+    "knowledge_points": [
+      "从事务流水线读取消费者屏障的字类型并与空槽屏障声明的存储类型比较."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.empty_barrier"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.pipeline_empty",
+    "learned": false,
+    "title": "PipelineEmpty · 在共用代码中使用零槽流水线",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PipelineEmpty": "在共用代码中使用零槽流水线"
+    },
+    "knowledge_points": [
+      "实例化零槽流水线, 一个 warp 调用成对的生产与消费接口, 并验证状态始终停在初值."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_commit",
+      "cutlass.pipeline.consumer_release"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.pipeline_umma_async",
+    "learned": false,
+    "title": "PipelineUmmaAsync · 给 UMMA 生产者绑定完成通知",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PipelineUmmaAsync": "给 UMMA 生产者绑定完成通知"
+    },
+    "knowledge_points": [
+      "比较单 CTA 和双 CTA 配置的 Atom 形状. 两者都复用同槽数的异步流水线存储."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.pipeline_async",
+      "cute.layout.shape",
+      "cute.layout.size"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.init_barriers",
+    "learned": false,
+    "title": "init_barriers · 显式初始化流水线的屏障",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "init_barriers": "显式初始化流水线的屏障"
+    },
+    "knowledge_points": [
+      "先构造对象并关闭自动初始化, 再建立屏障. 完成一次共享槽的生产、消费与归还."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_commit",
+      "cutlass.pipeline.consumer_release"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.init_umma_masks",
+    "learned": false,
+    "title": "init_masks · 延迟构造 UMMA 双 CTA 完成掩码",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "init_masks": "延迟构造 UMMA 双 CTA 完成掩码"
+    },
+    "knowledge_points": [
+      "关闭构造时的掩码计算, 通过 2×2 集群的 CTA 坐标补齐掩码. 编译双 CTA 的生产者提交通知."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.pipeline_umma_async",
+      "cutlass.pipeline.producer_commit"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
+  },
+  {
+    "id": "cutlass.pipeline.pipeline_tma_store",
+    "learned": false,
+    "title": "PipelineTmaStore · 复用环形共享槽并等待 TMA 写回",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PipelineTmaStore": "复用环形共享槽并等待 TMA 写回"
+    },
+    "knowledge_points": [
+      "连续写出五个 tile, 循环复用两个共享槽. 等待所有批次后核对五段全局内存."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.producer_commit",
+      "cutlass.pipeline.producer_tail",
+      "cute.tma.bulk_copy_s2g"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.ordered_sequence_depth",
+    "learned": false,
+    "title": "SequenceDepth · 读取有序流水线的循环槽深度",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SequenceDepth": "读取有序流水线的循环槽深度"
+    },
+    "knowledge_points": [
+      "同样分三个组交接时, 两种深度分别生成 2 与 4 个待轮转槽."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.ordered_sequence_barrier"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.ordered_sequence_length",
+    "learned": false,
+    "title": "SequenceLength · 读取接力顺序中的组数",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SequenceLength": "读取接力顺序中的组数"
+    },
+    "knowledge_points": [
+      "保持槽深度为 2, 将接力组数从 2 改为 3. 组数变化由 SequenceLength 反映."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.ordered_sequence_depth"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.pipeline.ordered_sequence_shared_storage",
+    "learned": false,
+    "title": "OrderedSequenceBarrierSharedStorage · 读取有序流水线的屏障存储形状",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OrderedSequenceBarrierSharedStorage": "读取有序流水线的屏障存储形状"
+    },
+    "knowledge_points": [
+      "用 2 个循环槽和 3 个接力组构造存储. 检查两个数组维度以及对应的 OrderedSequenceBarrier 存储类型."
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.ordered_sequence_length"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cute.gmma.major",
@@ -15030,27 +15311,6 @@
     ]
   },
   {
-    "id": "cutlass.gemm.persistent_tiles",
-    "learned": false,
-    "title": "组合 · 跟踪持久化 GEMM 的 tile 分派",
-    "standard": "c++17",
-    "section": "cutlass/gemm",
-    "kind": "cuda",
-    "lesson": "combination",
-    "primitives": {},
-    "knowledge_points": [
-      "通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记."
-    ],
-    "prerequisites": [
-      "cutlass.gemm.kernel_pingpong",
-      "cutlass.gemm.persistent_scheduler",
-      "cutlass.epilogue.underlying",
-      "cutlass.runtime.kernel_info",
-      "cutlass.gemm.raster_order_options",
-      "cutlass.gemm.work_tile_info"
-    ]
-  },
-  {
     "id": "cutlass.gemm.row_col_scaled_gemm",
     "learned": false,
     "title": "组合 · 在 GEMM 尾处理同时应用行缩放、列缩放与列偏置",
@@ -16341,6 +16601,298 @@
     ]
   },
   {
+    "id": "cutlass.gemm.requires_separate_reduction",
+    "learned": false,
+    "title": "requires_separate_reduction · 查询是否有单独的规约工作项",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "requires_separate_reduction": "查询是否有单独的规约工作项"
+    },
+    "knowledge_points": [
+      "对比独立规约工作数为 0 与 3 的两份参数. 只有后者需要额外的规约工作."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_compute_epilogue",
+    "learned": false,
+    "title": "compute_epilogue · 判断工作项何时写最终输出",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "compute_epilogue": "判断工作项何时写最终输出"
+    },
+    "knowledge_points": [
+      "分别核对中间分片、最后分片与独立规约工作. 独立规约开启后, 最后 K 分片将尾处理交给规约工作."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.requires_separate_reduction"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_work_for_index",
+    "learned": false,
+    "title": "get_current_work_for_linear_idx · 由线性工作编号查询当前 tile",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "get_current_work_for_linear_idx": "由线性工作编号查询当前 tile"
+    },
+    "knowledge_points": [
+      "对 2×3 个输出 tile 逐一校验沿 N 遍历的坐标和完整的 4 段 K. 编号等于 6 时没有有效工作."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_current_work",
+    "learned": false,
+    "title": "get_current_work · 读取当前 CTA 分配的工作",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "get_current_work": "读取当前 CTA 分配的工作"
+    },
+    "knowledge_points": [
+      "只启动两个 CTA. 读取初次分配的不同输出 tile, 每个 CTA 都负责完整的四段 K."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.scheduler_work_for_index"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_initial_work",
+    "learned": false,
+    "title": "initial_work_tile_info · 启动时取得第一个 tile",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "initial_work_tile_info": "启动时取得第一个 tile"
+    },
+    "knowledge_points": [
+      "两个 CTA 分别从沿 N 遍历的前两个工作项开始, 检查返回坐标及 K 迭代数."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.scheduler_current_work"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_advance",
+    "learned": false,
+    "title": "advance_to_next_work · 沿持久 CTA 网格跨步推进",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "advance_to_next_work": "沿持久 CTA 网格跨步推进"
+    },
+    "knowledge_points": [
+      "两 CTA 的网格每次推进两个逻辑 tile. 将每个 CTA 连续得到的三项与线性编号核对."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.scheduler_current_work"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.persistent_tiles",
+    "learned": false,
+    "title": "组合 · 跟踪持久化 GEMM 的 tile 分派",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "combination",
+    "primitives": {},
+    "knowledge_points": [
+      "通过 GEMM 选定调度器. 在 AlongN 下用 2 个 CTA 覆盖 6 个输出 tile, 核对每轮坐标与终止标记."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.kernel_pingpong",
+      "cutlass.gemm.persistent_scheduler",
+      "cutlass.epilogue.underlying",
+      "cutlass.runtime.kernel_info",
+      "cutlass.gemm.raster_order_options",
+      "cutlass.gemm.work_tile_info",
+      "cutlass.gemm.scheduler_advance"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.scheduler_continue_work",
+    "learned": false,
+    "title": "continue_current_work · 判断当前工作是否还有剩余 K 段",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "continue_current_work": "判断当前工作是否还有剩余 K 段"
+    },
+    "knowledge_points": [
+      "对比一个数据并行工作与跨两个输出 tile 的 Stream-K 工作. 前者第一次返回 false, 后者先切换到另一个输出 tile, 再耗尽剩余 K 段."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.scheduler_current_work"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_fetch_next_work",
+    "learned": false,
+    "title": "fetch_next_work · 由当前工作取得下一工作项",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "fetch_next_work": "由当前工作取得下一工作项"
+    },
+    "knowledge_points": [
+      "数据并行模式下, 取得下一个 CTA 网格步长对应的坐标并检查返回的推进标志."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.scheduler_initial_work",
+      "cutlass.gemm.scheduler_advance",
+      "cutlass.gemm.scheduler_continue_work"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_fixup",
+    "learned": false,
+    "title": "fixup · 合并 Split-K 产生的寄存器累加片段",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "fixup": "合并 Split-K 产生的寄存器累加片段"
+    },
+    "knowledge_points": [
+      "两个 K 分片依序使用同一输出 tile 的工作区. 第一片写出部分结果, 最后一片读取并加到本地, 逐元素核对总和."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.scheduler_initialize_workspace",
+      "cutlass.gemm.scheduler_compute_epilogue",
+      "cute.tensor.make_tensor",
+      "cutlass.arch.block_striped_reduce"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "Stream-K fixup 使用 128 线程命名屏障和四 warp 的条带式规约."
+  },
+  {
+    "id": "cutlass.gemm.scheduler_clc_response",
+    "learned": false,
+    "title": "CLCResponse · 读取动态调度响应的字节数",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CLCResponse": "读取动态调度响应的字节数"
+    },
+    "knowledge_points": [
+      "对比 SM100 动态持久调度器的 16 字节响应与 Hopper Stream-K 的占位类型."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.sm100_scheduler_grid_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_is_dynamic",
+    "learned": false,
+    "title": "IsDynamicPersistent · 区分静态与动态持久调度器",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "IsDynamicPersistent": "区分静态与动态持久调度器"
+    },
+    "knowledge_points": [
+      "用类型的编译期标志区分 Hopper Stream-K 网格跨步和 SM100 CLC 动态分派."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.sm100_scheduler_grid_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.scheduler_throttle_pipeline",
+    "learned": false,
+    "title": "ThrottlePipeline · 读取调度背压对应的流水线类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ThrottlePipeline": "读取调度背压对应的流水线类型"
+    },
+    "knowledge_points": [
+      "对比 Hopper Stream-K 的零槽占位类型与 SM100 动态调度的两槽异步背压流水线."
+    ],
+    "prerequisites": [
+      "cutlass.gemm.streamk_arguments",
+      "cutlass.gemm.work_k_tile_count",
+      "cutlass.gemm.scheduler_grid_shape",
+      "cutlass.gemm.sm100_scheduler_grid_shape",
+      "cutlass.pipeline.pipeline_empty",
+      "cutlass.pipeline.pipeline_async"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -16634,6 +17186,69 @@
     ],
     "cuda_arch": "sm_90a",
     "warp_reason": "两个多播目的块各启动一个 warp."
+  },
+  {
+    "id": "cute.cluster.pipeline_init_arrive_relaxed",
+    "learned": false,
+    "title": "pipeline_init_arrive_relaxed · 开始等待流水线初始化同步",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "pipeline_init_arrive_relaxed": "开始等待流水线初始化同步"
+    },
+    "knowledge_points": [
+      "分别运行单 CTA 与双 CTA 集群. 发布共享屏障初始化并调用 arrive. 同步完成后验证本地或对端到达能翻转屏障相位."
+    ],
+    "prerequisites": [
+      "cute.cluster.cluster_sync",
+      "cute.cluster.cluster_rank",
+      "cute.cluster.cluster_launch",
+      "cute.cluster.cluster_wait",
+      "cutlass.pipeline.cluster_barrier"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "双 CTA 路径的每个线程块只启动一个 warp."
+  },
+  {
+    "id": "cute.cluster.pipeline_init_wait",
+    "learned": false,
+    "title": "pipeline_init_wait · 等待流水线初始化同步完成",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "pipeline_init_wait": "等待流水线初始化同步完成"
+    },
+    "knowledge_points": [
+      "对单 CTA 使用块级同步, 双 CTA 则等待先前发出的集群 arrive. 以本地或对端屏障的到达与等待验证初始化已经发布."
+    ],
+    "prerequisites": [
+      "cute.cluster.pipeline_init_arrive_relaxed"
+    ],
+    "cuda_arch": "sm_90a",
+    "warp_reason": "双 CTA 路径的每个线程块只启动一个 warp."
+  },
+  {
+    "id": "cute.cluster.tmem_columns_per_slice",
+    "learned": false,
+    "title": "ColumnsPerAllocationSlice · 读取 Tensor Memory 分配粒度",
+    "standard": "c++17",
+    "section": "cute/cluster",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ColumnsPerAllocationSlice": "读取 Tensor Memory 分配粒度"
+    },
+    "knowledge_points": [
+      "单 CTA 和双 CTA 分配器均以 32 列为最小分配切片. 用该粒度检查 64 列对应两个切片."
+    ],
+    "prerequisites": [
+      "cute.cluster.tmem_allocator_2sm"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.conv.tensor4d_coord",

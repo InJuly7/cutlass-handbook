@@ -85,3 +85,23 @@
   - 两个多播目的块各启动一个 warp.
   - CUDA 目标架构 `sm_90a`
   - 先修 [tma_multicast_4d.cu](tma_multicast_4d.cu), [load_5d.cu](../tma/load_5d.cu)
+
+- [ ] [pipeline_init_arrive_relaxed · 开始等待流水线初始化同步](pipeline_init_arrive_relaxed.cu)
+  - `pipeline_init_arrive_relaxed` 开始等待流水线初始化同步
+  - 分别运行单 CTA 与双 CTA 集群. 发布共享屏障初始化并调用 arrive. 同步完成后验证本地或对端到达能翻转屏障相位.
+  - 双 CTA 路径的每个线程块只启动一个 warp.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [cluster_sync.cu](cluster_sync.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_launch.cu](cluster_launch.cu), [cluster_wait.cu](cluster_wait.cu), [cluster_barrier.cu](../../cutlass/pipeline/cluster_barrier.cu)
+
+- [ ] [pipeline_init_wait · 等待流水线初始化同步完成](pipeline_init_wait.cu)
+  - `pipeline_init_wait` 等待流水线初始化同步完成
+  - 对单 CTA 使用块级同步, 双 CTA 则等待先前发出的集群 arrive. 以本地或对端屏障的到达与等待验证初始化已经发布.
+  - 双 CTA 路径的每个线程块只启动一个 warp.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_init_arrive_relaxed.cu](pipeline_init_arrive_relaxed.cu)
+
+- [ ] [ColumnsPerAllocationSlice · 读取 Tensor Memory 分配粒度](tmem_columns_per_slice.cu)
+  - `ColumnsPerAllocationSlice` 读取 Tensor Memory 分配粒度
+  - 单 CTA 和双 CTA 分配器均以 32 列为最小分配切片. 用该粒度检查 64 列对应两个切片.
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tmem_allocator_2sm.cu](tmem_allocator_2sm.cu)
