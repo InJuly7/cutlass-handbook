@@ -21889,6 +21889,48 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.mixed_input_conversion_mode",
+    "learned": false,
+    "title": "cutlass::detail::ConversionMode · 区分窄操作数的转换方式",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::detail::ConversionMode": "混合输入主循环用于选择直接转换、乘尺度、乘尺度后加零点的枚举。"
+    },
+    "knowledge_points": [
+      "以窄值 3、尺度 2、零点 −1 为例，编译期分派分别得到 3、6、5。"
+    ],
+    "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.collective_mma_kernel_conversion_mode",
+    "learned": false,
+    "title": "CollectiveMma::KernelConversionMode · 读取主循环的转换模式",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveMma::KernelConversionMode": "读取混合输入主循环从窄操作数配置推导出的转换枚举值。"
+    },
+    "knowledge_points": [
+      "Hopper 分组主循环用 INT4 和 (INT4, BF16) 分别选择直接转换和乘尺度。",
+      "Blackwell 2 SM 主循环用 (INT4)、(INT4, BF16) 和 (INT4, BF16, BF16) 依次选择直接转换、乘尺度、乘尺度后加零点。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.mixed_input_conversion_mode",
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.kernel_ptr_array_cooperative",
+      "cutlass.gemm.sm100_mixed_input_2sm",
+      "cutlass.gemm.tensor_op",
+      "cute.layout.shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",

@@ -1203,7 +1203,9 @@
       "device_gemm_kernel.cu",
       "device_gemm_universal_kernel.cu",
       "device_grouped_gemm_kernel.cu",
-      "collective_mma_tile_shape.cu"
+      "collective_mma_tile_shape.cu",
+      "mixed_input_conversion_mode.cu",
+      "collective_mma_kernel_conversion_mode.cu"
     ]
   },
   {

@@ -1,4 +1,4 @@
-# 学习进度 0/1285
+# 学习进度 0/1287
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -979,7 +979,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/223</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/225</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1206,6 +1206,8 @@
 - ⬜ [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](cutlass/gemm/device_gemm_universal_kernel.cu)
 - ⬜ [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](cutlass/gemm/device_grouped_gemm_kernel.cu)
 - ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
+- ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
+- ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
 
 </details>
 

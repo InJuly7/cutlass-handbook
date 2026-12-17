@@ -1259,3 +1259,16 @@
   - 用 M、N 大小不同的 Hopper 主循环验证 TileShape 保留构建时的 (128,64,64)。
   - CUDA 目标架构 `sm_90a`
   - 先修 [kernel_collective_mainloop.cu](kernel_collective_mainloop.cu), [stage_count_fixed.cu](stage_count_fixed.cu), [size.cpp](../../cute/layout/size.cpp)
+
+- [ ] [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](mixed_input_conversion_mode.cu)
+  - `cutlass::detail::ConversionMode` 混合输入主循环用于选择直接转换、乘尺度、乘尺度后加零点的枚举。
+  - 以窄值 3、尺度 2、零点 −1 为例，编译期分派分别得到 3、6、5。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 无
+
+- [ ] [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](collective_mma_kernel_conversion_mode.cu)
+  - `CollectiveMma::KernelConversionMode` 读取混合输入主循环从窄操作数配置推导出的转换枚举值。
+  - Hopper 分组主循环用 INT4 和 (INT4, BF16) 分别选择直接转换和乘尺度。
+  - Blackwell 2 SM 主循环用 (INT4)、(INT4, BF16) 和 (INT4, BF16, BF16) 依次选择直接转换、乘尺度、乘尺度后加零点。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mixed_input_conversion_mode.cu](mixed_input_conversion_mode.cu), [collective_builder.cu](collective_builder.cu), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [sm100_mixed_input_2sm.cu](sm100_mixed_input_2sm.cu), [tensor_op.cu](tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp)
