@@ -169,3 +169,9 @@
   - 对相同的 cluster 和 CTA 核对行、列及并集对应的到达位掩码, 确认交叉位置只占一位.
   - CUDA 目标架构 `sm_90a`
   - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
+
+- [ ] [Pipeline::ThreadCategory · 标记流水线线程的参与角色](tma_thread_category.cu)
+  - `Pipeline::ThreadCategory` role 字段区分生产者、消费者、双角色和不参与线程，参数默认角色为 NonParticipant。
+  - 分别检查 PipelineTmaAsync 和 PipelineAsync 的线程角色及默认配置。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [pipeline_tma_async.cu](pipeline_tma_async.cu), [pipeline_async.cu](pipeline_async.cu)

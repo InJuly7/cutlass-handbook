@@ -202,3 +202,8 @@
   - `filter_zeros` 把零步长轴的长度改为一, 保留层次与其它轴的步长.
   - 对照原布局中的三倍广播, 核对去除重复坐标后的编号.
   - 先修 [make_layout.cpp](make_layout.cpp), [make_stride.cpp](make_stride.cpp), [shape_of.cpp](shape_of.cpp), [size.cpp](size.cpp)
+
+- [ ] [cute::Underscore · 切片时保留一个维度](underscore.cpp)
+  - `cute::Underscore` 用 Underscore 类型占位，表示保留整个坐标轴。
+  - 对 2×3 布局选择不同的固定坐标，依次保留长度为 2 和 3 的轴。
+  - 先修 [make_layout.cpp](make_layout.cpp), [make_shape.cpp](make_shape.cpp), [size.cpp](size.cpp)

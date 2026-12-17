@@ -720,6 +720,26 @@
     ]
   },
   {
+    "id": "cute.layout.underscore",
+    "learned": false,
+    "title": "cute::Underscore · 切片时保留一个维度",
+    "standard": "c++17",
+    "section": "cute/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::Underscore": "用 Underscore 类型占位，表示保留整个坐标轴。"
+    },
+    "knowledge_points": [
+      "对 2×3 布局选择不同的固定坐标，依次保留长度为 2 和 3 的轴。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.layout.make_shape",
+      "cute.layout.size"
+    ]
+  },
+  {
     "id": "cutlass.numeric.half_t",
     "learned": false,
     "title": "half_t · 半精度数值",
@@ -1049,6 +1069,99 @@
     ],
     "prerequisites": [],
     "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.numeric.float_e3m2_t",
+    "learned": false,
+    "title": "float_e3m2_t · 表示低位浮点值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_e3m2_t": "E3M2 用三位指数和两位显式尾数表示 FP6 元素。"
+    },
+    "knowledge_points": [
+      "用逻辑位宽检查 6 位编码，同时验证 1.75 在该格式中可精确往返。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.sizeof_bits_v"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.float_ue4m3_t",
+    "learned": false,
+    "title": "float_ue4m3_t · 表示低位浮点值",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "float_ue4m3_t": "无符号 E4M3 浮点类型用于 NVFP4 的细粒度缩放因子。"
+    },
+    "knowledge_points": [
+      "用逻辑位宽检查 8 位编码，同时验证 1.5 在该格式中可精确往返。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.sizeof_bits_v"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.mx_float6_t",
+    "learned": false,
+    "title": "mx_float6_t · 绑定数据类型与缩放类型",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "mx_float6_t": "为主循环构建器同时提供 MXFP6 的数据元素类型与缩放因子类型。"
+    },
+    "knowledge_points": [
+      "核对 DataType 为 float_e3m2_t，ScaleFactorType 为 float_ue8m0_t。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.float_e3m2_t",
+      "cutlass.numeric.float_ue8m0_t"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.mx_float4_t",
+    "learned": false,
+    "title": "mx_float4_t · 绑定数据类型与缩放类型",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "mx_float4_t": "为主循环构建器同时提供 MXFP4 的数据元素类型与缩放因子类型。"
+    },
+    "knowledge_points": [
+      "核对 DataType 为 float_e2m1_t，ScaleFactorType 为 float_ue8m0_t。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue8m0_t"
+    ]
+  },
+  {
+    "id": "cutlass.numeric.nv_float4_t",
+    "learned": false,
+    "title": "nv_float4_t · 绑定数据类型与缩放类型",
+    "standard": "c++17",
+    "section": "cutlass/numeric",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "nv_float4_t": "为主循环构建器同时提供 NVFP4 的数据元素类型与缩放因子类型。"
+    },
+    "knowledge_points": [
+      "核对 DataType 为 float_e2m1_t，ScaleFactorType 为 float_ue4m3_t。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.float_ue4m3_t"
+    ]
   },
   {
     "id": "cute.tensor.make_tensor",
@@ -3056,6 +3169,28 @@
     ]
   },
   {
+    "id": "cute.atom.thr_mma",
+    "learned": false,
+    "title": "cute::ThrMMA · 用具名类型表示 MMA 的线程切片",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::ThrMMA": "把 TiledMMA 与线程坐标绑定为一个对象，后续可用它划分操作数。"
+    },
+    "knowledge_points": [
+      "两个 lane 的 ThrMMA 类型相同，但切出的输出坐标各自不同。"
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_mma",
+      "cute.atom.get_slice",
+      "cute.atom.partition_c",
+      "cute.tensor.make_identity_tensor",
+      "cute.atom.sm80_mma"
+    ]
+  },
+  {
     "id": "cute.arch.layout_k_sw128",
     "learned": false,
     "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
@@ -4033,6 +4168,45 @@
     "prerequisites": [
       "cute.arch.umma_arrive_multicast_2x1sm"
     ]
+  },
+  {
+    "id": "cute.arch.umma_major",
+    "learned": false,
+    "title": "cute::UMMA::Major · 选择 UMMA 操作数的连续轴",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "cute::UMMA::Major": "为共享内存矩阵描述符区分沿 K 连续与沿非归约轴连续。"
+    },
+    "knowledge_points": [
+      "核对 K 和 MN 两个方向的不同描述符编码。"
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "cute.arch.sm100_mma_f16bf16_ss",
+    "learned": false,
+    "title": "SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA",
+    "standard": "c++17",
+    "section": "cute/arch",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SM100_MMA_F16BF16_SS": "接受共享存储的 A 和 B 描述符，并将结果累加到 Tensor Memory。"
+    },
+    "knowledge_points": [
+      "用 BF16 输入构造 M=64、N=64 的 TiledMMA，核对共享存储操作数的实现只需要一个 CTA。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.bf16",
+      "cute.arch.umma_major",
+      "cute.atom.make_tiled_mma",
+      "cute.layout.size"
+    ],
+    "cuda_arch": "sm_100a",
+    "compile_only": true
   },
   {
     "id": "cutlass.runtime.command_line",
@@ -5213,6 +5387,42 @@
       "单位对角线直接取 1；普通对角线保留存储值。"
     ],
     "prerequisites": []
+  },
+  {
+    "id": "cutlass.layout.tensorop_multiplicand_congruous",
+    "learned": false,
+    "title": "TensorOpMultiplicandCongruous · 为 Tensor Core 操作数构造共享内存布局",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorOpMultiplicandCongruous": "通过元素位宽和 Crosswise 参数选择适合 Tensor Core 加载的地址排列。"
+    },
+    "knowledge_points": [
+      "核对一次 128 位访问包含 4 个元素，并检查 packed 保留连续维的长度 32 作为步长。"
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensorop_multiplicand_crosswise",
+    "learned": false,
+    "title": "TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorOpMultiplicandCrosswise": "通过元素位宽和 Crosswise 参数选择适合 Tensor Core 加载的地址排列。"
+    },
+    "knowledge_points": [
+      "核对一次 128 位访问包含 1 个元素，并检查 packed 保留连续维的长度 8 作为步长。"
+    ],
+    "prerequisites": [
+      "cute.layout.stride"
+    ]
   },
   {
     "id": "cutlass.arch.ldsm",
@@ -6424,6 +6634,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.pipeline.tma_thread_category",
+    "learned": false,
+    "title": "Pipeline::ThreadCategory · 标记流水线线程的参与角色",
+    "standard": "c++17",
+    "section": "cutlass/pipeline",
+    "kind": "cuda",
+    "cuda_arch": "sm_90a",
+    "lesson": "primitive",
+    "primitives": {
+      "Pipeline::ThreadCategory": "role 字段区分生产者、消费者、双角色和不参与线程，参数默认角色为 NonParticipant。"
+    },
+    "knowledge_points": [
+      "分别检查 PipelineTmaAsync 和 PipelineAsync 的线程角色及默认配置。"
+    ],
+    "prerequisites": [
+      "cutlass.pipeline.pipeline_tma_async",
+      "cutlass.pipeline.pipeline_async"
+    ]
+  },
+  {
     "id": "cute.gmma.major",
     "learned": false,
     "title": "GMMA::Major · 选择输入连续方向",
@@ -7380,6 +7610,25 @@
     "prerequisites": [
       "cutlass.epilogue.silu",
       "cutlass.numeric.array"
+    ]
+  },
+  {
+    "id": "cutlass.gemm.mx_float8_t",
+    "learned": false,
+    "title": "mx_float8_t · 绑定数据类型与缩放类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "mx_float8_t": "为主循环构建器同时提供 MXFP8 的数据元素类型与缩放因子类型。"
+    },
+    "knowledge_points": [
+      "核对 DataType 为 float_e4m3_t，ScaleFactorType 为 float_ue8m0_t。"
+    ],
+    "prerequisites": [
+      "cute.arch.float_e4m3",
+      "cutlass.numeric.float_ue8m0_t"
     ]
   },
   {
@@ -8747,7 +8996,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ]
   },
   {
@@ -8771,7 +9021,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ]
   },
   {
@@ -8795,7 +9046,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ]
   },
   {
@@ -8819,7 +9071,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ]
   },
   {
@@ -8843,7 +9096,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cute.arch.float_e4m3"
+      "cute.arch.float_e4m3",
+      "cutlass.gemm.mx_float8_t"
     ]
   },
   {
@@ -8867,7 +9121,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cute.arch.float_e4m3"
+      "cute.arch.float_e4m3",
+      "cutlass.gemm.mx_float8_t"
     ]
   },
   {
@@ -8908,7 +9163,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cute.arch.float_e4m3"
+      "cute.arch.float_e4m3",
+      "cutlass.gemm.mx_float8_t"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -8932,7 +9188,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cute.arch.float_e4m3"
+      "cute.arch.float_e4m3",
+      "cutlass.gemm.mx_float8_t"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -9106,7 +9363,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ]
   },
   {
@@ -9130,7 +9388,8 @@
       "cute.layout.size",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ]
   },
   {
@@ -9229,7 +9488,8 @@
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
       "cutlass.numeric.float_e2m1_t",
-      "cute.layout.size"
+      "cute.layout.size",
+      "cutlass.numeric.nv_float4_t"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -9254,7 +9514,9 @@
       "cutlass.layout.column_major",
       "cute.arch.float_e4m3",
       "cutlass.numeric.float_e2m1_t",
-      "cute.layout.size"
+      "cute.layout.size",
+      "cutlass.numeric.mx_float4_t",
+      "cutlass.gemm.mx_float8_t"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -9277,7 +9539,8 @@
       "cutlass.gemm.stage_auto",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cute.arch.float_e4m3"
+      "cute.arch.float_e4m3",
+      "cutlass.gemm.mx_float8_t"
     ],
     "cuda_arch": "sm_120a"
   },
@@ -9300,7 +9563,8 @@
       "cutlass.gemm.stage_auto",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ],
     "cuda_arch": "sm_120a"
   },
@@ -9367,7 +9631,8 @@
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
       "cutlass.numeric.float_e2m1_t",
-      "cute.layout.size"
+      "cute.layout.size",
+      "cutlass.numeric.nv_float4_t"
     ],
     "cuda_arch": "sm_100a"
   },
@@ -9489,7 +9754,8 @@
       "cutlass.gemm.stage_auto",
       "cutlass.layout.row_major",
       "cutlass.layout.column_major",
-      "cutlass.numeric.float_e2m1_t"
+      "cutlass.numeric.float_e2m1_t",
+      "cutlass.numeric.nv_float4_t"
     ],
     "cuda_arch": "sm_120a"
   },

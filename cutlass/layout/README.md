@@ -122,3 +122,13 @@
   - `cutlass::DiagType` 区分存储中的普通对角元素、隐式为 1 的单位对角线和内部零对角线。
   - 单位对角线直接取 1；普通对角线保留存储值。
   - 先修 无
+
+- [ ] [TensorOpMultiplicandCongruous · 为 Tensor Core 操作数构造共享内存布局](tensorop_multiplicand_congruous.cpp)
+  - `TensorOpMultiplicandCongruous` 通过元素位宽和 Crosswise 参数选择适合 Tensor Core 加载的地址排列。
+  - 核对一次 128 位访问包含 4 个元素，并检查 packed 保留连续维的长度 32 作为步长。
+  - 先修 [stride.cpp](../../cute/layout/stride.cpp)
+
+- [ ] [TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局](tensorop_multiplicand_crosswise.cpp)
+  - `TensorOpMultiplicandCrosswise` 通过元素位宽和 Crosswise 参数选择适合 Tensor Core 加载的地址排列。
+  - 核对一次 128 位访问包含 1 个元素，并检查 packed 保留连续维的长度 8 作为步长。
+  - 先修 [stride.cpp](../../cute/layout/stride.cpp)

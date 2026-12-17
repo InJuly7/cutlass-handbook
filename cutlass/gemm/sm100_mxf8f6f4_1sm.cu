@@ -19,7 +19,8 @@
     "cute.layout.size",
     "cutlass.layout.row_major",
     "cutlass.layout.column_major",
-    "cute.arch.float_e4m3"
+    "cute.arch.float_e4m3",
+    "cutlass.gemm.mx_float8_t"
   ],
   "cuda_arch": "sm_100a"
 }

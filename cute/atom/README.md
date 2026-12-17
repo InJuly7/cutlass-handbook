@@ -271,3 +271,8 @@
   - `ThrCopy` 以整体 TiledCopy 与线程索引为类型参数, 从线程视角获取源或目标分片.
   - 构造线程 2 的视图, 核对它与 get_slice(2) 表示同一类型和分片.
   - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [partition_d.cpp](partition_d.cpp)
+
+- [ ] [cute::ThrMMA · 用具名类型表示 MMA 的线程切片](thr_mma.cpp)
+  - `cute::ThrMMA` 把 TiledMMA 与线程坐标绑定为一个对象，后续可用它划分操作数。
+  - 两个 lane 的 ThrMMA 类型相同，但切出的输出坐标各自不同。
+  - 先修 [make_tiled_mma.cpp](make_tiled_mma.cpp), [get_slice.cpp](get_slice.cpp), [partition_c.cpp](partition_c.cpp), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [sm80_mma.cpp](sm80_mma.cpp)

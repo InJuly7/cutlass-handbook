@@ -1,8 +1,8 @@
-# 学习进度 0/538
+# 学习进度 0/551
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/39</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/40</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -45,10 +45,11 @@
 - ⬜ [make_tuple · 保留异构值的元组类型](cute/layout/make_tuple.cpp)
 - ⬜ [cute::is_valid · 探测某个表达式能否实例化](cute/layout/is_valid.cpp)
 - ⬜ [filter_zeros · 压缩零步长广播轴](cute/layout/filter_zeros.cpp)
+- ⬜ [cute::Underscore · 切片时保留一个维度](cute/layout/underscore.cpp)
 
 </details>
 
-<details><summary>cutlass/numeric · 元素与数组 · 0/19</summary>
+<details><summary>cutlass/numeric · 元素与数组 · 0/24</summary>
 
 [主题说明](cutlass/numeric/README.md)
 
@@ -71,6 +72,11 @@
 - ⬜ [cutlass::half_t::bitcast · 按原始位构造半精度数](cutlass/numeric/half_bitcast.cpp)
 - ⬜ [cutlass::constants::negative_zero · 构造保留符号位的零](cutlass/numeric/negative_zero.cpp)
 - ⬜ [cutlass::fast_tanh · 计算设备端近似双曲正切](cutlass/numeric/fast_tanh.cu)
+- ⬜ [float_e3m2_t · 表示低位浮点值](cutlass/numeric/float_e3m2_t.cpp)
+- ⬜ [float_ue4m3_t · 表示低位浮点值](cutlass/numeric/float_ue4m3_t.cpp)
+- ⬜ [mx_float6_t · 绑定数据类型与缩放类型](cutlass/numeric/mx_float6_t.cpp)
+- ⬜ [mx_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/mx_float4_t.cpp)
+- ⬜ [nv_float4_t · 绑定数据类型与缩放类型](cutlass/numeric/nv_float4_t.cpp)
 
 </details>
 
@@ -140,7 +146,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/53</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/54</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -197,10 +203,11 @@
 - ⬜ [DefaultCopy · 用默认复制策略处理动态步长](cute/atom/default_copy.cpp)
 - ⬜ [TiledCopy · 把复制计划表示为具名类型](cute/atom/tiled_copy_type.cpp)
 - ⬜ [ThrCopy · 显式表达复制计划中某个线程的视图](cute/atom/thr_copy.cpp)
+- ⬜ [cute::ThrMMA · 用具名类型表示 MMA 的线程切片](cute/atom/thr_mma.cpp)
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/52</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/54</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -256,6 +263,8 @@
 - ⬜ [umma_arrive_multicast_no_elect · 提交单 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_no_elect.cu)
 - ⬜ [umma_arrive_multicast_2x1SM_no_elect · 提交双 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_2x1sm_no_elect.cu)
 - ⬜ [umma_arrive_2x1SM_sm0 · 向双 CTA 组的偶数 rank 屏障报到](cute/arch/umma_arrive_2x1sm_sm0.cu)
+- ⬜ [cute::UMMA::Major · 选择 UMMA 操作数的连续轴](cute/arch/umma_major.cpp)
+- ⬜ [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](cute/arch/sm100_mma_f16bf16_ss.cu)
 
 </details>
 
@@ -313,7 +322,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/24</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/26</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -341,6 +350,8 @@
 - ⬜ [cutlass::SideMode · 指定三角矩阵位于乘积哪一侧](cutlass/layout/side_mode.cpp)
 - ⬜ [cutlass::BlasMode · 声明 BLAS 的矩阵结构](cutlass/layout/blas_mode.cpp)
 - ⬜ [cutlass::DiagType · 声明三角矩阵的对角线语义](cutlass/layout/diag_type.cpp)
+- ⬜ [TensorOpMultiplicandCongruous · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_congruous.cpp)
+- ⬜ [TensorOpMultiplicandCrosswise · 为 Tensor Core 操作数构造共享内存布局](cutlass/layout/tensorop_multiplicand_crosswise.cpp)
 
 </details>
 
@@ -391,7 +402,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/31</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/32</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -426,6 +437,7 @@
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件](cutlass/pipeline/synclog_named_barrier_arrive.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](cutlass/pipeline/synclog_named_barrier_arrive_and_wait.cu)
 - ⬜ [cutlass::McastDirection · 选择参与同步的行和列](cutlass/pipeline/mcast_direction.cu)
+- ⬜ [Pipeline::ThreadCategory · 标记流水线线程的参与角色](cutlass/pipeline/tma_thread_category.cu)
 
 </details>
 
@@ -493,10 +505,11 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/107</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/108</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
+- ⬜ [mx_float8_t · 绑定数据类型与缩放类型](cutlass/gemm/mx_float8_t.cpp)
 - ⬜ [device::Gemm · 绑定输入输出类型](cutlass/gemm/device_gemm.cu)
 - ⬜ [Gemm::Arguments · 绑定形状和步长](cutlass/gemm/gemm_arguments.cu)
 - ⬜ [Status · 区分成功和失败](cutlass/gemm/status.cpp)

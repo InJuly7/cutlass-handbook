@@ -42,7 +42,8 @@
       "flatten.cpp",
       "make_tuple.cpp",
       "is_valid.cpp",
-      "filter_zeros.cpp"
+      "filter_zeros.cpp",
+      "underscore.cpp"
     ]
   },
   {
@@ -68,7 +69,12 @@
       "platform_bit_cast.cu",
       "half_bitcast.cpp",
       "negative_zero.cpp",
-      "fast_tanh.cu"
+      "fast_tanh.cu",
+      "float_e3m2_t.cpp",
+      "float_ue4m3_t.cpp",
+      "mx_float6_t.cpp",
+      "mx_float4_t.cpp",
+      "nv_float4_t.cpp"
     ]
   },
   {
@@ -194,7 +200,8 @@
       "make_tmem_copy.cpp",
       "default_copy.cpp",
       "tiled_copy_type.cpp",
-      "thr_copy.cpp"
+      "thr_copy.cpp",
+      "thr_mma.cpp"
     ]
   },
   {
@@ -253,7 +260,9 @@
       "tile_to_mma_shape.cpp",
       "umma_arrive_multicast_no_elect.cu",
       "umma_arrive_multicast_2x1sm_no_elect.cu",
-      "umma_arrive_2x1sm_sm0.cu"
+      "umma_arrive_2x1sm_sm0.cu",
+      "umma_major.cpp",
+      "sm100_mma_f16bf16_ss.cu"
     ]
   },
   {
@@ -338,7 +347,9 @@
       "fill_mode.cpp",
       "side_mode.cpp",
       "blas_mode.cpp",
-      "diag_type.cpp"
+      "diag_type.cpp",
+      "tensorop_multiplicand_congruous.cpp",
+      "tensorop_multiplicand_crosswise.cpp"
     ]
   },
   {
@@ -423,7 +434,8 @@
       "cluster_barrier_try_wait.cu",
       "synclog_named_barrier_arrive.cu",
       "synclog_named_barrier_arrive_and_wait.cu",
-      "mcast_direction.cu"
+      "mcast_direction.cu",
+      "tma_thread_category.cu"
     ]
   },
   {
@@ -495,6 +507,7 @@
     "title": "设备接口参数",
     "summary": "每次只改变调用中的一个环节. 实际设备算子的线程数量由库配置决定.",
     "demos": [
+      "mx_float8_t.cpp",
       "device_gemm.cu",
       "gemm_arguments.cu",
       "status.cpp",

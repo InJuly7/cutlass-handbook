@@ -280,3 +280,15 @@
   - CUDA 目标架构 `sm_100a`
   - 验证方式为编译生成 PTX.
   - 先修 [umma_arrive_multicast_2x1sm.cu](umma_arrive_multicast_2x1sm.cu)
+
+- [ ] [cute::UMMA::Major · 选择 UMMA 操作数的连续轴](umma_major.cpp)
+  - `cute::UMMA::Major` 为共享内存矩阵描述符区分沿 K 连续与沿非归约轴连续。
+  - 核对 K 和 MN 两个方向的不同描述符编码。
+  - 先修 无
+
+- [ ] [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](sm100_mma_f16bf16_ss.cu)
+  - `SM100_MMA_F16BF16_SS` 接受共享存储的 A 和 B 描述符，并将结果累加到 Tensor Memory。
+  - 用 BF16 输入构造 M=64、N=64 的 TiledMMA，核对共享存储操作数的实现只需要一个 CTA。
+  - CUDA 目标架构 `sm_100a`
+  - 验证方式为编译生成 PTX.
+  - 先修 [bf16.cpp](../../cutlass/numeric/bf16.cpp), [umma_major.cpp](umma_major.cpp), [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [size.cpp](../layout/size.cpp)

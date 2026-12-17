@@ -97,3 +97,28 @@
   - 一个 warp 同时计算 -0.5、0 和 0.5，验证容差、奇对称与零点。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [float_e3m2_t · 表示低位浮点值](float_e3m2_t.cpp)
+  - `float_e3m2_t` E3M2 用三位指数和两位显式尾数表示 FP6 元素。
+  - 用逻辑位宽检查 6 位编码，同时验证 1.75 在该格式中可精确往返。
+  - 先修 [sizeof_bits_v.cpp](sizeof_bits_v.cpp)
+
+- [ ] [float_ue4m3_t · 表示低位浮点值](float_ue4m3_t.cpp)
+  - `float_ue4m3_t` 无符号 E4M3 浮点类型用于 NVFP4 的细粒度缩放因子。
+  - 用逻辑位宽检查 8 位编码，同时验证 1.5 在该格式中可精确往返。
+  - 先修 [sizeof_bits_v.cpp](sizeof_bits_v.cpp)
+
+- [ ] [mx_float6_t · 绑定数据类型与缩放类型](mx_float6_t.cpp)
+  - `mx_float6_t` 为主循环构建器同时提供 MXFP6 的数据元素类型与缩放因子类型。
+  - 核对 DataType 为 float_e3m2_t，ScaleFactorType 为 float_ue8m0_t。
+  - 先修 [float_e3m2_t.cpp](float_e3m2_t.cpp), [float_ue8m0_t.cpp](float_ue8m0_t.cpp)
+
+- [ ] [mx_float4_t · 绑定数据类型与缩放类型](mx_float4_t.cpp)
+  - `mx_float4_t` 为主循环构建器同时提供 MXFP4 的数据元素类型与缩放因子类型。
+  - 核对 DataType 为 float_e2m1_t，ScaleFactorType 为 float_ue8m0_t。
+  - 先修 [float_e2m1_t.cpp](float_e2m1_t.cpp), [float_ue8m0_t.cpp](float_ue8m0_t.cpp)
+
+- [ ] [nv_float4_t · 绑定数据类型与缩放类型](nv_float4_t.cpp)
+  - `nv_float4_t` 为主循环构建器同时提供 NVFP4 的数据元素类型与缩放因子类型。
+  - 核对 DataType 为 float_e2m1_t，ScaleFactorType 为 float_ue4m3_t。
+  - 先修 [float_e2m1_t.cpp](float_e2m1_t.cpp), [float_ue4m3_t.cpp](float_ue4m3_t.cpp)
