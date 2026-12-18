@@ -22,10 +22,15 @@
 #include <cassert>
 #include <cutlass/pipeline/pipeline.hpp>
 
-int main() {
+__global__ void probe() {
     const cutlass::ConsumerToken ready(cutlass::BarrierStatus::WaitDone);
     const cutlass::ConsumerToken pending(cutlass::BarrierStatus::WaitAgain);
     assert(ready == cutlass::BarrierStatus::WaitDone);
     assert(pending == cutlass::BarrierStatus::WaitAgain);
     assert(ready != cutlass::BarrierStatus::WaitAgain);
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

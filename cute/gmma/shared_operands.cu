@@ -22,9 +22,7 @@
     "cute.tensor.make_smem_ptr",
     "cute.atom.partition_fragment_c",
     "cute.algorithm.gemm",
-    "cute.algorithm.clear",
     "cute.gmma.major",
-    "cute.atom.c_registers",
     "cutlass.pipeline.warpgroup_size"
   ],
   "warp_reason": "WGMMA 的协作单位是完整的 128 线程 warpgroup."

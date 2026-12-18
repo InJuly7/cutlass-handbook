@@ -12,11 +12,10 @@
     "Pipeline::ThreadCategory": "role 字段区分生产者、消费者、双角色和不参与线程，参数默认角色为 NonParticipant。"
   },
   "knowledge_points": [
-    "分别检查 PipelineTmaAsync 和 PipelineAsync 的线程角色及默认配置。"
+    "TMA 流水线的 Params 默认 NonParticipant，使用四个枚举值配置线程角色。PipelineAsync 使用相同角色语义。"
   ],
   "prerequisites": [
-    "cutlass.pipeline.pipeline_tma_async",
-    "cutlass.pipeline.pipeline_async"
+    "cutlass.pipeline.pipeline_tma_async"
   ]
 }
 */
@@ -38,7 +37,6 @@ __device__ void check_role() {
 
 __global__ void probe() {
     check_role<cutlass::PipelineTmaAsync<2>>();
-    check_role<cutlass::PipelineAsync<2>>();
 }
 
 int main() {

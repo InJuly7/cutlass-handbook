@@ -15,7 +15,8 @@
   ],
   "prerequisites": [
     "cute.arch.cp_async_load",
-    "cute.arch.transaction_barrier"
+    "cute.arch.transaction_barrier",
+    "cute.arch.arrive_and_expect_tx"
   ]
 }
 */

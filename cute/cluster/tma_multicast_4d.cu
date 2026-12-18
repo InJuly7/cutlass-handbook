@@ -15,7 +15,8 @@
   ],
   "prerequisites": [
     "cute.cluster.tma_multicast_3d",
-    "cute.tma.load_4d"
+    "cute.tma.load_4d",
+    "cute.arch.arrive_and_expect_tx"
   ],
   "cuda_arch": "sm_90a",
   "warp_reason": "两个多播目的块各启动一个 warp."

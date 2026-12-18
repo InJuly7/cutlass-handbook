@@ -16,7 +16,8 @@
   "prerequisites": [
     "cute.tma.tma_descriptor",
     "cute.tma.cache_hint_sm90",
-    "cute.arch.transaction_barrier"
+    "cute.arch.transaction_barrier",
+    "cute.arch.arrive_and_expect_tx"
   ]
 }
 */

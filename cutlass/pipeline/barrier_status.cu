@@ -20,10 +20,15 @@
 #include <cassert>
 #include <cutlass/pipeline/pipeline.hpp>
 
-int main() {
+__global__ void probe() {
     using cutlass::BarrierStatus;
     const auto ready = static_cast<BarrierStatus>(true);
     const auto pending = static_cast<BarrierStatus>(false);
     assert(ready == BarrierStatus::WaitDone);
     assert(pending == BarrierStatus::WaitAgain);
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

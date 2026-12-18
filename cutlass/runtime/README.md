@@ -3,14 +3,44 @@
 检查库提供的状态与运行时参数.
 
 - [ ] [DeviceAllocation · 持有可重置的设备存储](device_allocation.cu)
-  - `DeviceAllocation` 设备内存的所有权随对象生存期管理. reset 可以替换或释放缓冲区.
-  - 先分配 4 个元素, 重置为 8 个, 最后释放并核对空指针.
+  - `DeviceAllocation` 为固定元素类型管理 CUDA 设备内存所有权。
+  - 在主机创建持有 4 个设备元素的对象，离开作用域会自动释放；查询、重置操作在后续成员实验。
   - 先修 无
 
-- [ ] [KernelHardwareInfo · 读取设备的 SM 数量](kernel_info.cu)
+- [ ] [DeviceAllocation::get · 取出设备存储地址](device_allocation_get.cu)
+  - `DeviceAllocation::get` 取出当前设备分配的原始指针，不转移所有权。
+  - 把原始指针交给 warp kernel 写入 32 个元素，主机复制并核对。
+  - 先修 [device_allocation.cu](device_allocation.cu)
+
+- [ ] [DeviceAllocation::size · 获取分配的元素数量](device_allocation_size.cu)
+  - `DeviceAllocation::size` 返回缓冲区的逻辑元素数量。
+  - 分别分配 4 个 int 和 8 个 float，size 返回元素数。
+  - 先修 [device_allocation.cu](device_allocation.cu)
+
+- [ ] [DeviceAllocation::reset · 替换或释放设备缓冲区](device_allocation_reset.cu)
+  - `DeviceAllocation::reset` 传入新大小时重新分配，省略大小时释放。
+  - 从 4 个元素重置到 8 个元素，再释放并查询空指针、零大小。
+  - 先修 [device_allocation_get.cu](device_allocation_get.cu), [device_allocation_size.cu](device_allocation_size.cu)
+
+- [ ] [KernelHardwareInfo · 保存设备调度信息](kernel_info.cu)
   - `KernelHardwareInfo` 保存传给设备调度器的设备编号和 SM 数量. 提供查询当前设备属性的入口.
-  - 从 CUDA 查询设备编号, 两种入口返回相同的 SM 数.
+  - 默认初始化硬件信息对象，作为设备调度器的配置参数。设备编号和 SM 数由后续成员实验分别验证。
   - 先修 无
+
+- [ ] [KernelHardwareInfo::device_id · 记录 GPU 的设备编号](kernel_info_device_id.cu)
+  - `KernelHardwareInfo::device_id` 记录 GPU 的设备编号。
+  - 记录 GPU 的设备编号，对照 CUDA runtime 的结果。
+  - 先修 [kernel_info.cu](kernel_info.cu)
+
+- [ ] [KernelHardwareInfo::sm_count · 记录当前设备的 SM 数](kernel_info_sm_count.cu)
+  - `KernelHardwareInfo::sm_count` 记录当前设备的 SM 数。
+  - 记录当前设备的 SM 数，对照 CUDA runtime 的结果。
+  - 先修 [kernel_info.cu](kernel_info.cu)
+
+- [ ] [KernelHardwareInfo::query_device_multiprocessor_count · 读取当前设备的 SM 数量](query_device_multiprocessor_count.cu)
+  - `KernelHardwareInfo::query_device_multiprocessor_count` 读取当前设备的 SM 数量。
+  - 读取当前设备的 SM 数量，对照 CUDA runtime 的结果。
+  - 先修 [kernel_info.cu](kernel_info.cu)
 
 - [ ] [cutlass::arch::synclog_setup · 准备设备同步日志](synclog_setup.cu)
   - `cutlass::arch::synclog_setup` 启用 CUTLASS_ENABLE_SYNCLOG 后为可见设备分配或清零同步日志缓冲区.

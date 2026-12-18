@@ -1,5 +1,7 @@
 import tempfile
 import unittest
+import re
+import json
 from pathlib import Path
 import shutil
 from tools.learning import check_lessons, find, sync
@@ -19,7 +21,7 @@ class Learning(unittest.TestCase):
     def test_roundtrip(self):
         for name, old, new in [
             ("cute/layout/README.md", "[ ]", "[x]"),
-            ("LEARNING.md", "- ⬜", "- ✅"),
+            ("LEARNING.md", "(cute/layout/int.cpp) ⬜", "(cute/layout/int.cpp) ✅"),
             ("cute/layout/int.cpp", "false", "true"),
         ]:
             page = self.root / name
@@ -28,9 +30,31 @@ class Learning(unittest.TestCase):
                 sync(self.root, "check")
             sync(self.root, "progress")
             sync(self.root, "check")
-            self.assertIn("✅ [Int ·", (self.root / "LEARNING.md").read_text())
+            self.assertRegex((self.root / "LEARNING.md").read_text(), r"\(cute/layout/int.cpp\) ✅ \d{2}-\d{2} \d{2}:\d{2}")
             sync(self.root, "reset", ["cute.layout.int"])
-            self.assertNotIn("- ✅", (self.root / "LEARNING.md").read_text())
+            self.assertIn("(cute/layout/int.cpp) ⬜", (self.root / "LEARNING.md").read_text())
+
+    def test_timestamp_survives_missing_local_cache(self):
+        tree = self.root / "LEARNING.md"
+        tree.write_text(tree.read_text().replace("(cute/layout/int.cpp) ⬜", "(cute/layout/int.cpp) ✅ 12-03 17:33"))
+        sync(self.root, "progress")
+        (self.root / "codex-output/learning/progress.json").unlink()
+        sync(self.root, "check")
+        sync(self.root, "progress")
+        self.assertIn("(cute/layout/int.cpp) ✅ 12-03 17:33", tree.read_text())
+        sync(self.root, "reset", ["cute.layout.int"])
+        self.assertNotIn("12-03 17:33", tree.read_text())
+
+    def test_learning_order_covers_all_prerequisites(self):
+        stages = (self.root / "LEARNING_ORDER.md").read_text()
+        rows = re.findall(r"^- (\d+)\. \[[^\]]+\]\(([^)]+)\)", stages, re.M)
+        demos = json.loads((self.root / "index.json").read_text())
+        self.assertEqual([int(n) for n, _ in rows], list(range(1, len(demos) + 1)))
+        positions = {str(Path(p).with_suffix("")).replace("/", "."): int(n) for n, p in rows}
+        self.assertEqual(set(positions), {m["id"] for m in demos})
+        for demo in demos:
+            for dependency in demo["prerequisites"]:
+                self.assertLess(positions[dependency], positions[demo["id"]])
 
     def test_invalid_target(self):
         with self.assertRaises(ValueError):
@@ -49,9 +73,9 @@ class Learning(unittest.TestCase):
             results = list(find(self.root, api))
             self.assertEqual(len(results), 1)
             self.assertEqual(results, list(find(self.root, "cute::" + api)))
-            self.assertIn(f"cute/layout/{api}.cpp", results[0])
+            self.assertIn(f"cute/layout/{api}.cu", results[0])
             self.assertIn(f"`{api}`", (self.root / "cute/layout/README.md").read_text())
-            self.assertIn(f"(cute/layout/{api}.cpp)", (self.root / "LEARNING.md").read_text())
+            self.assertIn(f"(cute/layout/{api}.cu)", (self.root / "LEARNING.md").read_text())
 
     def test_course_is_independent_of_sources(self):
         import json
@@ -67,7 +91,7 @@ class Learning(unittest.TestCase):
                 self.assertTrue(meaning.strip())
 
     def test_scenario_only_title_is_rejected(self):
-        page = self.root / "cute/layout/cosize.cpp"
+        page = self.root / "cute/layout/cosize.cu"
         page.write_text(page.read_text().replace("cosize · 偏移覆盖多少格", "padding"))
         with self.assertRaises(ValueError):
             sync(self.root, "index")
@@ -81,18 +105,24 @@ class Learning(unittest.TestCase):
             sync(self.root, "check")
 
     def test_combination_has_no_line_budget(self):
-        page = self.root / "cute/atom/tiled_copy.cpp"
+        page = self.root / "cute/atom/tiled_copy.cu"
         page.write_text(page.read_text() + "\n" * 101)
         sync(self.root, "check")
 
     def test_missing_prior_primitive(self):
-        for name in ("cute/layout/int.cpp", "cute/atom/tiled_copy.cpp"):
+        for name in ("cute/layout/int.cpp", "cute/atom/tiled_copy.cu"):
             page = self.root / name
             before = page.read_text()
             page.write_text(before + "void extra() { auto x = make_tiled_mma(); }\n")
             with self.assertRaisesRegex(ValueError, "missing prerequisites"):
                 sync(self.root, "index")
             page.write_text(before)
+
+    def test_member_prerequisite_through_receiver(self):
+        page = self.root / "cute/cluster/cluster_launcher_launch.cu"
+        page.write_text(page.read_text().replace(',\n    "cutlass.runtime.device_allocation_get"', ""))
+        with self.assertRaisesRegex(ValueError, "missing prerequisites.*DeviceAllocation::get"):
+            sync(self.root, "index")
 
     def test_warp_default(self):
         page = self.root / "cutlass/pipeline/pipeline_state.cu"
@@ -115,7 +145,7 @@ class Learning(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
 
     def test_stride_function_and_type_are_distinct(self):
-        self.assertIn("stride.cpp", next(find(self.root, "stride")))
+        self.assertIn("stride.cu", next(find(self.root, "stride")))
         self.assertIn("stride_type.cpp", next(find(self.root, "Stride")))
 
     def test_continuation_requires_prior_lesson(self):
@@ -161,7 +191,7 @@ class Learning(unittest.TestCase):
             self.assertIn("cute/tensor/tile.cpp", matches[0])
 
     def test_data_member_requires_prior_lesson(self):
-        page = self.root / "cute/tensor/make_tensor.cpp"
+        page = self.root / "cute/tensor/make_tensor.cu"
         sync(self.root, "check")
         page.write_text(page.read_text().replace("view(1, 2) = 42;", "view.data()[5] = 42;"))
         with self.assertRaisesRegex(ValueError, "missing prerequisites.*data"):

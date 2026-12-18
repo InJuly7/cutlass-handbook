@@ -26,11 +26,16 @@
 
 using namespace cute;
 
-int main() {
+__global__ void probe() {
     using H = cutlass::half_t;
     using cutlass::gemm::collective::detail::ss_smem_selector;
     auto large = ss_smem_selector<GMMA::Major::K, H, _64, _64>();
     auto small = ss_smem_selector<GMMA::Major::K, H, _64, _32>();
     static_assert(std::is_same_v<decltype(large), GMMA::Layout_K_SW128_Atom<H>>);
     static_assert(std::is_same_v<decltype(small), GMMA::Layout_K_SW64_Atom<H>>);
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

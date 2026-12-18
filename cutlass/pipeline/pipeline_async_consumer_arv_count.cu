@@ -18,7 +18,8 @@
     "cutlass.pipeline.producer_commit",
     "cutlass.pipeline.consumer_release",
     "cutlass.pipeline.producer_acquire",
-    "cutlass.pipeline.consumer_wait"
+    "cutlass.pipeline.consumer_wait",
+    "cutlass.pipeline.tma_thread_category"
   ],
   "cuda_arch": "sm_90a"
 }

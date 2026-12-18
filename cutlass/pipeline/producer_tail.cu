@@ -14,7 +14,12 @@
     "最后一次释放并递增游标后等待, 返回时调用方的游标仍指向槽 1."
   ],
   "prerequisites": [
-    "cutlass.pipeline.consumer_release"
+    "cutlass.pipeline.consumer_release",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.tma_thread_category",
+    "cutlass.pipeline.tma_transaction_bytes",
+    "cutlass.pipeline.tma_num_consumers",
+    "cutlass.pipeline.tma_is_leader"
   ]
 }
 */

@@ -14,7 +14,10 @@
     "写槽、提交、等待并读取, 连续交接 3 次. 每轮核对读到的是当前值."
   ],
   "prerequisites": [
-    "cutlass.pipeline.pipeline_async"
+    "cutlass.pipeline.pipeline_async",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.pipeline_state_phase",
+    "cutlass.pipeline.tma_thread_category"
   ]
 }
 */

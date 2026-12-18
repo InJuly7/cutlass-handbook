@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.mma_atom",
   "learned": false,
-  "title": "MMA_Atom · 读取乘加原子需要的线程数",
+  "title": "MMA_Atom · 把乘加操作封装为原子",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
@@ -11,27 +11,20 @@
     "MMA_Atom": "把单条乘加操作封装为基本单元"
   },
   "knowledge_points": [
-    "ThrID 布局覆盖 32 个线程.",
-    "也可以先实例化 MMA_Traits, 再传给 MMA_Atom. 这两种写法得到的线程数相同."
+    "直接传入乘加操作和先实例化 MMA_Traits 都能生成乘加原子。直接传操作的类型继承显式 traits 版本。"
   ],
   "prerequisites": [
     "cute.atom.mma_traits"
   ]
 }
 */
-#include <cassert>
+#include <type_traits>
 #include <cute/tensor.hpp>
 
-using namespace cute;
-
 int main() {
-    {
-        using Atom = MMA_Atom<SM80_16x8x16_F16F16F16F16_TN>;
-        static_assert(size(Atom::ThrID{}) == 32);
-    }
-    {
-        using Traits = MMA_Traits<SM80_16x8x16_F16F16F16F16_TN>;
-        using Atom = MMA_Atom<Traits>;
-        static_assert(size(Atom::ThrID{}) == 32);
-    }
+    using namespace cute;
+    using Op = SM80_16x8x16_F16F16F16F16_TN;
+    using Direct = MMA_Atom<Op>;
+    using Explicit = MMA_Atom<MMA_Traits<Op>>;
+    static_assert(std::is_base_of_v<Explicit, Direct>);
 }

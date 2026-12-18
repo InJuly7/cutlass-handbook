@@ -14,7 +14,13 @@
     "零字节事务由 leader 的到达完成, 所有消费者返回时读游标仍是初值."
   ],
   "prerequisites": [
-    "cutlass.pipeline.producer_acquire"
+    "cutlass.pipeline.producer_acquire",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.pipeline_state_phase",
+    "cutlass.pipeline.tma_thread_category",
+    "cutlass.pipeline.tma_transaction_bytes",
+    "cutlass.pipeline.tma_num_consumers",
+    "cutlass.pipeline.tma_is_leader"
   ]
 }
 */

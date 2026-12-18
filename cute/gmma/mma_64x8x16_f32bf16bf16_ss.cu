@@ -16,8 +16,11 @@
   "prerequisites": [
     "cute.gmma.shared_operands",
     "cute.gmma.warpgroup_fence_operand",
-    "cute.tensor.make_identity_tensor",
     "cute.arch.layout_mn_inter_atom",
+    "cute.atom.mma_traits_shape_mnk",
+    "cute.atom.mma_traits_val_type_b",
+    "cute.arch.float_e4m3",
+    "cute.atom.a_registers",
     "cute.arch.gmma_n8"
   ],
   "cuda_arch": "sm_90a",

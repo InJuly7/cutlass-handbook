@@ -17,7 +17,6 @@
     "cute.arch.with",
     "cutlass.pipeline.producer_get_barrier",
     "cutlass.pipeline.producer_tail",
-    "cute.algorithm.copy",
     "cute.arch.fence_view_async_shared"
   ]
 }

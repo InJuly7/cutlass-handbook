@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -12,6 +13,72 @@ META = re.compile(r"/\* demo-meta\s*(.*?)\s*\*/", re.S)
 
 def read(path):
     return path.read_text() if path.exists() else ""
+
+
+def read_learning_marks(tree):
+    marks = {}
+    pattern = re.compile(
+        r"^\s*- (?:(✅|⬜) )?\[[^\]]+\]\(([^)]+)\)"
+        r"(?: (✅|⬜))?(?: (\d{2}-\d{2} \d{2}:\d{2}))?\s*$"
+    )
+    for line in read(tree).splitlines():
+        match = pattern.fullmatch(line)
+        if not match or not (match[1] or match[3]):
+            continue
+        if match[1] and match[3]:
+            raise ValueError(f"{tree}: repeated learning mark: {match[2]}")
+        ident = os.path.splitext(match[2])[0].replace("/", ".")
+        if ident in marks:
+            raise ValueError(f"{tree}: repeated learning row: {match[2]}")
+        marks[ident] = (match[1] == "✅" or match[3] == "✅", match[4])
+    return marks
+
+
+def learning_order(root, lessons):
+    """Render a global sequence; pull prerequisites into earlier stages as needed."""
+    by_id = {meta["id"]: (meta, path) for meta, path, _ in lessons}
+    stages = [
+        ("布局、张量、数值与编译期基础", {"cute/layout", "cute/tensor", "cutlass/numeric", "cute/util"}),
+        ("线程复制与 warp 级乘加", {"cute/algorithm", "cute/atom"}),
+        ("屏障、TMA、流水线与 cluster", {"cute/arch", "cute/tma", "cutlass/pipeline", "cute/cluster"}),
+        ("WGMMA、设备调度与尾处理", {"cute/gmma", "cutlass/layout", "cutlass/runtime", "cutlass/epilogue", "cutlass/gemm"}),
+        ("组合实验", set()),
+    ]
+    rows = ["# 完整学习顺序", "", f"共 {len(lessons)} 个 demo，按先修关系排列。", "",
+            "从第 1 项开始，先修编号均指向前面的实验。纯类型、编译期布局与主机配置可用 C++ 验证，设备操作在 H20 执行。",
+            "学习状态和时间记录见 [LEARNING.md](LEARNING.md)。", ""]
+    positions = {}
+
+    def add_prerequisites(key, selected):
+        if key in positions or key in selected:
+            return
+        for dependency in by_id[key][0]["prerequisites"]:
+            add_prerequisites(dependency, selected)
+        selected.add(key)
+
+    for title, sections in stages:
+        selected = set()
+        for key, (meta, _) in by_id.items():
+            if not sections or (meta["section"] in sections and meta["lesson"] == "primitive"):
+                add_prerequisites(key, selected)
+        if not selected:
+            continue
+        rows += [f"## {title}（{len(selected)} 个）", ""]
+        for key, (meta, path) in by_id.items():
+            if key not in selected:
+                continue
+            number = len(positions) + 1
+            links = ", ".join(
+                f"[{positions[d]}]({by_id[d][1].relative_to(root)})"
+                for d in meta["prerequisites"]
+            ) or "无"
+            kind = "CUDA" if meta["kind"] == "cuda" else "C++"
+            rows.append(f"- {number:03d}. [{meta['title']}]({path.relative_to(root)}) · {kind} · 先修 {links}")
+            positions[key] = number
+        rows.append("")
+    if len(positions) != len(lessons):
+        raise ValueError("learning order must cover every demo")
+    return "\n".join(rows)
 
 
 def find(root, term):
@@ -78,14 +145,56 @@ def check_lessons(lessons):
             raise ValueError(f"{path}: title must start with {name}")
         closure[key] = known
 
-    # Match direct names only. Aliases and overloads still need manual review.
+    # Match direct names and distinguish unambiguous public member spellings.
     names = "|".join(map(re.escape, sorted(set(owners) | set(aliases), key=len, reverse=True)))
     pattern = re.compile(r"\b(?:" + names + r")\b")
+    member_names = defaultdict(list)
+    for api in owners:
+        parts = api.split("::")
+        if len(parts) >= 2 and parts[-2][0].isupper():
+            member_names[parts[-1]].append(api)
+    ambiguous = {"size", "get", "shape", "stride", "data", "layout", "arrive", "init", "wait"}
+    usage = {}
+
+    def include_local_headers(path, source, visited):
+        """Check handbook-side helper calls in the same prerequisite closure."""
+        snippets = [source]
+        for name in re.findall(r'^\s*#include\s+"([^"\n]+)"', source, re.M):
+            header = Path(path).parent / name
+            if header.is_file() and header.resolve() not in visited:
+                visited.add(header.resolve())
+                snippets.append(include_local_headers(header, read(header), visited))
+        return "\n".join(snippets)
+
     for meta, path, source in lessons:
-        code = META.sub("", source, count=1)
+        code = include_local_headers(path, META.sub("", source, count=1), set())
         code = re.sub(r'(?m)^#include.*|//.*|"(?:\\.|[^"\\])*"', "", code)
+        # These receivers have names shared with ordinary containers and other CuTe types.
+        allocation_receivers = re.findall(r"\b(?:cutlass::)?DeviceAllocation(?:<[^>\n]+>)?\s+(\w+)\s*[({;]", code)
+        tensor_receivers = re.findall(r"\b(?:auto|Tensor)\s+(\w+)\s*=\s*(?:cute::)?make_tensor(?:<[^>\n]+>)?\s*\(", code)
+        receiver_members = set()
+        for receivers, owner, members in (
+            (allocation_receivers, "DeviceAllocation", {"get", "size", "reset"}),
+            (tensor_receivers, "Tensor", {"size", "shape", "stride", "layout"}),
+        ):
+            for receiver in receivers:
+                for name in re.findall(r"\b" + re.escape(receiver) + r"\s*\.\s*(\w+)\s*\(", code):
+                    api = owner + "::" + name
+                    if name in members and api in owners:
+                        receiver_members.add(api)
         code = re.sub(r"\bcutlass::gemm\b|\.(?:size|get)\(", "", code)
-        used = {aliases.get(api, api) for api in pattern.findall(code)}
+        used = {aliases.get(api, api) for api in pattern.findall(code)} | receiver_members
+        for name in re.findall(r"(?:\.|->|::)\s*(\w+)", code):
+            options = member_names.get(name, [])
+            if len(options) == 1 and name not in ambiguous:
+                used.add(options[0])
+        # ClusterTransactionBarrier inherits these ClusterBarrier operations.
+        barrier_names = {"ClusterBarrier", "ClusterTransactionBarrier"}
+        barrier_names.update(re.findall(r"\busing\s+(\w+)\s*=\s*cutlass::arch::(?:ClusterBarrier|ClusterTransactionBarrier)\s*;", code))
+        for name in re.findall(r"\b(?:" + "|".join(sorted(barrier_names)) + r")::(init|arrive|wait)\s*\(", code):
+            api = "ClusterBarrier::" + name
+            if api in owners:
+                used.add(api)
         # Only member calls refer to Tensor::data, not declarations like int data[4].
         if not re.search(r"(?:\.|->)\s*data\s*\(", code):
             used.discard("data")
@@ -96,10 +205,12 @@ def check_lessons(lessons):
             raise ValueError(f"{path}: missing prerequisites {sorted(missing)}")
         if meta["lesson"] == "combination" and len(used) < 2:
             raise ValueError(f"{path}: expected multiple learned primitives")
+        usage[meta["id"]] = sorted(used)
         for threads in re.findall(r"<<<[^,]+,\s*(\d+)\s*(?=,|>>>)", code):
             width = int(threads)
             if width < 32 or width % 32 or (width > 32 and not meta.get("warp_reason")):
                 raise ValueError(f"{path}: use one warp or explain multi-warp cooperation")
+    return usage
 
 
 def sync(root, action, targets=()):
@@ -107,6 +218,7 @@ def sync(root, action, targets=()):
     cache = root / "codex-output/learning/progress.json"
     times = json.loads(read(cache) or "{}")
     tree = root / "LEARNING.md"
+    marks = read_learning_marks(tree)
     seen = {}
     files = {}
     groups = {}
@@ -130,6 +242,11 @@ def sync(root, action, targets=()):
                 or meta["section"] != section["path"]
                 or key != os.path.splitext(rel)[0].replace("/", ".")
                 or type(meta["learned"]) != bool
+                or meta["kind"] != ({".cpp": "host", ".cu": "cuda"}.get(path.suffix))
+                or not isinstance(meta.get("prerequisites"), list)
+                or len(meta["prerequisites"]) != len(set(meta["prerequisites"]))
+                or not isinstance(meta.get("knowledge_points"), list)
+                or not all(isinstance(point, str) and point.strip() for point in meta["knowledge_points"])
                 or not isinstance(meta.get("primitives"), dict)
                 or not all(k.strip() and v.strip() for k, v in meta["primitives"].items())
                 or ("variants" in meta and (not isinstance(meta["variants"], list)
@@ -162,15 +279,16 @@ def sync(root, action, targets=()):
             seen[key] = path
             reset = set(targets) & {key, rel, str(path)}
             pending.difference_update(reset)
+            marked, timestamp = marks.get(key, (False, None))
             done = not reset and bool(
                 meta["learned"]
                 or re.search(
                     r"(?m)^- \[[xX]\] .*?\(" + re.escape(name) + r"\)", read(page)
                 )
-                or re.search(r"(?m)^\s*- ✅ .*?\(" + re.escape(rel) + r"\)", read(tree))
+                or marked
             )
             if done:
-                times.setdefault(key, datetime.now().strftime("%m-%d %H:%M"))
+                times[key] = (timestamp if marked else None) or times.get(key) or datetime.now().astimezone().strftime("%m-%d %H:%M")
             else:
                 times.pop(key, None)
             meta["learned"] = done
@@ -217,7 +335,9 @@ def sync(root, action, targets=()):
     rows = [
         "# 学习进度 " + count(sum(groups.values(), [])),
         "",
-        "✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.",
+        "[完整学习顺序](LEARNING_ORDER.md) · ✅ 已学 · ⬜ 未学",
+        "",
+        "学习完成时间使用本机时区，格式 MM-DD HH:MM。",
         "",
     ]
     for topic in course:
@@ -233,10 +353,11 @@ def sync(root, action, targets=()):
             icon = "✅" if m["learned"] else "⬜"
             stamp = times.get(m["id"], "")
             rows.append(
-                f"- {icon} [{m['title']}]({path.relative_to(root)}) {stamp}".rstrip()
+                f"- [{m['title']}]({path.relative_to(root)}) {icon} {stamp}".rstrip()
             )
         rows += ["", "</details>", ""]
     files[tree] = "\n".join(rows)
+    files[root / "LEARNING_ORDER.md"] = learning_order(root, lessons)
     files[root / "index.json"] = (
         json.dumps(
             [m for v in groups.values() for m, *_ in v], ensure_ascii=False, indent=2

@@ -14,7 +14,8 @@
     "通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1, 1) 加载 16 个 float, 核对全局偏移 2720 开始的元素."
   ],
   "prerequisites": [
-    "cute.tma.load_4d"
+    "cute.tma.load_4d",
+    "cute.arch.arrive_and_expect_tx"
   ],
   "cuda_arch": "sm_90a"
 }

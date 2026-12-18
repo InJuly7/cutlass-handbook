@@ -13,7 +13,8 @@
   ],
   "prerequisites": [
     "cute.arch.cp_async_wait",
-    "cute.algorithm.copy"
+    "cute.algorithm.copy",
+    "cute.arch.cp_async_load"
   ]
 }
 */

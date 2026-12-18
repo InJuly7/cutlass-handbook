@@ -13,9 +13,7 @@
   "knowledge_points": [
     "没有待提交的复制时形成空组. 这里每个线程独立提交一个空组, 不读共享内存."
   ],
-  "prerequisites": [
-    "cute.arch.cp_async_load"
-  ]
+  "prerequisites": []
 }
 */
 #include <cassert>

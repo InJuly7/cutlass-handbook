@@ -14,15 +14,6 @@
     "同一逻辑元素从寄存器写入转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."
   ],
   "prerequisites": [
-    "cute.atom.partition_s",
-    "cute.atom.partition_d",
-    "cute.algorithm.make_fragment_like",
-    "cute.tensor.make_smem_ptr",
-    "cute.tensor.make_gmem_ptr",
-    "cute.layout.shape_of",
-    "cute.arch.s_registers",
-    "cute.atom.d_registers",
-    "cute.gmma.stsm",
     "cute.gmma.stsm_transpose_x2"
   ]
 }
