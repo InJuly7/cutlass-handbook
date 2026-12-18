@@ -15,7 +15,7 @@ def read(path):
     return path.read_text() if path.exists() else ""
 
 
-def read_learning_marks(tree):
+def read_learning_marks(tree, root):
     marks = {}
     pattern = re.compile(
         r"^\s*- (?:(✅|⬜) )?\[[^\]]+\]\(([^)]+)\)"
@@ -27,15 +27,33 @@ def read_learning_marks(tree):
             continue
         if match[1] and match[3]:
             raise ValueError(f"{tree}: repeated learning mark: {match[2]}")
-        ident = os.path.splitext(match[2])[0].replace("/", ".")
+        target = (tree.parent / match[2]).resolve().relative_to(root.resolve())
+        ident = target.with_suffix("").as_posix().replace("/", ".")
         if ident in marks:
             raise ValueError(f"{tree}: repeated learning row: {match[2]}")
         marks[ident] = (match[1] == "✅" or match[3] == "✅", match[4])
     return marks
 
 
-def learning_order(root, lessons):
-    """Render a global sequence; pull prerequisites into earlier stages as needed."""
+def dependency_closure(keys, by_id):
+    selected = set()
+
+    def add(key):
+        if key in selected:
+            return
+        if key not in by_id:
+            raise ValueError(f"unknown project lesson: {key}")
+        selected.add(key)
+        for dependency in by_id[key][0]["prerequisites"]:
+            add(dependency)
+
+    for key in keys:
+        add(key)
+    return selected
+
+
+def ordered_stages(lessons):
+    """Pull prerequisites into earlier stages, preserving curriculum order."""
     by_id = {meta["id"]: (meta, path) for meta, path, _ in lessons}
     stages = [
         ("布局、张量、数值与编译期基础", {"cute/layout", "cute/tensor", "cutlass/numeric", "cute/util"}),
@@ -44,29 +62,33 @@ def learning_order(root, lessons):
         ("WGMMA、设备调度与尾处理", {"cute/gmma", "cutlass/layout", "cutlass/runtime", "cutlass/epilogue", "cutlass/gemm"}),
         ("组合实验", set()),
     ]
+    emitted = set()
+    for title, sections in stages:
+        keys = (key for key, (meta, _) in by_id.items()
+                if not sections or (meta["section"] in sections and meta["lesson"] == "primitive"))
+        selected = dependency_closure(keys, by_id) - emitted
+        if not selected:
+            continue
+        entries = [entry for entry in by_id.values() if entry[0]["id"] in selected]
+        for meta, _ in entries:
+            if not set(meta["prerequisites"]).issubset(emitted):
+                raise ValueError(f"{meta['id']}: prerequisites must precede lesson in sequence")
+            emitted.add(meta["id"])
+        yield title, entries
+    if len(emitted) != len(lessons):
+        raise ValueError("learning order must cover every demo")
+
+
+def learning_order(root, lessons):
+    """Render the complete sequence, including explicit prerequisite links."""
+    by_id = {meta["id"]: (meta, path) for meta, path, _ in lessons}
     rows = ["# 完整学习顺序", "", f"共 {len(lessons)} 个 demo，按先修关系排列。", "",
             "从第 1 项开始，先修编号均指向前面的实验。纯类型、编译期布局与主机配置可用 C++ 验证，设备操作在 H20 执行。",
             "学习状态和时间记录见 [LEARNING.md](LEARNING.md)。", ""]
     positions = {}
-
-    def add_prerequisites(key, selected):
-        if key in positions or key in selected:
-            return
-        for dependency in by_id[key][0]["prerequisites"]:
-            add_prerequisites(dependency, selected)
-        selected.add(key)
-
-    for title, sections in stages:
-        selected = set()
-        for key, (meta, _) in by_id.items():
-            if not sections or (meta["section"] in sections and meta["lesson"] == "primitive"):
-                add_prerequisites(key, selected)
-        if not selected:
-            continue
-        rows += [f"## {title}（{len(selected)} 个）", ""]
-        for key, (meta, path) in by_id.items():
-            if key not in selected:
-                continue
+    for title, entries in ordered_stages(lessons):
+        rows += [f"## {title}（{len(entries)} 个）", ""]
+        for meta, path in entries:
             number = len(positions) + 1
             links = ", ".join(
                 f"[{positions[d]}]({by_id[d][1].relative_to(root)})"
@@ -74,11 +96,58 @@ def learning_order(root, lessons):
             ) or "无"
             kind = "CUDA" if meta["kind"] == "cuda" else "C++"
             rows.append(f"- {number:03d}. [{meta['title']}]({path.relative_to(root)}) · {kind} · 先修 {links}")
-            positions[key] = number
+            positions[meta["id"]] = number
         rows.append("")
-    if len(positions) != len(lessons):
-        raise ValueError("learning order must cover every demo")
     return "\n".join(rows)
+
+
+def read_project_curriculum(root):
+    projects = json.loads((root / "project_curriculum.json").read_text())
+    if not isinstance(projects, list) or not projects:
+        raise ValueError("project curriculum must contain project routes")
+    paths = set()
+    for project in projects:
+        path = Path(project["path"])
+        direct, practice = project["direct"], project["practice"]
+        if (path.parent != Path("learning") or path.suffix != ".md" or path in paths
+                or not project["title"].strip() or not project["summary"].strip()
+                or not isinstance(direct, list) or not isinstance(practice, list)
+                or not all(isinstance(key, str) and key.strip() for key in direct + practice)
+                or not direct or len(set(direct)) != len(direct)
+                or len(set(practice)) != len(practice) or set(direct) & set(practice)):
+            raise ValueError(f"invalid project curriculum: {path}")
+        paths.add(path)
+    return projects
+
+
+def project_pages(root, lessons, projects, times):
+    by_id = {meta["id"]: (meta, path) for meta, path, _ in lessons}
+    for project in projects:
+        page = root / project["path"]
+        direct, practice = set(project["direct"]), set(project["practice"])
+        selected = dependency_closure(direct | practice, by_id)
+        sequence = [entry for entry in lessons if entry[0]["id"] in selected]
+        completed = sum(meta["learned"] for meta, _, _ in sequence)
+        rows = [f"# {project['title']} · 学习进度 {completed}/{len(sequence)}", "",
+                project["summary"], "",
+                f"源码匹配 {len(direct)} · 必要先修 {len(selected - direct - practice)} · 代表实验 {len(practice)}。", "",
+                "源码匹配包含项目对同类指令的包装；必要先修取自 demo 元数据。",
+                "按编号学习，已学的共享 demo 可直接跳过。✅ 已学 · ⬜ 未学，完成时间格式 MM-DD HH:MM。",
+                "修改勾选后运行 `python3 tools/learning.py progress`，同步到 [总学习进度](../LEARNING.md)。", ""]
+        number = 0
+        for title, entries in ordered_stages(sequence):
+            done = sum(meta["learned"] for meta, _ in entries)
+            rows += [f"## {title}（{done}/{len(entries)}）", ""]
+            for meta, path in entries:
+                number += 1
+                key = meta["id"]
+                role = "源码接口" if key in direct else "代表实验" if key in practice else "先修"
+                stamp = times.get(key, "")
+                icon = "✅" if meta["learned"] else "⬜"
+                link = os.path.relpath(path, page.parent)
+                rows.append(f"- [{number:03d}. {meta['title']} · {role}]({link}) {icon} {stamp}".rstrip())
+            rows.append("")
+        yield page, "\n".join(rows)
 
 
 def find(root, term):
@@ -215,10 +284,16 @@ def check_lessons(lessons):
 
 def sync(root, action, targets=()):
     course = json.loads((root / "curriculum.json").read_text())
+    projects = read_project_curriculum(root)
     cache = root / "codex-output/learning/progress.json"
     times = json.loads(read(cache) or "{}")
     tree = root / "LEARNING.md"
-    marks = read_learning_marks(tree)
+    marks = {}
+    for page in [tree, *(root / project["path"] for project in projects)]:
+        for key, (marked, timestamp) in read_learning_marks(page, root).items():
+            if marked:
+                _, existing_stamp = marks.get(key, (False, None))
+                marks[key] = (True, existing_stamp or timestamp)
     seen = {}
     files = {}
     groups = {}
@@ -339,6 +414,10 @@ def sync(root, action, targets=()):
         "",
         "学习完成时间使用本机时区，格式 MM-DD HH:MM。",
         "",
+        "## 按目标项目学习",
+        "",
+        *[f"- [{project['title']}]({project['path']})" for project in projects],
+        "",
     ]
     for topic in course:
         section = topic["path"]
@@ -358,6 +437,7 @@ def sync(root, action, targets=()):
         rows += ["", "</details>", ""]
     files[tree] = "\n".join(rows)
     files[root / "LEARNING_ORDER.md"] = learning_order(root, lessons)
+    files.update(project_pages(root, lessons, projects, times))
     files[root / "index.json"] = (
         json.dumps(
             [m for v in groups.values() for m, *_ in v], ensure_ascii=False, indent=2
@@ -370,6 +450,7 @@ def sync(root, action, targets=()):
             raise ValueError(f"{changes}: run python3 tools/learning.py progress")
         return
     for p in changes:
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(files[p])
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(times, indent=2))
