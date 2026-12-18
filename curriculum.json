@@ -1362,7 +1362,9 @@
       "sm100_atom_cluster_layout.cu",
       "linear_combination_clamp.cu",
       "dynamic_persistent_scheduler.cu",
-      "array_problem_shape.cu"
+      "array_problem_shape.cu",
+      "collective_mma_smem_layout_a.cu",
+      "collective_mma_smem_layout_b.cu"
     ]
   },
   {

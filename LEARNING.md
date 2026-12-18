@@ -1,4 +1,4 @@
-# 学习进度 0/1555
+# 学习进度 0/1557
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1082,7 +1082,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/279</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/281</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1365,6 +1365,8 @@
 - ⬜ [LinearCombinationClamp · 把线性尾处理结果限制在输出类型范围](cutlass/gemm/linear_combination_clamp.cu)
 - ⬜ [DynamicPersistentScheduler · 显式选择动态持久调度](cutlass/gemm/dynamic_persistent_scheduler.cu)
 - ⬜ [ArrayProblemShape · 保存指针数组 GEMM 的共同形状](cutlass/gemm/array_problem_shape.cu)
+- ⬜ [CollectiveMma::SmemLayoutA · 读取主循环的A共享内存布局](cutlass/gemm/collective_mma_smem_layout_a.cu)
+- ⬜ [CollectiveMma::SmemLayoutB · 读取主循环的B共享内存布局](cutlass/gemm/collective_mma_smem_layout_b.cu)
 
 </details>
 

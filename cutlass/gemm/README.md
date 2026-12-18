@@ -1583,3 +1583,15 @@
   - 对三批相同形状的 GEMM 同时核对主机和单 warp 的设备读取。
   - CUDA 目标架构 `sm_90a`
   - 先修 [group_problem_shape.cu](group_problem_shape.cu)
+
+- [ ] [CollectiveMma::SmemLayoutA · 读取主循环的A共享内存布局](collective_mma_smem_layout_a.cu)
+  - `CollectiveMma::SmemLayoutA` 公开 A 输入的共享内存布局，包括 CTA tile 的逻辑坐标、swizzle 及流水线级。
+  - Hopper 的 SS、RS 及 SM120 块缩放主循环布局为三阶，SM100 单 CTA、双 CTA 的 UMMA 主循环布局为四阶。核对每个 stage 的完整地址映射及互不重叠的存储范围，双 CTA 的 A 和 B 局部 tile 各覆盖全局 tile 的一半。
+  - CUDA 目标架构 `sm_120a`
+  - 先修 [collective_mma_tiled_mma.cu](collective_mma_tiled_mma.cu), [sm100_dense_1sm.cu](sm100_dense_1sm.cu), [sm120_nvf4.cu](sm120_nvf4.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [rank.cpp](../../cute/layout/rank.cpp), [cosize.cpp](../../cute/layout/cosize.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100_dense_2sm.cu](sm100_dense_2sm.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
+- [ ] [CollectiveMma::SmemLayoutB · 读取主循环的B共享内存布局](collective_mma_smem_layout_b.cu)
+  - `CollectiveMma::SmemLayoutB` 公开 B 输入的共享内存布局，包括 CTA tile 的逻辑坐标、swizzle 及流水线级。
+  - Hopper 的 SS、RS 及 SM120 块缩放主循环布局为三阶，SM100 单 CTA、双 CTA 的 UMMA 主循环布局为四阶。核对每个 stage 的完整地址映射及互不重叠的存储范围，双 CTA 的 A 和 B 局部 tile 各覆盖全局 tile 的一半。
+  - CUDA 目标架构 `sm_120a`
+  - 先修 [collective_mma_tiled_mma.cu](collective_mma_tiled_mma.cu), [sm100_dense_1sm.cu](sm100_dense_1sm.cu), [sm120_nvf4.cu](sm120_nvf4.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [rank.cpp](../../cute/layout/rank.cpp), [cosize.cpp](../../cute/layout/cosize.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100_dense_2sm.cu](sm100_dense_2sm.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)

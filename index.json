@@ -25125,6 +25125,60 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.collective_mma_smem_layout_a",
+    "learned": false,
+    "title": "CollectiveMma::SmemLayoutA · 读取主循环的A共享内存布局",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveMma::SmemLayoutA": "公开 A 输入的共享内存布局，包括 CTA tile 的逻辑坐标、swizzle 及流水线级。"
+    },
+    "knowledge_points": [
+      "Hopper 的 SS、RS 及 SM120 块缩放主循环布局为三阶，SM100 单 CTA、双 CTA 的 UMMA 主循环布局为四阶。核对每个 stage 的完整地址映射及互不重叠的存储范围，双 CTA 的 A 和 B 局部 tile 各覆盖全局 tile 的一半。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_mma_tiled_mma",
+      "cutlass.gemm.sm100_dense_1sm",
+      "cutlass.gemm.sm120_nvf4",
+      "cutlass.gemm.kernel_cooperative",
+      "cute.layout.rank",
+      "cute.layout.cosize",
+      "cute.layout.size",
+      "cutlass.gemm.sm100_dense_2sm",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_120a"
+  },
+  {
+    "id": "cutlass.gemm.collective_mma_smem_layout_b",
+    "learned": false,
+    "title": "CollectiveMma::SmemLayoutB · 读取主循环的B共享内存布局",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "CollectiveMma::SmemLayoutB": "公开 B 输入的共享内存布局，包括 CTA tile 的逻辑坐标、swizzle 及流水线级。"
+    },
+    "knowledge_points": [
+      "Hopper 的 SS、RS 及 SM120 块缩放主循环布局为三阶，SM100 单 CTA、双 CTA 的 UMMA 主循环布局为四阶。核对每个 stage 的完整地址映射及互不重叠的存储范围，双 CTA 的 A 和 B 局部 tile 各覆盖全局 tile 的一半。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.collective_mma_tiled_mma",
+      "cutlass.gemm.sm100_dense_1sm",
+      "cutlass.gemm.sm120_nvf4",
+      "cutlass.gemm.kernel_cooperative",
+      "cute.layout.rank",
+      "cute.layout.cosize",
+      "cute.layout.size",
+      "cutlass.gemm.sm100_dense_2sm",
+      "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_120a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
