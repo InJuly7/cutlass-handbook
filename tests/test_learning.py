@@ -16,6 +16,7 @@ class Learning(unittest.TestCase):
             if Path(name).exists():
                 shutil.copytree(name, self.root / name)
         shutil.copy("curriculum.json", self.root)
+        shutil.copy("project_curriculum.json", self.root)
         sync(self.root, "progress")
 
     def test_roundtrip(self):
@@ -55,6 +56,57 @@ class Learning(unittest.TestCase):
         for demo in demos:
             for dependency in demo["prerequisites"]:
                 self.assertLess(positions[dependency], positions[demo["id"]])
+
+    def test_project_routes_cover_exact_prerequisite_closure(self):
+        demos = {m["id"]: m for m in json.loads((self.root / "index.json").read_text())}
+        projects = json.loads((self.root / "project_curriculum.json").read_text())
+        self.assertEqual({Path(p["path"]).name for p in projects}, {
+            "LEARNING_FLASH_ATTN3.md", "LEARNING_FLASHMLA.md", "LEARNING_DEEPGEMM.md",
+            "LEARNING_MEGAMOE_NV_DEV.md", "LEARNING_MEGAMOE_PR323.md", "LEARNING_MEGAMOE_VLLM.md",
+        })
+        sizes = set()
+        for project in projects:
+            page = self.root / project["path"]
+            rows = re.findall(r"^- \[(\d+)\. [^\]]+\]\(([^)]+)\) (?:✅|⬜)", page.read_text(), re.M)
+            expected = set(project["direct"]) | set(project["practice"])
+            pending = list(expected)
+            while pending:
+                for dependency in demos[pending.pop()]["prerequisites"]:
+                    if dependency not in expected:
+                        expected.add(dependency)
+                        pending.append(dependency)
+            positions = {}
+            for number, link in rows:
+                ident = (page.parent / link).resolve().relative_to(self.root.resolve()).with_suffix("").as_posix().replace("/", ".")
+                self.assertNotIn(ident, positions)
+                self.assertTrue((page.parent / link).is_file())
+                self.assertEqual(int(number), len(positions) + 1)
+                for dependency in demos[ident]["prerequisites"]:
+                    self.assertIn(dependency, positions)
+                positions[ident] = int(number)
+            self.assertEqual(set(positions), expected)
+            sizes.add(len(positions))
+        self.assertGreater(len(sizes), 1)
+
+    def test_project_progress_is_shared_and_timestamp_survives_cache_loss(self):
+        projects = json.loads((self.root / "project_curriculum.json").read_text())
+        pages = [self.root / project["path"] for project in projects]
+        link = "(../cute/layout/int.cpp)"
+        containing = [page for page in pages if link in page.read_text()]
+        self.assertGreaterEqual(len(containing), 2)
+        page = containing[0]
+        page.write_text(page.read_text().replace(link + " ⬜", link + " ✅ 12-03 17:33"))
+        with self.assertRaises(ValueError):
+            sync(self.root, "check")
+        sync(self.root, "progress")
+        self.assertIn("(cute/layout/int.cpp) ✅ 12-03 17:33", (self.root / "LEARNING.md").read_text())
+        for page in containing:
+            self.assertIn(link + " ✅ 12-03 17:33", page.read_text())
+        (self.root / "codex-output/learning/progress.json").unlink()
+        sync(self.root, "check")
+        sync(self.root, "reset", ["cute.layout.int"])
+        for page in containing:
+            self.assertIn(link + " ⬜", page.read_text())
 
     def test_invalid_target(self):
         with self.assertRaises(ValueError):
