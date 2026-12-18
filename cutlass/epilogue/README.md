@@ -158,6 +158,12 @@
   - 同一个非整数 1.75 朝零得到 1, 舍入到最近整数得到 2.
   - 先修 [round_style.cu](round_style.cu)
 
+- [ ] [FloatRoundStyle::round_to_nearest_pzo · 把转换后的零规整为正零](round_to_nearest_pzo.cu)
+  - `FloatRoundStyle::round_to_nearest_pzo` 保留最近偶数舍入，同时把零结果的符号位清零。
+  - 在主机端核对普通转换保留负零、PZO 规整为正零，负的非零值保持原数值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [numeric_converter.cu](numeric_converter.cu), [round_style.cu](round_style.cu), [half_t.cpp](../numeric/half_t.cpp)
+
 - [ ] [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](sm90_tma_dispatch.cu)
   - `Sm90TmaWarpSpecialized` 以类型参数指定尾处理阶段数、片段宽度、共享存储复用及写回时机.
   - 把 D 从两级改为一级. 对比两种策略暴露的阶段数以及保持相同的片段宽度.

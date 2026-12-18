@@ -115,6 +115,11 @@
   - 用 2×3×4×5×6 计算连续布局，核对深度和批次步长以及任意坐标的偏移。
   - 先修 [tensor5d_coord.cpp](tensor5d_coord.cpp)
 
+- [ ] [TensorKCSRT · 标记三维卷积滤波器梯度布局](tensor_kcsrt.cpp)
+  - `TensorKCSRT` 以标签选择嵌套步长 (K,(C,S,R,T),0)，其中 C 连续，最后的坐标兼容批次维。
+  - 从标签导出步长，核对五维滤波器末元素、相邻 K 和相邻 C 的地址。
+  - 先修 [tag_stride_c.cpp](../layout/tag_stride_c.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_stride.cpp](../../cute/layout/make_stride.cpp), [make_coord.cpp](../../cute/tensor/make_coord.cpp)
+
 - [ ] [cutlass::make_Coord · 按参数数量生成坐标](make_coord.cpp)
   - `cutlass::make_Coord` 保持分量顺序，并按参数个数推导坐标的维数。
   - 构造三个分量的坐标，按输入顺序核对深度、高度和宽度。

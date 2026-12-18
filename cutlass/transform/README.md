@@ -134,3 +134,9 @@
   - 对 32 列 tile 的 19 列逻辑范围核对每个 lane 的掩码，然后清空并重新启用掩码。
   - CUDA 目标架构 `sm_90a`
   - 先修 [aligned_array.cpp](../numeric/aligned_array.cpp), [pitch_linear_layout.cpp](../layout/pitch_linear_layout.cpp), [pitch_linear_shape.cpp](../layout/pitch_linear_shape.cpp), [pitch_linear_stripmined_thread_map.cpp](pitch_linear_stripmined_thread_map.cpp)
+
+- [ ] [cutlass::reorder_tensor · 按新布局重排显存中的张量](reorder_tensor.cu)
+  - `cutlass::reorder_tensor` 对同一逻辑坐标重新排列物理地址。原地重载经临时设备缓冲写回。
+  - 将 16×128 矩阵从行主序改为列主序，逐个核对线性地址上的数值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_stride.cpp](../../cute/layout/make_stride.cpp)

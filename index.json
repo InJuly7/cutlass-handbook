@@ -12843,6 +12843,26 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.transform.reorder_tensor",
+    "learned": false,
+    "title": "cutlass::reorder_tensor · 按新布局重排显存中的张量",
+    "standard": "c++17",
+    "section": "cutlass/transform",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reorder_tensor": "对同一逻辑坐标重新排列物理地址。原地重载经临时设备缓冲写回。"
+    },
+    "knowledge_points": [
+      "将 16×128 矩阵从行主序改为列主序，逐个核对线性地址上的数值。"
+    ],
+    "prerequisites": [
+      "cute.layout.make_layout",
+      "cute.layout.make_stride"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.arch.ldsm",
     "learned": false,
     "title": "cutlass::arch::ldsm · 从共享内存加载 warp 矩阵片段",
@@ -17987,6 +18007,27 @@
     ]
   },
   {
+    "id": "cutlass.epilogue.round_to_nearest_pzo",
+    "learned": false,
+    "title": "FloatRoundStyle::round_to_nearest_pzo · 把转换后的零规整为正零",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "FloatRoundStyle::round_to_nearest_pzo": "保留最近偶数舍入，同时把零结果的符号位清零。"
+    },
+    "knowledge_points": [
+      "在主机端核对普通转换保留负零、PZO 规整为正零，负的非零值保持原数值。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.numeric_converter",
+      "cutlass.epilogue.round_style",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.sm90_tma_dispatch",
     "learned": false,
     "title": "Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage",
@@ -21705,6 +21746,68 @@
     ]
   },
   {
+    "id": "cutlass.gemm.mainloop_sm100_dense_dispatch",
+    "learned": false,
+    "title": "MainloopSm100TmaUmmaWarpSpecialized · 配置密集 TMA 主循环的分派类型",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MainloopSm100TmaUmmaWarpSpecialized": "用模板参数确定主循环流水级数、集群形状与架构标签。"
+    },
+    "knowledge_points": [
+      "以编译期断言核对两级主循环、单 CTA 集群和 SM100 标签。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.sm100",
+      "cute.layout.shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.mainloop_sm107_dense_dispatch",
+    "learned": false,
+    "title": "MainloopSm107TmaUmmaWarpSpecialized · 指定 Rubin 主循环的依赖角色",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MainloopSm107TmaUmmaWarpSpecialized": "在密集 TMA 主循环策略中指定生产者、消费者以及是否复用 B。"
+    },
+    "knowledge_points": [
+      "核对 EarlyPdl、Pdl 两个角色和关掉 B 复用的静态配置。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.mainloop_sm100_dense_dispatch",
+      "cutlass.arch.sm107_arch_tag",
+      "cutlass.gemm.producer_role",
+      "cutlass.gemm.consumer_role"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.mainloop_make_dependency_tracking",
+    "learned": false,
+    "title": "collective::make_dependency_tracking · 为 Rubin 主循环重写依赖角色",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "collective::make_dependency_tracking": "保持同一密集主循环的其余模板参数，把分派策略替换成带生产者和消费者角色的类型。"
+    },
+    "knowledge_points": [
+      "仅实例化类型重写，断言流水级数、集群形状及 EarlyPdl、Pdl 角色与预期策略一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.mainloop_sm107_dense_dispatch",
+      "cutlass.gemm.collective_builder"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.shared_memory_clear_option",
     "learned": false,
     "title": "SharedMemoryClearOption · 选择主循环的共享内存清零策略",
@@ -25165,6 +25268,78 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.transform.device.transform_universal_adapter",
+    "learned": false,
+    "title": "TransformUniversalAdapter · 用设备适配器启动数据变换",
+    "standard": "c++17",
+    "section": "cutlass/transform/device",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TransformUniversalAdapter": "把变换算子的 Arguments 转为设备 Params，并统一处理工作区、初始化和启动。"
+    },
+    "knowledge_points": [
+      "定义一个单 warp 加偏置的变换，核对零工作区和 32 个输出。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.sm80",
+      "cutlass.runtime.device_kernel",
+      "cutlass.gemm.status",
+      "cutlass.epilogue.underlying",
+      "cutlass.gemm.can_implement",
+      "cutlass.gemm.get_workspace_size",
+      "cutlass.gemm.initialize",
+      "cutlass.gemm.run",
+      "cutlass.gemm.cuda_host_adapter"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.kernel.structured_sparse_compressor_utility",
+    "learned": false,
+    "title": "StructuredSparseCompressorUtility · 计算结构化稀疏压缩所需的缓冲区大小",
+    "standard": "c++17",
+    "section": "cutlass/transform/kernel",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "StructuredSparseCompressorUtility": "从专家形状、A 的步长与主循环稀疏配置计算压缩 A 和元数据 E 的对齐尺寸。"
+    },
+    "knowledge_points": [
+      "核对 FP16 的 128×128 输入、128×64 压缩结果和 2,048 字节元数据。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.op_class_sparse_tensor_op",
+      "cutlass.gemm.collective_builder",
+      "cutlass.gemm.kernel_schedule",
+      "cutlass.gemm.stage_count_fixed",
+      "cutlass.layout.tag_stride_a",
+      "cutlass.numeric.half_t"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.transform.kernel.structured_sparse_compressor",
+    "learned": false,
+    "title": "StructuredSparseCompressor · 压缩 2:4 稀疏输入并生成位置元数据",
+    "standard": "c++17",
+    "section": "cutlass/transform/kernel",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "StructuredSparseCompressor": "根据数据类型和稀疏配置选择压缩内核，将非零值与位置编码写入不同缓冲区。"
+    },
+    "knowledge_points": [
+      "验证 K 长度不合规时被拒绝，并逐字节核对 2:4 稀疏模式的元数据和非零值总数。"
+    ],
+    "prerequisites": [
+      "cutlass.transform.kernel.structured_sparse_compressor_utility",
+      "cutlass.transform.device.transform_universal_adapter",
+      "cutlass.runtime.kernel_info"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.conv.tensor4d_coord",
     "learned": false,
     "title": "Tensor4DCoord · 用名称读取 NHWC 坐标",
@@ -25570,6 +25745,27 @@
     ],
     "prerequisites": [
       "cutlass.conv.tensor5d_coord"
+    ]
+  },
+  {
+    "id": "cutlass.conv.tensor_kcsrt",
+    "learned": false,
+    "title": "TensorKCSRT · 标记三维卷积滤波器梯度布局",
+    "standard": "c++17",
+    "section": "cutlass/conv",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorKCSRT": "以标签选择嵌套步长 (K,(C,S,R,T),0)，其中 C 连续，最后的坐标兼容批次维。"
+    },
+    "knowledge_points": [
+      "从标签导出步长，核对五维滤波器末元素、相邻 K 和相邻 C 的地址。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.tag_stride_c",
+      "cute.layout.make_layout",
+      "cute.layout.make_stride",
+      "cute.tensor.make_coord"
     ]
   },
   {
@@ -26903,6 +27099,28 @@
       "cutlass.epilogue.collective.adapter_load_tail",
       "cutlass.pipeline.pipeline_tma_store"
     ]
+  },
+  {
+    "id": "cutlass.epilogue.collective.epilogue_make_dependency_tracking",
+    "learned": false,
+    "title": "epilogue::collective::make_dependency_tracking · 为依赖消费者启用正零尾处理",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/collective",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "epilogue::collective::make_dependency_tracking": "当下游按数据有效位同步时，将融合尾处理改为带正零规整的舍入方式。"
+    },
+    "knowledge_points": [
+      "编译期核对关闭时保留原类型，开启时与显式配置 PZO 的尾处理类型相同。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.collective.collective_epilogue",
+      "cutlass.epilogue.round_to_nearest_pzo",
+      "cutlass.epilogue.fusion_linear_combination",
+      "cutlass.gemm.epilogue_tile"
+    ],
+    "cuda_arch": "sm_90a"
   },
   {
     "id": "cutlass.epilogue.collective.collective_epilogue_stride_c",

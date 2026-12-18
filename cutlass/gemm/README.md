@@ -680,6 +680,24 @@
   - 核对默认角色与显式 None、ReportValidA、ReportValidB 保留不同配置.
   - 先修 [wait_on_dependent_grids.cu](../runtime/wait_on_dependent_grids.cu)
 
+- [ ] [MainloopSm100TmaUmmaWarpSpecialized · 配置密集 TMA 主循环的分派类型](mainloop_sm100_dense_dispatch.cu)
+  - `MainloopSm100TmaUmmaWarpSpecialized` 用模板参数确定主循环流水级数、集群形状与架构标签。
+  - 以编译期断言核对两级主循环、单 CTA 集群和 SM100 标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [sm100.cpp](sm100.cpp), [shape.cpp](../../cute/layout/shape.cpp)
+
+- [ ] [MainloopSm107TmaUmmaWarpSpecialized · 指定 Rubin 主循环的依赖角色](mainloop_sm107_dense_dispatch.cu)
+  - `MainloopSm107TmaUmmaWarpSpecialized` 在密集 TMA 主循环策略中指定生产者、消费者以及是否复用 B。
+  - 核对 EarlyPdl、Pdl 两个角色和关掉 B 复用的静态配置。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mainloop_sm100_dense_dispatch.cu](mainloop_sm100_dense_dispatch.cu), [sm107_arch_tag.cpp](../arch/sm107_arch_tag.cpp), [producer_role.cpp](producer_role.cpp), [consumer_role.cpp](consumer_role.cpp)
+
+- [ ] [collective::make_dependency_tracking · 为 Rubin 主循环重写依赖角色](mainloop_make_dependency_tracking.cu)
+  - `collective::make_dependency_tracking` 保持同一密集主循环的其余模板参数，把分派策略替换成带生产者和消费者角色的类型。
+  - 仅实例化类型重写，断言流水级数、集群形状及 EarlyPdl、Pdl 角色与预期策略一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mainloop_sm107_dense_dispatch.cu](mainloop_sm107_dense_dispatch.cu), [collective_builder.cu](collective_builder.cu)
+
 - [ ] [SharedMemoryClearOption · 选择主循环的共享内存清零策略](shared_memory_clear_option.cpp)
   - `SharedMemoryClearOption` 区分保留原状态、越界加载填零以及显式清零末级共享缓冲区。
   - 只有 kZfill 要求将各次越界加载的目标槽填为零。

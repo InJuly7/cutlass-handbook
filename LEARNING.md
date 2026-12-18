@@ -1,4 +1,4 @@
-# 学习进度 0/1503
+# 学习进度 0/1513
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -702,7 +702,7 @@
 
 </details>
 
-<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/23</summary>
+<details><summary>cutlass/transform · 经典 CUTLASS 线程映射与迭代器 · 0/24</summary>
 
 [主题说明](cutlass/transform/README.md)
 
@@ -729,6 +729,7 @@
 - ⬜ [VectorIterator · 把向量访问聚合为每个 lane 的寄存器片段](cutlass/transform/vector_iterator.cu)
 - ⬜ [VectorIterator::Fragment · 向量输入迭代器的线程片段类型](cutlass/transform/vector_iterator_fragment.cu)
 - ⬜ [PredicatedTileAccessIteratorPredicates · 独立计算每次 tile 访问的边界谓词](cutlass/transform/predicated_tile_access_iterator_predicates.cu)
+- ⬜ [cutlass::reorder_tensor · 按新布局重排显存中的张量](cutlass/transform/reorder_tensor.cu)
 
 </details>
 
@@ -978,7 +979,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/87</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/88</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -1012,6 +1013,7 @@
 - ⬜ [LinearCombinationLeakyRelu::ElementOutput · 取得 Leaky ReLU 尾处理输出类型](cutlass/epilogue/linear_leaky_relu_element_output.cu)
 - ⬜ [SiLu · 对输入乘上其 sigmoid](cutlass/epilogue/silu.cu)
 - ⬜ [NumericConverter · 转换一个元素并选择舍入方式](cutlass/epilogue/numeric_converter.cu)
+- ⬜ [FloatRoundStyle::round_to_nearest_pzo · 把转换后的零规整为正零](cutlass/epilogue/round_to_nearest_pzo.cu)
 - ⬜ [Sm90TmaWarpSpecialized · 设定尾处理的 C/D stage](cutlass/epilogue/sm90_tma_dispatch.cu)
 - ⬜ [Sm90RowBroadcast · 沿 M 轴复用同一行参数](cutlass/epilogue/row_broadcast.cu)
 - ⬜ [LinearCombinationSilu · 对线性组合应用 SiLU 激活](cutlass/epilogue/linear_combination_silu.cu)
@@ -1072,7 +1074,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/273</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/276</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1202,6 +1204,9 @@
 - ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_2sm.cu)
 - ⬜ [ProducerRoleType · 选择生产者的依赖启动时机](cutlass/gemm/producer_role.cpp)
 - ⬜ [ConsumerRoleType · 选择消费者的依赖等待策略](cutlass/gemm/consumer_role.cpp)
+- ⬜ [MainloopSm100TmaUmmaWarpSpecialized · 配置密集 TMA 主循环的分派类型](cutlass/gemm/mainloop_sm100_dense_dispatch.cu)
+- ⬜ [MainloopSm107TmaUmmaWarpSpecialized · 指定 Rubin 主循环的依赖角色](cutlass/gemm/mainloop_sm107_dense_dispatch.cu)
+- ⬜ [collective::make_dependency_tracking · 为 Rubin 主循环重写依赖角色](cutlass/gemm/mainloop_make_dependency_tracking.cu)
 - ⬜ [SharedMemoryClearOption · 选择主循环的共享内存清零策略](cutlass/gemm/shared_memory_clear_option.cpp)
 - ⬜ [KernelSparseTmaWarpSpecialized2SmSm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_2sm.cu)
 - ⬜ [KernelSparseTmaWarpSpecialized2SmNvf4Sm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_nvf4_2sm.cu)
@@ -1377,7 +1382,24 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/66</summary>
+<details><summary>cutlass/transform/device · 变换设备适配器 · 0/1</summary>
+
+[主题说明](cutlass/transform/device/README.md)
+
+- ⬜ [TransformUniversalAdapter · 用设备适配器启动数据变换](cutlass/transform/device/transform_universal_adapter.cu)
+
+</details>
+
+<details><summary>cutlass/transform/kernel · 稀疏压缩内核 · 0/2</summary>
+
+[主题说明](cutlass/transform/kernel/README.md)
+
+- ⬜ [StructuredSparseCompressorUtility · 计算结构化稀疏压缩所需的缓冲区大小](cutlass/transform/kernel/structured_sparse_compressor_utility.cu)
+- ⬜ [StructuredSparseCompressor · 压缩 2:4 稀疏输入并生成位置元数据](cutlass/transform/kernel/structured_sparse_compressor.cu)
+
+</details>
+
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/67</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1403,6 +1425,7 @@
 - ⬜ [cutlass::conv::StrideSupport · 选择支持的卷积步长模式](cutlass/conv/stride_support.cpp)
 - ⬜ [Tensor5DCoord · 表示 NDHWC 坐标](cutlass/conv/tensor5d_coord.cpp)
 - ⬜ [TensorNDHWC · 将五维坐标映射到线性地址](cutlass/conv/tensor_ndhwc.cpp)
+- ⬜ [TensorKCSRT · 标记三维卷积滤波器梯度布局](cutlass/conv/tensor_kcsrt.cpp)
 - ⬜ [cutlass::make_Coord · 按参数数量生成坐标](cutlass/conv/make_coord.cpp)
 - ⬜ [Conv3dProblemSize · 绑定三维卷积尺寸](cutlass/conv/conv3d_size.cpp)
 - ⬜ [cutlass::reference::device::Conv2dWgrad · 运行参考二维梯度卷积](cutlass/conv/reference_conv2d_wgrad.cu)
@@ -1461,7 +1484,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/15</summary>
+<details><summary>cutlass/epilogue/collective · CTA 尾处理 · 0/16</summary>
 
 [主题说明](cutlass/epilogue/collective/README.md)
 
@@ -1476,6 +1499,7 @@
 - ⬜ [CollectiveEpilogue::store_tail · 等待最后一批 TMA 写回](cutlass/epilogue/collective/epilogue_store_tail.cu)
 - ⬜ [Sm90TmaWarpSpecializedAdapter::load_tail · 保留占位读流水线状态](cutlass/epilogue/collective/adapter_load_tail.cu)
 - ⬜ [Sm90TmaWarpSpecializedAdapter::store_tail · 保留占位读写流水线状态](cutlass/epilogue/collective/adapter_store_tail.cu)
+- ⬜ [epilogue::collective::make_dependency_tracking · 为依赖消费者启用正零尾处理](cutlass/epilogue/collective/epilogue_make_dependency_tracking.cu)
 - ⬜ [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_c.cu)
 - ⬜ [CollectiveEpilogue::StrideD · 读取尾处理 D 的步长类型](cutlass/epilogue/collective/collective_epilogue_stride_d.cu)
 - ⬜ [Epilogue::ElementOutput · 取得向量化尾处理的输出类型](cutlass/epilogue/collective/vectorized_epilogue_element_output.cu)

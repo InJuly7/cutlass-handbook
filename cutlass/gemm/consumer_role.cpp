@@ -27,6 +27,7 @@ struct ExplicitKernel { static constexpr Role ConsumerRole = role; };
 
 int main() {
     using cutlass::gemm::ConsumerRoleOrDefault;
+    static_assert(Role::Default == Role::Pdl);
     static_assert(ConsumerRoleOrDefault<DefaultKernel>::value == Role::Pdl);
     static_assert(ConsumerRoleOrDefault<ExplicitKernel<Role::None>>::value == Role::None);
     static_assert(ConsumerRoleOrDefault<ExplicitKernel<Role::ReportValidA>>::value == Role::ReportValidA);

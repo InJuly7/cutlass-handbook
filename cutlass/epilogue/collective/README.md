@@ -68,6 +68,12 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [adapter_load_tail.cu](adapter_load_tail.cu), [pipeline_tma_store.cu](../../pipeline/pipeline_tma_store.cu)
 
+- [ ] [epilogue::collective::make_dependency_tracking · 为依赖消费者启用正零尾处理](epilogue_make_dependency_tracking.cu)
+  - `epilogue::collective::make_dependency_tracking` 当下游按数据有效位同步时，将融合尾处理改为带正零规整的舍入方式。
+  - 编译期核对关闭时保留原类型，开启时与显式配置 PZO 的尾处理类型相同。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_epilogue.cu](collective_epilogue.cu), [round_to_nearest_pzo.cu](../round_to_nearest_pzo.cu), [fusion_linear_combination.cu](../fusion_linear_combination.cu), [epilogue_tile.cu](../../gemm/epilogue_tile.cu)
+
 - [ ] [CollectiveEpilogue::StrideC · 读取尾处理 C 的步长类型](collective_epilogue_stride_c.cu)
   - `CollectiveEpilogue::StrideC` 公开尾处理访问 C 时所用的坐标步长类型.
   - 配置 C 为行主序、D 为列主序，核对尾处理公开的 C 步长保留自身布局.

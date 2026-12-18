@@ -726,7 +726,8 @@
       "predicated_vector_access_iterator.cu",
       "vector_iterator.cu",
       "vector_iterator_fragment.cu",
-      "predicated_tile_access_iterator_predicates.cu"
+      "predicated_tile_access_iterator_predicates.cu",
+      "reorder_tensor.cu"
     ]
   },
   {
@@ -1010,6 +1011,7 @@
       "linear_leaky_relu_element_output.cu",
       "silu.cu",
       "numeric_converter.cu",
+      "round_to_nearest_pzo.cu",
       "sm90_tma_dispatch.cu",
       "row_broadcast.cu",
       "linear_combination_silu.cu",
@@ -1200,6 +1202,9 @@
       "sm100_mixed_tma_cpasync_block_scaled_2sm.cu",
       "producer_role.cpp",
       "consumer_role.cpp",
+      "mainloop_sm100_dense_dispatch.cu",
+      "mainloop_sm107_dense_dispatch.cu",
+      "mainloop_make_dependency_tracking.cu",
       "shared_memory_clear_option.cpp",
       "sm100_sparse_2sm.cu",
       "sm100_sparse_nvf4_2sm.cu",
@@ -1375,6 +1380,23 @@
     ]
   },
   {
+    "path": "cutlass/transform/device",
+    "title": "变换设备适配器",
+    "summary": "用设备层接口启动张量预处理。",
+    "demos": [
+      "transform_universal_adapter.cu"
+    ]
+  },
+  {
+    "path": "cutlass/transform/kernel",
+    "title": "稀疏压缩内核",
+    "summary": "为结构化稀疏 GEMM 准备压缩值和位置元数据。",
+    "demos": [
+      "structured_sparse_compressor_utility.cu",
+      "structured_sparse_compressor.cu"
+    ]
+  },
+  {
     "path": "cutlass/conv",
     "title": "卷积尺寸与布局",
     "summary": "先用小形状核对张量布局、输出尺寸与 GEMM 映射.",
@@ -1401,6 +1423,7 @@
       "stride_support.cpp",
       "tensor5d_coord.cpp",
       "tensor_ndhwc.cpp",
+      "tensor_kcsrt.cpp",
       "make_coord.cpp",
       "conv3d_size.cpp",
       "reference_conv2d_wgrad.cu",
@@ -1474,6 +1497,7 @@
       "epilogue_store_tail.cu",
       "adapter_load_tail.cu",
       "adapter_store_tail.cu",
+      "epilogue_make_dependency_tracking.cu",
       "collective_epilogue_stride_c.cu",
       "collective_epilogue_stride_d.cu",
       "vectorized_epilogue_element_output.cu",
