@@ -15,7 +15,8 @@
   ],
   "prerequisites": [
     "cute.cluster.cluster_launch",
-    "cutlass.runtime.device_allocation"
+    "cutlass.runtime.device_allocation",
+    "cutlass.runtime.device_allocation_get"
   ]
 }
 */

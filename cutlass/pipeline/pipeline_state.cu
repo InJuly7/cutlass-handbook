@@ -2,43 +2,33 @@
 {
   "id": "cutlass.pipeline.pipeline_state",
   "learned": false,
-  "title": "PipelineState · 区分槽号与轮次",
+  "title": "PipelineState · 构造流水线游标",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineState": "记录流水线游标, 递增时更新槽号和相位"
+    "PipelineState": "保存固定槽数的流水线游标，支持默认和显式构造及递增。"
   },
   "knowledge_points": [
-    "每次递增切换槽位, 每绕一圈翻转相位. 读写游标独立, 递增操作本身不等待数据.",
-    "显式构造 (槽号, 相位, 计数) 后, advance 可以一次跨过多个槽. 从槽 1 前进 5 步恰好跨两圈."
+    "默认构造零起点游标，也可指定槽号、相位和累计计数。递增游标更新状态，不执行数据传输。"
   ],
   "prerequisites": []
 }
 */
 #include <cassert>
 #include <cutlass/pipeline/pipeline.hpp>
+#include <type_traits>
 
-__global__ void check_state() {
-    cutlass::PipelineState<2> write, read;
-    for (int step = 0; step < 6; ++step) {
-        assert(write.index() == step % 2);
-        assert(write.phase() == (step / 2) % 2);
-        ++write;
-        assert(read.index() != write.index());
-        ++read;
-        assert(read.phase() == write.phase());
-    }
-    {
-        cutlass::PipelineState<3> state(1, 0, 1);
-        state.advance(5);
-        assert(state.index() == 0 && state.phase() == 0 && state.count() == 6);
-    }
+__global__ void probe() {
+    cutlass::PipelineState<2> reader;
+    cutlass::PipelineState<2> writer(0, 1, 0);
+    ++reader;
+    ++writer;
+    static_assert(std::is_same_v<decltype(reader), decltype(writer)>);
 }
 
 int main() {
-    check_state<<<1, 32>>>();
-    auto result = cudaDeviceSynchronize();
-    assert(result == cudaSuccess);
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

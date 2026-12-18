@@ -14,7 +14,9 @@
     "两个游标起点都是槽 0. 写游标初始相位为 1, 读游标为 0."
   ],
   "prerequisites": [
-    "cutlass.pipeline.pipeline_tma_async"
+    "cutlass.pipeline.pipeline_tma_async",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.pipeline_state_phase"
   ]
 }
 */

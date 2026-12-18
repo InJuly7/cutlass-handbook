@@ -17,7 +17,8 @@
     "cute.tma.load_2d",
     "cute.tma.multicast",
     "cute.cluster.cluster_rank",
-    "cute.cluster.cluster_sync"
+    "cute.cluster.cluster_sync",
+    "cute.arch.arrive_and_expect_tx"
   ],
   "warp_reason": "多播目的地址分布在两个线程块, 每个块只启动一个 warp."
 }

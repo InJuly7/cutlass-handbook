@@ -2,19 +2,17 @@
 {
   "id": "cutlass.pipeline.cluster_barrier",
   "learned": false,
-  "title": "ClusterBarrier · 按到达数完成一个相位",
+  "title": "组合 · 按到达数完成连续两个屏障相位",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
-  "lesson": "primitive",
-  "primitives": {
-    "ClusterBarrier": "屏障初始化后, 本相位收到足够的到达信号才能放行等待者."
-  },
+  "lesson": "combination",
+  "primitives": {},
   "knowledge_points": [
     "32 个线程每人到达一次, 先后完成相位 0 和相位 1."
   ],
   "prerequisites": [
-    "cute.arch.fence_barrier_init"
+    "cute.arch.cluster_barrier_wait"
   ]
 }
 */

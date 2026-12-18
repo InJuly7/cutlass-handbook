@@ -24,8 +24,8 @@
 
 - [ ] [cluster_wait · 等到已到达的集群屏障完成](cluster_wait.cu)
   - `cluster_wait` 等待当前集群屏障到达阶段完成, 与同一轮的 arrive 配对.
-  - 此处核对函数签名. 执行时必须确保集群中所有参与线程都发出了到达信号.
-  - 先修 [cluster_sync.cu](cluster_sync.cu)
+  - 两个 CTA 中的所有线程先发出 CUDA cluster 到达指令，再调用 CuTe cluster_wait，等待同相位完成。CUDA 到达指令在这里直接使用。
+  - 先修 [cluster_sync.cu](cluster_sync.cu), [cluster_launch.cu](cluster_launch.cu)
 
 - [ ] [cluster_arrive_relaxed · 把集群到达与等待拆成两步](cluster_arrive_relaxed.cu)
   - `cluster_arrive_relaxed` 发出集群屏障的到达信号. relaxed 形式不提供内存发布所需的顺序保证.
@@ -36,13 +36,13 @@
   - `SM90_TMA_LOAD_MULTICAST_2D` 按掩码选择目的线程块. 同一次复制向每个被选块的共享内存写入一份 tile.
   - 仅 rank 0 发出指令, 掩码 0b11 选择两个块. 两个块分别等待自身屏障, 并核对坐标 (0, 2) 的 16 个元素.
   - 多播目的地址分布在两个线程块, 每个块只启动一个 warp.
-  - 先修 [load_2d.cu](../tma/load_2d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu)
+  - 先修 [load_2d.cu](../tma/load_2d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [arrive_and_expect_tx.cu](../arch/arrive_and_expect_tx.cu)
 
 - [ ] [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](tma_multicast_3d.cu)
   - `SM90_TMA_LOAD_MULTICAST_3D` 按掩码选择目的线程块. 同一次复制向每个被选块的共享内存写入一份 tile.
   - 仅 rank 0 发出指令, 掩码 0b11 选择两个块. 两个块分别等待自身屏障, 并核对坐标 (0, 2, 1) 的 16 个元素.
   - 多播目的地址分布在两个线程块, 每个块只启动一个 warp.
-  - 先修 [load_3d.cu](../tma/load_3d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [tma_multicast_2d.cu](tma_multicast_2d.cu)
+  - 先修 [load_3d.cu](../tma/load_3d.cu), [multicast.cu](../tma/multicast.cu), [cluster_rank.cu](cluster_rank.cu), [cluster_sync.cu](cluster_sync.cu), [tma_multicast_2d.cu](tma_multicast_2d.cu), [arrive_and_expect_tx.cu](../arch/arrive_and_expect_tx.cu)
 
 - [ ] [block_id_in_cluster · 读取集群内的三维块坐标](block_id_in_cluster.cu)
   - `block_id_in_cluster` 以 dim3 返回当前 CTA 在所属 cluster 内的相对坐标.
@@ -52,21 +52,21 @@
 - [ ] [cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数](cluster_launcher_launch.cu)
   - `cutlass::ClusterLauncher::launch` 用宿主端参数地址数组提交 CUDA kernel, 并指定 grid、block、cluster 与流.
   - 由包含两个 block 的集群写出参数与 block 编号, 核对传入的标量与指针.
-  - 先修 [cluster_launch.cu](cluster_launch.cu), [device_allocation.cu](../../cutlass/runtime/device_allocation.cu)
+  - 先修 [cluster_launch.cu](cluster_launch.cu), [device_allocation.cu](../../cutlass/runtime/device_allocation.cu), [device_allocation_get.cu](../../cutlass/runtime/device_allocation_get.cu)
 
 - [ ] [SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块](tma_multicast_4d.cu)
   - `SM90_TMA_LOAD_MULTICAST_4D` 向两个块多播 4 维张量的一块
   - 通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1) 加载 16 个 float, 核对全局偏移 672 开始的元素.掩码 0b11 指定的两个线程块分别等待屏障并校验各自的副本.
   - 两个多播目的块各启动一个 warp.
   - CUDA 目标架构 `sm_90a`
-  - 先修 [tma_multicast_3d.cu](tma_multicast_3d.cu), [load_4d.cu](../tma/load_4d.cu)
+  - 先修 [tma_multicast_3d.cu](tma_multicast_3d.cu), [load_4d.cu](../tma/load_4d.cu), [arrive_and_expect_tx.cu](../arch/arrive_and_expect_tx.cu)
 
 - [ ] [SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块](tma_multicast_5d.cu)
   - `SM90_TMA_LOAD_MULTICAST_5D` 向两个块多播 5 维张量的一块
   - 通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1, 1) 加载 16 个 float, 核对全局偏移 2720 开始的元素.掩码 0b11 指定的两个线程块分别等待屏障并校验各自的副本.
   - 两个多播目的块各启动一个 warp.
   - CUDA 目标架构 `sm_90a`
-  - 先修 [tma_multicast_4d.cu](tma_multicast_4d.cu), [load_5d.cu](../tma/load_5d.cu)
+  - 先修 [tma_multicast_4d.cu](tma_multicast_4d.cu), [load_5d.cu](../tma/load_5d.cu), [arrive_and_expect_tx.cu](../arch/arrive_and_expect_tx.cu)
 
 - [ ] [cluster_id_in_grid · 读取网格中的集群坐标](cluster_id_in_grid.cu)
   - `cluster_id_in_grid` 以 dim3 返回当前 CTA 所属 cluster 在 grid 中的坐标.

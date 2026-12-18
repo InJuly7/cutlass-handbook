@@ -16,7 +16,7 @@
   ],
   "prerequisites": [
     "cute.arch.gmma_n8",
-    "cute.arch.gmma_fma",
+    "cute.gmma.fma",
     "cute.atom.a_registers",
     "cute.atom.b_registers",
     "cute.gmma.major",

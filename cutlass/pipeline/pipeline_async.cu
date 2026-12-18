@@ -16,7 +16,10 @@
   "prerequisites": [
     "cutlass.pipeline.producer_get_barrier",
     "cutlass.pipeline.consumer_release",
-    "cutlass.pipeline.cluster_barrier"
+    "cutlass.pipeline.cluster_barrier",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.pipeline_state_phase",
+    "cutlass.pipeline.tma_thread_category"
   ]
 }
 */

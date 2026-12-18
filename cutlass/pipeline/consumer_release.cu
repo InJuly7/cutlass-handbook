@@ -14,7 +14,12 @@
     "两个槽循环使用 5 次. 所有 32 个消费者都释放后, 生产者才能再次获得同一槽."
   ],
   "prerequisites": [
-    "cutlass.pipeline.consumer_wait"
+    "cutlass.pipeline.consumer_wait",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.tma_thread_category",
+    "cutlass.pipeline.tma_transaction_bytes",
+    "cutlass.pipeline.tma_num_consumers",
+    "cutlass.pipeline.tma_is_leader"
   ]
 }
 */

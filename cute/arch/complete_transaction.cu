@@ -15,7 +15,8 @@
     "一个 warp 协作，lane 0 先填充一个共享值，再分两次完成 8 字节，所有 lane 等待后检查该值。"
   ],
   "prerequisites": [
-    "cute.arch.transaction_barrier"
+    "cute.arch.transaction_barrier",
+    "cute.arch.arrive_and_expect_tx"
   ]
 }
 */

@@ -15,7 +15,9 @@
   ],
   "prerequisites": [
     "cute.arch.make_tma_copy",
-    "cute.atom.copy_atom"
+    "cute.atom.copy_atom",
+    "cute.atom.copy_atom_num_val_src",
+    "cute.atom.copy_atom_num_val_dst"
   ]
 }
 */

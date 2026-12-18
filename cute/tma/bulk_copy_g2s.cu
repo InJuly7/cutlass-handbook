@@ -16,7 +16,8 @@
   "prerequisites": [
     "cute.algorithm.copy",
     "cute.arch.transaction_barrier",
-    "cute.arch.fence_barrier_init"
+    "cute.arch.fence_barrier_init",
+    "cute.arch.arrive_and_expect_tx"
   ]
 }
 */

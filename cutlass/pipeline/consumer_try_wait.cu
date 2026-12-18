@@ -15,7 +15,10 @@
   ],
   "prerequisites": [
     "cutlass.pipeline.producer_commit",
-    "cutlass.pipeline.consumer_token"
+    "cutlass.pipeline.consumer_token",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.pipeline_state_phase",
+    "cutlass.pipeline.tma_thread_category"
   ]
 }
 */

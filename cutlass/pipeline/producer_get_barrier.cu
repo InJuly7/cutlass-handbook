@@ -15,7 +15,12 @@
   ],
   "prerequisites": [
     "cutlass.pipeline.producer_start",
-    "cute.layout.make_shape"
+    "cute.layout.make_shape",
+    "cutlass.pipeline.pipeline_state_phase",
+    "cutlass.pipeline.tma_thread_category",
+    "cutlass.pipeline.tma_transaction_bytes",
+    "cutlass.pipeline.tma_num_consumers",
+    "cutlass.pipeline.tma_is_leader"
   ]
 }
 */

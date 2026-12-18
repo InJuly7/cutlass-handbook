@@ -14,28 +14,9 @@
     "SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。"
   ],
   "prerequisites": [
-    "cute.atom.make_tiled_mma",
-    "cute.arch.gmma_n8",
-    "cute.gmma.rs_tf32",
-    "cute.arch.descriptor_iterator",
     "cute.atom.tiled_mma",
-    "cute.gmma.shared_operands",
-    "cute.gmma.warpgroup_fence_operand",
-    "cute.tensor.make_identity_tensor",
-    "cute.arch.layout_mn_inter_atom",
-    "cute.atom.partition_fragment_a",
-    "cutlass.numeric.bf16",
-    "cute.layout.size",
-    "cute.arch.gmma_fma",
-    "cute.atom.a_registers",
-    "cute.atom.c_registers",
-    "cute.atom.b_registers",
-    "cute.atom.d_registers",
-    "cutlass.numeric.float_e2m1_t",
-    "cute.tensor.raw_pointer_cast",
-    "cutlass.numeric.half_t",
-    "cute.tensor.make_tensor",
-    "cute.tensor.value_type"
+    "cute.gmma.rs_tf32",
+    "cute.arch.descriptor_iterator"
   ]
 }
 */

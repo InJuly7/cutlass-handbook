@@ -27,9 +27,14 @@
 #include <cute/tensor.hpp>
 #include <cutlass/epilogue/thread/activation.h>
 
-int main() {
+__global__ void probe() {
     using Vec = cutlass::Array<float,2>;
-    const Vec x{-3.f,4.f};
+    const Vec x{-float(threadIdx.x + 1), float(threadIdx.x + 2)};
     const auto out=cutlass::epilogue::thread::Identity<Vec>{}(x);
     assert(out[0]==x[0] && out[1]==x[1]);
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

@@ -19,7 +19,10 @@
     "cutlass.pipeline.tma_thread_category",
     "cutlass.pipeline.consumer_try_wait",
     "cutlass.pipeline.producer_commit",
-    "cute.arch.complete_transaction"
+    "cute.arch.complete_transaction",
+    "cute.arch.arrive_and_expect_tx",
+    "cutlass.pipeline.pipeline_state_index",
+    "cutlass.pipeline.tma_transaction_bytes"
   ]
 }
 */

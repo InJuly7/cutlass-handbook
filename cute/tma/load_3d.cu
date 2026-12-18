@@ -17,7 +17,8 @@
     "cute.tma.tma_descriptor",
     "cute.tma.cache_hint_sm90",
     "cute.arch.transaction_barrier",
-    "cute.tma.load_2d"
+    "cute.tma.load_2d",
+    "cute.arch.arrive_and_expect_tx"
   ]
 }
 */

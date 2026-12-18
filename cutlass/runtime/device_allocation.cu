@@ -8,25 +8,20 @@
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "DeviceAllocation": "设备内存的所有权随对象生存期管理. reset 可以替换或释放缓冲区."
+    "DeviceAllocation": "为固定元素类型管理 CUDA 设备内存所有权。"
   },
   "knowledge_points": [
-    "先分配 4 个元素, 重置为 8 个, 最后释放并核对空指针."
+    "在主机创建持有 4 个设备元素的对象，离开作用域会自动释放；查询、重置操作在后续成员实验。"
   ],
   "prerequisites": []
 }
 */
 #include <cassert>
-#include <cute/tensor.hpp>
 #include <cutlass/util/device_memory.h>
 
-using namespace cute;
-
 int main() {
-    cutlass::DeviceAllocation<int> buffer(4);
-    assert(buffer.get() != nullptr && buffer.size() == 4);
-    buffer.reset(8);
-    assert(buffer.get() != nullptr && buffer.size() == 8);
-    buffer.reset();
-    assert(buffer.get() == nullptr && buffer.size() == 0);
+    {
+        cutlass::DeviceAllocation<int> buffer(4);
+    }
+    assert(cudaGetLastError() == cudaSuccess);
 }

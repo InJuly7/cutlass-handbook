@@ -19,7 +19,8 @@
     "cute.arch.with",
     "cute.atom.copy_traits",
     "cute.tensor.make_smem_ptr",
-    "cute.tensor.make_gmem_ptr"
+    "cute.tensor.make_gmem_ptr",
+    "cute.arch.arrive_and_expect_tx"
   ],
   "cuda_arch": "sm_90a"
 }

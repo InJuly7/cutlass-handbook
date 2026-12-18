@@ -17,7 +17,8 @@
     "cutlass.pipeline.cluster_barrier",
     "cute.arch.transaction_barrier",
     "cutlass.pipeline.elect",
-    "cute.arch.fence_barrier_init"
+    "cute.arch.fence_barrier_init",
+    "cute.arch.arrive_and_expect_tx"
   ],
   "cuda_arch": "sm_90a"
 }

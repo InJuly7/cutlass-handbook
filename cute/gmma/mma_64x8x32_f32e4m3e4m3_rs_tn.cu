@@ -14,12 +14,10 @@
     "一个 warpgroup 按 tile 形状分担累加器。分别用代表性输入格式、形状和主序执行乘加，并逐元素检查结果。"
   ],
   "prerequisites": [
-    "cute.gmma.shared_operands",
-    "cute.gmma.warpgroup_fence_operand",
-    "cute.tensor.make_identity_tensor",
-    "cute.atom.partition_fragment_a",
     "cute.arch.layout_mn_inter_atom",
-    "cute.gmma.rs_tf32"
+    "cute.gmma.rs_tf32",
+    "cute.atom.mma_traits_shape_mnk",
+    "cute.atom.mma_traits_val_type_b"
   ],
   "cuda_arch": "sm_90a",
   "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令.",

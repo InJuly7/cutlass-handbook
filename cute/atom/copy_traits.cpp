@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.copy_traits",
   "learned": false,
-  "title": "Copy_Traits · 查看一次复制的线程数和位布局",
+  "title": "Copy_Traits · 复制操作的 traits 类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
@@ -11,7 +11,7 @@
     "Copy_Traits": "描述复制操作的参与线程、源位布局和目标位布局. 布局中的值按位计数."
   },
   "knowledge_points": [
-    "UniversalCopy<int> 由一个线程复制一个 int. 源和目标各有 32 位, 并非 32 个 int."
+    "用复制操作类型实例化 traits。布局中的线程与位映射分别在后续成员实验观察。"
   ],
   "prerequisites": [
     "cute.atom.universal_copy",
@@ -19,14 +19,11 @@
   ]
 }
 */
-#include <cassert>
+#include <type_traits>
 #include <cute/tensor.hpp>
 
-using namespace cute;
-
 int main() {
+    using namespace cute;
     using Traits = Copy_Traits<UniversalCopy<int>>;
-    static_assert(size(Traits::ThrID{}) == 1);
-    static_assert(size<1>(Traits::SrcLayout{}) == 32);
-    static_assert(size<1>(Traits::DstLayout{}) == 32);
+    static_assert(std::is_default_constructible_v<Traits>);
 }

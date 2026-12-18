@@ -20,7 +20,8 @@
     "cute.arch.transaction_barrier",
     "cute.arch.fence_view_async_shared",
     "cute.arch.tma_store_wait",
-    "cute.arch.with"
+    "cute.arch.with",
+    "cute.arch.arrive_and_expect_tx"
   ]
 }
 */

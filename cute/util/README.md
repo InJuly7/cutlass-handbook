@@ -8,10 +8,10 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 无
 
-- [ ] [cute::for_each · 将同一操作应用到元组的各轴](for_each.cpp)
+- [ ] [cute::for_each · 将同一操作应用到元组的各轴](for_each.cu)
   - `cute::for_each` 遍历元组的顶层元素，并按顺序调用传入的函数。
   - 分别核对每次调用收到的值和调用次数。
-  - 先修 [make_tuple.cpp](../layout/make_tuple.cpp)
+  - 先修 [make_tuple.cu](../layout/make_tuple.cu)
 
 - [ ] [make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列](make_int_sequence.cpp)
   - `make_int_sequence` 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列
@@ -23,12 +23,12 @@
   - 以 true 和 false 实例化两个类型, 让同一个泛型 lambda 在编译期选择不同返回值.
   - 先修 无
 
-- [ ] [cute::gcd · 计算公约数选择共用分块粒度](gcd.cpp)
+- [ ] [cute::gcd · 计算公约数选择共用分块粒度](gcd.cu)
   - `cute::gcd` 计算公约数选择共用分块粒度
   - 96 和 64 的最大公约数为 32。
   - 先修 无
 
-- [ ] [cute::abs · 取得标量的绝对值](abs.cpp)
+- [ ] [cute::abs · 取得标量的绝对值](abs.cu)
   - `cute::abs` 取得标量的绝对值
   - 负数变为正数，非负值保持不变。
   - 先修 无

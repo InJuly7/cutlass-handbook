@@ -11,10 +11,11 @@
     "get_tma_tensor": "返回用来指定搬运位置的坐标张量"
   },
   "knowledge_points": [
-    "生成的坐标张量保留两个轴的长度 32 和 8, 不读取全局内存中的 float."
+    "把 32×8 TMA 坐标张量传到设备，实际 lane 访问不同坐标并核对逻辑位置，而不读取全局内存中的 float。"
   ],
   "prerequisites": [
-    "cute.arch.make_tma_copy"
+    "cute.arch.make_tma_copy",
+    "cute.layout.get"
   ]
 }
 */
@@ -23,6 +24,16 @@
 #include <cute/atom/copy_traits_sm90_tma.hpp>
 
 using namespace cute;
+
+template<class Load>
+__global__ void probe(CUTE_GRID_CONSTANT Load const load) {
+    auto shape = make_shape(_32{}, _8{});
+    auto coords = load.get_tma_tensor(shape);
+    static_assert(size<0>(coords) == 32 && size<1>(coords) == 8);
+    int lane = threadIdx.x;
+    auto coord = coords(lane, 3);
+    assert(get<0>(coord) == lane && get<1>(coord) == 3);
+}
 
 int main() {
     auto shape = make_shape(_32{}, _8{});
@@ -34,8 +45,8 @@ int main() {
     assert(status == cudaSuccess);
     auto global = make_tensor(make_gmem_ptr(data), layout);
     auto load = make_tma_copy(SM90_TMA_LOAD{}, global, shared, shape, _1{});
-    auto coords = load.get_tma_tensor(shape);
-    static_assert(size<0>(coords) == 32 && size<1>(coords) == 8);
+    probe<<<1, 32>>>(load);
+    assert(cudaDeviceSynchronize() == cudaSuccess);
     status = cudaFree(data);
     assert(status == cudaSuccess);
 }
