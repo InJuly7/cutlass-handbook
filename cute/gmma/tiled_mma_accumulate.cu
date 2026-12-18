@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.tiled_mma_accumulate",
   "learned": false,
-  "title": "TiledMMA::accumulate_ · 控制 WGMMA 是否保留累加片段",
+  "title": "TiledMMA::accumulate_ - 控制 WGMMA 是否保留累加片段",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "TiledMMA::accumulate_": "控制 WGMMA 是否保留累加片段"
   },
   "knowledge_points": [
-    "对相同的 FP16 输入连续执行三次 WGMMA。Zero 覆盖旧累加值产生 96，One 在已有值上累加得到 192，再用 Zero 得到 96。"
+    "对相同的 FP16 输入连续执行三次 WGMMA. Zero 覆盖旧累加值产生 96, One 在已有值上累加得到 192, 再用 Zero 得到 96."
   ],
   "prerequisites": [
     "cute.gmma.mma_64x8x16_f32bf16bf16_ss",
@@ -25,7 +25,7 @@
     "cute.gmma.shared_operands"
   ],
   "cuda_arch": "sm_90a",
-  "warp_reason": "WGMMA 需要四个 warp 共同参与。"
+  "warp_reason": "WGMMA 需要四个 warp 共同参与."
 }
 */
 #include <cassert>

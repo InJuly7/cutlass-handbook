@@ -2,7 +2,7 @@
 {
   "id": "cutlass.layout.fast_divmod_divisor",
   "learned": false,
-  "title": "FastDivmod::divisor · 读取预计算使用的除数",
+  "title": "FastDivmod::divisor - 读取预计算使用的除数",
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "FastDivmod::divisor": "读取预计算使用的除数"
   },
   "knowledge_points": [
-    "构造除数为 5 的对象后，divisor 保存 5。"
+    "构造除数为 5 的对象后, divisor 保存 5."
   ],
   "prerequisites": [
     "cutlass.layout.fast_divmod"

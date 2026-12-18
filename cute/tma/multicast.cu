@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.multicast",
   "learned": false,
-  "title": "SM90_TMA_LOAD_MULTICAST · 构造多播加载计划",
+  "title": "SM90_TMA_LOAD_MULTICAST - 构造多播加载计划",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.round_up",
   "learned": false,
-  "title": "round_up · 补齐到指定倍数",
+  "title": "round_up - 补齐到指定倍数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

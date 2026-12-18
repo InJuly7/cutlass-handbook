@@ -2,16 +2,16 @@
 {
   "id": "cute.layout.downcast",
   "learned": false,
-  "title": "downcast · 用更窄元素的单位描述布局",
+  "title": "downcast - 用更窄元素的单位描述布局",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "downcast": "把布局的元素宽度缩小 N 倍，连续轴长度增大，其他步长乘 N。"
+    "downcast": "把布局的元素宽度缩小 N 倍, 连续轴长度增大, 其他步长乘 N."
   },
   "knowledge_points": [
-    "(4,3):(1,6) 的元素宽度减半后，形状变为 (8,3)，步长变为 (1,12)。"
+    "(4,3):(1,6) 的元素宽度减半后, 形状变为 (8,3), 步长变为 (1,12)."
   ],
   "prerequisites": [
     "cute.layout.upcast",

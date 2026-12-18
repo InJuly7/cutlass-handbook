@@ -21,9 +21,11 @@ def link_title(title):
 
 def read_learning_marks(tree, root):
     marks = {}
+    # Accept legacy emoji marks when importing existing progress.
+    mark = r"(\[[ xX]\]|\u2705|\u2b1c)"
     pattern = re.compile(
-        r"^\s*- (?:(✅|⬜) )?\[[^\]]+\]\(([^)]+)\)"
-        r"(?: (✅|⬜))?(?: (\d{2}-\d{2} \d{2}:\d{2}))?\s*$"
+        rf"^\s*- (?:{mark} )?\[[^\]]+\]\(([^)]+)\)"
+        rf"(?: {mark})?" r"(?: (\d{2}-\d{2} \d{2}:\d{2}))?\s*$"
     )
     for line in read(tree).splitlines():
         match = pattern.fullmatch(line)
@@ -35,7 +37,7 @@ def read_learning_marks(tree, root):
         ident = target.with_suffix("").as_posix().replace("/", ".")
         if ident in marks:
             raise ValueError(f"{tree}: repeated learning row: {match[2]}")
-        marks[ident] = (match[1] == "✅" or match[3] == "✅", match[4])
+        marks[ident] = ((match[1] or match[3]).lower() in ("[x]", "\u2705"), match[4])
     return marks
 
 
@@ -60,10 +62,10 @@ def ordered_stages(lessons):
     """Pull prerequisites into earlier stages, preserving curriculum order."""
     by_id = {meta["id"]: (meta, path) for meta, path, _ in lessons}
     stages = [
-        ("布局、张量、数值与编译期基础", {"cute/layout", "cute/tensor", "cutlass/numeric", "cute/util"}),
+        ("布局, 张量, 数值与编译期基础", {"cute/layout", "cute/tensor", "cutlass/numeric", "cute/util"}),
         ("线程复制与 warp 级乘加", {"cute/algorithm", "cute/atom"}),
-        ("屏障、TMA、流水线与 cluster", {"cute/arch", "cute/tma", "cutlass/pipeline", "cute/cluster"}),
-        ("WGMMA、设备调度与尾处理", {"cute/gmma", "cutlass/layout", "cutlass/runtime", "cutlass/epilogue", "cutlass/gemm"}),
+        ("屏障, TMA, 流水线与 cluster", {"cute/arch", "cute/tma", "cutlass/pipeline", "cute/cluster"}),
+        ("WGMMA, 设备调度与尾处理", {"cute/gmma", "cutlass/layout", "cutlass/runtime", "cutlass/epilogue", "cutlass/gemm"}),
         ("组合实验", set()),
     ]
     emitted = set()
@@ -86,12 +88,12 @@ def ordered_stages(lessons):
 def learning_order(root, lessons):
     """Render the complete sequence, including explicit prerequisite links."""
     by_id = {meta["id"]: (meta, path) for meta, path, _ in lessons}
-    rows = ["# 完整学习顺序", "", f"共 {len(lessons)} 个 demo，按先修关系排列。", "",
-            "从第 1 项开始，先修编号均指向前面的实验。纯类型、编译期布局与主机配置可用 C++ 验证，设备操作在 H20 执行。",
-            "学习状态和时间记录见 [LEARNING.md](LEARNING.md)。", ""]
+    rows = ["# 完整学习顺序", "", f"共 {len(lessons)} 个 demo, 按先修关系排列.", "",
+            "从第 1 项开始, 先修编号均指向前面的实验. 纯类型, 编译期布局与主机配置可用 C++ 验证, 设备操作在 H20 执行.",
+            "学习状态和时间记录见 [LEARNING.md](LEARNING.md).", ""]
     positions = {}
     for title, entries in ordered_stages(lessons):
-        rows += [f"## {title}（{len(entries)} 个）", ""]
+        rows += [f"## {title} ({len(entries)} 个)", ""]
         for meta, path in entries:
             number = len(positions) + 1
             links = ", ".join(
@@ -99,7 +101,7 @@ def learning_order(root, lessons):
                 for d in meta["prerequisites"]
             ) or "无"
             kind = "CUDA" if meta["kind"] == "cuda" else "C++"
-            rows.append(f"- {number:03d}. [{link_title(meta['title'])}]({path.relative_to(root)}) · {kind} · 先修 {links}")
+            rows.append(f"- {number:03d}. [{link_title(meta['title'])}]({path.relative_to(root)}) - {kind} - 先修 {links}")
             positions[meta["id"]] = number
         rows.append("")
     return "\n".join(rows)
@@ -132,24 +134,24 @@ def project_pages(root, lessons, projects, times):
         selected = dependency_closure(direct | practice, by_id)
         sequence = [entry for entry in lessons if entry[0]["id"] in selected]
         completed = sum(meta["learned"] for meta, _, _ in sequence)
-        rows = [f"# {project['title']} · 学习进度 {completed}/{len(sequence)}", "",
+        rows = [f"# {project['title']} - 学习进度 {completed}/{len(sequence)}", "",
                 project["summary"], "",
-                f"源码匹配 {len(direct)} · 必要先修 {len(selected - direct - practice)} · 代表实验 {len(practice)}。", "",
-                "源码匹配包含项目对同类指令的包装；必要先修取自 demo 元数据。",
-                "按编号学习，已学的共享 demo 可直接跳过。✅ 已学 · ⬜ 未学，完成时间格式 MM-DD HH:MM。",
-                "修改勾选后运行 `python3 tools/learning.py progress`，同步到 [总学习进度](../LEARNING.md)。", ""]
+                f"源码匹配 {len(direct)} - 必要先修 {len(selected - direct - practice)} - 代表实验 {len(practice)}.", "",
+                "源码匹配包含项目对同类指令的包装; 必要先修取自 demo 元数据.",
+                "按编号学习, 已学的共享 demo 可直接跳过. [x] 已学 - [ ] 未学, 完成时间格式 MM-DD HH:MM.",
+                "修改勾选后运行 `python3 tools/learning.py progress`, 同步到 [总学习进度](../LEARNING.md).", ""]
         number = 0
         for title, entries in ordered_stages(sequence):
             done = sum(meta["learned"] for meta, _ in entries)
-            rows += [f"## {title}（{done}/{len(entries)}）", ""]
+            rows += [f"## {title} ({done}/{len(entries)})", ""]
             for meta, path in entries:
                 number += 1
                 key = meta["id"]
                 role = "源码接口" if key in direct else "代表实验" if key in practice else "先修"
                 stamp = times.get(key, "")
-                icon = "✅" if meta["learned"] else "⬜"
+                icon = "[x]" if meta["learned"] else "[ ]"
                 link = os.path.relpath(path, page.parent)
-                rows.append(f"- [{number:03d}. {link_title(meta['title'])} · {role}]({link}) {icon} {stamp}".rstrip())
+                rows.append(f"- [{number:03d}. {link_title(meta['title'])} - {role}]({link}) {icon} {stamp}".rstrip())
             rows.append("")
         yield page, "\n".join(rows)
 
@@ -214,7 +216,7 @@ def check_lessons(lessons):
             name = "组合"
         else:
             raise ValueError(f"{path}: unknown lesson type")
-        if not meta["title"].startswith(name + " · "):
+        if not meta["title"].startswith(name + " - "):
             raise ValueError(f"{path}: title must start with {name}")
         closure[key] = known
 
@@ -413,7 +415,7 @@ def sync(root, action, targets=()):
             rows += [
                 f"- [{'x' if m['learned'] else ' '}] [{link_title(m['title'])}]({path.name})",
                 *[f"  - `{api}` {meaning}" for api, meaning in m["primitives"].items()],
-                *(["  - 同一指令家族包含 " + str(len(m["variants"])) + " 个已归档变体，见 demo 元数据。"] if m.get("variants") else []),
+                *(["  - 同一指令家族包含 " + str(len(m["variants"])) + " 个已归档变体, 见 demo 元数据."] if m.get("variants") else []),
                 *["  - " + point for point in m["knowledge_points"]],
                 *(["  - " + m["warp_reason"]] if m.get("warp_reason") else []),
                 *([f"  - CUDA 目标架构 `{m['cuda_arch']}`"] if m.get("cuda_arch") else []),
@@ -439,13 +441,13 @@ def sync(root, action, targets=()):
     rows = [
         "# 学习进度 " + count(sum(groups.values(), [])),
         "",
-        f"已学习 {sum(m['learned'] for m, _, _ in lessons)} / {len(lessons)}，"
-        f"未学习 {sum(not m['learned'] for m, _, _ in lessons)}。",
+        f"已学习 {sum(m['learned'] for m, _, _ in lessons)} / {len(lessons)}, "
+        f"未学习 {sum(not m['learned'] for m, _, _ in lessons)}.",
         "",
-        "[完整学习顺序](LEARNING_ORDER.md) · ✅ 已学 · ⬜ 未学",
+        "[完整学习顺序](LEARNING_ORDER.md) - [x] 已学 - [ ] 未学",
         "",
-        "完成课程后将对应的 ⬜ 改成 ✅，运行 `python3 tools/learning.py progress` "
-        "同步并记录本机时区的完成时间，格式 MM-DD HH:MM。",
+        "完成课程后将对应的 [ ] 改成 [x], 运行 `python3 tools/learning.py progress` "
+        "同步并记录本机时区的完成时间, 格式 MM-DD HH:MM.",
         "",
         "## 按目标项目学习",
         "",
@@ -456,13 +458,13 @@ def sync(root, action, targets=()):
         section = topic["path"]
         entries = groups[section]
         rows += [
-            f"<details><summary>{section} · {topic['title']} · {count(entries)}</summary>",
+            f"<details><summary>{section} - {topic['title']} - {count(entries)}</summary>",
             "",
             f"[主题说明]({section}/README.md)",
             "",
         ]
         for m, path, _ in entries:
-            icon = "✅" if m["learned"] else "⬜"
+            icon = "[x]" if m["learned"] else "[ ]"
             stamp = times.get(m["id"], "")
             rows.append(
                 f"- [{link_title(m['title'])}]({path.relative_to(root)}) {icon} {stamp}".rstrip()

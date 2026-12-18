@@ -2,16 +2,16 @@
 {
   "id": "cutlass.runtime.kernel_info_sm_count",
   "learned": false,
-  "title": "KernelHardwareInfo::sm_count · 记录当前设备的 SM 数",
+  "title": "KernelHardwareInfo::sm_count - 记录当前设备的 SM 数",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "KernelHardwareInfo::sm_count": "记录当前设备的 SM 数。"
+    "KernelHardwareInfo::sm_count": "记录当前设备的 SM 数."
   },
   "knowledge_points": [
-    "记录当前设备的 SM 数，对照 CUDA runtime 的结果。"
+    "记录当前设备的 SM 数, 对照 CUDA runtime 的结果."
   ],
   "prerequisites": [
     "cutlass.runtime.kernel_info"

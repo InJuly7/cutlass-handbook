@@ -2,17 +2,17 @@
 {
   "id": "cute.layout.complement",
   "learned": false,
-  "title": "complement · 补齐布局覆盖的偏移",
+  "title": "complement - 补齐布局覆盖的偏移",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "complement": "构造互补布局，使原布局与互补布局相加覆盖指定连续偏移范围。"
+    "complement": "构造互补布局, 使原布局与互补布局相加覆盖指定连续偏移范围."
   },
   "knowledge_points": [
-    "原布局 (2):(2) 访问 0、2；补到范围 4 后，互补布局提供 0、1。组合覆盖 0~3。",
-    "目标范围可用形状表达，(2,2) 的元素总数 4 对应同一互补偏移。"
+    "原布局 (2):(2) 访问 0, 2; 补到范围 4 后, 互补布局提供 0, 1. 组合覆盖 0~3.",
+    "目标范围可用形状表达, (2,2) 的元素总数 4 对应同一互补偏移."
   ],
   "prerequisites": [
     "cute.layout.make_layout",

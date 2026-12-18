@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.alignment_for_swizzle",
   "learned": false,
-  "title": "alignment_for_swizzle · 计算重排布局的基址对齐",
+  "title": "alignment_for_swizzle - 计算重排布局的基址对齐",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "host",

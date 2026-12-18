@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.producer_commit",
   "learned": false,
-  "title": "producer_commit · 向消费者发布当前槽",
+  "title": "producer_commit - 向消费者发布当前槽",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "producer_commit": "为当前写阶段的 full 屏障记一次生产者到达."
   },
   "knowledge_points": [
-    "写槽、提交、等待并读取, 连续交接 3 次. 每轮核对读到的是当前值."
+    "写槽, 提交, 等待并读取, 连续交接 3 次. 每轮核对读到的是当前值."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_async",

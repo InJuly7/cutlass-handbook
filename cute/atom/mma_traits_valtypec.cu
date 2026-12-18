@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.mma_traits_valtypec",
   "learned": false,
-  "title": "MMA_Traits::ValTypeC · 累加值 C的元素类型",
+  "title": "MMA_Traits::ValTypeC - 累加值 C的元素类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "MMA_Traits::ValTypeC": "乘加指令 traits 中声明的累加值 C类型。"
+    "MMA_Traits::ValTypeC": "乘加指令 traits 中声明的累加值 C类型."
   },
   "knowledge_points": [
-    "FP16 输入、FP32 累加的指令中，累加值 C是 float。"
+    "FP16 输入, FP32 累加的指令中, 累加值 C是 float."
   ],
   "prerequisites": [
     "cute.atom.mma_traits"

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.outer_partition",
   "learned": false,
-  "title": "outer_partition · 固定块内坐标并取出各块对应的元素",
+  "title": "outer_partition - 固定块内坐标并取出各块对应的元素",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,8 +11,8 @@
     "outer_partition": "固定块内坐标并取出各块对应的元素"
   },
   "knowledge_points": [
-    "把 12 个槽位按 3 个元素分块，再取每块内索引 1。结果为 1、4、7、10。",
-    "4×4 张量按 2×2 切块，固定每块内的 (1,0) 后，取得四个块的同位置元素。"
+    "把 12 个槽位按 3 个元素分块, 再取每块内索引 1. 结果为 1, 4, 7, 10.",
+    "4x4 张量按 2x2 切块, 固定每块内的 (1,0) 后, 取得四个块的同位置元素."
   ],
   "prerequisites": [
     "cute.layout.make_layout",

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.data",
   "learned": false,
-  "title": "data · 取得切片的存储起点",
+  "title": "data - 取得切片的存储起点",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

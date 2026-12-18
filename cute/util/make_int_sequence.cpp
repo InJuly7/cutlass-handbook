@@ -2,13 +2,13 @@
 {
   "id": "cute.util.make_int_sequence",
   "learned": false,
-  "title": "make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列",
+  "title": "make_int_sequence - 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列",
   "standard": "c++17",
   "section": "cute/util",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "make_int_sequence": "从编译期长度 N 生成 int 序列 0,1,...,N-1。"
+    "make_int_sequence": "从编译期长度 N 生成 int 序列 0,1,...,N-1."
   },
   "knowledge_points": [
     "核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列."

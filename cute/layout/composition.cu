@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.composition",
   "learned": false,
-  "title": "composition · 组合两个布局",
+  "title": "composition - 组合两个布局",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

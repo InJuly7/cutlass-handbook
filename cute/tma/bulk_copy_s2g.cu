@@ -2,13 +2,13 @@
 {
   "id": "cute.tma.bulk_copy_s2g",
   "learned": false,
-  "title": "SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存",
+  "title": "SM90_BULK_COPY_S2G - 把共享内存的一段连续字节写回全局内存",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SM90_BULK_COPY_S2G": "从共享地址、全局地址和大小发出 bulk copy, 由 bulk group 管理完成."
+    "SM90_BULK_COPY_S2G": "从共享地址, 全局地址和大小发出 bulk copy, 由 bulk group 管理完成."
   },
   "knowledge_points": [
     "每个 lane 填一个共享值. 单 lane 发布写入并提交传输组, 主机检查全部 32 个元素."

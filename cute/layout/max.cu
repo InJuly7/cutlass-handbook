@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.max",
   "learned": false,
-  "title": "max · 比较两段空间需求",
+  "title": "max - 比较两段空间需求",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

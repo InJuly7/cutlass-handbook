@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.warpgroup_reg_dealloc",
   "learned": false,
-  "title": "warpgroup_reg_dealloc · 减少每线程的寄存器预算",
+  "title": "warpgroup_reg_dealloc - 减少每线程的寄存器预算",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
@@ -11,12 +11,12 @@
     "warpgroup_reg_dealloc": "在 Hopper 上为整个 warpgroup 减少寄存器预算. 模板参数是调整后的每线程寄存器数."
   },
   "knowledge_points": [
-    "完整 warpgroup 将预算调整到 24 个寄存器，并继续写出 128 个元素。主机核对每个线程的输出。"
+    "完整 warpgroup 将预算调整到 24 个寄存器, 并继续写出 128 个元素. 主机核对每个线程的输出."
   ],
   "prerequisites": [
     "cutlass.pipeline.warpgroup_size"
   ],
-  "warp_reason": "setmaxnreg 要求完整的四个 warp 一致参与。"
+  "warp_reason": "setmaxnreg 要求完整的四个 warp 一致参与."
 }
 */
 #include <cassert>

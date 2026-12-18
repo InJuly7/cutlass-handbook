@@ -2,7 +2,7 @@
 {
   "id": "cutlass.runtime.device_kernel",
   "learned": false,
-  "title": "device_kernel · 从 CUTLASS Operator 生成 CUDA 入口",
+  "title": "device_kernel - 从 CUTLASS Operator 生成 CUDA 入口",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",

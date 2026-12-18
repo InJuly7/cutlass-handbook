@@ -2,13 +2,13 @@
 {
   "id": "cute.tensor.array_aligned",
   "learned": false,
-  "title": "array_aligned · 按布局和字节对齐分配存储",
+  "title": "array_aligned - 按布局和字节对齐分配存储",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "array_aligned": "模板参数依次给出元素类型、元素个数与字节对齐."
+    "array_aligned": "模板参数依次给出元素类型, 元素个数与字节对齐."
   },
   "knowledge_points": [
     "7 个 float 需要 28 字节有效容量. 对齐到 16 字节后对象大小为 32 字节."

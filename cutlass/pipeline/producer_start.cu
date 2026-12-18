@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.producer_start",
   "learned": false,
-  "title": "make_producer_start_state · 从空槽开始写",
+  "title": "make_producer_start_state - 从空槽开始写",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_coord",
   "learned": false,
-  "title": "make_coord · 用一组下标定位元素",
+  "title": "make_coord - 用一组下标定位元素",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

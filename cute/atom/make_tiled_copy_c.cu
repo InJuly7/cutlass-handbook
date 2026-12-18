@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.make_tiled_copy_c",
   "learned": false,
-  "title": "make_tiled_copy_C · 从输出反推写回分工",
+  "title": "make_tiled_copy_C - 从输出反推写回分工",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -12,7 +12,7 @@
   },
   "knowledge_points": [
     "一次 32 位访问覆盖两个 half. 每个线程有 4 个输出, 对应两次访问.",
-    "用实际 lane 取得目标视图，检查该线程可以写入自己的输出。"
+    "用实际 lane 取得目标视图, 检查该线程可以写入自己的输出."
   ],
   "prerequisites": [
     "cute.atom.partition_fragment_c",

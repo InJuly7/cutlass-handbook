@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.cluster_launch",
   "learned": false,
-  "title": "launch_kernel_on_cluster · 按集群配置提交 kernel",
+  "title": "launch_kernel_on_cluster - 按集群配置提交 kernel",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

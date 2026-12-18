@@ -2,16 +2,16 @@
 {
   "id": "cute.arch.cluster_barrier_wait",
   "learned": false,
-  "title": "ClusterBarrier::wait · 等待指定相位结束",
+  "title": "ClusterBarrier::wait - 等待指定相位结束",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ClusterBarrier::wait": "等待当前指定的相位完成。"
+    "ClusterBarrier::wait": "等待当前指定的相位完成."
   },
   "knowledge_points": [
-    "每一轮各线程先写入并到达，等待后核对邻居的值，两轮使用相反相位。"
+    "每一轮各线程先写入并到达, 等待后核对邻居的值, 两轮使用相反相位."
   ],
   "prerequisites": [
     "cute.arch.cluster_barrier_arrive"

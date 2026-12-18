@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.is_valid",
   "learned": false,
-  "title": "cute::is_valid · 探测某个表达式能否实例化",
+  "title": "cute::is_valid - 探测某个表达式能否实例化",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",

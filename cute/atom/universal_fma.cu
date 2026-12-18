@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.universal_fma",
   "learned": false,
-  "title": "UniversalFMA · 用标量乘加作为操作原子",
+  "title": "UniversalFMA - 用标量乘加作为操作原子",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "UniversalFMA": "接受结果、左输入、右输入和累加值四种类型, 对每组标量计算 a×b+c."
+    "UniversalFMA": "接受结果, 左输入, 右输入和累加值四种类型, 对每组标量计算 a * b + c."
   },
   "knowledge_points": [
-    "传入 2、3 和 5 得到 11, 累加输入保持为 5."
+    "传入 2, 3 和 5 得到 11, 累加输入保持为 5."
   ],
   "prerequisites": [
     "cute.atom.mma_atom",

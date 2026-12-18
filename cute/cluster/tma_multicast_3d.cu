@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.tma_multicast_3d",
   "learned": false,
-  "title": "SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块",
+  "title": "SM90_TMA_LOAD_MULTICAST_3D - 把 3 维 tile 送到两个线程块",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

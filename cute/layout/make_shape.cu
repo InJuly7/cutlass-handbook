@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.make_shape",
   "learned": false,
-  "title": "make_shape · 按轴排列长度",
+  "title": "make_shape - 按轴排列长度",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.make_fragment_b",
   "learned": false,
-  "title": "make_fragment_B · 从已分片的 B 构造操作数",
+  "title": "make_fragment_B - 从已分片的 B 构造操作数",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
@@ -12,7 +12,7 @@
   },
   "knowledge_points": [
     "这里用寄存器输入对比两种入口. 先 partition_B 再 make_fragment_B 与直接 partition_fragment_B 得到相同类型.",
-    "在实际 warp 里构造每线程的寄存器片段；修改该片段不会修改输入视图。"
+    "在实际 warp 里构造每线程的寄存器片段; 修改该片段不会修改输入视图."
   ],
   "prerequisites": [
     "cute.atom.partition_fragment_b",

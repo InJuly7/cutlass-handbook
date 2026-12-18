@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.a_registers",
   "learned": false,
-  "title": "ARegisters · 每个线程的 A 寄存器",
+  "title": "ARegisters - 每个线程的 A 寄存器",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.underscore",
   "learned": false,
-  "title": "_ · 切片时保留一轴",
+  "title": "_ - 切片时保留一轴",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

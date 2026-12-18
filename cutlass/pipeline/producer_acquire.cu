@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.producer_acquire",
   "learned": false,
-  "title": "producer_acquire · 等待可写槽位",
+  "title": "producer_acquire - 等待可写槽位",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

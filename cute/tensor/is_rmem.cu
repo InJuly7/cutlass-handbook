@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.is_rmem",
   "learned": false,
-  "title": "is_rmem · 核对寄存器张量的地址空间标签",
+  "title": "is_rmem - 核对寄存器张量的地址空间标签",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "is_rmem": "通过指针或张量引擎的类型检查寄存器视图. 显式 GMEM 和 SMEM 标记会给出 false."
   },
   "knowledge_points": [
-    "用真实全局、共享和线程私有地址构造三个张量，编译期识别地址标签并用相同值验证三个视图。"
+    "用真实全局, 共享和线程私有地址构造三个张量, 编译期识别地址标签并用相同值验证三个视图."
   ],
   "prerequisites": [
     "cute.tensor.make_gmem_ptr",

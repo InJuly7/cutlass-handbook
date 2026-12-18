@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.uint_byte_t",
   "learned": false,
-  "title": "uint_byte_t · 按字节数选择向量访问类型",
+  "title": "uint_byte_t - 按字节数选择向量访问类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "uint_byte_t": "以字节为单位查询无符号访问类型。"
+    "uint_byte_t": "以字节为单位查询无符号访问类型."
   },
   "knowledge_points": [
-    "用四个 4 字节元素组成一组，核对查询返回 16 字节类型。"
+    "用四个 4 字节元素组成一组, 核对查询返回 16 字节类型."
   ],
   "prerequisites": [
     "cute.tensor.uint_bit_t"

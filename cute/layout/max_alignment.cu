@@ -2,16 +2,16 @@
 {
   "id": "cute.layout.max_alignment",
   "learned": false,
-  "title": "max_alignment · 布局允许的元素对齐因子",
+  "title": "max_alignment - 布局允许的元素对齐因子",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "max_alignment": "计算静态形状和步长允许的最大对齐因子，以元素数为单位。"
+    "max_alignment": "计算静态形状和步长允许的最大对齐因子, 以元素数为单位."
   },
   "knowledge_points": [
-    "连续轴长度 8、下一轴步长 16 时因子为 8；下一轴步长 12 时因子为 4。"
+    "连续轴长度 8, 下一轴步长 16 时因子为 8; 下一轴步长 12 时因子为 4."
   ],
   "prerequisites": [
     "cute.layout.make_layout",

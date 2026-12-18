@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.size",
   "learned": false,
-  "title": "size · 有多少个逻辑位置",
+  "title": "size - 有多少个逻辑位置",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

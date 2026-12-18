@@ -2,17 +2,17 @@
 {
   "id": "cute.layout.idx2crd",
   "learned": false,
-  "title": "idx2crd · 把线性索引分解成坐标",
+  "title": "idx2crd - 把线性索引分解成坐标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "idx2crd": "在紧凑形状中还原坐标。默认首轴变化最快，也支持显式紧凑步长。"
+    "idx2crd": "在紧凑形状中还原坐标. 默认首轴变化最快, 也支持显式紧凑步长."
   },
   "knowledge_points": [
-    "同一索引 13 在 4 × 8 形状的两种紧凑步长下还原为 (1, 3) 和 (1, 5)。",
-    "层次形状 (2,(3,4)) 下，线性编号 17 或顶层平坦坐标 (1,8) 还原为 (1,(2,2))。"
+    "同一索引 13 在 4x8 形状的两种紧凑步长下还原为 (1, 3) 和 (1, 5).",
+    "层次形状 (2,(3,4)) 下, 线性编号 17 或顶层平坦坐标 (1,8) 还原为 (1,(2,2))."
   ],
   "prerequisites": [
     "cute.layout.make_shape",

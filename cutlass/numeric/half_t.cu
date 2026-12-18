@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.half_t",
   "learned": false,
-  "title": "half_t · 半精度数值",
+  "title": "half_t - 半精度数值",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",

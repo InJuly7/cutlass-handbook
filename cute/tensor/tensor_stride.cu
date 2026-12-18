@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.tensor_stride",
   "learned": false,
-  "title": "Tensor::stride · 返回视图的各轴步长",
+  "title": "Tensor::stride - 返回视图的各轴步长",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "Tensor::stride": "返回视图的各轴步长。"
+    "Tensor::stride": "返回视图的各轴步长."
   },
   "knowledge_points": [
-    "行步长为 4、列步长为 1，对应带 padding 的二维张量。"
+    "行步长为 4, 列步长为 1, 对应带 padding 的二维张量."
   ],
   "prerequisites": [
     "cute.tensor.tensor_layout",

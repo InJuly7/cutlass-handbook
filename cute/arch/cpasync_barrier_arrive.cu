@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cpasync_barrier_arrive",
   "learned": false,
-  "title": "cpasync_barrier_arrive · 把异步复制完成接到 mbarrier",
+  "title": "cpasync_barrier_arrive - 把异步复制完成接到 mbarrier",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

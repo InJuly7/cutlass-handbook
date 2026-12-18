@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.pipeline_async_consumer_arv_count",
   "learned": false,
-  "title": "PipelineAsync::Params::consumer_arv_count · 配置 empty 屏障的消费到达次数",
+  "title": "PipelineAsync::Params::consumer_arv_count - 配置 empty 屏障的消费到达次数",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "PipelineAsync::Params::consumer_arv_count": "配置 empty 屏障的消费到达次数"
   },
   "knowledge_points": [
-    "一个生产线程写入 32 个值，32 个消费者各自读取并到达。释放满 32 次后，下一轮才可复用同一槽。"
+    "一个生产线程写入 32 个值, 32 个消费者各自读取并到达. 释放满 32 次后, 下一轮才可复用同一槽."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_async",

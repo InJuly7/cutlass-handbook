@@ -2,16 +2,16 @@
 {
   "id": "cute.layout.underscore",
   "learned": false,
-  "title": "cute::Underscore · 切片时保留一个维度",
+  "title": "cute::Underscore - 切片时保留一个维度",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cute::Underscore": "用 Underscore 类型占位，表示保留整个坐标轴。"
+    "cute::Underscore": "用 Underscore 类型占位, 表示保留整个坐标轴."
   },
   "knowledge_points": [
-    "对 2×3 布局选择不同的固定坐标，依次保留长度为 2 和 3 的轴。"
+    "对 2x3 布局选择不同的固定坐标, 依次保留长度为 2 和 3 的轴."
   ],
   "prerequisites": [
     "cute.layout.make_layout",

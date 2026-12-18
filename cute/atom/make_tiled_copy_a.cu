@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.make_tiled_copy_a",
   "learned": false,
-  "title": "make_tiled_copy_A · 由乘加分工推导左输入加载计划",
+  "title": "make_tiled_copy_A - 由乘加分工推导左输入加载计划",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -12,7 +12,7 @@
   },
   "knowledge_points": [
     "复制计划和乘加计划使用相同的 32 个线程.",
-    "每个实际 lane 取得一个左输入源视图，核对覆盖范围与乘加的左输入片段等大。"
+    "每个实际 lane 取得一个左输入源视图, 核对覆盖范围与乘加的左输入片段等大."
   ],
   "prerequisites": [
     "cute.atom.make_tiled_mma",

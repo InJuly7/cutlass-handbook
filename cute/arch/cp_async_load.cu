@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cp_async_load",
   "learned": false,
-  "title": "SM80_CP_ASYNC_CACHEALWAYS · 异步复制的访问宽度",
+  "title": "SM80_CP_ASYNC_CACHEALWAYS - 异步复制的访问宽度",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "SM80_CP_ASYNC_CACHEALWAYS": "发起全局到共享内存的异步复制"
   },
   "knowledge_points": [
-    "每个 lane 通过 cachealways 异步复制一个 int4，提交并等待后逐分量验证结果。"
+    "每个 lane 通过 cachealways 异步复制一个 int4, 提交并等待后逐分量验证结果."
   ],
   "prerequisites": [
     "cute.atom.d_registers",

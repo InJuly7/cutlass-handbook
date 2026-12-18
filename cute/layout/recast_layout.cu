@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.recast_layout",
   "learned": false,
-  "title": "recast_layout · 按新元素宽度重解释布局",
+  "title": "recast_layout - 按新元素宽度重解释布局",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "recast_layout": "按新元素宽度重解释布局"
   },
   "knowledge_points": [
-    "把每行 8 个 16 位元素重解释成 4 个 32 位元素。检查 shape 减半、行步长减半，字节位置保持一致。"
+    "把每行 8 个 16 位元素重解释成 4 个 32 位元素. 检查 shape 减半, 行步长减半, 字节位置保持一致."
   ],
   "prerequisites": [
     "cute.layout.shape",

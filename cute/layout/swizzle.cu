@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.swizzle",
   "learned": false,
-  "title": "Swizzle · 按位重排偏移",
+  "title": "Swizzle - 按位重排偏移",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

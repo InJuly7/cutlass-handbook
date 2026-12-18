@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.view_engine",
   "learned": false,
-  "title": "ViewEngine · 保存借用型迭代器",
+  "title": "ViewEngine - 保存借用型迭代器",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ViewEngine": "借用外部存储的引擎类型，复制引擎只复制迭代器。"
+    "ViewEngine": "借用外部存储的引擎类型, 复制引擎只复制迭代器."
   },
   "knowledge_points": [
-    "两个 Tensor 由同一 ViewEngine 构造，修改其中一个会写回原始数组和另一个视图。"
+    "两个 Tensor 由同一 ViewEngine 构造, 修改其中一个会写回原始数组和另一个视图."
   ],
   "prerequisites": [
     "cute.tensor.tensor",

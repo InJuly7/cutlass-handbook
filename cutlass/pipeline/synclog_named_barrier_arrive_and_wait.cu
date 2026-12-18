@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.synclog_named_barrier_arrive_and_wait",
   "learned": false,
-  "title": "cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件",
+  "title": "cutlass::arch::synclog_emit_named_barrier_arrive_and_wait - 记录命名屏障到达并等待事件",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -13,7 +13,7 @@
     "cutlass::arch::synclog_emit_named_barrier_arrive_and_wait": "在同步日志中写入命名屏障的到达并等待记录. 实际同步由单独的屏障指令执行."
   },
   "knowledge_points": [
-    "一个 warp 最终只写入一条日志. 核对事件类型、源位置、参与线程数和屏障编号."
+    "一个 warp 最终只写入一条日志. 核对事件类型, 源位置, 参与线程数和屏障编号."
   ],
   "prerequisites": [
     "cutlass.runtime.synclog_setup"

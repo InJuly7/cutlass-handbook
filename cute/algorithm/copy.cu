@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.copy",
   "learned": false,
-  "title": "copy · 分配片段与复制数据",
+  "title": "copy - 分配片段与复制数据",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.mma_traits_val_type_a",
   "learned": false,
-  "title": "MMA_Traits::ValTypeA · 读取操作 A 的逻辑元素类型",
+  "title": "MMA_Traits::ValTypeA - 读取操作 A 的逻辑元素类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
@@ -11,7 +11,7 @@
     "MMA_Traits::ValTypeA": "读取操作 A 的逻辑元素类型"
   },
   "knowledge_points": [
-    "FP16 和 BF16 乘加的 traits 分别返回相应的 A 元素类型。"
+    "FP16 和 BF16 乘加的 traits 分别返回相应的 A 元素类型."
   ],
   "prerequisites": [
     "cute.atom.mma_traits",

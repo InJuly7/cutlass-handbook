@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.auto_vector",
   "learned": false,
-  "title": "AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐",
+  "title": "AutoVectorizingCopyWithAssumedAlignment - 声明复制可利用的对齐",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

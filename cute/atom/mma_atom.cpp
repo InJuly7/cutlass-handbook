@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.mma_atom",
   "learned": false,
-  "title": "MMA_Atom · 把乘加操作封装为原子",
+  "title": "MMA_Atom - 把乘加操作封装为原子",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
@@ -11,7 +11,7 @@
     "MMA_Atom": "把单条乘加操作封装为基本单元"
   },
   "knowledge_points": [
-    "直接传入乘加操作和先实例化 MMA_Traits 都能生成乘加原子。直接传操作的类型继承显式 traits 版本。"
+    "直接传入乘加操作和先实例化 MMA_Traits 都能生成乘加原子. 直接传操作的类型继承显式 traits 版本."
   ],
   "prerequisites": [
     "cute.atom.mma_traits"

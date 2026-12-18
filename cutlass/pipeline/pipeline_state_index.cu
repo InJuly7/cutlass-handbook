@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.pipeline_state_index",
   "learned": false,
-  "title": "PipelineState::index · 两个槽交替",
+  "title": "PipelineState::index - 两个槽交替",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineState::index": "两个槽交替，槽号序列为 0、1、0、1。"
+    "PipelineState::index": "两个槽交替, 槽号序列为 0, 1, 0, 1."
   },
   "knowledge_points": [
-    "两个槽交替，槽号序列为 0、1、0、1。"
+    "两个槽交替, 槽号序列为 0, 1, 0, 1."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_state"

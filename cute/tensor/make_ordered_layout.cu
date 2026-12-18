@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_ordered_layout",
   "learned": false,
-  "title": "make_ordered_layout · 指定各轴紧凑排列的优先级",
+  "title": "make_ordered_layout - 指定各轴紧凑排列的优先级",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

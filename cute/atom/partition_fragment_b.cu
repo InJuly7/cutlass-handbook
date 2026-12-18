@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_fragment_b",
   "learned": false,
-  "title": "partition_fragment_B · 右输入的私有片段",
+  "title": "partition_fragment_B - 右输入的私有片段",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

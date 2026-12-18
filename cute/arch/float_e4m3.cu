@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.float_e4m3",
   "learned": false,
-  "title": "float_e4m3_t · FP8 元素宽度",
+  "title": "float_e4m3_t - FP8 元素宽度",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.empty_barrier",
   "learned": false,
-  "title": "EmptyBarrier · 识别流水线空槽屏障",
+  "title": "EmptyBarrier - 识别流水线空槽屏障",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

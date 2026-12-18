@@ -6,12 +6,12 @@
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "primitive",
-  "title": "MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B设备验证",
+  "title": "MMA_64x8x8_F32TF32TF32_RS_TN - WGMMA 寄存器 A, 共享内存 B设备验证",
   "primitives": {
-    "MMA_64x8x8_F32TF32TF32_RS_TN": "WGMMA 寄存器 A、共享内存 B，通过类型选择 tile 形状及输入和累加格式。"
+    "MMA_64x8x8_F32TF32TF32_RS_TN": "WGMMA 寄存器 A, 共享内存 B, 通过类型选择 tile 形状及输入和累加格式."
   },
   "knowledge_points": [
-    "一个 warpgroup 按 tile 形状分担累加器。分别用代表性输入格式、形状和主序执行乘加，并逐元素检查结果。"
+    "一个 warpgroup 按 tile 形状分担累加器. 分别用代表性输入格式, 形状和主序执行乘加, 并逐元素检查结果."
   ],
   "prerequisites": [
     "cute.arch.layout_mn_inter_atom",

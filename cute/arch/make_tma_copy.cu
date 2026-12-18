@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.make_tma_copy",
   "learned": false,
-  "title": "make_tma_copy · 用两种布局构造传输计划",
+  "title": "make_tma_copy - 用两种布局构造传输计划",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

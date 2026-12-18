@@ -2,7 +2,7 @@
 {
   "id": "cute.util.is_std_integral",
   "learned": false,
-  "title": "is_std_integral · 辨别标准整数类型",
+  "title": "is_std_integral - 辨别标准整数类型",
   "standard": "c++17",
   "section": "cute/util",
   "kind": "host",

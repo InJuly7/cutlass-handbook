@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.tiled_copy_type",
   "learned": false,
-  "title": "TiledCopy · 把复制计划表示为具名类型",
+  "title": "TiledCopy - 把复制计划表示为具名类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "TiledCopy": "用复制 atom、线程和值到坐标的布局、tile 形状描述整体复制计划."
+    "TiledCopy": "用复制 atom, 线程和值到坐标的布局, tile 形状描述整体复制计划."
   },
   "knowledge_points": [
-    "显式构造复制计划, 对照 make_tiled_copy 返回类型, 验证切片覆盖整个 2×2 tile."
+    "显式构造复制计划, 对照 make_tiled_copy 返回类型, 验证切片覆盖整个 2x2 tile."
   ],
   "prerequisites": [
     "cute.atom.make_tiled_copy",

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.lazy_transform",
   "learned": false,
-  "title": "lazy::transform · 按需生成坐标谓词",
+  "title": "lazy::transform - 按需生成坐标谓词",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

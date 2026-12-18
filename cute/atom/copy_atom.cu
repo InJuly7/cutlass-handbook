@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.copy_atom",
   "learned": false,
-  "title": "Copy_Atom · 将复制操作与元素类型绑定",
+  "title": "Copy_Atom - 将复制操作与元素类型绑定",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "Copy_Atom": "把一次复制操作和元素类型绑定"
   },
   "knowledge_points": [
-    "标量原子复制一个 float；显式 Traits 与直接传入操作类型都可构造原子。"
+    "标量原子复制一个 float; 显式 Traits 与直接传入操作类型都可构造原子."
   ],
   "prerequisites": [
     "cute.atom.universal_copy",

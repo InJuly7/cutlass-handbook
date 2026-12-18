@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.named_barrier",
   "learned": false,
-  "title": "NamedBarrier · 保存屏障编号与参与线程数",
+  "title": "NamedBarrier - 保存屏障编号与参与线程数",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "NamedBarrier": "保存参与线程数和用户屏障编号，以便后续同步操作重用。"
+    "NamedBarrier": "保存参与线程数和用户屏障编号, 以便后续同步操作重用."
   },
   "knowledge_points": [
-    "用户屏障构造函数接受参与线程数和用户编号。一个 warp 的线程数为 32，用户编号从 0 开始。"
+    "用户屏障构造函数接受参与线程数和用户编号. 一个 warp 的线程数为 32, 用户编号从 0 开始."
   ],
   "prerequisites": []
 }

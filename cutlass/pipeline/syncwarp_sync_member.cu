@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.syncwarp_sync_member",
   "learned": false,
-  "title": "SyncwarpSync::sync · 同步同一 warp 的线程",
+  "title": "SyncwarpSync::sync - 同步同一 warp 的线程",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SyncwarpSync::sync": "策略类的静态同步成员，执行 warp 范围的同步。"
+    "SyncwarpSync::sync": "策略类的静态同步成员, 执行 warp 范围的同步."
   },
   "knowledge_points": [
-    "每个线程写共享内存，策略同步后检查相邻 lane 的值。"
+    "每个线程写共享内存, 策略同步后检查相邻 lane 的值."
   ],
   "prerequisites": [
     "cutlass.pipeline.syncwarp_sync"

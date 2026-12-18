@@ -2,17 +2,17 @@
 {
   "id": "cute.layout.cosize",
   "learned": false,
-  "title": "cosize · 偏移覆盖多少格",
+  "title": "cosize - 偏移覆盖多少格",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cosize": "度量布局覆盖的偏移跨度, 包含中间空位. 对这里的非空、非负步长布局, 它等于最大元素偏移加 1"
+    "cosize": "度量布局覆盖的偏移跨度, 包含中间空位. 对这里的非空, 非负步长布局, 它等于最大元素偏移加 1"
   },
   "knowledge_points": [
-    "同为 3×4, 行步长 4 时连续占 12 格. 行步长 5 时跳过偏移 4 和 9, 最后偏移 13, 共需 14 格.",
-    "行步长 0 时三行共用 4 格. cosize 可以小于、等于或大于 size."
+    "同为 3x4, 行步长 4 时连续占 12 格. 行步长 5 时跳过偏移 4 和 9, 最后偏移 13, 共需 14 格.",
+    "行步长 0 时三行共用 4 格. cosize 可以小于, 等于或大于 size."
   ],
   "prerequisites": [
     "cute.layout.size"

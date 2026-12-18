@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.load_4d",
   "learned": false,
-  "title": "SM90_TMA_LOAD_4D · 加载 4 维张量的一块",
+  "title": "SM90_TMA_LOAD_4D - 加载 4 维张量的一块",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

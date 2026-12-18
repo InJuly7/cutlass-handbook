@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.index_sequence",
   "learned": false,
-  "title": "cute::index_sequence · 用类型携带编译期下标包",
+  "title": "cute::index_sequence - 用类型携带编译期下标包",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
@@ -11,7 +11,7 @@
     "cute::index_sequence": "用类型携带编译期下标包"
   },
   "knowledge_points": [
-    "在不需要运行期数组的情况下区分不同的下标包，并检查相同下标产生同一类型。"
+    "在不需要运行期数组的情况下区分不同的下标包, 并检查相同下标产生同一类型."
   ],
   "prerequisites": []
 }

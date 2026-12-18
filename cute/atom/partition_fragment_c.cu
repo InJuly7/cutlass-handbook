@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_fragment_c",
   "learned": false,
-  "title": "partition_fragment_C · 私有输出片段",
+  "title": "partition_fragment_C - 私有输出片段",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

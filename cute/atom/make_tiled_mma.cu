@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.make_tiled_mma",
   "learned": false,
-  "title": "make_tiled_mma · 从单个原子构造乘加计划",
+  "title": "make_tiled_mma - 从单个原子构造乘加计划",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -13,7 +13,7 @@
   "knowledge_points": [
     "默认布局占用一个 warp, 即 32 个线程.",
     "第二个参数指定原子的线程布局, 第三个参数描述各轴覆盖. 这里扩大 N 轴覆盖, 线程数仍为 32.",
-    "在 GPU 上创建计划，核对实际 warp 的线程数。"
+    "在 GPU 上创建计划, 核对实际 warp 的线程数."
   ],
   "prerequisites": [
     "cute.atom.mma_atom",

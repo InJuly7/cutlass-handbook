@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.value_type",
   "learned": false,
-  "title": "value_type · 从张量类型取得元素类型",
+  "title": "value_type - 从张量类型取得元素类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

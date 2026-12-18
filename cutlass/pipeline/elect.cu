@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.elect",
   "learned": false,
-  "title": "elect_one_sync · 从一个 warp 选出发起者",
+  "title": "elect_one_sync - 从一个 warp 选出发起者",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

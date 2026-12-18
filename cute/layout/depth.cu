@@ -2,16 +2,16 @@
 {
   "id": "cute.layout.depth",
   "learned": false,
-  "title": "depth · 形状的嵌套层数",
+  "title": "depth - 形状的嵌套层数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "depth": "返回整数元组或布局的最大嵌套深度；单个整数为 0。"
+    "depth": "返回整数元组或布局的最大嵌套深度; 单个整数为 0."
   },
   "knowledge_points": [
-    "整数、平坦形状、嵌套形状的深度依次为 0、1、2。"
+    "整数, 平坦形状, 嵌套形状的深度依次为 0, 1, 2."
   ],
   "prerequisites": [
     "cute.layout.make_shape",

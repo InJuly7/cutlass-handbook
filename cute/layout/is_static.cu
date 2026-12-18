@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.is_static",
   "learned": false,
-  "title": "is_static · 检查长度是否编码在类型中",
+  "title": "is_static - 检查长度是否编码在类型中",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

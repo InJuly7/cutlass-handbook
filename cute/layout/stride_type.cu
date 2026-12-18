@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.stride_type",
   "learned": false,
-  "title": "Stride · 显式写出步长类型",
+  "title": "Stride - 显式写出步长类型",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "Stride": "在类型中固定部分轴的步长, 其余轴可在运行时给出."
   },
   "knowledge_points": [
-    "第二轴步长恒为 1，第一轴步长为运行时整数 lane+1。"
+    "第二轴步长恒为 1, 第一轴步长为运行时整数 lane+1."
   ],
   "prerequisites": [
     "cute.layout.make_stride"

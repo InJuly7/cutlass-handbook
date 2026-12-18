@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.load_5d",
   "learned": false,
-  "title": "SM90_TMA_LOAD_5D · 加载 5 维张量的一块",
+  "title": "SM90_TMA_LOAD_5D - 加载 5 维张量的一块",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

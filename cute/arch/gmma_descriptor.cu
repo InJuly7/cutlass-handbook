@@ -2,13 +2,13 @@
 {
   "id": "cute.arch.gmma_descriptor",
   "learned": false,
-  "title": "GmmaDescriptor · 字节偏移的编码单位",
+  "title": "GmmaDescriptor - 字节偏移的编码单位",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "GmmaDescriptor": "编码共享内存操作数的起点、步长和排列方式"
+    "GmmaDescriptor": "编码共享内存操作数的起点, 步长和排列方式"
   },
   "knowledge_points": [
     "GmmaDescriptor 的起点和步长以 16 字节为单位",

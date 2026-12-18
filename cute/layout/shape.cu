@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.shape",
   "learned": false,
-  "title": "Shape · 显式写出形状类型",
+  "title": "Shape - 显式写出形状类型",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "Shape": "指定各轴类型的元组. make_shape 根据参数推导同一种类型."
   },
   "knowledge_points": [
-    "前一轴是静态长度 3，后一轴随 lane 编号变化，类型仍为 int。"
+    "前一轴是静态长度 3, 后一轴随 lane 编号变化, 类型仍为 int."
   ],
   "prerequisites": [
     "cute.layout.make_shape",

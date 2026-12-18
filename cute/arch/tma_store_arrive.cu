@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.tma_store_arrive",
   "learned": false,
-  "title": "tma_store_arrive · 提交异步写出组",
+  "title": "tma_store_arrive - 提交异步写出组",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

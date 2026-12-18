@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.store_3d",
   "learned": false,
-  "title": "SM90_TMA_STORE_3D · 向 3 维全局张量写回",
+  "title": "SM90_TMA_STORE_3D - 向 3 维全局张量写回",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

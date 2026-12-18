@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.producer_get_barrier",
   "learned": false,
-  "title": "producer_get_barrier · 取当前槽的传输屏障",
+  "title": "producer_get_barrier - 取当前槽的传输屏障",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

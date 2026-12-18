@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.tile_size",
   "learned": false,
-  "title": "tile_size · 读取三个轴的覆盖范围",
+  "title": "tile_size - 读取三个轴的覆盖范围",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,10 +11,10 @@
     "tile_size": "读取乘加布局在指定轴上覆盖的元素数"
   },
   "knowledge_points": [
-    "一个 warp 覆盖 16×8 的输出和长度 16 的归约轴.",
+    "一个 warp 覆盖 16x8 的输出和长度 16 的归约轴.",
     "同样的 32 个线程, 显式设置 N 的覆盖为 16 后 tile_size<1> 从 8 变为 16.",
-    "用 2×2 个 warp 对比两个参数. 线程布局把参与线程数增加到 128, 再把 N 的覆盖从 16 扩到 32, 线程数保持不变. 第三组只检查布局类型，不发起多 warp 计算。",
-    "一个实际 warp 的计划宽度与线程块宽度匹配。"
+    "用 2x2 个 warp 对比两个参数. 线程布局把参与线程数增加到 128, 再把 N 的覆盖从 16 扩到 32, 线程数保持不变. 第三组只检查布局类型, 不发起多 warp 计算.",
+    "一个实际 warp 的计划宽度与线程块宽度匹配."
   ],
   "prerequisites": [
     "cute.atom.make_tiled_mma"

@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.warpgroup_fence_operand",
   "learned": false,
-  "title": "warpgroup_fence_operand · 约束编译器对累加值的排序",
+  "title": "warpgroup_fence_operand - 约束编译器对累加值的排序",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",

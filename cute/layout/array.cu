@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.array",
   "learned": false,
-  "title": "cute::array · 固定长度容器也支持零元素模式",
+  "title": "cute::array - 固定长度容器也支持零元素模式",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cute::array": "固定长度容器也支持零元素模式"
   },
   "knowledge_points": [
-    "读取普通 CuTe 数组的元素和长度。零长度数组可参与模板实例化，begin 和 end 相等。"
+    "读取普通 CuTe 数组的元素和长度. 零长度数组可参与模板实例化, begin 和 end 相等."
   ],
   "prerequisites": []
 }

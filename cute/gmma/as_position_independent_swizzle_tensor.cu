@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.as_position_independent_swizzle_tensor",
   "learned": false,
-  "title": "as_position_independent_swizzle_tensor · 把共享指针的重排移到张量布局",
+  "title": "as_position_independent_swizzle_tensor - 把共享指针的重排移到张量布局",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",

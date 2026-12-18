@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.mma_traits_thrid",
   "learned": false,
-  "title": "MMA_Traits::ThrID · 原子逻辑线程到物理线程",
+  "title": "MMA_Traits::ThrID - 原子逻辑线程到物理线程",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "MMA_Traits::ThrID": "乘加指令 traits 中的线程编号映射。"
+    "MMA_Traits::ThrID": "乘加指令 traits 中的线程编号映射."
   },
   "knowledge_points": [
-    "该 SM80 原子使用一个 warp，32 个逻辑线程分别映射到同编号的实际 lane。"
+    "该 SM80 原子使用一个 warp, 32 个逻辑线程分别映射到同编号的实际 lane."
   ],
   "prerequisites": [
     "cute.atom.mma_traits"

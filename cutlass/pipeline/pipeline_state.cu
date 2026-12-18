@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.pipeline_state",
   "learned": false,
-  "title": "PipelineState · 构造流水线游标",
+  "title": "PipelineState - 构造流水线游标",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineState": "保存固定槽数的流水线游标，支持默认和显式构造及递增。"
+    "PipelineState": "保存固定槽数的流水线游标, 支持默认和显式构造及递增."
   },
   "knowledge_points": [
-    "默认构造零起点游标，也可指定槽号、相位和累计计数。递增游标更新状态，不执行数据传输。"
+    "默认构造零起点游标, 也可指定槽号, 相位和累计计数. 递增游标更新状态, 不执行数据传输."
   ],
   "prerequisites": []
 }

@@ -2,7 +2,7 @@
 {
   "id": "cutlass.gemm.status_string",
   "learned": false,
-  "title": "cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本",
+  "title": "cutlassGetStatusString - 把 CUTLASS 状态转换成诊断文本",
   "standard": "c++17",
   "section": "cutlass/gemm",
   "kind": "host",
@@ -11,7 +11,7 @@
     "cutlassGetStatusString": "用于在主机输出运算状态对应的错误信息."
   },
   "knowledge_points": [
-    "检查成功、无效问题和无效状态分别产生可区分的诊断."
+    "检查成功, 无效问题和无效状态分别产生可区分的诊断."
   ],
   "prerequisites": [
     "cutlass.gemm.status"

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.group_modes",
   "learned": false,
-  "title": "group_modes · 把相邻轴合成一个可索引的轴",
+  "title": "group_modes - 把相邻轴合成一个可索引的轴",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

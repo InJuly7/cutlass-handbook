@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.group_idx",
   "learned": false,
-  "title": "canonical_warp_group_idx · 获得块内 warpgroup 编号",
+  "title": "canonical_warp_group_idx - 获得块内 warpgroup 编号",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

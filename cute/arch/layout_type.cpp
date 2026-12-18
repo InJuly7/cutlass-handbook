@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.layout_type",
   "learned": false,
-  "title": "LayoutType · 共享内存布局的编码",
+  "title": "LayoutType - 共享内存布局的编码",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "host",
@@ -11,7 +11,7 @@
     "LayoutType": "选择 GMMA 描述符采用的地址排列方式."
   },
   "knowledge_points": [
-    "INTERLEAVE 对应 0，B128、B64、B32 分别对应 1、2、3。"
+    "INTERLEAVE 对应 0, B128, B64, B32 分别对应 1, 2, 3."
   ],
   "prerequisites": []
 }

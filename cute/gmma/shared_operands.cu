@@ -2,14 +2,14 @@
 {
   "id": "cute.gmma.shared_operands",
   "learned": false,
-  "title": "组合 · 让整个 warpgroup 检查同一个内积",
+  "title": "组合 - 让整个 warpgroup 检查同一个内积",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "combination",
   "primitives": {},
   "knowledge_points": [
-    "共享内存中的两个 64×16 输入分别填 2 和 3. 每个线程等待提交组结束后核对自己的 32 个累加值均为 96."
+    "共享内存中的两个 64x16 输入分别填 2 和 3. 每个线程等待提交组结束后核对自己的 32 个累加值均为 96."
   ],
   "prerequisites": [
     "cute.arch.gmma_n8",

@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.elect_one_leader_sync",
   "learned": false,
-  "title": "elect_one_leader_sync · 取得 warp 中被选中的线程及其 lane 编号",
+  "title": "elect_one_leader_sync - 取得 warp 中被选中的线程及其 lane 编号",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "elect_one_leader_sync": "取得 warp 中被选中的线程及其 lane 编号"
   },
   "knowledge_points": [
-    "整个 warp 同步选出一个线程，选中的 lane 编号与投票掩码一致，每个参与线程都能读取这个编号。"
+    "整个 warp 同步选出一个线程, 选中的 lane 编号与投票掩码一致, 每个参与线程都能读取这个编号."
   ],
   "prerequisites": [
     "cutlass.pipeline.elect"

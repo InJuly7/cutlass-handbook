@@ -2,16 +2,16 @@
 {
   "id": "cutlass.runtime.device_allocation_size",
   "learned": false,
-  "title": "DeviceAllocation::size · 获取分配的元素数量",
+  "title": "DeviceAllocation::size - 获取分配的元素数量",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "DeviceAllocation::size": "返回缓冲区的逻辑元素数量。"
+    "DeviceAllocation::size": "返回缓冲区的逻辑元素数量."
   },
   "knowledge_points": [
-    "分别分配 4 个 int 和 8 个 float，size 返回元素数。"
+    "分别分配 4 个 int 和 8 个 float, size 返回元素数."
   ],
   "prerequisites": [
     "cutlass.runtime.device_allocation"

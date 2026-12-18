@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cutlass_cp_async_fence",
   "learned": false,
-  "title": "cutlass::arch::cp_async_fence · 提交本线程发出的异步复制",
+  "title": "cutlass::arch::cp_async_fence - 提交本线程发出的异步复制",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

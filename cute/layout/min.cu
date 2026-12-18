@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.min",
   "learned": false,
-  "title": "min · 限制预览范围",
+  "title": "min - 限制预览范围",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.prepend",
   "learned": false,
-  "title": "prepend · 在前端拼入或填充模式",
+  "title": "prepend - 在前端拼入或填充模式",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

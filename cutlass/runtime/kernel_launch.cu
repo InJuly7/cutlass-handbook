@@ -2,13 +2,13 @@
 {
   "id": "cutlass.runtime.kernel_launch",
   "learned": false,
-  "title": "cutlass::kernel_launch · 用主机包装器提交 CUTLASS operator",
+  "title": "cutlass::kernel_launch - 用主机包装器提交 CUTLASS operator",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cutlass::kernel_launch": "以网格、线程块、动态共享内存和 stream 提交 device_kernel. 由参数决定是否启用程序化依赖启动."
+    "cutlass::kernel_launch": "以网格, 线程块, 动态共享内存和 stream 提交 device_kernel. 由参数决定是否启用程序化依赖启动."
   },
   "knowledge_points": [
     "在同一非默认 stream 分别运行两种启动方式. 核对 operator 收到的参数和动态共享内存均有效."

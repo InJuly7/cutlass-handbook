@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.layout_right",
   "learned": false,
-  "title": "LayoutRight · 末轴连续的紧凑布局",
+  "title": "LayoutRight - 末轴连续的紧凑布局",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "LayoutRight": "为 make_layout 选择末轴连续的步长, 与 GenRowMajor 为同一类型."
   },
   "knowledge_points": [
-    "3×4 的坐标 (1,2) 对应偏移 6."
+    "3x4 的坐标 (1,2) 对应偏移 6."
   ],
   "prerequisites": [
     "cute.layout.gen_row_major"

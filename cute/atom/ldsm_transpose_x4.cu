@@ -2,13 +2,13 @@
 {
   "id": "cute.atom.ldsm_transpose_x4",
   "learned": false,
-  "title": "SM75_U16x8_LDSM_T · 按转置映射读取四块共享矩阵",
+  "title": "SM75_U16x8_LDSM_T - 按转置映射读取四块共享矩阵",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SM75_U16x8_LDSM_T": "一个 warp 从共享内存加载四个 8×8 的 16 位矩阵, 转置 lane 和寄存器值之间的对应关系."
+    "SM75_U16x8_LDSM_T": "一个 warp 从共享内存加载四个 8x8 的 16 位矩阵, 转置 lane 和寄存器值之间的对应关系."
   },
   "knowledge_points": [
     "给共享矩阵填入与行列有关的值. 通过寄存器分片写入另一种物理布局, 逐项检查逻辑坐标保持."

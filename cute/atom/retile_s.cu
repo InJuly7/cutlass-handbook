@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.retile_s",
   "learned": false,
-  "title": "retile_S · 用复制源的索引查看寄存器",
+  "title": "retile_S - 用复制源的索引查看寄存器",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

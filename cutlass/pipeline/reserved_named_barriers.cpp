@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.reserved_named_barriers",
   "learned": false,
-  "title": "ReservedNamedBarriers · 区分库保留编号与用户屏障编号",
+  "title": "ReservedNamedBarriers - 区分库保留编号与用户屏障编号",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "host",
@@ -11,7 +11,7 @@
     "ReservedNamedBarriers": "枚举列出 CUTLASS 各子系统使用的命名屏障以及用户编号的起点."
   },
   "knowledge_points": [
-    "核对转置和尾处理使用不同保留编号，两者都在用户起点之前。"
+    "核对转置和尾处理使用不同保留编号, 两者都在用户起点之前."
   ],
   "prerequisites": [
     "cutlass.pipeline.named_barrier"

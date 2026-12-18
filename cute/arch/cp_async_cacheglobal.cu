@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cp_async_cacheglobal",
   "learned": false,
-  "title": "SM80_CP_ASYNC_CACHEGLOBAL · 一次异步复制 16 字节",
+  "title": "SM80_CP_ASYNC_CACHEGLOBAL - 一次异步复制 16 字节",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

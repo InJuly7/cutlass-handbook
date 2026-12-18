@@ -2,7 +2,7 @@
 {
   "id": "cutlass.epilogue.tuple",
   "learned": false,
-  "title": "cute::tuple · 组合不同类型的参数",
+  "title": "cute::tuple - 组合不同类型的参数",
   "standard": "c++17",
   "section": "cutlass/epilogue",
   "kind": "cuda",

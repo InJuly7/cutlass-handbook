@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.cluster_barrier_try_wait",
   "learned": false,
-  "title": "ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束",
+  "title": "ClusterBarrier::try_wait - 探测共享屏障的相位是否已结束",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

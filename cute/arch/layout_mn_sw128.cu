@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.layout_mn_sw128",
   "learned": false,
-  "title": "Layout_MN_SW128_Atom · 128 字节重排的连续方向",
+  "title": "Layout_MN_SW128_Atom - 128 字节重排的连续方向",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -12,7 +12,7 @@
   },
   "knowledge_points": [
     "以 float 为单位时, 连续轴有 32 个元素. MN 对应第 0 轴.",
-    "实际 warp 按布局映射写入共享内存并读回每个逻辑位置，验证重排未产生地址冲突。"
+    "实际 warp 按布局映射写入共享内存并读回每个逻辑位置, 验证重排未产生地址冲突."
   ],
   "prerequisites": [
     "cute.layout.swizzle",

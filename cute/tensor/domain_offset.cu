@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.domain_offset",
   "learned": false,
-  "title": "domain_offset · 从共享缓冲区切到某条序列的起点",
+  "title": "domain_offset - 从共享缓冲区切到某条序列的起点",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

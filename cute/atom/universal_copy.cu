@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.universal_copy",
   "learned": false,
-  "title": "UniversalCopy · 指定一次赋值的访问类型",
+  "title": "UniversalCopy - 指定一次赋值的访问类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

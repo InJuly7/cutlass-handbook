@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.reduce_add_3d",
   "learned": false,
-  "title": "SM90_TMA_REDUCE_ADD_3D · 向 3 维全局张量累加",
+  "title": "SM90_TMA_REDUCE_ADD_3D - 向 3 维全局张量累加",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

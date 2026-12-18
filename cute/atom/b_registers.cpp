@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.b_registers",
   "learned": false,
-  "title": "BRegisters · 每个线程的 B 寄存器",
+  "title": "BRegisters - 每个线程的 B 寄存器",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",

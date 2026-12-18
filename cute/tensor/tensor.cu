@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.tensor",
   "learned": false,
-  "title": "Tensor · 由构造结果推导张量类型",
+  "title": "Tensor - 由构造结果推导张量类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

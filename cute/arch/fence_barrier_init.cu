@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.fence_barrier_init",
   "learned": false,
-  "title": "fence_barrier_init · 发布屏障初始化",
+  "title": "fence_barrier_init - 发布屏障初始化",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

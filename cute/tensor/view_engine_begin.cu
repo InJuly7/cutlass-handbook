@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.view_engine_begin",
   "learned": false,
-  "title": "ViewEngine::begin · 读取借用存储迭代器",
+  "title": "ViewEngine::begin - 读取借用存储迭代器",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ViewEngine::begin": "返回借用型引擎内部保存的迭代器引用。"
+    "ViewEngine::begin": "返回借用型引擎内部保存的迭代器引用."
   },
   "knowledge_points": [
-    "通过 engine().begin() 取回原数组指针，写入元素会修改张量视图。"
+    "通过 engine().begin() 取回原数组指针, 写入元素会修改张量视图."
   ],
   "prerequisites": [
     "cute.tensor.tensor_engine"

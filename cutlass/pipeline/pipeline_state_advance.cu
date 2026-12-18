@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.pipeline_state_advance",
   "learned": false,
-  "title": "PipelineState::advance · 一次跨过多个槽",
+  "title": "PipelineState::advance - 一次跨过多个槽",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineState::advance": "将游标推进给定的步数并更新三个状态字段。"
+    "PipelineState::advance": "将游标推进给定的步数并更新三个状态字段."
   },
   "knowledge_points": [
-    "三槽游标由 (1,0,1) 前进 5 步跨越两圈，到达 (0,0,6)。"
+    "三槽游标由 (1,0,1) 前进 5 步跨越两圈, 到达 (0,0,6)."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_state_index",

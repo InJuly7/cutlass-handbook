@@ -2,16 +2,16 @@
 {
   "id": "cutlass.runtime.device_allocation_get",
   "learned": false,
-  "title": "DeviceAllocation::get · 取出设备存储地址",
+  "title": "DeviceAllocation::get - 取出设备存储地址",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "DeviceAllocation::get": "取出当前设备分配的原始指针，不转移所有权。"
+    "DeviceAllocation::get": "取出当前设备分配的原始指针, 不转移所有权."
   },
   "knowledge_points": [
-    "把原始指针交给 warp kernel 写入 32 个元素，主机复制并核对。"
+    "把原始指针交给 warp kernel 写入 32 个元素, 主机复制并核对."
   ],
   "prerequisites": [
     "cutlass.runtime.device_allocation"

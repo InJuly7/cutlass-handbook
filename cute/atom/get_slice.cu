@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.get_slice",
   "learned": false,
-  "title": "get_slice · 选取编号对应的线程对象",
+  "title": "get_slice - 选取编号对应的线程对象",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

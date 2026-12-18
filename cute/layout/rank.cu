@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.rank",
   "learned": false,
-  "title": "rank · 最外层有几个轴",
+  "title": "rank - 最外层有几个轴",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

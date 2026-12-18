@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cutlass_cp_async_wait",
   "learned": false,
-  "title": "cutlass::arch::cp_async_wait · 等待本线程的异步复制组",
+  "title": "cutlass::arch::cp_async_wait - 等待本线程的异步复制组",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

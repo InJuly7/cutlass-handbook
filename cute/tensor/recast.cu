@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.recast",
   "learned": false,
-  "title": "recast · 改变访问单位",
+  "title": "recast - 改变访问单位",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

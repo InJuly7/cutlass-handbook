@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.cache_hint_sm90",
   "learned": false,
-  "title": "CacheHintSm90 · 编码 Hopper 的 TMA 缓存提示",
+  "title": "CacheHintSm90 - 编码 Hopper 的 TMA 缓存提示",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "host",
@@ -11,7 +11,7 @@
     "CacheHintSm90": "为直接 TMA load 提供 L2 淘汰优先级编码."
   },
   "knowledge_points": [
-    "默认、优先淘汰、最后淘汰使用三个不同编码, 类型的底层宽度为 64 位."
+    "默认, 优先淘汰, 最后淘汰使用三个不同编码, 类型的底层宽度为 64 位."
   ],
   "prerequisites": [
     "cute.arch.sm90_tma_load"

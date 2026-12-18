@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.ldsm",
   "learned": false,
-  "title": "SM75_U32x4_LDSM_N · warp 从共享内存加载四块矩阵",
+  "title": "SM75_U32x4_LDSM_N - warp 从共享内存加载四块矩阵",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "SM75_U32x4_LDSM_N": "按非转置方式从共享内存加载矩阵片段的操作类型"
   },
   "knowledge_points": [
-    "32 个线程为四个 8×8 矩阵提供行地址；每个线程读出四个打包的 32 位寄存器，逐个核对两个 16 位值。"
+    "32 个线程为四个 8x8 矩阵提供行地址; 每个线程读出四个打包的 32 位寄存器, 逐个核对两个 16 位值."
   ],
   "prerequisites": [
     "cute.atom.d_registers",

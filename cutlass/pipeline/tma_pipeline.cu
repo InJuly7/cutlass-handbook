@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.tma_pipeline",
   "learned": false,
-  "title": "组合 · 按事务完成信号复用两个槽位",
+  "title": "组合 - 按事务完成信号复用两个槽位",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

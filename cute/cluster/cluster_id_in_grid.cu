@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.cluster_id_in_grid",
   "learned": false,
-  "title": "cluster_id_in_grid · 读取网格中的集群坐标",
+  "title": "cluster_id_in_grid - 读取网格中的集群坐标",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cluster_id_in_grid": "以 dim3 返回当前 CTA 所属 cluster 在 grid 中的坐标."
   },
   "knowledge_points": [
-    "4×4 网格分成四个 2×2 集群, 验证同一集群中 CTA 返回相同坐标."
+    "4x4 网格分成四个 2x2 集群, 验证同一集群中 CTA 返回相同坐标."
   ],
   "prerequisites": [
     "cute.cluster.block_id_in_cluster"

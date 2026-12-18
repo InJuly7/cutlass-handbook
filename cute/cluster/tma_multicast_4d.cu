@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.tma_multicast_4d",
   "learned": false,
-  "title": "SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块",
+  "title": "SM90_TMA_LOAD_MULTICAST_4D - 向两个块多播 4 维张量的一块",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

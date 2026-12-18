@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.make_stride",
   "learned": false,
-  "title": "make_stride · 沿每个轴走一步有多远",
+  "title": "make_stride - 沿每个轴走一步有多远",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

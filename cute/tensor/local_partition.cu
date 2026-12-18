@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.local_partition",
   "learned": false,
-  "title": "local_partition · 按线程编号选取元素",
+  "title": "local_partition - 按线程编号选取元素",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

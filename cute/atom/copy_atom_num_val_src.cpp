@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.copy_atom_num_val_src",
   "learned": false,
-  "title": "Copy_Atom::NumValSrc · 源操作数中包含的逻辑元素数",
+  "title": "Copy_Atom::NumValSrc - 源操作数中包含的逻辑元素数",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "Copy_Atom::NumValSrc": "源操作数中包含的逻辑元素数。"
+    "Copy_Atom::NumValSrc": "源操作数中包含的逻辑元素数."
   },
   "knowledge_points": [
-    "float 的 16 字节访问包含 4 个元素；32 位访问按 half_t 解释包含 2 个元素。"
+    "float 的 16 字节访问包含 4 个元素; 32 位访问按 half_t 解释包含 2 个元素."
   ],
   "prerequisites": [
     "cute.atom.copy_atom",

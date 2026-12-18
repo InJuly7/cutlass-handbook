@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.coord_type",
   "learned": false,
-  "title": "cute::Coord · 显式构造坐标类型",
+  "title": "cute::Coord - 显式构造坐标类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cute::Coord": "显式构造坐标类型"
   },
   "knowledge_points": [
-    "编译期坐标轴可以混合动态坐标；构造结果与 make_coord 一致。"
+    "编译期坐标轴可以混合动态坐标; 构造结果与 make_coord 一致."
   ],
   "prerequisites": [
     "cute.tensor.make_coord",

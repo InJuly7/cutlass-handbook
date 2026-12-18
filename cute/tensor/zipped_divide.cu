@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.zipped_divide",
   "learned": false,
-  "title": "zipped_divide · 把块内坐标与块编号分成两个模式",
+  "title": "zipped_divide - 把块内坐标与块编号分成两个模式",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,8 +11,8 @@
     "zipped_divide": "将多个轴的块内坐标归到同一模式, 将块间编号归到第二个模式."
   },
   "knowledge_points": [
-    "将 4×6 视图按 2×3 切成四块. 用两个坐标元组逐项核对原始偏移.",
-    "Tensor 重载返回借用同一存储的分块视图，修改第 (1,0) 块内 (1,2) 会写回源坐标 (3,2)。"
+    "将 4x6 视图按 2x3 切成四块. 用两个坐标元组逐项核对原始偏移.",
+    "Tensor 重载返回借用同一存储的分块视图, 修改第 (1,0) 块内 (1,2) 会写回源坐标 (3,2)."
   ],
   "prerequisites": [
     "cute.layout.logical_divide",

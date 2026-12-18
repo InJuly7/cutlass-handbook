@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.s_registers",
   "learned": false,
-  "title": "SRegisters · 一次复制的源操作数",
+  "title": "SRegisters - 一次复制的源操作数",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

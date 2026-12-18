@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cast_smem_ptr_to_uint",
   "learned": false,
-  "title": "cast_smem_ptr_to_uint · 取得共享内存地址空间中的字节地址",
+  "title": "cast_smem_ptr_to_uint - 取得共享内存地址空间中的字节地址",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

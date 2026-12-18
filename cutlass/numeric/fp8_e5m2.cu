@@ -2,13 +2,13 @@
 {
   "id": "cutlass.numeric.fp8_e5m2",
   "learned": false,
-  "title": "float_e5m2_t · 浮点元素的存储宽度",
+  "title": "float_e5m2_t - 浮点元素的存储宽度",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "float_e5m2_t": "使用 5 位指数和 2 位尾数的八位浮点类型。"
+    "float_e5m2_t": "使用 5 位指数和 2 位尾数的八位浮点类型."
   },
   "knowledge_points": [
     "数值 1.5 可以精确表示. 分别验证字节数和转换后的值."

@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.online_attention",
   "learned": false,
-  "title": "组合 · 分块计算注意力并重标定旧输出",
+  "title": "组合 - 分块计算注意力并重标定旧输出",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

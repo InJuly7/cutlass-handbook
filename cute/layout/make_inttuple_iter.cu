@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.make_inttuple_iter",
   "learned": false,
-  "title": "make_inttuple_iter · 用坐标元组作为迭代器的元素",
+  "title": "make_inttuple_iter - 用坐标元组作为迭代器的元素",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,8 +11,8 @@
     "make_inttuple_iter": "用坐标元组作为迭代器的元素"
   },
   "knowledge_points": [
-    "迭代器起点保存坐标 (3,5)，索引 (2,4) 按轴相加并返回 (5,9)。",
-    "也可传入普通整数元组，构造的迭代器仍支持逐轴相加。"
+    "迭代器起点保存坐标 (3,5), 索引 (2,4) 按轴相加并返回 (5,9).",
+    "也可传入普通整数元组, 构造的迭代器仍支持逐轴相加."
   ],
   "prerequisites": [
     "cute.layout.arithmetic_tuple_iterator",

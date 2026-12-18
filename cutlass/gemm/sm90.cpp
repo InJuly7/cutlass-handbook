@@ -2,7 +2,7 @@
 {
   "id": "cutlass.gemm.sm90",
   "learned": false,
-  "title": "Sm90 · 目标架构标签",
+  "title": "Sm90 - 目标架构标签",
   "standard": "c++17",
   "section": "cutlass/gemm",
   "kind": "host",

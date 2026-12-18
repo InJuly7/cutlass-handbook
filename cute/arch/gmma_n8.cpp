@@ -2,17 +2,17 @@
 {
   "id": "cute.arch.gmma_n8",
   "learned": false,
-  "title": "MMA_64x8x32_F32E4M3E4M3_SS_TN · WGMMA 共享内存 A、B指令家族",
+  "title": "MMA_64x8x32_F32E4M3E4M3_SS_TN - WGMMA 共享内存 A, B指令家族",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "MMA_64x8x32_F32E4M3E4M3_SS_TN": "WGMMA 共享内存 A、B，通过类型选择 tile 形状及输入和累加格式。"
+    "MMA_64x8x32_F32E4M3E4M3_SS_TN": "WGMMA 共享内存 A, B, 通过类型选择 tile 形状及输入和累加格式."
   },
   "knowledge_points": [
-    "比较 64×8 和 64×64 的输出 tile，分别在 128 个线程之间分摊。检查累加器数量。",
-    "指令类型的形状或数据格式变化属于同一指令家族。后续设备实验验证代表性用法。"
+    "比较 64x8 和 64x64 的输出 tile, 分别在 128 个线程之间分摊. 检查累加器数量.",
+    "指令类型的形状或数据格式变化属于同一指令家族. 后续设备实验验证代表性用法."
   ],
   "prerequisites": [
     "cute.atom.c_registers"

@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.make_tma_copy_a_sm90",
   "learned": false,
-  "title": "make_tma_copy_A_sm90 · 从 MNK 构造 A 操作数的 TMA 计划",
+  "title": "make_tma_copy_A_sm90 - 从 MNK 构造 A 操作数的 TMA 计划",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "make_tma_copy_A_sm90": "保留 M 和 K 两轴生成 tile, 多播参与者取自集群 N 轴."
   },
   "knowledge_points": [
-    "对于 MNK = (8, 4, 16), 提取 8×16 的 tile. 改变集群 N 轴后, 计划参与者数量从 1 变为 2."
+    "对于 MNK = (8, 4, 16), 提取 8x16 的 tile. 改变集群 N 轴后, 计划参与者数量从 1 变为 2."
   ],
   "prerequisites": [
     "cute.tma.multicast",

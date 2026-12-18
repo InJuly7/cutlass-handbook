@@ -2,16 +2,16 @@
 {
   "id": "cute.arch.cluster_barrier_arrive",
   "learned": false,
-  "title": "ClusterBarrier::arrive · 登记一次到达",
+  "title": "ClusterBarrier::arrive - 登记一次到达",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ClusterBarrier::arrive": "对当前相位登记一次到达。达到初始化计数后，相位推进。"
+    "ClusterBarrier::arrive": "对当前相位登记一次到达. 达到初始化计数后, 相位推进."
   },
   "knowledge_points": [
-    "32 个线程分别登记一次到达，满足初始化的到达数。"
+    "32 个线程分别登记一次到达, 满足初始化的到达数."
   ],
   "prerequisites": [
     "cute.arch.cluster_barrier_init"

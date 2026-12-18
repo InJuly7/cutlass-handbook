@@ -2,14 +2,14 @@
 {
   "id": "cute.atom.mma_accumulate",
   "learned": false,
-  "title": "组合 · 区分乘加的输入片段和输出片段",
+  "title": "组合 - 区分乘加的输入片段和输出片段",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "combination",
   "primitives": {},
   "knowledge_points": [
-    "gemm(mma,D,A,B,C) 读取旧 C 并写入 D. 每个线程用 8 个 A 值、4 个 B 值和 4 个 C 值参与一个 warp 的乘加.",
+    "gemm(mma,D,A,B,C) 读取旧 C 并写入 D. 每个线程用 8 个 A 值, 4 个 B 值和 4 个 C 值参与一个 warp 的乘加.",
     "所有 A 值为 2, B 值为 3, C 初值为 5. K 为 16, 独立输出为 101. 再让输出和累加输入共用 D, 结果为 197, 原 C 仍为 5."
   ],
   "prerequisites": [

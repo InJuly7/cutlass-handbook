@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.c_registers",
   "learned": false,
-  "title": "CRegisters · 每个线程的 C 寄存器",
+  "title": "CRegisters - 每个线程的 C 寄存器",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",

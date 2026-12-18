@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.layout_k_sw64_atom",
   "learned": false,
-  "title": "Layout_K_SW64_Atom · K 连续的 64 字节基本布局",
+  "title": "Layout_K_SW64_Atom - K 连续的 64 字节基本布局",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -12,7 +12,7 @@
   },
   "knowledge_points": [
     "将 float 换成 half, 连续轴的元素数从 16 增至 32, 总字节数不变.",
-    "实际 warp 按布局映射写入共享内存并读回每个逻辑位置，验证重排未产生地址冲突。"
+    "实际 warp 按布局映射写入共享内存并读回每个逻辑位置, 验证重排未产生地址冲突."
   ],
   "prerequisites": [
     "cute.layout.size",

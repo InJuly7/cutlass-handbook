@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.aligned_struct",
   "learned": false,
-  "title": "aligned_struct · 为自定义缓冲区声明起始对齐",
+  "title": "aligned_struct - 为自定义缓冲区声明起始对齐",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

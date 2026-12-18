@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.tma_desc_commit_group",
   "learned": false,
-  "title": "tma_desc_commit_group · 提交描述符相关的异步操作组",
+  "title": "tma_desc_commit_group - 提交描述符相关的异步操作组",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

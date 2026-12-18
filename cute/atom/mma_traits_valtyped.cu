@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.mma_traits_valtyped",
   "learned": false,
-  "title": "MMA_Traits::ValTypeD · 结果 D的元素类型",
+  "title": "MMA_Traits::ValTypeD - 结果 D的元素类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "MMA_Traits::ValTypeD": "乘加指令 traits 中声明的结果 D类型。"
+    "MMA_Traits::ValTypeD": "乘加指令 traits 中声明的结果 D类型."
   },
   "knowledge_points": [
-    "FP16 输入、FP32 累加的指令中，结果 D是 float。"
+    "FP16 输入, FP32 累加的指令中, 结果 D是 float."
   ],
   "prerequisites": [
     "cute.atom.mma_traits"

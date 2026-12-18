@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.cluster_arrive_relaxed",
   "learned": false,
-  "title": "cluster_arrive_relaxed · 把集群到达与等待拆成两步",
+  "title": "cluster_arrive_relaxed - 把集群到达与等待拆成两步",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

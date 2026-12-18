@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_b",
   "learned": false,
-  "title": "partition_B · 定位线程的右输入",
+  "title": "partition_B - 定位线程的右输入",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cp_async_wait",
   "learned": false,
-  "title": "cp_async_wait · 指定允许剩余的组数",
+  "title": "cp_async_wait - 指定允许剩余的组数",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

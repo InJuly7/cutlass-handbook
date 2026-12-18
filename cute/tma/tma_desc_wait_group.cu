@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.tma_desc_wait_group",
   "learned": false,
-  "title": "tma_desc_wait_group · 等待已提交组的源读取结束",
+  "title": "tma_desc_wait_group - 等待已提交组的源读取结束",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

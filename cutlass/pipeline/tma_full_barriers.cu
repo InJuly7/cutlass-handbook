@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.tma_full_barriers",
   "learned": false,
-  "title": "PipelineTmaAsync::SharedStorage::full_barrier_ · 每个槽对应一个 full 屏障，记录生产完成",
+  "title": "PipelineTmaAsync::SharedStorage::full_barrier_ - 每个槽对应一个 full 屏障, 记录生产完成",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineTmaAsync::SharedStorage::full_barrier_": "每个槽对应一个 full 屏障，记录生产完成。"
+    "PipelineTmaAsync::SharedStorage::full_barrier_": "每个槽对应一个 full 屏障, 记录生产完成."
   },
   "knowledge_points": [
-    "每个槽对应一个 full 屏障，记录生产完成。 两槽对应两个数组元素。"
+    "每个槽对应一个 full 屏障, 记录生产完成. 两槽对应两个数组元素."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_tma_async"

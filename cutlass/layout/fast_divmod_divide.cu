@@ -2,7 +2,7 @@
 {
   "id": "cutlass.layout.fast_divmod_divide",
   "learned": false,
-  "title": "FastDivmod::divide · 用 divide 接口求商",
+  "title": "FastDivmod::divide - 用 divide 接口求商",
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "FastDivmod::divide": "用 divide 接口求商"
   },
   "knowledge_points": [
-    "固定除数 5，14 的商为 2。"
+    "固定除数 5, 14 的商为 2."
   ],
   "prerequisites": [
     "cutlass.layout.fast_divmod"

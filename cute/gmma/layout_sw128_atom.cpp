@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.layout_sw128_atom",
   "learned": false,
-  "title": "Layout_SW128_Atom · 按主序选择 128 字节 swizzle 原子",
+  "title": "Layout_SW128_Atom - 按主序选择 128 字节 swizzle 原子",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "host",
@@ -11,7 +11,7 @@
     "Layout_SW128_Atom": "按主序选择 128 字节 swizzle 原子"
   },
   "knowledge_points": [
-    "K 和 MN 主序分别选择对应的布局原子类型。"
+    "K 和 MN 主序分别选择对应的布局原子类型."
   ],
   "prerequisites": [
     "cute.arch.layout_k_sw128",

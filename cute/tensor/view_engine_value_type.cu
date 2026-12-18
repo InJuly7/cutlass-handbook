@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.view_engine_value_type",
   "learned": false,
-  "title": "ViewEngine::value_type · 借用引擎的元素类型",
+  "title": "ViewEngine::value_type - 借用引擎的元素类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ViewEngine::value_type": "从引擎的迭代器类型提取元素值类型。"
+    "ViewEngine::value_type": "从引擎的迭代器类型提取元素值类型."
   },
   "knowledge_points": [
-    "借用 float 数组时，引擎的 value_type 是 float，即使引擎表达式本身是引用。"
+    "借用 float 数组时, 引擎的 value_type 是 float, 即使引擎表达式本身是引用."
   ],
   "prerequisites": [
     "cute.tensor.tensor_engine"

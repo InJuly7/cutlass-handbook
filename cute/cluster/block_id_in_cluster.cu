@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.block_id_in_cluster",
   "learned": false,
-  "title": "block_id_in_cluster · 读取集群内的三维块坐标",
+  "title": "block_id_in_cluster - 读取集群内的三维块坐标",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "block_id_in_cluster": "以 dim3 返回当前 CTA 在所属 cluster 内的相对坐标."
   },
   "knowledge_points": [
-    "4×2 网格分成两个 2×2 集群, 验证坐标在每个集群内从零重新开始."
+    "4x2 网格分成两个 2x2 集群, 验证坐标在每个集群内从零重新开始."
   ],
   "prerequisites": [
     "cute.cluster.cluster_rank"

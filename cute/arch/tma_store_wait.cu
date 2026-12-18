@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.tma_store_wait",
   "learned": false,
-  "title": "tma_store_wait · 等待写出组读取完毕",
+  "title": "tma_store_wait - 等待写出组读取完毕",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

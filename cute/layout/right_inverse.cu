@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.right_inverse",
   "learned": false,
-  "title": "right_inverse · 反求紧凑偏移对应的输入编号",
+  "title": "right_inverse - 反求紧凑偏移对应的输入编号",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

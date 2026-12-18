@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.prefetch_tma_descriptor",
   "learned": false,
-  "title": "prefetch_tma_descriptor · 预取描述符",
+  "title": "prefetch_tma_descriptor - 预取描述符",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

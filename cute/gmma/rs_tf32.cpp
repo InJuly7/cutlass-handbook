@@ -2,17 +2,17 @@
 {
   "id": "cute.gmma.rs_tf32",
   "learned": false,
-  "title": "MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B指令家族",
+  "title": "MMA_64x8x8_F32TF32TF32_RS_TN - WGMMA 寄存器 A, 共享内存 B指令家族",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "MMA_64x8x8_F32TF32TF32_RS_TN": "WGMMA 寄存器 A、共享内存 B，通过类型选择 tile 形状及输入和累加格式。"
+    "MMA_64x8x8_F32TF32TF32_RS_TN": "WGMMA 寄存器 A, 共享内存 B, 通过类型选择 tile 形状及输入和累加格式."
   },
   "knowledge_points": [
     "每线程 A 操作数由 4 个 uint32_t 表示. B 用一个 64 位描述符, C 有 4 个 float.",
-    "指令类型的形状或数据格式变化属于同一指令家族。后续设备实验验证代表性用法。"
+    "指令类型的形状或数据格式变化属于同一指令家族. 后续设备实验验证代表性用法."
   ],
   "prerequisites": [
     "cute.arch.gmma_n8",

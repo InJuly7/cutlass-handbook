@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.int",
   "learned": false,
-  "title": "Int · 编译期整数",
+  "title": "Int - 编译期整数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",

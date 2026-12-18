@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.warpgroup_commit_batch",
   "learned": false,
-  "title": "warpgroup_commit_batch · 提交当前异步乘加组",
+  "title": "warpgroup_commit_batch - 提交当前异步乘加组",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",

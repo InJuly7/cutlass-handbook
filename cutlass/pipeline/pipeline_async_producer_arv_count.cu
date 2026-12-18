@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.pipeline_async_producer_arv_count",
   "learned": false,
-  "title": "PipelineAsync::Params::producer_arv_count · 配置 full 屏障的生产到达次数",
+  "title": "PipelineAsync::Params::producer_arv_count - 配置 full 屏障的生产到达次数",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "PipelineAsync::Params::producer_arv_count": "配置 full 屏障的生产到达次数"
   },
   "knowledge_points": [
-    "32 个生产线程分别写入一格。收到全部 32 次到达后，一个消费者读取全部数据并释放槽位；两轮均复用同一槽。"
+    "32 个生产线程分别写入一格. 收到全部 32 次到达后, 一个消费者读取全部数据并释放槽位; 两轮均复用同一槽."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_async",

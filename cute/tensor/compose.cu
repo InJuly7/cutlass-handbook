@@ -2,17 +2,17 @@
 {
   "id": "cute.tensor.compose",
   "learned": false,
-  "title": "Layout::compose · 为布局应用新的索引映射",
+  "title": "Layout::compose - 为布局应用新的索引映射",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "Layout::compose": "在现有布局上组合新的索引映射，可以逐模式传入布局和通配符。"
+    "Layout::compose": "在现有布局上组合新的索引映射, 可以逐模式传入布局和通配符."
   },
   "knowledge_points": [
-    "内布局先把 3 映射为 6，外布局再映射为 12。",
-    "逐模式组合时第 0 轴隔项取值，第 1 轴原样保留。"
+    "内布局先把 3 映射为 6, 外布局再映射为 12.",
+    "逐模式组合时第 0 轴隔项取值, 第 1 轴原样保留."
   ],
   "prerequisites": [
     "cute.layout.composition",

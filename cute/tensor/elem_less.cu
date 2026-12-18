@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.elem_less",
   "learned": false,
-  "title": "elem_less · 逐轴判断是否在边界内",
+  "title": "elem_less - 逐轴判断是否在边界内",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

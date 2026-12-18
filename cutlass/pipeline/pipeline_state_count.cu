@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.pipeline_state_count",
   "learned": false,
-  "title": "PipelineState::count · 计数不会随槽号回绕",
+  "title": "PipelineState::count - 计数不会随槽号回绕",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineState::count": "计数不会随槽号回绕，每递增一次累计计数加一。"
+    "PipelineState::count": "计数不会随槽号回绕, 每递增一次累计计数加一."
   },
   "knowledge_points": [
-    "计数不会随槽号回绕，每递增一次累计计数加一。"
+    "计数不会随槽号回绕, 每递增一次累计计数加一."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_state"

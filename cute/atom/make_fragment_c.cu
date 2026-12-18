@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.make_fragment_c",
   "learned": false,
-  "title": "ThrMMA::make_fragment_C · 由输出视图构造累加片段",
+  "title": "ThrMMA::make_fragment_C - 由输出视图构造累加片段",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

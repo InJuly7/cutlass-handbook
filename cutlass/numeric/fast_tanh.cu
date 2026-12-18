@@ -2,16 +2,16 @@
 {
   "id": "cutlass.numeric.fast_tanh",
   "learned": false,
-  "title": "cutlass::fast_tanh · 计算设备端近似双曲正切",
+  "title": "cutlass::fast_tanh - 计算设备端近似双曲正切",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cutlass::fast_tanh": "Hopper 上的 float 版本使用近似指令，结果可用容差与主机双曲正切比较。"
+    "cutlass::fast_tanh": "Hopper 上的 float 版本使用近似指令, 结果可用容差与主机双曲正切比较."
   },
   "knowledge_points": [
-    "一个 warp 同时计算 -0.5、0 和 0.5，验证容差、奇对称与零点。"
+    "一个 warp 同时计算 -0.5, 0 和 0.5, 验证容差, 奇对称与零点."
   ],
   "prerequisites": [],
   "cuda_arch": "sm_90a"

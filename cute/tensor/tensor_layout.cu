@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.tensor_layout",
   "learned": false,
-  "title": "Tensor::layout · 取出张量的布局对象",
+  "title": "Tensor::layout - 取出张量的布局对象",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "Tensor::layout": "取出张量的布局对象"
   },
   "knowledge_points": [
-    "从有填充的视图读取布局，核对其坐标偏移和张量读取的元素。"
+    "从有填充的视图读取布局, 核对其坐标偏移和张量读取的元素."
   ],
   "prerequisites": [
     "cute.tensor.tensor",

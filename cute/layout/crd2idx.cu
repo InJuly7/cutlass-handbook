@@ -2,17 +2,17 @@
 {
   "id": "cute.layout.crd2idx",
   "learned": false,
-  "title": "crd2idx · 坐标换算成线性偏移",
+  "title": "crd2idx - 坐标换算成线性偏移",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "crd2idx": "根据坐标、形状和步长计算线性索引；省略步长时首轴连续。"
+    "crd2idx": "根据坐标, 形状和步长计算线性索引; 省略步长时首轴连续."
   },
   "knowledge_points": [
-    "(1,3) 在形状 (4,8) 下默认偏移为 13，行主序步长 (8,1) 时偏移为 11。",
-    "嵌套形状 (2,(3,4)) 的逻辑编号 17 和坐标 (1,(2,2)) 在带填充步长下都对应物理偏移 21。"
+    "(1,3) 在形状 (4,8) 下默认偏移为 13, 行主序步长 (8,1) 时偏移为 11.",
+    "嵌套形状 (2,(3,4)) 的逻辑编号 17 和坐标 (1,(2,2)) 在带填充步长下都对应物理偏移 21."
   ],
   "prerequisites": [
     "cute.layout.make_tuple",

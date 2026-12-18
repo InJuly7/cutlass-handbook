@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.tensor_size",
   "learned": false,
-  "title": "Tensor::size · 返回视图的逻辑元素数量",
+  "title": "Tensor::size - 返回视图的逻辑元素数量",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "Tensor::size": "返回视图的逻辑元素数量。"
+    "Tensor::size": "返回视图的逻辑元素数量."
   },
   "knowledge_points": [
-    "2×3 张量的逻辑元素数是 6，与行末 padding 无关。"
+    "2x3 张量的逻辑元素数是 6, 与行末 padding 无关."
   ],
   "prerequisites": [
     "cute.tensor.tensor_layout",

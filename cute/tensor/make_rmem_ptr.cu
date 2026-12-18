@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_rmem_ptr",
   "learned": false,
-  "title": "make_rmem_ptr · 普通指针的默认空间",
+  "title": "make_rmem_ptr - 普通指针的默认空间",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cpasync_barrier_arrive_noinc",
   "learned": false,
-  "title": "cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制",
+  "title": "cpasync_barrier_arrive_noinc - 用已登记的到达等待异步复制",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

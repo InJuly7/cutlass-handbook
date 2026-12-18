@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.with_shape",
   "learned": false,
-  "title": "Layout::with_shape · 按线性坐标重新解释布局",
+  "title": "Layout::with_shape - 按线性坐标重新解释布局",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "Layout::with_shape": "按线性坐标重新解释布局"
   },
   "knowledge_points": [
-    "把长度 6、步长 2 的布局重解释为 2×3。新 shape 的线性坐标 i 对应相同偏移 2i。"
+    "把长度 6, 步长 2 的布局重解释为 2x3. 新 shape 的线性坐标 i 对应相同偏移 2i."
   ],
   "prerequisites": [
     "cute.layout.shape",

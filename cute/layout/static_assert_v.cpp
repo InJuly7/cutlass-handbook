@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.static_assert_v",
   "learned": false,
-  "title": "CUTE_STATIC_ASSERT_V · 检查静态布尔表达式",
+  "title": "CUTE_STATIC_ASSERT_V - 检查静态布尔表达式",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
@@ -11,7 +11,7 @@
     "CUTE_STATIC_ASSERT_V": "检查静态布尔表达式"
   },
   "knowledge_points": [
-    "对 CuTe 静态形状的大小和轴数进行编译期断言。"
+    "对 CuTe 静态形状的大小和轴数进行编译期断言."
   ],
   "prerequisites": [
     "cute.layout.size",

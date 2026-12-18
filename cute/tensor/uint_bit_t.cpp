@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.uint_bit_t",
   "learned": false,
-  "title": "uint_bit_t · 直接取得按位宽选出的类型",
+  "title": "uint_bit_t - 直接取得按位宽选出的类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "uint_bit_t": "按编译期位数返回对应的无符号标量或宽向量类型。"
+    "uint_bit_t": "按编译期位数返回对应的无符号标量或宽向量类型."
   },
   "knowledge_points": [
-    "将两个 8 字节元素所需的位宽换算为一个 128 位访问类型。"
+    "将两个 8 字节元素所需的位宽换算为一个 128 位访问类型."
   ],
   "prerequisites": [
     "cute.tensor.uint_bit"

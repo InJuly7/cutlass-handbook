@@ -2,17 +2,17 @@
 {
   "id": "cute.layout.raked_product",
   "learned": false,
-  "title": "raked_product · 将布局块交错展开",
+  "title": "raked_product - 将布局块交错展开",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "raked_product": "按模式组织块内与块间坐标，块间子模式放在块内子模式之前。"
+    "raked_product": "按模式组织块内与块间坐标, 块间子模式放在块内子模式之前."
   },
   "knowledge_points": [
-    "两个长度 2 的紧凑布局交错相乘，顶层坐标子模式为 (block id, inner id)，偏移为 2*block+inner。",
-    "二维交错布局中每个轴先走块编号，再走块内坐标；块间坐标变快，仍覆盖 16 个偏移。"
+    "两个长度 2 的紧凑布局交错相乘, 顶层坐标子模式为 (block id, inner id), 偏移为 2*block+inner.",
+    "二维交错布局中每个轴先走块编号, 再走块内坐标; 块间坐标变快, 仍覆盖 16 个偏移."
   ],
   "prerequisites": [
     "cute.layout.logical_product",

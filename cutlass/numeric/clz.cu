@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.clz",
   "learned": false,
-  "title": "cutlass::clz · 计算整数二进制的前导零",
+  "title": "cutlass::clz - 计算整数二进制的前导零",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cutlass::clz": "计算整数二进制的前导零"
   },
   "knowledge_points": [
-    "32 位无符号整数 8 有 28 个前导零。"
+    "32 位无符号整数 8 有 28 个前导零."
   ],
   "prerequisites": []
 }

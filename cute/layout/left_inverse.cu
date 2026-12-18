@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.left_inverse",
   "learned": false,
-  "title": "left_inverse · 在布局像集上恢复逻辑坐标",
+  "title": "left_inverse - 在布局像集上恢复逻辑坐标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "left_inverse": "在布局像集上恢复逻辑坐标"
   },
   "knowledge_points": [
-    "验证含空洞的静态布局满足 inverse(layout(i)) 等于 i。只遍历实际能产生的物理偏移。"
+    "验证含空洞的静态布局满足 inverse(layout(i)) 等于 i. 只遍历实际能产生的物理偏移."
   ],
   "prerequisites": [
     "cute.layout.shape",

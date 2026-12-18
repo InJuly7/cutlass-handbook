@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.get_tma_descriptor",
   "learned": false,
-  "title": "get_tma_descriptor · 取出描述符地址",
+  "title": "get_tma_descriptor - 取出描述符地址",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

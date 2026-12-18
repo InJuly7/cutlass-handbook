@@ -2,7 +2,7 @@
 {
   "id": "cutlass.layout.fast_divmod",
   "learned": false,
-  "title": "FastDivmod · 把线性编号拆成商和余数",
+  "title": "FastDivmod - 把线性编号拆成商和余数",
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "FastDivmod": "为固定正除数预计算参数, 之后可重复使用同一个对象求商和余数."
   },
   "knowledge_points": [
-    "主机构造固定除数 5 的对象；32 个 GPU 线程把编号拆为商和余数。"
+    "主机构造固定除数 5 的对象; 32 个 GPU 线程把编号拆为商和余数."
   ],
   "prerequisites": []
 }

@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.fill",
   "learned": false,
-  "title": "fill · 写入同一个值",
+  "title": "fill - 写入同一个值",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

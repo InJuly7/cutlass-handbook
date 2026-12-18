@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.round_up",
   "learned": false,
-  "title": "cutlass::round_up · 将数量向上对齐到倍数",
+  "title": "cutlass::round_up - 将数量向上对齐到倍数",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cutlass::round_up": "将数量向上对齐到倍数"
   },
   "knowledge_points": [
-    "13 向上对齐到 4 的倍数为 16，16 保持不变。"
+    "13 向上对齐到 4 的倍数为 16, 16 保持不变."
   ],
   "prerequisites": []
 }
