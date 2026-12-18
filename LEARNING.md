@@ -1,4 +1,4 @@
-# 学习进度 0/1217
+# 学习进度 0/1220
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -433,7 +433,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/34</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/35</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -471,6 +471,7 @@
 - ⬜ [tma_descriptor_replace_dims_strides_in_shared_mem · 替换共享描述符的形状和字节步长](cute/tma/descriptor_replace_shape_stride.cu)
 - ⬜ [SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块](cute/tma/load_im2col.cu)
 - ⬜ [SM90_TMA_STORE_IM2COL · 以 im2col 坐标写回通道块](cute/tma/store_im2col.cu)
+- ⬜ [SM90_TMA_STORE_5D · 向五维全局张量写回](cute/tma/store_5d.cu)
 
 </details>
 
@@ -659,7 +660,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/52</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/53</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -715,10 +716,11 @@
 - ⬜ [OrderedSequenceBarrierSharedStorage · 读取有序流水线的屏障存储形状](cutlass/pipeline/ordered_sequence_shared_storage.cu)
 - ⬜ [PipelineTmaAsync::Stages · 从 Hopper TMA 流水线取得槽数](cutlass/pipeline/pipeline_tma_async_stages.cu)
 - ⬜ [PipelineAsync::Stages · 从异步流水线取得槽数](cutlass/pipeline/pipeline_async_stages.cu)
+- ⬜ [NamedBarrier::arrive_and_wait · 在同一命名屏障到达并等待其他 warp](cutlass/pipeline/named_barrier_arrive_and_wait.cu)
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/27</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/28</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -749,6 +751,7 @@
 - ⬜ [TiledMMA::AtomLayoutA_TV · 核对 Hopper 寄存器 A 的映射](cute/gmma/tiled_mma_atom_layout_a_tv.cpp)
 - ⬜ [TiledMMA::FrgTypeA · 检查 A 片段的存储形式](cute/gmma/tiled_mma_frg_type_a.cpp)
 - ⬜ [TiledMMA::FrgTypeB · 检查 B 片段的存储形式](cute/gmma/tiled_mma_frg_type_b.cpp)
+- ⬜ [TiledMMA::accumulate_ · 控制 WGMMA 是否保留累加片段](cute/gmma/tiled_mma_accumulate.cu)
 
 </details>
 

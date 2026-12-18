@@ -295,3 +295,10 @@
   - 一个 warp 用公开的 2 个槽构造与流水线一致的游标。检查游标前进 3 次后的槽号和相位。
   - CUDA 目标架构 `sm_90a`
   - 先修 [pipeline_async.cu](pipeline_async.cu), [pipeline_state.cu](pipeline_state.cu)
+
+- [ ] [NamedBarrier::arrive_and_wait · 在同一命名屏障到达并等待其他 warp](named_barrier_arrive_and_wait.cu)
+  - `NamedBarrier::arrive_and_wait` 在同一命名屏障到达并等待其他 warp
+  - 两个 warp 分别写入共享内存的不同区域。经过同一个屏障后，读取对方的写入值。
+  - 两个 warp 必须在同一个命名屏障交换共享内存数据。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [named_barrier.cu](named_barrier.cu), [named_barrier_arrive.cu](named_barrier_arrive.cu)

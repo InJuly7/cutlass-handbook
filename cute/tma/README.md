@@ -184,3 +184,9 @@ SM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度
   - 用 im2col 描述符对 (通道 0, 宽度 1, 批次 1) 写回 16 个连续通道, 校验全局偏移 80 对应的 tile.
   - CUDA 目标架构 `sm_90a`
   - 先修 [store_3d.cu](store_3d.cu)
+
+- [ ] [SM90_TMA_STORE_5D · 向五维全局张量写回](store_5d.cu)
+  - `SM90_TMA_STORE_5D` 向五维全局张量写回
+  - 通过带填充的轴步长保留五维坐标。从 (0, 1, 1, 1, 1) 写入 16 个 float，检查其余元素保持初值。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [store_3d.cu](store_3d.cu), [load_5d.cu](load_5d.cu)

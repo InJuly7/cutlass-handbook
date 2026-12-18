@@ -149,3 +149,10 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
   - `TiledMMA::FrgTypeB` 读取由 MMA traits 决定的 B 片段类型
   - Hopper GMMA 的 SS 与 RS 都通过描述符读取 B，改变 A 的来源不会改变 B 的片段类型。
   - 先修 [make_tiled_mma.cpp](../atom/make_tiled_mma.cpp), [gmma_n8.cpp](../arch/gmma_n8.cpp), [rs_tf32.cpp](rs_tf32.cpp), [descriptor_iterator.cpp](../arch/descriptor_iterator.cpp), [tiled_mma.cpp](../atom/tiled_mma.cpp), [shared_operands.cu](shared_operands.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [make_identity_tensor.cpp](../tensor/make_identity_tensor.cpp), [layout_mn_inter_atom.cpp](../arch/layout_mn_inter_atom.cpp), [partition_fragment_a.cpp](../atom/partition_fragment_a.cpp), [bf16.cpp](../../cutlass/numeric/bf16.cpp), [size.cpp](../layout/size.cpp), [gmma_fma.cpp](../arch/gmma_fma.cpp), [a_registers.cpp](../atom/a_registers.cpp), [c_registers.cpp](../atom/c_registers.cpp), [b_registers.cpp](../atom/b_registers.cpp), [d_registers.cpp](../atom/d_registers.cpp), [float_e2m1_t.cpp](../../cutlass/numeric/float_e2m1_t.cpp)
+
+- [ ] [TiledMMA::accumulate_ · 控制 WGMMA 是否保留累加片段](tiled_mma_accumulate.cu)
+  - `TiledMMA::accumulate_` 控制 WGMMA 是否保留累加片段
+  - 对相同的 FP16 输入连续执行三次 WGMMA。Zero 覆盖旧累加值产生 96，One 在已有值上累加得到 192，再用 Zero 得到 96。
+  - WGMMA 需要四个 warp 共同参与。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_64x8x16_f32bf16bf16_ss.cu](mma_64x8x16_f32bf16bf16_ss.cu), [tiled_mma_frg_type_a.cpp](tiled_mma_frg_type_a.cpp), [scale_out.cpp](../arch/scale_out.cpp), [fill.cpp](../algorithm/fill.cpp), [warpgroup_arrive.cu](warpgroup_arrive.cu), [warpgroup_commit_batch.cu](warpgroup_commit_batch.cu), [warpgroup_wait.cu](warpgroup_wait.cu), [warpgroup_fence_operand.cu](warpgroup_fence_operand.cu), [shared_operands.cu](shared_operands.cu)
