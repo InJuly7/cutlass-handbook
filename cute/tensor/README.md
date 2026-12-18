@@ -167,11 +167,6 @@
   - 普通指针保留 const，亚字节目标获得按半字节步进的迭代器，GMEM 和 SMEM 包装保留地址空间类型。
   - 先修 [uint4.cpp](../../cutlass/numeric/uint4.cpp), [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [make_smem_ptr.cpp](make_smem_ptr.cpp), [raw_pointer_cast.cpp](raw_pointer_cast.cpp)
 
-- [ ] [make_tmem_ptr · 用字地址构造 TMEM 指针](make_tmem_ptr.cpp)
-  - `make_tmem_ptr` 把 TMEM 的整数地址解释为指定元素类型的指针. 指针偏移按元素位宽换算成 TMEM 字地址.
-  - 同一起始地址上, 4 个 float 和 8 个 half 的偏移都为 4 个 TMEM 字.
-  - 先修 [raw_pointer_cast.cpp](raw_pointer_cast.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp)
-
 - [ ] [aligned_struct · 为自定义缓冲区声明起始对齐](aligned_struct.cpp)
   - `aligned_struct` 作为共享存储结构的基类, 提供要求的字节对齐.
   - 验证 16 和 128 字节对齐, 并检查结构数组的每个元素保持 128 字节对齐.
@@ -236,11 +231,6 @@
   - `outer_partition` 固定块内坐标并取出各块对应的元素
   - 把 12 个槽位按 3 个元素分块，再取每块内索引 1。结果为 1、4、7、10。
   - 先修 [make_layout.cpp](../layout/make_layout.cpp), [make_tensor.cpp](make_tensor.cpp)
-
-- [ ] [is_tmem · 识别 TMEM 指针和封装它的迭代器](is_tmem.cpp)
-  - `is_tmem` 识别 TMEM 指针和封装它的迭代器
-  - 原始 float 指针返回 false。TMEM 指针以及带 iterator 成员类型的包装返回 true。
-  - 先修 [make_tmem_ptr.cpp](make_tmem_ptr.cpp)
 
 - [ ] [subbyte_iterator · 按 4 位元素访问相邻半字节](subbyte_iterator.cu)
   - `subbyte_iterator` 按 4 位元素访问相邻半字节

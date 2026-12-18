@@ -11,15 +11,26 @@
     "Arguments::layout_SFA": "向主循环传递 A 的完整尺度布局"
   },
   "knowledge_points": [
-    "将两个批次的 A 尺度坐标绑定到主循环参数，核对每组 16 个输入共享尺度，跨批次移动 3072 个尺度。",
-    "分组主循环接收 A 的布局数组。对照两个形状不同的组，检查独立的尺度批次步距。"
+    "Hopper FP8 主循环接收完整尺度布局，分组主循环接收各组布局的数组地址。核对两个不同问题大小。"
   ],
   "prerequisites": [
-    "cutlass.gemm.collective_mma_sm1xx_block_scaled_config",
-    "cutlass.gemm.sm1xx_block_scaled_tile_sfa",
-    "cutlass.gemm.sm100_ptr_array_nvf4_1sm"
+    "cutlass.gemm.hopper_blockwise_cooperative",
+    "cutlass.gemm.hopper_ptr_array_blockwise_cooperative",
+    "cutlass.gemm.blockwise_deduce_layout_sfa",
+    "cutlass.gemm.blockwise_deduce_layout_sfb",
+    "cutlass.gemm.collective_builder",
+    "cutlass.gemm.stage_auto",
+    "cute.layout.size",
+    "cutlass.layout.row_major",
+    "cutlass.layout.column_major",
+    "cutlass.numeric.float_e2m1_t",
+    "cutlass.numeric.nv_float4_t",
+    "cutlass.gemm.tensor_op",
+    "cute.layout.make_shape",
+    "cutlass.epilogue.tuple",
+    "cute.arch.float_e4m3"
   ],
-  "cuda_arch": "sm_100a"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <cassert>
@@ -27,42 +38,39 @@
 #include <cute/tensor.hpp>
 #include <cutlass/gemm/collective/collective_builder.hpp>
 
-using Element = cutlass::nv_float4_t<cutlass::float_e2m1_t>;
+using namespace cute;
+namespace G = cutlass::gemm;
+using Fp8 = cutlass::float_e4m3_t;
 using Row = cutlass::layout::RowMajor;
 using Column = cutlass::layout::ColumnMajor;
-using Tile = cute::Shape<cute::Int<128>, cute::Int<256>, cute::Int<256>>;
-using Cluster = cute::Shape<cute::_1, cute::_1, cute::_1>;
-using CollectiveMma = cutlass::gemm::collective::CollectiveBuilder<
-    cutlass::arch::Sm100, cutlass::arch::OpClassBlockScaledTensorOp,
-    Element, Row, 32, Element, Column, 32, float, Tile, Cluster,
-    cutlass::gemm::collective::StageCountAuto,
-    cutlass::gemm::KernelTmaWarpSpecialized1SmNvf4Sm100>::CollectiveOp;
-
-using GroupedMma = cutlass::gemm::collective::CollectiveBuilder<
-    cutlass::arch::Sm100, cutlass::arch::OpClassBlockScaledTensorOp,
-    Element, Row*, 32, Element, Column*, 32, float, Tile, Cluster,
-    cutlass::gemm::collective::StageCountAuto,
-    cutlass::gemm::KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100>::CollectiveOp;
+using TileShape = Shape<_128, _128, _128>;
+using Cluster = Shape<_1, _2, _1>;
+using ScaleConfig = cutlass::detail::Sm90BlockwiseScaleConfig<1, 128, 128>;
+using A = decltype(ScaleConfig::deduce_layoutSFA());
+using B = decltype(ScaleConfig::deduce_layoutSFB());
+using RegularMma = G::collective::CollectiveBuilder<
+    cutlass::arch::Sm90, cutlass::arch::OpClassTensorOp,
+    Fp8, cute::tuple<Row, A>, 16, Fp8, cute::tuple<Column, B>, 16,
+    float, TileShape, Cluster, G::collective::StageCountAutoCarveout<0>,
+    G::KernelTmaWarpSpecializedCooperativeFP8Blockwise>::CollectiveOp;
+using GroupedMma = G::collective::CollectiveBuilder<
+    cutlass::arch::Sm90, cutlass::arch::OpClassTensorOp,
+    Fp8, cute::tuple<Row*, A*>, 16, Fp8, cute::tuple<Column*, B*>, 16,
+    float, TileShape, Cluster, G::collective::StageCountAutoCarveout<0>,
+    G::KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise>::CollectiveOp;
 
 int main() {
-    using Arguments = CollectiveMma::Arguments;
-    using Sm1xxBlockScaledConfig = CollectiveMma::Sm1xxBlkScaledConfig;
-    auto problem = cute::make_shape(129, 257, 144, 2);
-    Arguments arguments{};
-    static_assert(std::is_same_v<decltype(Arguments::layout_SFA),
-        decltype(Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA(problem))>);
-    arguments.layout_SFA = Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA(problem);
-    assert(arguments.layout_SFA(0, 15, 0) == 0);
-    assert(arguments.layout_SFA(0, 16, 0) == 1);
-    assert(arguments.layout_SFA(0, 0, 1) == 3072);
+    using Arguments = RegularMma::Arguments;
     using GroupedArguments = GroupedMma::Arguments;
-    using Layout = decltype(Arguments::layout_SFA);
-    const auto second = cute::make_shape(128, 128, 64, 2);
-    Layout layouts[]{arguments.layout_SFA,
-        Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA(second)};
+    Arguments regular{};
     GroupedArguments grouped{};
+    auto problem = make_shape(256, 256, 256, 1);
+    regular.layout_SFA = ScaleConfig::tile_atom_to_shape_SFA(problem);
+    auto second = ScaleConfig::tile_atom_to_shape_SFA(make_shape(128, 128, 128, 1));
+    A layouts[]{regular.layout_SFA, second};
     grouped.layout_SFA = layouts;
-    static_assert(std::is_pointer_v<decltype(GroupedArguments::layout_SFA)>);
-    assert(grouped.layout_SFA[0](0, 0, 1) == 3072);
-    assert(grouped.layout_SFA[1](0, 0, 1) == 512);
+    static_assert(std::is_same_v<decltype(Arguments::layout_SFA), A>);
+    assert(grouped.layout_SFA[0](0, 0, 0) == 0);
+    assert(grouped.layout_SFA[1](0, 0, 0) == 0);
+    assert(size(grouped.layout_SFA[0]) > size(grouped.layout_SFA[1]));
 }

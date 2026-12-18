@@ -14,9 +14,13 @@
     "对 FP16 输入和 FP32 累加, 编译期核对 N=64 与 N=128 时的操作类型."
   ],
   "prerequisites": [
-    "cute.gmma.mma_64x64x16_f32f16f16_rs",
-    "cute.gmma.mma_64x128x16_f32f16f16_rs",
-    "cute.gmma.ss_op_selector"
+    "cute.gmma.rs_tf32",
+    "cute.gmma.ss_op_selector",
+    "cute.gmma.shared_operands",
+    "cute.gmma.warpgroup_fence_operand",
+    "cute.tensor.make_identity_tensor",
+    "cute.atom.partition_fragment_a",
+    "cute.arch.layout_mn_inter_atom"
   ]
 }
 */

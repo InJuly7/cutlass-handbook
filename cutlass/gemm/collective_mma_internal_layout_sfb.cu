@@ -7,34 +7,56 @@
   "section": "cutlass/gemm",
   "kind": "cuda",
   "lesson": "primitive",
-  "cuda_arch": "sm_100a",
+  "cuda_arch": "sm_90a",
   "primitives": {
-    "CollectiveMma::InternalLayoutSFB": "读取 SM100 主循环用于 B 的尺度的布局对象类型"
+    "CollectiveMma::InternalLayoutSFB": "读取 SM90 主循环用于 B 的尺度的布局对象类型"
   },
   "knowledge_points": [
     "指针数组分组 GEMM 接收 B 的尺度布局数组地址。内部类型去掉一层指针，表示单个 group 使用的布局。"
   ],
   "prerequisites": [
-    "cutlass.gemm.collective_mma_sm1xx_block_scaled_config",
+    "cutlass.gemm.hopper_blockwise_cooperative",
+    "cutlass.gemm.hopper_ptr_array_blockwise_cooperative",
+    "cutlass.gemm.blockwise_deduce_layout_sfa",
+    "cutlass.gemm.blockwise_deduce_layout_sfb",
     "cutlass.gemm.block_scaled_arguments_layout_sfb",
-    "cutlass.gemm.sm100_ptr_array_nvf4_1sm"
+    "cutlass.gemm.collective_builder",
+    "cutlass.gemm.stage_auto",
+    "cute.layout.size",
+    "cutlass.layout.row_major",
+    "cutlass.layout.column_major",
+    "cutlass.numeric.float_e2m1_t",
+    "cutlass.numeric.nv_float4_t",
+    "cutlass.gemm.tensor_op",
+    "cute.layout.make_shape"
   ]
 }
 */
+#include <cassert>
 #include <type_traits>
 #include <cute/tensor.hpp>
 #include <cutlass/gemm/collective/collective_builder.hpp>
 
-using Element = cutlass::nv_float4_t<cutlass::float_e2m1_t>;
+using namespace cute;
+namespace G = cutlass::gemm;
+using Fp8 = cutlass::float_e4m3_t;
 using Row = cutlass::layout::RowMajor;
 using Column = cutlass::layout::ColumnMajor;
-using Tile = cute::Shape<cute::Int<128>, cute::Int<256>, cute::Int<256>>;
-using Cluster = cute::Shape<cute::_1, cute::_1, cute::_1>;
-using GroupedMma = cutlass::gemm::collective::CollectiveBuilder<
-    cutlass::arch::Sm100, cutlass::arch::OpClassBlockScaledTensorOp,
-    Element, Row*, 32, Element, Column*, 32, float, Tile, Cluster,
-    cutlass::gemm::collective::StageCountAuto,
-    cutlass::gemm::KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100>::CollectiveOp;
+using TileShape = Shape<_128, _128, _128>;
+using Cluster = Shape<_1, _2, _1>;
+using ScaleConfig = cutlass::detail::Sm90BlockwiseScaleConfig<1, 128, 128>;
+using A = decltype(ScaleConfig::deduce_layoutSFA());
+using B = decltype(ScaleConfig::deduce_layoutSFB());
+using RegularMma = G::collective::CollectiveBuilder<
+    cutlass::arch::Sm90, cutlass::arch::OpClassTensorOp,
+    Fp8, cute::tuple<Row, A>, 16, Fp8, cute::tuple<Column, B>, 16,
+    float, TileShape, Cluster, G::collective::StageCountAutoCarveout<0>,
+    G::KernelTmaWarpSpecializedCooperativeFP8Blockwise>::CollectiveOp;
+using GroupedMma = G::collective::CollectiveBuilder<
+    cutlass::arch::Sm90, cutlass::arch::OpClassTensorOp,
+    Fp8, cute::tuple<Row*, A*>, 16, Fp8, cute::tuple<Column*, B*>, 16,
+    float, TileShape, Cluster, G::collective::StageCountAutoCarveout<0>,
+    G::KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise>::CollectiveOp;
 
 int main() {
     using CollectiveMma = GroupedMma;

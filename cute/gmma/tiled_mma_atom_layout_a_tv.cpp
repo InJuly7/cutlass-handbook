@@ -17,7 +17,12 @@
     "cute.atom.tiled_mma",
     "cute.gmma.alayout_64x16",
     "cute.gmma.major",
-    "cute.gmma.mma_64x64x16_f32f16f16_rs"
+    "cute.gmma.rs_tf32",
+    "cute.gmma.shared_operands",
+    "cute.gmma.warpgroup_fence_operand",
+    "cute.tensor.make_identity_tensor",
+    "cute.atom.partition_fragment_a",
+    "cute.arch.layout_mn_inter_atom"
   ]
 }
 */

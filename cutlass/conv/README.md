@@ -55,7 +55,7 @@
 - [ ] [ImplicitGemmConvolution::ElementCompute · 读取前向卷积的尾处理计算类型](implicit_conv_element_compute.cu)
   - `ImplicitGemmConvolution::ElementCompute` 设备卷积包装器转发内核的尾处理计算类型.
   - 固定卷积输入和输出格式, 分别选择 FP16 和 FP32 尾处理计算, 验证设备包装器暴露对应类型.
-  - CUDA 目标架构 `sm_80`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [implicit_conv.cu](implicit_conv.cu), [linear_relu_element_compute.cu](../epilogue/linear_relu_element_compute.cu)
 
 - [ ] [cutlass::conv::SplitKMode · 选择卷积分割 K 的写回方式](split_k_mode.cu)
@@ -332,44 +332,20 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [default_wgrad_fusion.cu](default_wgrad_fusion.cu), [identity_swizzle.cu](identity_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [tensor_op.cu](../gemm/tensor_op.cu), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [sm80.cpp](../gemm/sm80.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
 
-- [ ] [DefaultDepthwiseDirect2dConvFprop · 选择固定步幅和膨胀的直接深度卷积内核](default_depthwise_direct_fprop.cu)
-  - `DefaultDepthwiseDirect2dConvFprop` 选择固定步幅和膨胀的直接深度卷积内核
-  - 以 3×3 滤波器、步幅与膨胀均为 1 实例化 SIMT 内核。验证 8×8 的输出 tile 需要 10×10 的输入覆盖。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [depthwise_direct_swizzle.cu](depthwise_direct_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [scale_type.cu](../gemm/scale_type.cu), [sm60_arch_tag.cpp](../arch/sm60_arch_tag.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor_nhwc_shape.cpp](tensor_nhwc_shape.cpp), [operator.cpp](operator.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp), [op_class_simt.cu](../gemm/op_class_simt.cu)
-
-- [ ] [DirectConvolution · 构造直接卷积的设备侧适配类型](direct_convolution.cu)
-  - `DirectConvolution` 构造直接卷积的设备侧适配类型
-  - 将具体的深度卷积内核交给 DirectConvolution，核对适配层的内核类型保持一致。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [default_depthwise_direct_fprop.cu](default_depthwise_direct_fprop.cu), [depthwise_direct_swizzle.cu](depthwise_direct_swizzle.cu), [gemm_shape.cu](../gemm/gemm_shape.cu), [iterator_algorithm.cpp](iterator_algorithm.cpp), [linear_combination.cu](../gemm/linear_combination.cu), [matrix_shape.cpp](../layout/matrix_shape.cpp), [op_multiply_add.cu](../gemm/op_multiply_add.cu), [scale_type.cu](../gemm/scale_type.cu), [sm60_arch_tag.cpp](../arch/sm60_arch_tag.cpp), [tensor_nhwc.cpp](tensor_nhwc.cpp), [tensor_nhwc_shape.cpp](tensor_nhwc_shape.cpp), [stride_support.cpp](stride_support.cpp), [half_t.cpp](../numeric/half_t.cpp)
-
-- [ ] [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环](conv_collective_builder.cu)
-  - `conv::collective::CollectiveBuilder` 由卷积方向和布局生成 SM100 集体主循环
+- [ ] [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM90 集体主循环](conv_collective_builder.cu)
+  - `conv::collective::CollectiveBuilder` 由卷积方向和布局生成 SM90 集体主循环
   - 传入 NDHWC、三维输入梯度和 tile 形状，将尾处理共享内存作为自动级数计算的预留空间。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm100.cpp](../gemm/sm100.cpp)
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp), [sm90.cpp](../gemm/sm90.cpp), [epi_tma.cu](../gemm/epi_tma.cu)
 
 - [ ] [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](conv_universal.cu)
   - `ConvUniversal` 组装三维输入梯度的 CUTLASS 3.x 卷积内核
   - 组合问题形状、主循环和尾处理，检查 Kernel 的 Arguments 类型可以实例化。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
-
-- [ ] [ConvUniversal::StrideC · 核对三维卷积 C 的内核步长](conv_universal_stride_c.cu)
-  - `ConvUniversal::StrideC` 公开卷积尾处理用来访问 C 的步长类型.
-  - 用 SM100 三维 Dgrad 检查内核公开的 C 步长与尾处理参数字段类型一致.
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [conv_universal.cu](conv_universal.cu)
-
-- [ ] [ConvUniversal::StrideD · 核对三维卷积 D 的内核步长](conv_universal_stride_d.cu)
-  - `ConvUniversal::StrideD` 公开卷积尾处理用来访问 D 的步长类型.
-  - 用 SM100 三维 Dgrad 检查内核公开的 D 步长与尾处理参数字段类型一致.
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [conv_universal.cu](conv_universal.cu)
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp), [epi_tma.cu](../gemm/epi_tma.cu)
 
 - [ ] [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](conv_universal_adapter.cu)
   - `ConvUniversalAdapter` 为 CUTLASS 3.x 卷积内核生成设备调用入口
   - 在模板中核对适配的内核类型和 Dgrad 方向。内核与适配层均使用同一组卷积参数。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [conv_universal.cu](conv_universal.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp)
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [collective_builder.cu](../gemm/collective_builder.cu), [conv_problem_shape.cpp](conv_problem_shape.cpp), [conv_universal.cu](conv_universal.cu), [epilogue_schedule.cu](../gemm/epilogue_schedule.cu), [epilogue_tile.cu](../gemm/epilogue_tile.cu), [kernel_schedule.cu](../gemm/kernel_schedule.cu), [tensor_op.cu](../gemm/tensor_op.cu), [shape.cpp](../../cute/layout/shape.cpp), [stage_count.cu](../gemm/stage_count.cu), [tensor_ndhwc.cpp](tensor_ndhwc.cpp), [conv_collective_builder.cu](conv_collective_builder.cu), [operator.cpp](operator.cpp), [half_t.cpp](../numeric/half_t.cpp), [epi_tma.cu](../gemm/epi_tma.cu)

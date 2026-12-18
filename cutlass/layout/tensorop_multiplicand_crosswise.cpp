@@ -13,7 +13,9 @@
   "knowledge_points": [
     "核对一次 128 位访问包含 1 个元素，并检查 packed 保留连续维的长度 8 作为步长。"
   ],
-  "prerequisites": ["cute.layout.stride"]
+  "prerequisites": [
+    "cute.layout.stride"
+  ]
 }
 */
 #include <cassert>

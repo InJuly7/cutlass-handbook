@@ -13,7 +13,9 @@
   "knowledge_points": [
     "同一个非整数 1.75 朝零得到 1, 舍入到最近整数得到 2."
   ],
-  "prerequisites": ["cutlass.epilogue.round_style"]
+  "prerequisites": [
+    "cutlass.epilogue.round_style"
+  ]
 }
 */
 #include <cassert>

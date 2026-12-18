@@ -6,12 +6,13 @@
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
-  "title": "SM80_16x8x128_S32U1U1S32_TN_ANDPOPC · 16×8×128 按位与并计数",
+  "title": "SM80_16x8x128_S32U1U1S32_TN_ANDPOPC · warp 级按位与及计数 mma.sync指令家族",
   "primitives": {
-    "SM80_16x8x128_S32U1U1S32_TN_ANDPOPC": "16×8×128 按位与并计数的设备操作类型，按 TN 排列做矩阵乘加."
+    "SM80_16x8x128_S32U1U1S32_TN_ANDPOPC": "warp 级按位与及计数 mma.sync，通过类型选择 tile 形状及输入和累加格式。"
   },
   "knowledge_points": [
-    "用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 35."
+    "用重复位型 0011 与 0101 验证 按位与并计数，再加上初始累加值 3，结果为 35.",
+    "相同运算及累加语义的其他 tile 形状归入这一家族。"
   ],
   "prerequisites": [
     "cute.atom.a_registers",
@@ -19,7 +20,10 @@
     "cute.atom.c_registers",
     "cute.atom.d_registers"
   ],
-  "cuda_arch": "sm_90a"
+  "cuda_arch": "sm_90a",
+  "variants": [
+    "SM80_16x8x256_S32U1U1S32_TN_ANDPOPC", "SM80_8x8x128_S32U1U1S32_TN_ANDPOPC"
+  ]
 }
 */
 #include <cute/arch/mma_sm80.hpp>

@@ -6,12 +6,13 @@
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
-  "title": "SM80_16x8x16_S32S8S8S32_TN_SATURATE · 16×8×16 带饱和的整数累加",
+  "title": "SM80_16x8x16_S32S8S8S32_TN_SATURATE · warp 级饱和累加 mma.sync指令家族",
   "primitives": {
-    "SM80_16x8x16_S32S8S8S32_TN_SATURATE": "16×8×16 带饱和的整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    "SM80_16x8x16_S32S8S8S32_TN_SATURATE": "warp 级饱和累加 mma.sync，通过类型选择 tile 形状及输入和累加格式。"
   },
   "knowledge_points": [
-    "以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数."
+    "以接近 INT32_MAX 的 C 累加正贡献，验证 D 饱和到最大有符号整数.",
+    "相同运算及累加语义的其他 tile 形状归入这一家族。"
   ],
   "prerequisites": [
     "cute.atom.a_registers",
@@ -19,7 +20,10 @@
     "cute.atom.c_registers",
     "cute.atom.d_registers"
   ],
-  "cuda_arch": "sm_90a"
+  "cuda_arch": "sm_90a",
+  "variants": [
+    "SM80_16x8x32_S32S8S8S32_TN_SATURATE", "SM80_8x8x16_S32S8S8S32_TN_SATURATE"
+  ]
 }
 */
 #include <cute/arch/mma_sm80.hpp>

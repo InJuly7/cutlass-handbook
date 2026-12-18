@@ -17,7 +17,7 @@
     "cutlass.conv.implicit_conv",
     "cutlass.epilogue.linear_relu_element_compute"
   ],
-  "cuda_arch": "sm_80"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <type_traits>

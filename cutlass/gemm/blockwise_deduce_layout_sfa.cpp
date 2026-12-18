@@ -2,21 +2,22 @@
 {
   "id": "cutlass.gemm.blockwise_deduce_layout_sfa",
   "learned": false,
-  "title": "Sm1xxBlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型",
+  "title": "Sm90BlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型",
   "standard": "c++17",
   "section": "cutlass/gemm",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "Sm1xxBlockwiseScaleConfig::deduce_layoutSFA": "从块尺度配置推出模板可用的布局类型，保留静态分组大小"
+    "Sm90BlockwiseScaleConfig::deduce_layoutSFA": "从块尺度配置推出模板可用的布局类型，保留静态分组大小"
   },
   "knowledge_points": [
     "静态分组大小分别是 32 和 128。分组内部的两个坐标步长都为 0。"
   ],
   "prerequisites": [
-    "cutlass.gemm.sm100_blockwise_scale_config",
+    "cutlass.gemm.sm90_blockwise_scale_config",
     "cute.layout.size",
-    "cute.layout.stride"
+    "cute.layout.stride",
+    "cute.layout.make_shape"
   ]
 }
 */
@@ -25,8 +26,8 @@
 #include <cutlass/detail/blockwise_scale_layout.hpp>
 
 int main() {
-    using Sm1xxBlockwiseScaleConfig = cutlass::detail::Sm100BlockwiseScaleConfig<32, 64, 128>;
-    auto layout = Sm1xxBlockwiseScaleConfig::deduce_layoutSFA();
+    using Sm90BlockwiseScaleConfig = cutlass::detail::Sm90BlockwiseScaleConfig<32, 64, 128>;
+    auto layout = Sm90BlockwiseScaleConfig::deduce_layoutSFA();
     static_assert(cute::size<0, 0>(layout) == 32 && cute::size<1, 0>(layout) == 128);
     static_assert(cute::stride<0, 0>(layout) == 0 && cute::stride<1, 0>(layout) == 0);
 }

@@ -15,7 +15,11 @@
   ],
   "prerequisites": [
     "cute.atom.mma_atom",
-    "cute.atom.mma_sm80_16x8x32_s32s8u8s32_tn"
+    "cute.atom.sm80_mma",
+    "cute.atom.a_registers",
+    "cute.atom.b_registers",
+    "cute.atom.c_registers",
+    "cute.atom.d_registers"
   ]
 }
 */

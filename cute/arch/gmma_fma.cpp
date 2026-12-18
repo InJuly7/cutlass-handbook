@@ -17,8 +17,7 @@
   "prerequisites": [
     "cute.atom.c_registers",
     "cute.arch.scale_out",
-    "cute.arch.gmma_n8",
-    "cute.arch.gmma_n64"
+    "cute.arch.gmma_n8"
   ]
 }
 */

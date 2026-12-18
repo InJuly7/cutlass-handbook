@@ -133,19 +133,19 @@
 - [ ] [LinearCombinationRelu::ElementCompute · 取得 ReLU 尾处理计算类型](linear_relu_element_compute.cu)
   - `LinearCombinationRelu::ElementCompute` 公开线性组合和阈值比较的计算元素类型.
   - 将 FP16 输出、FP32 累加与两种计算类型组合, 验证缩放和阈值由计算类型决定.
-  - CUDA 目标架构 `sm_80`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_relu.cu](linear_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [LinearCombinationLeakyRelu · 在线性组合后保留负半轴斜率](linear_leaky_relu.cu)
   - `LinearCombinationLeakyRelu` 在线性组合后对负值乘以参数 leaky_alpha, 正值直接通过.
   - 让线性组合生成 -4 和 4, 负半轴斜率设为 0.25, 检查最终值为 -1 和 4.
-  - CUDA 目标架构 `sm_75`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_relu.cu](linear_relu.cu)
 
 - [ ] [LinearCombinationLeakyRelu::ElementOutput · 取得 Leaky ReLU 尾处理输出类型](linear_leaky_relu_element_output.cu)
   - `LinearCombinationLeakyRelu::ElementOutput` 公开激活完成并转换后写入的元素类型.
   - 检查两个生成阶段分别处理 64 和 32 个元素时, FP32 运算都以 FP16 写出.
-  - CUDA 目标架构 `sm_75`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_leaky_relu.cu](linear_leaky_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [SiLu · 对输入乘上其 sigmoid](silu.cu)
@@ -182,25 +182,25 @@
 - [ ] [LinearCombinationGeneric · 为线性组合选择通用激活](linear_generic.cu)
   - `LinearCombinationGeneric` 将激活函数模板应用于缩放后的累加值和源值.
   - 使用恒等激活核对两个线性组合的结果, 保留负值与正值.
-  - CUDA 目标架构 `sm_80`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_relu.cu](linear_relu.cu), [identity_activation.cu](../numeric/identity_activation.cu)
 
 - [ ] [LinearCombinationGeneric::ElementOutput · 取得通用激活尾处理的输出类型](linear_generic_element_output.cu)
   - `LinearCombinationGeneric::ElementOutput` 公开缩放和激活完成后写入的元素类型.
   - 选择 FP32 计算与 FP16 输出, 核对通用激活和 SiLU 别名都暴露 FP16 输出类型.
-  - CUDA 目标架构 `sm_80`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_generic.cu](linear_generic.cu), [linear_combination_silu.cu](linear_combination_silu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [LinearCombinationGeneric::ElementCompute · 取得通用激活尾处理的计算类型](linear_generic_element_compute.cu)
   - `LinearCombinationGeneric::ElementCompute` 公开缩放与激活运算使用的元素类型.
   - 固定 FP16 输出和 FP32 累加, 切换 FP16 与 FP32 计算, 核对通用算子和 SiLU 别名暴露的类型.
-  - CUDA 目标架构 `sm_80`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_generic.cu](linear_generic.cu), [linear_combination_silu.cu](linear_combination_silu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [LinearCombinationRelu::ElementOutput · 取得 ReLU 尾处理的输出类型](linear_relu_element_output.cu)
   - `LinearCombinationRelu::ElementOutput` 公开线性组合与 ReLU 完成后写入的元素类型.
   - 选择 FP32 累加和计算, 检查尾处理的输出元素仍采用配置的 FP16.
-  - CUDA 目标架构 `sm_80`
+  - CUDA 目标架构 `sm_90a`
   - 先修 [linear_relu.cu](linear_relu.cu), [half_t.cpp](../numeric/half_t.cpp)
 
 - [ ] [FusionOperation · 描述尾处理运算能力的默认值](fusion_operation.cu)
@@ -433,74 +433,8 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [sm90_aux_store.cu](sm90_aux_store.cu), [make_layout.cpp](../../cute/layout/make_layout.cpp), [universal_copy.cpp](../../cute/atom/universal_copy.cpp)
 
-- [ ] [TmaWarpSpecialized1Sm · SM100 单 SM 的 TMA 尾处理](tma_warp_specialized_1sm.cu)
-  - `TmaWarpSpecialized1Sm` SM100 单 SM 的 TMA 尾处理
-  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 无
-
-- [ ] [TmaWarpSpecialized2Sm · SM100 双 SM 的 TMA 尾处理](tma_warp_specialized_2sm.cu)
-  - `TmaWarpSpecialized2Sm` SM100 双 SM 的 TMA 尾处理
-  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 无
-
-- [ ] [NoSmemWarpSpecialized1Sm · SM100 单 SM 的无共享内存尾处理](no_smem_warp_specialized_1sm.cu)
-  - `NoSmemWarpSpecialized1Sm` SM100 单 SM 的无共享内存尾处理
-  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 无
-
-- [ ] [NoSmemWarpSpecialized2Sm · SM100 双 SM 的无共享内存尾处理](no_smem_warp_specialized_2sm.cu)
-  - `NoSmemWarpSpecialized2Sm` SM100 双 SM 的无共享内存尾处理
-  - 该尾处理标签可默认构造，类型本身不存放运行时状态。由构建器使用该类型选中对应的 SM 数量和存储方式。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 无
-
-- [ ] [PtrArrayTmaWarpSpecialized1Sm · 单 SM 指针数组 TMA 尾处理](ptr_array_tma_warp_specialized_1sm.cu)
-  - `PtrArrayTmaWarpSpecialized1Sm` 单 SM 指针数组 TMA 尾处理
-  - 用两个编译断言验证它是基础调度的一个独立变体。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [tma_warp_specialized_1sm.cu](tma_warp_specialized_1sm.cu)
-
-- [ ] [PtrArrayTmaWarpSpecialized2Sm · 双 SM 指针数组 TMA 尾处理](ptr_array_tma_warp_specialized_2sm.cu)
-  - `PtrArrayTmaWarpSpecialized2Sm` 双 SM 指针数组 TMA 尾处理
-  - 用两个编译断言验证它是基础调度的一个独立变体。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [tma_warp_specialized_2sm.cu](tma_warp_specialized_2sm.cu)
-
-- [ ] [PtrArrayNoSmemWarpSpecialized1Sm · 单 SM 指针数组无共享内存尾处理](ptr_array_no_smem_warp_specialized_1sm.cu)
-  - `PtrArrayNoSmemWarpSpecialized1Sm` 单 SM 指针数组无共享内存尾处理
-  - 用两个编译断言验证它是基础调度的一个独立变体。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [no_smem_warp_specialized_1sm.cu](no_smem_warp_specialized_1sm.cu)
-
-- [ ] [PtrArrayNoSmemWarpSpecialized2Sm · 双 SM 指针数组无共享内存尾处理](ptr_array_no_smem_warp_specialized_2sm.cu)
-  - `PtrArrayNoSmemWarpSpecialized2Sm` 双 SM 指针数组无共享内存尾处理
-  - 用两个编译断言验证它是基础调度的一个独立变体。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [no_smem_warp_specialized_2sm.cu](no_smem_warp_specialized_2sm.cu)
-
-- [ ] [FastF32NoSmemWarpSpecialized2Sm · 双 SM 的快速 FP32 尾处理](fast_f32no_smem_warp_specialized_2sm.cu)
-  - `FastF32NoSmemWarpSpecialized2Sm` 双 SM 的快速 FP32 尾处理
-  - 用两个编译断言验证它是基础调度的一个独立变体。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [no_smem_warp_specialized_2sm.cu](no_smem_warp_specialized_2sm.cu)
-
 - [ ] [Sm90PtrArrayTmaWarpSpecialized · Hopper 指针数组尾处理流水线](sm90_ptr_array_tma_dispatch.cu)
   - `Sm90PtrArrayTmaWarpSpecialized` Hopper 指针数组尾处理流水线
-  - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。指针数组策略还记录参与尾处理的 warp group 数。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 无
-
-- [ ] [Sm100TmaWarpSpecialized · SM100 尾处理的流水线静态参数](sm100_tma_dispatch.cu)
-  - `Sm100TmaWarpSpecialized` SM100 尾处理的流水线静态参数
-  - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 无
-
-- [ ] [Sm120PtrArrayTmaWarpSpecialized · SM120 指针数组尾处理流水线](sm120_ptr_array_tma_dispatch.cu)
-  - `Sm120PtrArrayTmaWarpSpecialized` SM120 指针数组尾处理流水线
   - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。指针数组策略还记录参与尾处理的 warp group 数。
   - CUDA 目标架构 `sm_90a`
   - 先修 无

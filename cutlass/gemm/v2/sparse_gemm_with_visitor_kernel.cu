@@ -16,7 +16,7 @@
   "prerequisites": [
     "cutlass.gemm.v2.sparse_gemm_with_visitor"
   ],
-  "cuda_arch": "sm_80"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <cassert>

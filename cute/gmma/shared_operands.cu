@@ -12,7 +12,7 @@
     "共享内存中的两个 64×16 输入分别填 2 和 3. 每个线程等待提交组结束后核对自己的 32 个累加值均为 96."
   ],
   "prerequisites": [
-    "cute.gmma.ss_64",
+    "cute.arch.gmma_n8",
     "cute.gmma.make_fragment_a",
     "cute.gmma.make_fragment_b",
     "cute.gmma.warpgroup_wait",
@@ -22,7 +22,10 @@
     "cute.tensor.make_smem_ptr",
     "cute.atom.partition_fragment_c",
     "cute.algorithm.gemm",
-    "cute.algorithm.clear"
+    "cute.algorithm.clear",
+    "cute.gmma.major",
+    "cute.atom.c_registers",
+    "cutlass.pipeline.warpgroup_size"
   ],
   "warp_reason": "WGMMA 的协作单位是完整的 128 线程 warpgroup."
 }

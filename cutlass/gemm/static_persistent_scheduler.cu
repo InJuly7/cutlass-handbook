@@ -11,12 +11,14 @@
     "StaticPersistentScheduler": "用调度标签请求静态持久调度，实际调度类型由目标架构选择。"
   },
   "knowledge_points": [
-    "核对 SM100 显式静态与默认持久标签的动态标志，以及 SM90 和 SM100 静态类型的差异。"
+    "Hopper 显式静态持久调度和默认持久调度标签选择同一个静态调度器。"
   ],
   "prerequisites": [
     "cutlass.gemm.persistent_scheduler",
-    "cutlass.gemm.scheduler_is_dynamic",
-    "cutlass.gemm.sm100"
+    "cutlass.gemm.sm90",
+    "cutlass.gemm.streamk_arguments",
+    "cutlass.gemm.work_k_tile_count",
+    "cutlass.gemm.scheduler_grid_shape"
   ],
   "cuda_arch": "sm_90a"
 }
@@ -26,16 +28,11 @@
 
 using Tile = cute::Shape<cute::_128, cute::_128, cute::_64>;
 using Cluster = cute::Shape<cute::_1, cute::_1, cute::_1>;
-using StaticBlackwell = cutlass::gemm::kernel::detail::TileSchedulerSelector<
-    cutlass::gemm::StaticPersistentScheduler, cutlass::arch::Sm100, Tile, Cluster>::Scheduler;
-using DefaultBlackwell = cutlass::gemm::kernel::detail::TileSchedulerSelector<
-    cutlass::gemm::PersistentScheduler, cutlass::arch::Sm100, Tile, Cluster>::Scheduler;
+using DefaultHopper = cutlass::gemm::kernel::detail::TileSchedulerSelector<
+    cutlass::gemm::PersistentScheduler, cutlass::arch::Sm90, Tile, Cluster>::Scheduler;
 using StaticHopper = cutlass::gemm::kernel::detail::TileSchedulerSelector<
     cutlass::gemm::StaticPersistentScheduler, cutlass::arch::Sm90, Tile, Cluster>::Scheduler;
 
 int main() {
-    static_assert(!StaticBlackwell::IsDynamicPersistent);
-    static_assert(DefaultBlackwell::IsDynamicPersistent);
-    static_assert(!StaticHopper::IsDynamicPersistent);
-    static_assert(!std::is_same_v<StaticBlackwell, StaticHopper>);
+    static_assert(std::is_same_v<StaticHopper, DefaultHopper>);
 }

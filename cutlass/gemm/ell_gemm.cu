@@ -26,7 +26,7 @@
     "cutlass.gemm.sync_device",
     "cutlass.gemm.sync_host"
   ],
-  "cuda_arch": "sm_80"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <algorithm>

@@ -50,11 +50,6 @@
   - 行号为 2, 列号为 5. 坐标本身不表示线性偏移.
   - 先修 无
 
-- [ ] [RowMajorVoltaTensorOpMultiplicandCrosswise · 将行列坐标映射到 Volta 乘数的交错地址](row_major_volta_tensor_op_multiplicand_crosswise.cpp)
-  - `RowMajorVoltaTensorOpMultiplicandCrosswise` 将行列坐标映射到 Volta 乘数的交错地址
-  - 验证 64×64 的 FP16 逻辑坐标在 packed 缓冲区内一一映射，同时保留每个四元素向量的连续性。
-  - 先修 [matrix_coord.cpp](matrix_coord.cpp)
-
 - [ ] [RowMajor::LongIndex · 用宽整数保存行主序线性偏移](row_major_long_index.cpp)
   - `RowMajor::LongIndex` 用宽整数保存行主序线性偏移
   - 行和列可以各用 32 位整数，线性元素偏移可超过 32 位。验证带填充行距下的偏移计算。
@@ -462,16 +457,6 @@
   - `TensorView::TensorCoord` 取得该布局或张量视图使用的逻辑坐标类型。
   - 按列主序构造 2×3 视图，用 TensorCoord 指定范围和位置，核对 (1, 2) 写入偏移 5。
   - 先修 [tensor_view.cpp](tensor_view.cpp), [tensor_ref_tensor_coord.cpp](tensor_ref_tensor_coord.cpp), [column_major_tensor_coord.cpp](column_major_tensor_coord.cpp)
-
-- [ ] [VoltaTensorOpMultiplicandCongruous · 把乘数坐标映射到交错共享内存](volta_tensor_op_multiplicand_congruous.cpp)
-  - `VoltaTensorOpMultiplicandCongruous` 将 pitch-linear 的连续轴、跨距轴映射到物理元素偏移。
-  - 对 64×64 的坐标检查完整双射及连续 8 元素的向量访问，核对代表坐标的偏移。
-  - 先修 [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
-
-- [ ] [VoltaTensorOpMultiplicandCrosswise · 把乘数坐标映射到交错共享内存](volta_tensor_op_multiplicand_crosswise.cpp)
-  - `VoltaTensorOpMultiplicandCrosswise` 将 pitch-linear 的连续轴、跨距轴映射到物理元素偏移。
-  - 对 64×64 的坐标检查完整双射及连续 4 元素的向量访问，核对代表坐标的偏移。
-  - 先修 [pitch_linear_coord.cpp](pitch_linear_coord.cpp)
 
 - [ ] [TensorOpMultiplicand64bCrosswise · 把乘数坐标映射到交错共享内存](tensor_op_multiplicand_64b_crosswise.cpp)
   - `TensorOpMultiplicand64bCrosswise` 将 pitch-linear 的连续轴、跨距轴映射到物理元素偏移。

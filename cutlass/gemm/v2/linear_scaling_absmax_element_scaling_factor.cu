@@ -17,7 +17,7 @@
     "cutlass.gemm.v2.linear_scaling_absmax",
     "cutlass.numeric.half_t"
   ],
-  "cuda_arch": "sm_89"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <type_traits>

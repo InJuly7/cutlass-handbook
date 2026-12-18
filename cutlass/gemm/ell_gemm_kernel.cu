@@ -17,7 +17,7 @@
     "cutlass.gemm.ell_gemm",
     "cutlass.gemm.linear_combination_element_output"
   ],
-  "cuda_arch": "sm_80"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <type_traits>

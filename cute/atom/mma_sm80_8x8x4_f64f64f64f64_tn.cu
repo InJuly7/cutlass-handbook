@@ -6,9 +6,9 @@
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
-  "title": "SM80_8x8x4_F64F64F64F64_TN · 8×8×4 FP64 输入和累加",
+  "title": "SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证",
   "primitives": {
-    "SM80_8x8x4_F64F64F64F64_TN": "8×8×4 FP64 输入和累加的设备操作类型，按 TN 排列做矩阵乘加."
+    "SM80_16x8x16_F16F16F16F16_TN": "warp 级 mma.sync，通过类型选择 tile 形状及输入和累加格式。"
   },
   "knowledge_points": [
     "用带小数的 FP64 初始值核对输出低位精度."
@@ -17,9 +17,11 @@
     "cute.atom.a_registers",
     "cute.atom.b_registers",
     "cute.atom.c_registers",
-    "cute.atom.d_registers"
+    "cute.atom.d_registers",
+    "cute.atom.mma_sm80_16x8x4_f32tf32tf32f32_tn"
   ],
-  "cuda_arch": "sm_90a"
+  "cuda_arch": "sm_90a",
+  "continuation_of": "cute.atom.mma_sm80_16x8x4_f32tf32tf32f32_tn"
 }
 */
 #include <cute/arch/mma_sm80.hpp>

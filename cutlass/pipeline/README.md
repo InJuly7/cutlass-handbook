@@ -155,7 +155,7 @@
 
 - [ ] [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](reserved_named_barriers.cpp)
   - `ReservedNamedBarriers` 枚举列出 CUTLASS 各子系统使用的命名屏障以及用户编号的起点.
-  - 核对 TMEM 分配和尾处理选择不同保留编号, 两者都在用户起点之前.
+  - 核对转置和尾处理使用不同保留编号，两者都在用户起点之前。
   - 先修 [named_barrier.cu](named_barrier.cu)
 
 - [ ] [GenericBarrier · 选择 warp 内同步策略传递全局标志](generic_warp_barrier.cu)
@@ -188,12 +188,6 @@
   - NVCC 需要 `-rdc=true` 以链接设备变量.
   - 先修 [synclog_setup.cu](../runtime/synclog_setup.cu)
 
-- [ ] [cutlass::McastDirection · 选择参与同步的行和列](mcast_direction.cu)
-  - `cutlass::McastDirection` 用行、列或二者的并集选择 TMA 多播的同步范围.
-  - 对相同的 cluster 和 CTA 核对行、列及并集对应的到达位掩码, 确认交叉位置只占一位.
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [make_shape.cpp](../../cute/layout/make_shape.cpp)
-
 - [ ] [Pipeline::ThreadCategory · 标记流水线线程的参与角色](tma_thread_category.cu)
   - `Pipeline::ThreadCategory` role 字段区分生产者、消费者、双角色和不参与线程，参数默认角色为 NonParticipant。
   - 分别检查 PipelineTmaAsync 和 PipelineAsync 的线程角色及默认配置。
@@ -223,30 +217,6 @@
   - 普通流水线与事务流水线的空槽都用 ClusterBarrier. 每个流水线槽位各持有一个.
   - CUDA 目标架构 `sm_90a`
   - 先修 [full_barrier.cu](full_barrier.cu)
-
-- [ ] [PipelineTmaTransformAsync · 配置 Blackwell 流水线](pipeline_tma_transform_async.cu)
-  - `PipelineTmaTransformAsync` 在 TMA 生产者和元素转换消费者之间管理共享内存槽，保留事务屏障及处理组形状。
-  - 核对阶段数、事务屏障类型和两个 CTA 的处理组形状。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp), [full_barrier.cu](full_barrier.cu)
-
-- [ ] [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](pipeline_umma_consumer_async.cu)
-  - `PipelineUmmaConsumerAsync` 在普通异步生产者与 UMMA 消费者之间交接共享槽。消费者通过 UMMA 完成通知释放槽位。
-  - 检查该流水线沿用 PipelineAsync 存储，且记录 UMMA 双 CTA 的形状。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_async.cu](pipeline_async.cu), [size.cpp](../../cute/layout/size.cpp)
-
-- [ ] [PipelineTmaUmmaAsync · 配置 Blackwell 流水线](pipeline_tma_umma_async.cu)
-  - `PipelineTmaUmmaAsync` 把 TMA 的事务完成同步给 UMMA 消费者，并按 MMA 使用的 CTA 组释放空槽。
-  - 检查双 CTA 配置的形状与事务屏障，验证循环阶段状态。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [pipeline_tma_async.cu](pipeline_tma_async.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [size.cpp](../../cute/layout/size.cpp), [full_barrier.cu](full_barrier.cu)
-
-- [ ] [PipelineCLCFetchAsync · 配置 Blackwell 流水线](pipeline_clc_fetch_async.cu)
-  - `PipelineCLCFetchAsync` 用事务屏障跟踪 Cluster Launch Control 异步响应，空槽屏障等待读取者释放。
-  - 核对两类共享屏障和循环阶段状态，响应处理可按槽复用。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_state.cu](pipeline_state.cu), [shape.cpp](../../cute/layout/shape.cpp), [cluster_barrier.cu](cluster_barrier.cu), [transaction_barrier.cu](../../cute/arch/transaction_barrier.cu), [empty_barrier.cu](empty_barrier.cu)
 
 - [ ] [arrive_range_inc · 由多个线程分别更新一段到达计数](barrier_arrive_range_inc.cu)
   - `arrive_range_inc` 同步参与线程后，选中的每个线程增加一个不同的全局标记。
@@ -284,24 +254,11 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [producer_commit.cu](producer_commit.cu), [consumer_release.cu](consumer_release.cu)
 
-- [ ] [PipelineUmmaAsync · 给 UMMA 生产者绑定完成通知](pipeline_umma_async.cu)
-  - `PipelineUmmaAsync` 给 UMMA 生产者绑定完成通知
-  - 比较单 CTA 和双 CTA 配置的 Atom 形状. 两者都复用同槽数的异步流水线存储.
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [pipeline_async.cu](pipeline_async.cu), [shape.cpp](../../cute/layout/shape.cpp), [size.cpp](../../cute/layout/size.cpp)
-
 - [ ] [init_barriers · 显式初始化流水线的屏障](init_barriers.cu)
   - `init_barriers` 显式初始化流水线的屏障
   - 先构造对象并关闭自动初始化, 再建立屏障. 完成一次共享槽的生产、消费与归还.
   - CUDA 目标架构 `sm_90a`
   - 先修 [producer_commit.cu](producer_commit.cu), [consumer_release.cu](consumer_release.cu)
-
-- [ ] [init_masks · 延迟构造 UMMA 双 CTA 完成掩码](init_umma_masks.cu)
-  - `init_masks` 延迟构造 UMMA 双 CTA 完成掩码
-  - 关闭构造时的掩码计算, 通过 2×2 集群的 CTA 坐标补齐掩码. 编译双 CTA 的生产者提交通知.
-  - CUDA 目标架构 `sm_100a`
-  - 验证方式为编译生成 PTX.
-  - 先修 [pipeline_umma_async.cu](pipeline_umma_async.cu), [producer_commit.cu](producer_commit.cu)
 
 - [ ] [PipelineTmaStore · 复用环形共享槽并等待 TMA 写回](pipeline_tma_store.cu)
   - `PipelineTmaStore` 复用环形共享槽并等待 TMA 写回
@@ -338,15 +295,3 @@
   - 一个 warp 用公开的 2 个槽构造与流水线一致的游标。检查游标前进 3 次后的槽号和相位。
   - CUDA 目标架构 `sm_90a`
   - 先修 [pipeline_async.cu](pipeline_async.cu), [pipeline_state.cu](pipeline_state.cu)
-
-- [ ] [PipelineUmmaAsync::Stages · 从 UMMA 流水线取得槽数](pipeline_umma_async_stages.cu)
-  - `PipelineUmmaAsync::Stages` 从 UMMA 流水线取得槽数
-  - 用公开的 3 个槽构造与流水线一致的游标。使用编译期断言比较游标类型。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_umma_async.cu](pipeline_umma_async.cu), [pipeline_state.cu](pipeline_state.cu)
-
-- [ ] [PipelineTmaUmmaAsync::Stages · 从 TMA 到 UMMA 的流水线取得槽数](pipeline_tma_umma_async_stages.cu)
-  - `PipelineTmaUmmaAsync::Stages` 从 TMA 到 UMMA 的流水线取得槽数
-  - 用公开的 4 个槽构造与流水线一致的游标。使用编译期断言比较游标类型。
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [pipeline_tma_umma_async.cu](pipeline_tma_umma_async.cu), [pipeline_state.cu](pipeline_state.cu)

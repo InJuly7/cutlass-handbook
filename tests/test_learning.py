@@ -128,6 +128,23 @@ class Learning(unittest.TestCase):
         second.update(continuation_of="first", prerequisites=["first"])
         check_lessons(pair)
 
+    def test_instruction_variants_share_one_primitive(self):
+        term = "MMA_64x248x32_F32E4M3E4M3_SS_TN"
+        matches = list(find(self.root, term))
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches, list(find(self.root, "cute::SM90::GMMA::" + term)))
+        self.assertIn("cute/arch/gmma_n8.cpp", matches[0])
+
+        first = dict(id="first", title="OpA · A", lesson="primitive",
+                     prerequisites=[], primitives={"OpA": "family"}, variants=["OpB"])
+        second = dict(id="second", title="Other · B", lesson="primitive",
+                      prerequisites=["first"], primitives={"Other": "other"})
+        pair = [(first, "first.cpp", "OpA();"), (second, "second.cpp", "OpB(); Other();")]
+        check_lessons(pair)
+        second["prerequisites"] = []
+        with self.assertRaisesRegex(ValueError, "missing prerequisites.*OpA"):
+            check_lessons(pair)
+
     def test_warp_cooperation_requires_reason(self):
         meta = dict(id="first", title="sample · A", lesson="primitive",
                     prerequisites=[], primitives={"sample": "A"})

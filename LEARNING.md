@@ -1,4 +1,4 @@
-# 学习进度 0/1574
+# 学习进度 0/1217
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -166,7 +166,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/51</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/49</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -202,7 +202,6 @@
 - ⬜ [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cpp)
 - ⬜ [raw_pointer_cast · 从张量指针提取底层地址](cute/tensor/raw_pointer_cast.cpp)
 - ⬜ [recast_ptr · 更换指针所解释的元素类型](cute/tensor/recast_ptr.cpp)
-- ⬜ [make_tmem_ptr · 用字地址构造 TMEM 指针](cute/tensor/make_tmem_ptr.cpp)
 - ⬜ [aligned_struct · 为自定义缓冲区声明起始对齐](cute/tensor/aligned_struct.cpp)
 - ⬜ [is_rmem · 核对寄存器张量的地址空间标签](cute/tensor/is_rmem.cpp)
 - ⬜ [is_gmem · 判断视图是否带全局内存标签](cute/tensor/is_gmem.cpp)
@@ -216,7 +215,6 @@
 - ⬜ [unzip_tensor · 把 zip 张量还原为分量视图](cute/tensor/unzip_tensor.cpp)
 - ⬜ [compose · 为布局或张量应用新的索引映射](cute/tensor/compose.cpp)
 - ⬜ [outer_partition · 固定块内坐标并取出各块对应的元素](cute/tensor/outer_partition.cpp)
-- ⬜ [is_tmem · 识别 TMEM 指针和封装它的迭代器](cute/tensor/is_tmem.cpp)
 - ⬜ [subbyte_iterator · 按 4 位元素访问相邻半字节](cute/tensor/subbyte_iterator.cu)
 - ⬜ [make_step · 构造布局的步进控制元组](cute/tensor/make_step.cpp)
 - ⬜ [compact_order · 根据轴排序生成连续步长](cute/tensor/compact_order.cpp)
@@ -250,7 +248,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/132</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/83</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -266,7 +264,7 @@
 - ⬜ [组合 · 按线程配对源、片段和目标](cute/atom/tiled_copy.cpp)
 - ⬜ [组合 · 按原坐标生成列谓词](cute/atom/partition_coords.cpp)
 - ⬜ [组合 · 每组四个值共用一个谓词](cute/atom/vector_copy.cpp)
-- ⬜ [SM80_16x8x16_F16F16F16F16_TN · 识别单个 warp 的乘加指令](cute/atom/sm80_mma.cpp)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync指令家族](cute/atom/sm80_mma.cpp)
 - ⬜ [ARegisters · 每个线程的 A 寄存器](cute/atom/a_registers.cpp)
 - ⬜ [BRegisters · 每个线程的 B 寄存器](cute/atom/b_registers.cpp)
 - ⬜ [CRegisters · 每个线程的 C 寄存器](cute/atom/c_registers.cpp)
@@ -299,14 +297,12 @@
 - ⬜ [make_fragment_C · 由输出视图构造累加片段](cute/atom/make_fragment_c.cpp)
 - ⬜ [get_layoutB_TV · 把线程编号和槽位映射到 B 的偏移](cute/atom/get_layout_b_tv.cpp)
 - ⬜ [get_layoutC_TV · 把线程编号和槽位映射到 C 的偏移](cute/atom/get_layout_c_tv.cpp)
-- ⬜ [SM80_16x8x16_F32F16F16F32_TN · F16 输入与 FP32 累加](cute/atom/sm80_mma_f16_f32.cu)
-- ⬜ [SM80_16x8x16_F32BF16BF16F32_TN · BF16 输入与 FP32 累加](cute/atom/sm80_mma_bf16_f32.cu)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证](cute/atom/sm80_mma_f16_f32.cu)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证](cute/atom/sm80_mma_bf16_f32.cu)
 - ⬜ [SM75_U16x8_LDSM_T · 按转置映射读取四块共享矩阵](cute/atom/ldsm_transpose_x4.cu)
 - ⬜ [partition_shape_A · 预先计算 A 的线程分片形状](cute/atom/partition_shape_a.cpp)
 - ⬜ [partition_shape_B · 按 MMA 计划推导 B 的分片形状](cute/atom/partition_shape_b.cpp)
 - ⬜ [partition_shape_C · 按 MMA 计划推导 C 的分片形状](cute/atom/partition_shape_c.cpp)
-- ⬜ [SM100_TMEM_LOAD_32dp32b1x · 识别 32 数据通道 TMEM 加载的寄存器约定](cute/atom/sm100_tmem_load_32dp32b1x.cpp)
-- ⬜ [make_tmem_copy · 将 TMEM view 分解为复制计划](cute/atom/make_tmem_copy.cpp)
 - ⬜ [DefaultCopy · 用默认复制策略处理动态步长](cute/atom/default_copy.cpp)
 - ⬜ [TiledCopy · 把复制计划表示为具名类型](cute/atom/tiled_copy_type.cpp)
 - ⬜ [TiledCopy::AtomLayoutSrc · 读取原子源布局](cute/atom/tiled_copy_atom_layout_src.cpp)
@@ -320,59 +316,12 @@
 - ⬜ [make_tiled_copy_S · 为新复制原子沿用源分工](cute/atom/make_tiled_copy_s.cpp)
 - ⬜ [make_tiled_copy_D · 为新复制原子沿用目标分工](cute/atom/make_tiled_copy_d.cpp)
 - ⬜ [tile_size_mnk · 读取 TiledMMA 单个轴的 tile 大小](cute/atom/tile_size_mnk.cpp)
-- ⬜ [SM70_8x8x4_F16F16F16F16_NN · 8×8×4 FP16 输入和累加](cute/atom/mma_sm70_8x8x4_f16f16f16f16_nn.cu)
-- ⬜ [SM70_8x8x4_F16F16F16F16_NT · 8×8×4 FP16 输入和累加](cute/atom/mma_sm70_8x8x4_f16f16f16f16_nt.cu)
-- ⬜ [SM70_8x8x4_F16F16F16F16_TN · 8×8×4 FP16 输入和累加](cute/atom/mma_sm70_8x8x4_f16f16f16f16_tn.cu)
-- ⬜ [SM70_8x8x4_F16F16F16F16_TT · 8×8×4 FP16 输入和累加](cute/atom/mma_sm70_8x8x4_f16f16f16f16_tt.cu)
-- ⬜ [SM70_8x8x4_F32F16F16F32_NN · 8×8×4 F16F16 输入与 FP32 累加](cute/atom/mma_sm70_8x8x4_f32f16f16f32_nn.cu)
-- ⬜ [SM70_8x8x4_F32F16F16F32_NT · 8×8×4 F16F16 输入与 FP32 累加](cute/atom/mma_sm70_8x8x4_f32f16f16f32_nt.cu)
-- ⬜ [SM70_8x8x4_F32F16F16F32_TN · 8×8×4 F16F16 输入与 FP32 累加](cute/atom/mma_sm70_8x8x4_f32f16f16f32_tn.cu)
-- ⬜ [SM70_8x8x4_F32F16F16F32_TT · 8×8×4 F16F16 输入与 FP32 累加](cute/atom/mma_sm70_8x8x4_f32f16f16f32_tt.cu)
-- ⬜ [SM75_16x8x8_F32F16F16F32_TN · 16×8×8 F16F16 输入与 FP32 累加](cute/atom/mma_sm75_16x8x8_f32f16f16f32_tn.cu)
-- ⬜ [SM75_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加](cute/atom/mma_sm75_8x8x16_s32s8s8s32_tn.cu)
-- ⬜ [SM80_16x8x128_S32U1U1S32_TN_ANDPOPC · 16×8×128 按位与并计数](cute/atom/mma_sm80_16x8x128_s32u1u1s32_tn_andpopc.cu)
-- ⬜ [SM80_16x8x128_S32U1U1S32_TN_XORPOPC · 16×8×128 异或并计数](cute/atom/mma_sm80_16x8x128_s32u1u1s32_tn_xorpopc.cu)
-- ⬜ [SM80_16x8x16_S32S8S8S32_TN · 16×8×16 S8×S8 整数累加](cute/atom/mma_sm80_16x8x16_s32s8s8s32_tn.cu)
-- ⬜ [SM80_16x8x16_S32S8S8S32_TN_SATURATE · 16×8×16 带饱和的整数累加](cute/atom/mma_sm80_16x8x16_s32s8s8s32_tn_saturate.cu)
-- ⬜ [SM80_16x8x16_S32S8U8S32_TN · 16×8×16 S8×U8 整数累加](cute/atom/mma_sm80_16x8x16_s32s8u8s32_tn.cu)
-- ⬜ [SM80_16x8x16_S32U8S8S32_TN · 16×8×16 U8×S8 整数累加](cute/atom/mma_sm80_16x8x16_s32u8s8s32_tn.cu)
-- ⬜ [SM80_16x8x16_S32U8U8S32_TN · 16×8×16 U8×U8 整数累加](cute/atom/mma_sm80_16x8x16_s32u8u8s32_tn.cu)
-- ⬜ [SM80_16x8x256_S32U1U1S32_TN_ANDPOPC · 16×8×256 按位与并计数](cute/atom/mma_sm80_16x8x256_s32u1u1s32_tn_andpopc.cu)
-- ⬜ [SM80_16x8x256_S32U1U1S32_TN_XORPOPC · 16×8×256 异或并计数](cute/atom/mma_sm80_16x8x256_s32u1u1s32_tn_xorpopc.cu)
-- ⬜ [SM80_16x8x32_S32S4S4S32_TN · 16×8×32 S4×S4 整数累加](cute/atom/mma_sm80_16x8x32_s32s4s4s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32S4U4S32_TN · 16×8×32 S4×U4 整数累加](cute/atom/mma_sm80_16x8x32_s32s4u4s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32S8S8S32_TN · 16×8×32 S8×S8 整数累加](cute/atom/mma_sm80_16x8x32_s32s8s8s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32S8S8S32_TN_SATURATE · 16×8×32 带饱和的整数累加](cute/atom/mma_sm80_16x8x32_s32s8s8s32_tn_saturate.cu)
-- ⬜ [SM80_16x8x32_S32S8U8S32_TN · 16×8×32 S8×U8 整数累加](cute/atom/mma_sm80_16x8x32_s32s8u8s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32U4S4S32_TN · 16×8×32 U4×S4 整数累加](cute/atom/mma_sm80_16x8x32_s32u4s4s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32U4U4S32_TN · 16×8×32 U4×U4 整数累加](cute/atom/mma_sm80_16x8x32_s32u4u4s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32U8S8S32_TN · 16×8×32 U8×S8 整数累加](cute/atom/mma_sm80_16x8x32_s32u8s8s32_tn.cu)
-- ⬜ [SM80_16x8x32_S32U8U8S32_TN · 16×8×32 U8×U8 整数累加](cute/atom/mma_sm80_16x8x32_s32u8u8s32_tn.cu)
-- ⬜ [SM80_16x8x4_F32TF32TF32F32_TN · 16×8×4 TF32TF32 输入与 FP32 累加](cute/atom/mma_sm80_16x8x4_f32tf32tf32f32_tn.cu)
-- ⬜ [SM80_16x8x64_S32S4S4S32_TN · 16×8×64 S4×S4 整数累加](cute/atom/mma_sm80_16x8x64_s32s4s4s32_tn.cu)
-- ⬜ [SM80_16x8x64_S32S4U4S32_TN · 16×8×64 S4×U4 整数累加](cute/atom/mma_sm80_16x8x64_s32s4u4s32_tn.cu)
-- ⬜ [SM80_16x8x64_S32U4S4S32_TN · 16×8×64 U4×S4 整数累加](cute/atom/mma_sm80_16x8x64_s32u4s4s32_tn.cu)
-- ⬜ [SM80_16x8x64_S32U4U4S32_TN · 16×8×64 U4×U4 整数累加](cute/atom/mma_sm80_16x8x64_s32u4u4s32_tn.cu)
-- ⬜ [SM80_16x8x8_F16F16F16F16_TN · 16×8×8 FP16 输入和累加](cute/atom/mma_sm80_16x8x8_f16f16f16f16_tn.cu)
-- ⬜ [SM80_16x8x8_F32BF16BF16F32_TN · 16×8×8 BF16BF16 输入与 FP32 累加](cute/atom/mma_sm80_16x8x8_f32bf16bf16f32_tn.cu)
-- ⬜ [SM80_16x8x8_F32F16F16F32_TN · 16×8×8 F16F16 输入与 FP32 累加](cute/atom/mma_sm80_16x8x8_f32f16f16f32_tn.cu)
-- ⬜ [SM80_16x8x8_F32TF32TF32F32_TN · 16×8×8 TF32TF32 输入与 FP32 累加](cute/atom/mma_sm80_16x8x8_f32tf32tf32f32_tn.cu)
-- ⬜ [SM80_8x8x128_S32U1U1S32_TN_ANDPOPC · 8×8×128 按位与并计数](cute/atom/mma_sm80_8x8x128_s32u1u1s32_tn_andpopc.cu)
-- ⬜ [SM80_8x8x128_S32U1U1S32_TN_XORPOPC · 8×8×128 异或并计数](cute/atom/mma_sm80_8x8x128_s32u1u1s32_tn_xorpopc.cu)
-- ⬜ [SM80_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加](cute/atom/mma_sm80_8x8x16_s32s8s8s32_tn.cu)
-- ⬜ [SM80_8x8x16_S32S8S8S32_TN_SATURATE · 8×8×16 带饱和的整数累加](cute/atom/mma_sm80_8x8x16_s32s8s8s32_tn_saturate.cu)
-- ⬜ [SM80_8x8x16_S32S8U8S32_TN · 8×8×16 S8×U8 整数累加](cute/atom/mma_sm80_8x8x16_s32s8u8s32_tn.cu)
-- ⬜ [SM80_8x8x16_S32U8S8S32_TN · 8×8×16 U8×S8 整数累加](cute/atom/mma_sm80_8x8x16_s32u8s8s32_tn.cu)
-- ⬜ [SM80_8x8x16_S32U8U8S32_TN · 8×8×16 U8×U8 整数累加](cute/atom/mma_sm80_8x8x16_s32u8u8s32_tn.cu)
-- ⬜ [SM80_8x8x32_S32S4S4S32_TN · 8×8×32 S4×S4 整数累加](cute/atom/mma_sm80_8x8x32_s32s4s4s32_tn.cu)
-- ⬜ [SM80_8x8x32_S32S4U4S32_TN · 8×8×32 S4×U4 整数累加](cute/atom/mma_sm80_8x8x32_s32s4u4s32_tn.cu)
-- ⬜ [SM80_8x8x32_S32U4S4S32_TN · 8×8×32 U4×S4 整数累加](cute/atom/mma_sm80_8x8x32_s32u4s4s32_tn.cu)
-- ⬜ [SM80_8x8x32_S32U4U4S32_TN · 8×8×32 U4×U4 整数累加](cute/atom/mma_sm80_8x8x32_s32u4u4s32_tn.cu)
-- ⬜ [SM80_8x8x4_F64F64F64F64_TN · 8×8×4 FP64 输入和累加](cute/atom/mma_sm80_8x8x4_f64f64f64f64_tn.cu)
-- ⬜ [SM89_16x8x32_F32E4M3E4M3F32_TN · 16×8×32 E4M3×E4M3 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e4m3e4m3f32_tn.cu)
-- ⬜ [SM89_16x8x32_F32E4M3E5M2F32_TN · 16×8×32 E4M3×E5M2 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e4m3e5m2f32_tn.cu)
-- ⬜ [SM89_16x8x32_F32E5M2E4M3F32_TN · 16×8×32 E5M2×E4M3 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e5m2e4m3f32_tn.cu)
-- ⬜ [SM89_16x8x32_F32E5M2E5M2F32_TN · 16×8×32 E5M2×E5M2 与 FP32 累加](cute/atom/mma_sm89_16x8x32_f32e5m2e5m2f32_tn.cu)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证](cute/atom/mma_sm75_8x8x16_s32s8s8s32_tn.cu)
+- ⬜ [SM80_16x8x128_S32U1U1S32_TN_ANDPOPC · warp 级按位与及计数 mma.sync指令家族](cute/atom/mma_sm80_16x8x128_s32u1u1s32_tn_andpopc.cu)
+- ⬜ [SM80_16x8x16_S32S8S8S32_TN_SATURATE · warp 级饱和累加 mma.sync指令家族](cute/atom/mma_sm80_16x8x16_s32s8s8s32_tn_saturate.cu)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证](cute/atom/mma_sm80_16x8x4_f32tf32tf32f32_tn.cu)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证](cute/atom/mma_sm80_8x8x4_f64f64f64f64_tn.cu)
+- ⬜ [SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证](cute/atom/mma_sm89_16x8x32_f32e4m3e4m3f32_tn.cu)
 - ⬜ [make_cotiled_copy · 从内存偏移反推复制原子的线程位置](cute/atom/make_cotiled_copy.cpp)
 - ⬜ [make_tiled_copy_C_atom · 从 MMA 的 C 布局构造最小复制 tile](cute/atom/make_tiled_copy_c_atom.cpp)
 - ⬜ [get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局](cute/atom/get_thr_layout_vmnk.cpp)
@@ -389,7 +338,7 @@
 
 </details>
 
-<details><summary>cute/arch · 内存指令与描述符 · 0/124</summary>
+<details><summary>cute/arch · 内存指令与描述符 · 0/53</summary>
 
 [主题说明](cute/arch/README.md)
 
@@ -415,12 +364,10 @@
 - ⬜ [with · 绑定加载完成屏障](cute/arch/with.cu)
 - ⬜ [组合 · 一个 warp 协同完成 TMA 往返复制](cute/arch/tma_roundtrip.cu)
 - ⬜ [ScaleOut · 是否使用旧的累加值](cute/arch/scale_out.cpp)
-- ⬜ [MMA_64x8x32_F32E4M3E4M3_SS_TN · 每线程的累加器数量](cute/arch/gmma_n8.cpp)
-- ⬜ [MMA_64x64x32_F32E4M3E4M3_SS_TN · 每线程的累加器数量](cute/arch/gmma_n64.cpp)
+- ⬜ [MMA_64x8x32_F32E4M3E4M3_SS_TN · WGMMA 共享内存 A、B指令家族](cute/arch/gmma_n8.cpp)
 - ⬜ [fma · 验证寄存器展开后的签名](cute/arch/gmma_fma.cpp)
 - ⬜ [float_e4m3_t · FP8 元素宽度](cute/arch/float_e4m3.cpp)
 - ⬜ [LayoutType · 共享内存布局的编码](cute/arch/layout_type.cpp)
-- ⬜ [UMMA::LayoutType · 编码 Blackwell 共享布局](cute/arch/umma_layout_type.cpp)
 - ⬜ [GmmaDescriptor · 字节偏移的编码单位](cute/arch/gmma_descriptor.cpp)
 - ⬜ [Layout_K_INTER_Atom · K 连续的 16 字节基本布局](cute/arch/layout_k_inter_atom.cpp)
 - ⬜ [Layout_K_SW32_Atom · K 连续的 32 字节基本布局](cute/arch/layout_k_sw32_atom.cpp)
@@ -434,89 +381,20 @@
 - ⬜ [cp_async_zfill · 按谓词加载或清零一个向量](cute/arch/cutlass_cp_async_zfill.cu)
 - ⬜ [cpasync_barrier_arrive · 把异步复制完成接到 mbarrier](cute/arch/cpasync_barrier_arrive.cu)
 - ⬜ [cpasync_barrier_arrive_noinc · 用已登记的到达等待异步复制](cute/arch/cpasync_barrier_arrive_noinc.cu)
-- ⬜ [umma_arrive · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive.cu)
-- ⬜ [umma_arrive_multicast · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive_multicast.cu)
-- ⬜ [umma_arrive_multicast_2x1SM · 把 UMMA 完成连接到屏障](cute/arch/umma_arrive_multicast_2x1sm.cu)
-- ⬜ [fence_view_async_tmem_load · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_load.cu)
-- ⬜ [fence_view_async_tmem_store · 等待 TMEM 传输完成](cute/arch/fence_view_async_tmem_store.cu)
 - ⬜ [cutlass::arch::cp_async_fence · 提交本线程发出的异步复制](cute/arch/cutlass_cp_async_fence.cu)
 - ⬜ [cutlass::arch::cp_async_wait · 等待本线程的异步复制组](cute/arch/cutlass_cp_async_wait.cu)
 - ⬜ [cutlass::arch::cp_async · 按谓词从全局内存异步复制到共享内存](cute/arch/cutlass_cp_async.cu)
-- ⬜ [Allocator1Sm · 分配和释放 1 SM 的 TMEM 列](cute/arch/tmem_allocator_1sm.cu)
-- ⬜ [tile_to_mma_shape · 由 UMMA 分片形状构造共享内存布局](cute/arch/tile_to_mma_shape.cpp)
-- ⬜ [umma_arrive_multicast_no_elect · 提交单 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_no_elect.cu)
-- ⬜ [umma_arrive_multicast_2x1SM_no_elect · 提交双 CTA 的 UMMA 完成到达](cute/arch/umma_arrive_multicast_2x1sm_no_elect.cu)
-- ⬜ [umma_arrive_2x1SM_sm0 · 向双 CTA 组的偶数 rank 屏障报到](cute/arch/umma_arrive_2x1sm_sm0.cu)
-- ⬜ [cute::UMMA::Major · 选择 UMMA 操作数的连续轴](cute/arch/umma_major.cpp)
-- ⬜ [SM100_MMA_F16BF16_SS · 提交共享内存操作数的 BF16 MMA](cute/arch/sm100_mma_f16bf16_ss.cu)
 - ⬜ [complete_transaction · 扣减屏障等待的事务字节数](cute/arch/complete_transaction.cu)
 - ⬜ [initialize_barrier · 初始化原始共享内存屏障](cute/arch/initialize_barrier.cu)
 - ⬜ [arrive_barrier · 报告一次线程到达](cute/arch/arrive_barrier.cu)
 - ⬜ [wait_barrier · 等待指定奇偶相位完成](cute/arch/wait_barrier.cu)
 - ⬜ [set_barrier_transaction_bytes · 增加待完成字节数并报告到达](cute/arch/set_barrier_transaction_bytes.cu)
 - ⬜ [cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符](cute/arch/descriptor_iterator.cpp)
-- ⬜ [SM100_TMEM_LOAD_16dp256b16x · 16 条数据通道、256 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b16x.cu)
-- ⬜ [SM100_TMEM_LOAD_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b1x.cu)
-- ⬜ [SM100_TMEM_LOAD_16dp256b2x · 16 条数据通道、256 位模式、重复 2 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b2x.cu)
-- ⬜ [SM100_TMEM_LOAD_16dp256b8x · 16 条数据通道、256 位模式、重复 8 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp256b8x.cu)
-- ⬜ [SM100_TMEM_LOAD_16dp32b16x · 16 条数据通道、32 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp32b16x.cu)
-- ⬜ [SM100_TMEM_LOAD_16dp32b32x · 16 条数据通道、32 位模式、重复 32 次的 TMEM 加载](cute/arch/sm100_tmem_load_16dp32b32x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b128x · 32 条数据通道、32 位模式、重复 128 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b128x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b16x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b2x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b32x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b4x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b64x · 32 条数据通道、32 位模式、重复 64 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b64x.cu)
-- ⬜ [SM100_TMEM_LOAD_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 加载](cute/arch/sm100_tmem_load_32dp32b8x.cu)
-- ⬜ [SM100_TMEM_LOAD_STAT_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 加载并规约](cute/arch/sm100_tmem_load_stat_32dp32b32x.cu)
-- ⬜ [SM100_TMEM_STORE_16dp128b16x · 16 条数据通道、128 位模式、重复 16 次的 TMEM 存储](cute/arch/sm100_tmem_store_16dp128b16x.cu)
-- ⬜ [SM100_TMEM_STORE_16dp256b1x · 16 条数据通道、256 位模式、重复 1 次的 TMEM 存储](cute/arch/sm100_tmem_store_16dp256b1x.cu)
-- ⬜ [SM100_TMEM_STORE_16dp256b4x · 16 条数据通道、256 位模式、重复 4 次的 TMEM 存储](cute/arch/sm100_tmem_store_16dp256b4x.cu)
-- ⬜ [SM100_TMEM_STORE_32dp32b16x · 32 条数据通道、32 位模式、重复 16 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b16x.cu)
-- ⬜ [SM100_TMEM_STORE_32dp32b1x · 32 条数据通道、32 位模式、重复 1 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b1x.cu)
-- ⬜ [SM100_TMEM_STORE_32dp32b2x · 32 条数据通道、32 位模式、重复 2 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b2x.cu)
-- ⬜ [SM100_TMEM_STORE_32dp32b32x · 32 条数据通道、32 位模式、重复 32 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b32x.cu)
-- ⬜ [SM100_TMEM_STORE_32dp32b4x · 32 条数据通道、32 位模式、重复 4 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b4x.cu)
-- ⬜ [SM100_TMEM_STORE_32dp32b8x · 32 条数据通道、32 位模式、重复 8 次的 TMEM 存储](cute/arch/sm100_tmem_store_32dp32b8x.cu)
-- ⬜ [SM100_UTCCP_128dp256bit_1cta · 1 CTA 共享内存到 TMEM 搬运](cute/arch/sm100_utccp_128dp256bit_1cta.cu)
-- ⬜ [SM100_UTCCP_4x32dp128bit_1cta · 1 CTA 共享内存到 TMEM 搬运](cute/arch/sm100_utccp_4x32dp128bit_1cta.cu)
-- ⬜ [SM100_UTCCP_4x32dp128bit_2cta · 2 CTA 共享内存到 TMEM 搬运](cute/arch/sm100_utccp_4x32dp128bit_2cta.cu)
-- ⬜ [SM100_MMA_F16BF16_2x1SM_SS · 2 CTA BF16 UMMA](cute/arch/sm100_mma_f16bf16_2x1sm_ss.cu)
-- ⬜ [SM100_MMA_F16BF16_2x1SM_TS · 2 CTA BF16 UMMA](cute/arch/sm100_mma_f16bf16_2x1sm_ts.cu)
-- ⬜ [SM100_MMA_F16BF16_TS · 1 CTA BF16 UMMA](cute/arch/sm100_mma_f16bf16_ts.cu)
-- ⬜ [SM100_MMA_F8F6F4_2x1SM_SS · 2 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_2x1sm_ss.cu)
-- ⬜ [SM100_MMA_F8F6F4_2x1SM_TS · 2 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_2x1sm_ts.cu)
-- ⬜ [SM100_MMA_F8F6F4_SS · 1 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_ss.cu)
-- ⬜ [SM100_MMA_F8F6F4_TS · 1 CTA FP8 UMMA](cute/arch/sm100_mma_f8f6f4_ts.cu)
-- ⬜ [SM100_MMA_MXF4_SS · 1 CTA 块缩放 FP4 UMMA](cute/arch/sm100_mma_mxf4_ss.cu)
-- ⬜ [SM100_MMA_TF32_TS · 1 CTA TF32 UMMA](cute/arch/sm100_mma_tf32_ts.cu)
-- ⬜ [SM120_16x8x32_TN · 密集 16×8×32 MMA](cute/arch/sm120_16x8x32_tn.cu)
-- ⬜ [SM120_16x8x32_TN_VS · 密集 块缩放 16×8×32 MMA](cute/arch/sm120_16x8x32_tn_vs.cu)
-- ⬜ [SM120_16x8x64_TN_VS · 密集 块缩放 16×8×64 MMA](cute/arch/sm120_16x8x64_tn_vs.cu)
-- ⬜ [MMA_Traits::SFVecSize · 读取块缩放乘加的尺度粒度](cute/arch/mma_traits_sf_vec_size.cu)
-- ⬜ [SM120_SPARSE_16x8x128_TN_VS · 结构化稀疏 块缩放 16×8×128 MMA](cute/arch/sm120_sparse_16x8x128_tn_vs.cu)
-- ⬜ [SM120_SPARSE_16x8x64_TN · 结构化稀疏 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn.cu)
-- ⬜ [SM120_SPARSE_16x8x64_TN_VS · 结构化稀疏 块缩放 16×8×64 MMA](cute/arch/sm120_sparse_16x8x64_tn_vs.cu)
 - ⬜ [SM75_U32x1_LDSM_N · 按行映射加载 1 个共享内存矩阵](cute/arch/sm75_u32x1_ldsm_n.cu)
 - ⬜ [SM75_U16x2_LDSM_T · 按转置映射加载 1 个共享内存矩阵](cute/arch/sm75_u16x2_ldsm_t.cu)
 - ⬜ [SM75_U32x2_LDSM_N · 按行映射加载 2 个共享内存矩阵](cute/arch/sm75_u32x2_ldsm_n.cu)
 - ⬜ [SM75_U16x4_LDSM_T · 按转置映射加载 2 个共享内存矩阵](cute/arch/sm75_u16x4_ldsm_t.cu)
 - ⬜ [SM80_CP_ASYNC_CACHEALWAYS_ZFILL · 在缓存全层级的异步加载中补零](cute/arch/cp_async_cachealways_zfill.cu)
-- ⬜ [cute::UMMA::ScaleIn · 指定 UMMA 输入的正负号](cute/arch/umma_scale_in.cpp)
-- ⬜ [cute::UMMA::Saturate · 指定 UMMA 整数累加的饱和开关](cute/arch/umma_saturate.cpp)
-- ⬜ [SmemDescriptor · 描述 UMMA 共享内存矩阵](cute/arch/umma_smem_descriptor.cpp)
-- ⬜ [UMMA::smem_desc · 标记 UMMA 共享内存操作数的连续轴](cute/arch/umma_smem_desc_tag.cpp)
-- ⬜ [UMMA::tmem_frg_1sm · 构造单 SM 的 Tensor Memory 片段类型](cute/arch/umma_tmem_frg_1sm.cpp)
-- ⬜ [UMMA::TmemAllocMode · 为 Tensor Memory 片段选择分配模式](cute/arch/umma_tmem_alloc_mode.cpp)
-- ⬜ [UMMA::tmem_frg_base · 识别 Tensor Memory 片段类型](cute/arch/umma_tmem_frg_base.cpp)
-- ⬜ [InstrDescriptor · 存放 UMMA 指令的 32 位配置](cute/arch/umma_instr_descriptor.cpp)
-- ⬜ [InstrDescriptorBlockScaled · 存放含缩放因子配置的 UMMA 指令描述符](cute/arch/umma_instr_descriptor_block_scaled.cpp)
-- ⬜ [make_instr_desc · 构造普通 UMMA 指令描述符](cute/arch/make_instr_desc.cpp)
-- ⬜ [make_instr_desc_block_scaled · 构造块缩放 UMMA 指令描述符](cute/arch/make_instr_desc_block_scaled.cpp)
-- ⬜ [make_runtime_instr_desc · 将指令配置放入运行时操作数](cute/arch/make_runtime_instr_desc.cpp)
-- ⬜ [make_runtime_instr_desc_block_scaled · 从缩放 TMEM 地址补入运行时缩放 ID](cute/arch/make_runtime_instr_desc_block_scaled.cpp)
-- ⬜ [Sm100TmemCapacityColumns · 读取 SM100 TMEM 的列容量](cute/arch/sm100_tmem_capacity_columns.cpp)
-- ⬜ [make_umma_desc · 从共享张量布局计算 UMMA 描述符](cute/arch/make_umma_desc.cu)
 
 </details>
 
@@ -555,7 +433,7 @@
 
 </details>
 
-<details><summary>cute/tma · TMA 描述符与分片 · 0/43</summary>
+<details><summary>cute/tma · TMA 描述符与分片 · 0/34</summary>
 
 [主题说明](cute/tma/README.md)
 
@@ -580,16 +458,9 @@
 - ⬜ [make_tma_copy_B_sm90 · 从 MNK 构造 B 操作数的 TMA 计划](cute/tma/make_tma_copy_b_sm90.cu)
 - ⬜ [make_tma_copy_C_sm90 · 为 C/D 矩阵建立二维 TMA 计划](cute/tma/make_tma_copy_c_sm90.cu)
 - ⬜ [create_tma_multicast_mask · 从 CTA 布局计算 TMA 多播位掩码](cute/tma/create_tma_multicast_mask.cpp)
-- ⬜ [CacheHintSm100 · 选择 SM100 TMA 的 L2 驱逐提示](cute/tma/cache_hint_sm100.cpp)
 - ⬜ [SM90_BULK_COPY_G2S · 按字节传输连续的全局内存区间](cute/tma/bulk_copy_g2s.cu)
 - ⬜ [SM90_BULK_COPY_S2G · 把共享内存的一段连续字节写回全局内存](cute/tma/bulk_copy_s2g.cu)
 - ⬜ [cute::prefetch · 用复制原子预取 TMA 源数据](cute/tma/prefetch.cu)
-- ⬜ [SM100_TMA_2SM_LOAD · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load.cu)
-- ⬜ [SM100_TMA_2SM_LOAD_2D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_2d.cu)
-- ⬜ [SM100_TMA_2SM_LOAD_3D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_3d.cu)
-- ⬜ [SM100_TMA_2SM_LOAD_4D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_4d.cu)
-- ⬜ [SM100_TMA_2SM_LOAD_5D · 普通双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_5d.cu)
-- ⬜ [SM100_TMA_2SM_LOAD_MULTICAST · 多播双 CTA TMA 加载](cute/tma/sm100_tma_2sm_load_multicast.cu)
 - ⬜ [SM90_TMA_LOAD_4D · 加载 4 维张量的一块](cute/tma/load_4d.cu)
 - ⬜ [SM90_TMA_LOAD_5D · 加载 5 维张量的一块](cute/tma/load_5d.cu)
 - ⬜ [SM90_TMA_REDUCE_ADD · 按坐标参数个数选择张量累加指令](cute/tma/reduce_add.cu)
@@ -600,12 +471,10 @@
 - ⬜ [tma_descriptor_replace_dims_strides_in_shared_mem · 替换共享描述符的形状和字节步长](cute/tma/descriptor_replace_shape_stride.cu)
 - ⬜ [SM90_TMA_LOAD_IM2COL · 以 im2col 坐标读取通道块](cute/tma/load_im2col.cu)
 - ⬜ [SM90_TMA_STORE_IM2COL · 以 im2col 坐标写回通道块](cute/tma/store_im2col.cu)
-- ⬜ [make_tma_atom_A_sm100 · 按 Blackwell MMA 的 A 分片构造 TMA atom](cute/tma/make_tma_atom_a_sm100.cu)
-- ⬜ [make_tma_atom_B_sm100 · 按 Blackwell MMA 的 B 分片构造 TMA atom](cute/tma/make_tma_atom_b_sm100.cu)
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/94</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/91</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -618,7 +487,6 @@
 - ⬜ [FastDivmod · 把线性编号拆成商和余数](cutlass/layout/fast_divmod.cpp)
 - ⬜ [TensorRef · 把指针与矩阵布局一起传递](cutlass/layout/tensor_ref.cpp)
 - ⬜ [MatrixCoord · 保存矩阵的行列坐标](cutlass/layout/matrix_coord.cpp)
-- ⬜ [RowMajorVoltaTensorOpMultiplicandCrosswise · 将行列坐标映射到 Volta 乘数的交错地址](cutlass/layout/row_major_volta_tensor_op_multiplicand_crosswise.cpp)
 - ⬜ [RowMajor::LongIndex · 用宽整数保存行主序线性偏移](cutlass/layout/row_major_long_index.cpp)
 - ⬜ [Coord::LongIndex · 从 stride 坐标取得宽偏移类型](cutlass/layout/coord_long_index.cpp)
 - ⬜ [TensorRef::LongIndex · 从张量引用读取布局的宽偏移类型](cutlass/layout/tensor_ref_long_index.cpp)
@@ -700,8 +568,6 @@
 - ⬜ [PackedVectorLayout::TensorCoord · 读取逻辑坐标类型](cutlass/layout/packed_vector_layout_tensor_coord.cpp)
 - ⬜ [TensorRef::TensorCoord · 读取逻辑坐标类型](cutlass/layout/tensor_ref_tensor_coord.cpp)
 - ⬜ [TensorView::TensorCoord · 读取逻辑坐标类型](cutlass/layout/tensor_view_tensor_coord.cpp)
-- ⬜ [VoltaTensorOpMultiplicandCongruous · 把乘数坐标映射到交错共享内存](cutlass/layout/volta_tensor_op_multiplicand_congruous.cpp)
-- ⬜ [VoltaTensorOpMultiplicandCrosswise · 把乘数坐标映射到交错共享内存](cutlass/layout/volta_tensor_op_multiplicand_crosswise.cpp)
 - ⬜ [TensorOpMultiplicand64bCrosswise · 把乘数坐标映射到交错共享内存](cutlass/layout/tensor_op_multiplicand_64b_crosswise.cpp)
 
 </details>
@@ -737,7 +603,7 @@
 
 </details>
 
-<details><summary>cutlass/arch · 架构专用指令 · 0/9</summary>
+<details><summary>cutlass/arch · 架构专用指令 · 0/4</summary>
 
 [主题说明](cutlass/arch/README.md)
 
@@ -745,11 +611,6 @@
 - ⬜ [cutlass::arch::global_load · 按谓词读取全局内存](cutlass/arch/global_load.cu)
 - ⬜ [cutlass::arch::global_store · 按谓词写入全局内存](cutlass/arch/global_store.cu)
 - ⬜ [BlockStripedReduce · 对全局数组执行条带式原子累加](cutlass/arch/block_striped_reduce.cu)
-- ⬜ [Sm60 · 标记 compute capability 6.0](cutlass/arch/sm60_arch_tag.cpp)
-- ⬜ [Sm70 · 标记 compute capability 7.0](cutlass/arch/sm70_arch_tag.cpp)
-- ⬜ [Sm50 · 标记 compute capability 5.0](cutlass/arch/sm50_arch_tag.cpp)
-- ⬜ [Sm89 · 标记 compute capability 8.9](cutlass/arch/sm89_arch_tag.cpp)
-- ⬜ [Sm107 · 标记 compute capability 10.7](cutlass/arch/sm107_arch_tag.cpp)
 
 </details>
 
@@ -798,7 +659,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/61</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/52</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -836,43 +697,32 @@
 - ⬜ [ClusterBarrier::try_wait · 探测共享屏障的相位是否已结束](cutlass/pipeline/cluster_barrier_try_wait.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive · 记录命名屏障到达事件](cutlass/pipeline/synclog_named_barrier_arrive.cu)
 - ⬜ [cutlass::arch::synclog_emit_named_barrier_arrive_and_wait · 记录命名屏障到达并等待事件](cutlass/pipeline/synclog_named_barrier_arrive_and_wait.cu)
-- ⬜ [cutlass::McastDirection · 选择参与同步的行和列](cutlass/pipeline/mcast_direction.cu)
 - ⬜ [Pipeline::ThreadCategory · 标记流水线线程的参与角色](cutlass/pipeline/tma_thread_category.cu)
 - ⬜ [PipelineTransactionAsync · 验证生产者到达与事务字节计数](cutlass/pipeline/pipeline_transaction_async.cu)
 - ⬜ [producer_expect_transaction · 验证生产者到达与事务字节计数](cutlass/pipeline/producer_expect_transaction.cu)
 - ⬜ [FullBarrier · 识别流水线满槽屏障](cutlass/pipeline/full_barrier.cu)
 - ⬜ [EmptyBarrier · 识别流水线空槽屏障](cutlass/pipeline/empty_barrier.cu)
-- ⬜ [PipelineTmaTransformAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_transform_async.cu)
-- ⬜ [PipelineUmmaConsumerAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_umma_consumer_async.cu)
-- ⬜ [PipelineTmaUmmaAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_tma_umma_async.cu)
-- ⬜ [PipelineCLCFetchAsync · 配置 Blackwell 流水线](cutlass/pipeline/pipeline_clc_fetch_async.cu)
 - ⬜ [arrive_range_inc · 由多个线程分别更新一段到达计数](cutlass/pipeline/barrier_arrive_range_inc.cu)
 - ⬜ [ProducerToken · 用令牌传递生产者试等结果](cutlass/pipeline/producer_token.cu)
 - ⬜ [producer_try_acquire · 试等流水线空槽](cutlass/pipeline/producer_try_acquire.cu)
 - ⬜ [ProducerBarrierType · 查询生产者屏障的底层字类型](cutlass/pipeline/producer_barrier_type.cu)
 - ⬜ [ConsumerBarrierType · 查询消费者用于归还空槽的屏障字类型](cutlass/pipeline/consumer_barrier_type.cu)
 - ⬜ [PipelineEmpty · 在共用代码中使用零槽流水线](cutlass/pipeline/pipeline_empty.cu)
-- ⬜ [PipelineUmmaAsync · 给 UMMA 生产者绑定完成通知](cutlass/pipeline/pipeline_umma_async.cu)
 - ⬜ [init_barriers · 显式初始化流水线的屏障](cutlass/pipeline/init_barriers.cu)
-- ⬜ [init_masks · 延迟构造 UMMA 双 CTA 完成掩码](cutlass/pipeline/init_umma_masks.cu)
 - ⬜ [PipelineTmaStore · 复用环形共享槽并等待 TMA 写回](cutlass/pipeline/pipeline_tma_store.cu)
 - ⬜ [SequenceDepth · 读取有序流水线的循环槽深度](cutlass/pipeline/ordered_sequence_depth.cu)
 - ⬜ [SequenceLength · 读取接力顺序中的组数](cutlass/pipeline/ordered_sequence_length.cu)
 - ⬜ [OrderedSequenceBarrierSharedStorage · 读取有序流水线的屏障存储形状](cutlass/pipeline/ordered_sequence_shared_storage.cu)
 - ⬜ [PipelineTmaAsync::Stages · 从 Hopper TMA 流水线取得槽数](cutlass/pipeline/pipeline_tma_async_stages.cu)
 - ⬜ [PipelineAsync::Stages · 从异步流水线取得槽数](cutlass/pipeline/pipeline_async_stages.cu)
-- ⬜ [PipelineUmmaAsync::Stages · 从 UMMA 流水线取得槽数](cutlass/pipeline/pipeline_umma_async_stages.cu)
-- ⬜ [PipelineTmaUmmaAsync::Stages · 从 TMA 到 UMMA 的流水线取得槽数](cutlass/pipeline/pipeline_tma_umma_async_stages.cu)
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/111</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/27</summary>
 
 [主题说明](cute/gmma/README.md)
 
 - ⬜ [GMMA::Major · 选择输入连续方向](cute/gmma/major.cpp)
-- ⬜ [SM90_64x64x16_F32F16F16_SS · 核算共享内存输入的累加器数量](cute/gmma/ss_64.cpp)
-- ⬜ [SM90_64x192x16_F32F16F16_SS · 核算共享内存输入的累加器数量](cute/gmma/ss_192.cpp)
 - ⬜ [ss_op_selector · 根据静态块形状选择指令](cute/gmma/ss_op_selector.cpp)
 - ⬜ [SM90_U32x4_STSM_N · 非转置写入共享内存](cute/gmma/stsm.cu)
 - ⬜ [SM90_U32x2_STSM_N · 非转置写入共享内存](cute/gmma/stsm_x2.cu)
@@ -888,92 +738,10 @@
 - ⬜ [warpgroup_reg_alloc · 增加每线程的寄存器预算](cute/gmma/warpgroup_reg_alloc.cu)
 - ⬜ [warpgroup_reg_dealloc · 减少每线程的寄存器预算](cute/gmma/warpgroup_reg_dealloc.cu)
 - ⬜ [warpgroup_fence_operand · 约束编译器对累加值的排序](cute/gmma/warpgroup_fence_operand.cu)
-- ⬜ [SM90_64x64x16_F16F16F16_SS · 半精度输出的寄存器打包](cute/gmma/ss_half.cpp)
-- ⬜ [MMA_64x64x16_F32BF16BF16_SS · BF16 从两个共享内存描述符读取](cute/gmma/ss_bf16.cpp)
-- ⬜ [MMA_64x8x8_F32TF32TF32_RS_TN · TF32 从寄存器 A 和共享内存 B 读取](cute/gmma/rs_tf32.cpp)
+- ⬜ [MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B指令家族](cute/gmma/rs_tf32.cpp)
 - ⬜ [as_position_independent_swizzle_tensor · 把共享指针的重排移到张量布局](cute/gmma/as_position_independent_swizzle_tensor.cu)
-- ⬜ [MMA_64x8x16_F32BF16BF16_SS · 64×8×16 BF16 与 FP32 累加](cute/gmma/mma_64x8x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x8x32_F32E4M3E4M3_RS_TN · 64×8×32 E4M3 与 FP32 累加](cute/gmma/mma_64x8x32_f32e4m3e4m3_rs_tn.cu)
-- ⬜ [MMA_64x16x32_F32E4M3E4M3_SS_TN · 64×16×32 E4M3 与 FP32 累加](cute/gmma/mma_64x16x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x16x16_F32F16F16_RS · 64×16×16 FP16 与 FP32 累加](cute/gmma/mma_64x16x16_f32f16f16_rs.cu)
-- ⬜ [MMA_64x16x16_F32F16F16_SS · 64×16×16 FP16 与 FP32 累加](cute/gmma/mma_64x16x16_f32f16f16_ss.cu)
-- ⬜ [MMA_64x16x8_F32TF32TF32_RS_TN · 64×16×8 TF32 与 FP32 累加](cute/gmma/mma_64x16x8_f32tf32tf32_rs_tn.cu)
-- ⬜ [MMA_64x16x16_F32BF16BF16_SS · 64×16×16 BF16 与 FP32 累加](cute/gmma/mma_64x16x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x24x16_F32BF16BF16_SS · 64×24×16 BF16 与 FP32 累加](cute/gmma/mma_64x24x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x32x16_F32BF16BF16_SS · 64×32×16 BF16 与 FP32 累加](cute/gmma/mma_64x32x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x40x16_F32BF16BF16_SS · 64×40×16 BF16 与 FP32 累加](cute/gmma/mma_64x40x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x48x16_F32BF16BF16_SS · 64×48×16 BF16 与 FP32 累加](cute/gmma/mma_64x48x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x56x16_F32BF16BF16_SS · 64×56×16 BF16 与 FP32 累加](cute/gmma/mma_64x56x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x72x16_F32BF16BF16_SS · 64×72×16 BF16 与 FP32 累加](cute/gmma/mma_64x72x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x80x16_F32BF16BF16_SS · 64×80×16 BF16 与 FP32 累加](cute/gmma/mma_64x80x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x88x16_F32BF16BF16_SS · 64×88×16 BF16 与 FP32 累加](cute/gmma/mma_64x88x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x96x16_F32BF16BF16_SS · 64×96×16 BF16 与 FP32 累加](cute/gmma/mma_64x96x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x104x16_F32BF16BF16_SS · 64×104×16 BF16 与 FP32 累加](cute/gmma/mma_64x104x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x112x16_F32BF16BF16_SS · 64×112×16 BF16 与 FP32 累加](cute/gmma/mma_64x112x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x120x16_F32BF16BF16_SS · 64×120×16 BF16 与 FP32 累加](cute/gmma/mma_64x120x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x128x16_F32BF16BF16_SS · 64×128×16 BF16 与 FP32 累加](cute/gmma/mma_64x128x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x136x16_F32BF16BF16_SS · 64×136×16 BF16 与 FP32 累加](cute/gmma/mma_64x136x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x144x16_F32BF16BF16_SS · 64×144×16 BF16 与 FP32 累加](cute/gmma/mma_64x144x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x152x16_F32BF16BF16_SS · 64×152×16 BF16 与 FP32 累加](cute/gmma/mma_64x152x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x160x16_F32BF16BF16_SS · 64×160×16 BF16 与 FP32 累加](cute/gmma/mma_64x160x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x168x16_F32BF16BF16_SS · 64×168×16 BF16 与 FP32 累加](cute/gmma/mma_64x168x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x176x16_F32BF16BF16_SS · 64×176×16 BF16 与 FP32 累加](cute/gmma/mma_64x176x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x184x16_F32BF16BF16_SS · 64×184×16 BF16 与 FP32 累加](cute/gmma/mma_64x184x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x192x16_F32BF16BF16_SS · 64×192×16 BF16 与 FP32 累加](cute/gmma/mma_64x192x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x200x16_F32BF16BF16_SS · 64×200×16 BF16 与 FP32 累加](cute/gmma/mma_64x200x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x208x16_F32BF16BF16_SS · 64×208×16 BF16 与 FP32 累加](cute/gmma/mma_64x208x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x216x16_F32BF16BF16_SS · 64×216×16 BF16 与 FP32 累加](cute/gmma/mma_64x216x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x224x16_F32BF16BF16_SS · 64×224×16 BF16 与 FP32 累加](cute/gmma/mma_64x224x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x232x16_F32BF16BF16_SS · 64×232×16 BF16 与 FP32 累加](cute/gmma/mma_64x232x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x240x16_F32BF16BF16_SS · 64×240×16 BF16 与 FP32 累加](cute/gmma/mma_64x240x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x248x16_F32BF16BF16_SS · 64×248×16 BF16 与 FP32 累加](cute/gmma/mma_64x248x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x256x16_F32BF16BF16_SS · 64×256×16 BF16 与 FP32 累加](cute/gmma/mma_64x256x16_f32bf16bf16_ss.cu)
-- ⬜ [MMA_64x16x32_F32E4M3E4M3_RS_TN · 64×16×32 E4M3 与 FP32 累加](cute/gmma/mma_64x16x32_f32e4m3e4m3_rs_tn.cu)
-- ⬜ [MMA_64x24x32_F32E4M3E4M3_RS_TN · 64×24×32 E4M3 与 FP32 累加](cute/gmma/mma_64x24x32_f32e4m3e4m3_rs_tn.cu)
-- ⬜ [MMA_64x32x32_F32E4M3E4M3_RS_TN · 64×32×32 E4M3 与 FP32 累加](cute/gmma/mma_64x32x32_f32e4m3e4m3_rs_tn.cu)
-- ⬜ [MMA_64x64x32_F32E4M3E4M3_RS_TN · 64×64×32 E4M3 与 FP32 累加](cute/gmma/mma_64x64x32_f32e4m3e4m3_rs_tn.cu)
-- ⬜ [MMA_64x128x32_F32E4M3E4M3_RS_TN · 64×128×32 E4M3 与 FP32 累加](cute/gmma/mma_64x128x32_f32e4m3e4m3_rs_tn.cu)
-- ⬜ [MMA_64x24x32_F32E4M3E4M3_SS_TN · 64×24×32 E4M3 与 FP32 累加](cute/gmma/mma_64x24x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x32x32_F32E4M3E4M3_SS_TN · 64×32×32 E4M3 与 FP32 累加](cute/gmma/mma_64x32x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x40x32_F32E4M3E4M3_SS_TN · 64×40×32 E4M3 与 FP32 累加](cute/gmma/mma_64x40x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x48x32_F32E4M3E4M3_SS_TN · 64×48×32 E4M3 与 FP32 累加](cute/gmma/mma_64x48x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x56x32_F32E4M3E4M3_SS_TN · 64×56×32 E4M3 与 FP32 累加](cute/gmma/mma_64x56x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x72x32_F32E4M3E4M3_SS_TN · 64×72×32 E4M3 与 FP32 累加](cute/gmma/mma_64x72x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x80x32_F32E4M3E4M3_SS_TN · 64×80×32 E4M3 与 FP32 累加](cute/gmma/mma_64x80x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x88x32_F32E4M3E4M3_SS_TN · 64×88×32 E4M3 与 FP32 累加](cute/gmma/mma_64x88x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x96x32_F32E4M3E4M3_SS_TN · 64×96×32 E4M3 与 FP32 累加](cute/gmma/mma_64x96x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x104x32_F32E4M3E4M3_SS_TN · 64×104×32 E4M3 与 FP32 累加](cute/gmma/mma_64x104x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x112x32_F32E4M3E4M3_SS_TN · 64×112×32 E4M3 与 FP32 累加](cute/gmma/mma_64x112x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x120x32_F32E4M3E4M3_SS_TN · 64×120×32 E4M3 与 FP32 累加](cute/gmma/mma_64x120x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x128x32_F32E4M3E4M3_SS_TN · 64×128×32 E4M3 与 FP32 累加](cute/gmma/mma_64x128x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x136x32_F32E4M3E4M3_SS_TN · 64×136×32 E4M3 与 FP32 累加](cute/gmma/mma_64x136x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x144x32_F32E4M3E4M3_SS_TN · 64×144×32 E4M3 与 FP32 累加](cute/gmma/mma_64x144x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x152x32_F32E4M3E4M3_SS_TN · 64×152×32 E4M3 与 FP32 累加](cute/gmma/mma_64x152x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x160x32_F32E4M3E4M3_SS_TN · 64×160×32 E4M3 与 FP32 累加](cute/gmma/mma_64x160x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x168x32_F32E4M3E4M3_SS_TN · 64×168×32 E4M3 与 FP32 累加](cute/gmma/mma_64x168x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x176x32_F32E4M3E4M3_SS_TN · 64×176×32 E4M3 与 FP32 累加](cute/gmma/mma_64x176x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x184x32_F32E4M3E4M3_SS_TN · 64×184×32 E4M3 与 FP32 累加](cute/gmma/mma_64x184x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x192x32_F32E4M3E4M3_SS_TN · 64×192×32 E4M3 与 FP32 累加](cute/gmma/mma_64x192x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x200x32_F32E4M3E4M3_SS_TN · 64×200×32 E4M3 与 FP32 累加](cute/gmma/mma_64x200x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x208x32_F32E4M3E4M3_SS_TN · 64×208×32 E4M3 与 FP32 累加](cute/gmma/mma_64x208x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x216x32_F32E4M3E4M3_SS_TN · 64×216×32 E4M3 与 FP32 累加](cute/gmma/mma_64x216x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x224x32_F32E4M3E4M3_SS_TN · 64×224×32 E4M3 与 FP32 累加](cute/gmma/mma_64x224x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x232x32_F32E4M3E4M3_SS_TN · 64×232×32 E4M3 与 FP32 累加](cute/gmma/mma_64x232x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x240x32_F32E4M3E4M3_SS_TN · 64×240×32 E4M3 与 FP32 累加](cute/gmma/mma_64x240x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x248x32_F32E4M3E4M3_SS_TN · 64×248×32 E4M3 与 FP32 累加](cute/gmma/mma_64x248x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x256x32_F32E4M3E4M3_SS_TN · 64×256×32 E4M3 与 FP32 累加](cute/gmma/mma_64x256x32_f32e4m3e4m3_ss_tn.cu)
-- ⬜ [MMA_64x32x16_F32F16F16_RS · 64×32×16 FP16 与 FP32 累加](cute/gmma/mma_64x32x16_f32f16f16_rs.cu)
-- ⬜ [MMA_64x64x16_F32F16F16_RS · 64×64×16 FP16 与 FP32 累加](cute/gmma/mma_64x64x16_f32f16f16_rs.cu)
-- ⬜ [MMA_64x128x16_F32F16F16_RS · 64×128×16 FP16 与 FP32 累加](cute/gmma/mma_64x128x16_f32f16f16_rs.cu)
-- ⬜ [MMA_64x256x16_F32F16F16_RS · 64×256×16 FP16 与 FP32 累加](cute/gmma/mma_64x256x16_f32f16f16_rs.cu)
-- ⬜ [MMA_64x32x16_F32F16F16_SS · 64×32×16 FP16 与 FP32 累加](cute/gmma/mma_64x32x16_f32f16f16_ss.cu)
-- ⬜ [MMA_64x64x16_F32F16F16_SS · 64×64×16 FP16 与 FP32 累加](cute/gmma/mma_64x64x16_f32f16f16_ss.cu)
-- ⬜ [MMA_64x128x16_F32F16F16_SS · 64×128×16 FP16 与 FP32 累加](cute/gmma/mma_64x128x16_f32f16f16_ss.cu)
-- ⬜ [MMA_64x256x16_F32F16F16_SS · 64×256×16 FP16 与 FP32 累加](cute/gmma/mma_64x256x16_f32f16f16_ss.cu)
-- ⬜ [MMA_64x32x8_F32TF32TF32_RS_TN · 64×32×8 TF32 与 FP32 累加](cute/gmma/mma_64x32x8_f32tf32tf32_rs_tn.cu)
-- ⬜ [MMA_64x64x8_F32TF32TF32_RS_TN · 64×64×8 TF32 与 FP32 累加](cute/gmma/mma_64x64x8_f32tf32tf32_rs_tn.cu)
-- ⬜ [MMA_64x128x8_F32TF32TF32_RS_TN · 64×128×8 TF32 与 FP32 累加](cute/gmma/mma_64x128x8_f32tf32tf32_rs_tn.cu)
-- ⬜ [MMA_64x256x8_F32TF32TF32_RS_TN · 64×256×8 TF32 与 FP32 累加](cute/gmma/mma_64x256x8_f32tf32tf32_rs_tn.cu)
+- ⬜ [MMA_64x8x32_F32E4M3E4M3_SS_TN · WGMMA 共享内存 A、B设备验证](cute/gmma/mma_64x8x16_f32bf16bf16_ss.cu)
+- ⬜ [MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B设备验证](cute/gmma/mma_64x8x32_f32e4m3e4m3_rs_tn.cu)
 - ⬜ [SM90_U16x2_STSM_T · 把 warp 寄存器转置存成一个共享矩阵](cute/gmma/stsm_transpose_x1.cu)
 - ⬜ [rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA](cute/gmma/rs_op_selector.cpp)
 - ⬜ [cute::GMMA::ScaleIn · 为 Hopper GMMA 选择输入的正负号](cute/gmma/scale_in.cpp)
@@ -984,7 +752,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/91</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/80</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -1064,25 +832,14 @@
 - ⬜ [sm90_partition_for_epilogue · 按尾处理子块和线程划分输出张量](cutlass/epilogue/sm90_partition_for_epilogue.cu)
 - ⬜ [Sm90AuxStore · 在返回片段的同时写一份辅助输出](cutlass/epilogue/sm90_aux_store.cu)
 - ⬜ [Sm90AuxArrayStore · 为指针数组的辅助输出选择存储节点](cutlass/epilogue/sm90_aux_array_store.cu)
-- ⬜ [TmaWarpSpecialized1Sm · SM100 单 SM 的 TMA 尾处理](cutlass/epilogue/tma_warp_specialized_1sm.cu)
-- ⬜ [TmaWarpSpecialized2Sm · SM100 双 SM 的 TMA 尾处理](cutlass/epilogue/tma_warp_specialized_2sm.cu)
-- ⬜ [NoSmemWarpSpecialized1Sm · SM100 单 SM 的无共享内存尾处理](cutlass/epilogue/no_smem_warp_specialized_1sm.cu)
-- ⬜ [NoSmemWarpSpecialized2Sm · SM100 双 SM 的无共享内存尾处理](cutlass/epilogue/no_smem_warp_specialized_2sm.cu)
-- ⬜ [PtrArrayTmaWarpSpecialized1Sm · 单 SM 指针数组 TMA 尾处理](cutlass/epilogue/ptr_array_tma_warp_specialized_1sm.cu)
-- ⬜ [PtrArrayTmaWarpSpecialized2Sm · 双 SM 指针数组 TMA 尾处理](cutlass/epilogue/ptr_array_tma_warp_specialized_2sm.cu)
-- ⬜ [PtrArrayNoSmemWarpSpecialized1Sm · 单 SM 指针数组无共享内存尾处理](cutlass/epilogue/ptr_array_no_smem_warp_specialized_1sm.cu)
-- ⬜ [PtrArrayNoSmemWarpSpecialized2Sm · 双 SM 指针数组无共享内存尾处理](cutlass/epilogue/ptr_array_no_smem_warp_specialized_2sm.cu)
-- ⬜ [FastF32NoSmemWarpSpecialized2Sm · 双 SM 的快速 FP32 尾处理](cutlass/epilogue/fast_f32no_smem_warp_specialized_2sm.cu)
 - ⬜ [Sm90PtrArrayTmaWarpSpecialized · Hopper 指针数组尾处理流水线](cutlass/epilogue/sm90_ptr_array_tma_dispatch.cu)
-- ⬜ [Sm100TmaWarpSpecialized · SM100 尾处理的流水线静态参数](cutlass/epilogue/sm100_tma_dispatch.cu)
-- ⬜ [Sm120PtrArrayTmaWarpSpecialized · SM120 指针数组尾处理流水线](cutlass/epilogue/sm120_ptr_array_tma_dispatch.cu)
 - ⬜ [dGELU · 由前向输入计算 GELU 梯度](cutlass/epilogue/dgelu.cu)
 - ⬜ [dReLU · 按前向掩码选择上游梯度](cutlass/epilogue/drelu.cu)
 - ⬜ [Tanh · 计算双曲正切激活](cutlass/epilogue/tanh.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/283</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/192</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1102,13 +859,8 @@
 - ⬜ [StageCountAutoCarveout · 预留共享存储容量](cutlass/gemm/stage_count.cu)
 - ⬜ [Sm80 · 目标架构标签](cutlass/gemm/sm80.cpp)
 - ⬜ [Sm90 · 目标架构标签](cutlass/gemm/sm90.cpp)
-- ⬜ [Sm100 · 为 Blackwell 数据中心模板提供 SM100 资源上限](cutlass/gemm/sm100.cpp)
-- ⬜ [Sm103 · 用独立的 SM103 类型参与模板选择](cutlass/gemm/sm103.cpp)
-- ⬜ [Sm120 · 为 Blackwell SM120 模板提供适用的共享内存上限](cutlass/gemm/sm120.cpp)
 - ⬜ [OpClassTensorOp · 选择张量核心操作类别](cutlass/gemm/tensor_op.cu)
-- ⬜ [OpClassBlockScaledTensorOp · 选择带块尺度的 Tensor Core 操作类别](cutlass/gemm/block_scaled_tensor_op.cpp)
 - ⬜ [OpClassSparseTensorOp · 选择结构化稀疏 Tensor Core 操作类别](cutlass/gemm/op_class_sparse_tensor_op.cpp)
-- ⬜ [OpClassBlockScaledSparseTensorOp · 选择带块尺度的稀疏 Tensor Core 操作类别](cutlass/gemm/op_class_block_scaled_sparse_tensor_op.cpp)
 - ⬜ [EpilogueTileAuto · 自动选择尾处理的分块形状](cutlass/gemm/epilogue_tile.cu)
 - ⬜ [EpilogueScheduleAuto · 自动选择尾处理的调度方式](cutlass/gemm/epilogue_schedule.cu)
 - ⬜ [KernelScheduleAuto · 自动选择主循环的调度方式](cutlass/gemm/kernel_schedule.cu)
@@ -1159,7 +911,6 @@
 - ⬜ [OpMultiplyAdd · 指定普通乘加运算类别](cutlass/gemm/op_multiply_add.cu)
 - ⬜ [OpMultiplyAddFastAccum · 为 FP8 GEMM 选择快速累加运算标签](cutlass/gemm/op_multiply_add_fast_accum.cpp)
 - ⬜ [GemmArray · 用指针表选择每批数据的地址](cutlass/gemm/gemm_array.cu)
-- ⬜ [Sm75 · 标记 Turing 架构](cutlass/gemm/sm75.cpp)
 - ⬜ [OpMultiplyAddSaturate · 为整数乘加选择饱和操作](cutlass/gemm/op_saturate.cu)
 - ⬜ [SparseGemm · 读取结构化稀疏操作的压缩率](cutlass/gemm/sparse_gemm.cu)
 - ⬜ [PtrArrayTmaWarpSpecializedPingpong · 选择尾处理调度标签](cutlass/gemm/ptr_array_tma_warp_specialized_pingpong.cu)
@@ -1189,62 +940,16 @@
 - ⬜ [CollectiveMma::ElementZero · 读取被转换操作数使用的零点元素类型](cutlass/gemm/collective_mma_mixed_input_element_zero.cu)
 - ⬜ [CollectiveMma::StrideScale · 读取并配置混合输入尺度的步幅类型](cutlass/gemm/collective_mma_mixed_input_stride_scale.cu)
 - ⬜ [cutlassGetStatusString · 把 CUTLASS 状态转换成诊断文本](cutlass/gemm/status_string.cpp)
-- ⬜ [KernelTmaWarpSpecialized1SmSm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_dense_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_dense_2sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmSm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_dense_1sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmSm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_dense_2sm.cu)
-- ⬜ [KernelTmaWarpSpecialized1SmNvf4Sm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_nvf4_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized2SmNvf4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_nvf4_2sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_nvf4_1sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmNvf4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_nvf4_2sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmMxf8f6f4Sm100 · 为 1 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_mxf8f6f4_1sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmMxf8f6f4Sm100 · 为 2 SM 构造 SM100 主循环](cutlass/gemm/sm100_ptr_array_mxf8f6f4_2sm.cu)
-- ⬜ [Sm100BlockwiseScaleConfig · 推导分块缩放布局](cutlass/gemm/sm100_blockwise_scale_config.cpp)
-- ⬜ [KernelTmaWarpSpecialized1SmMxf8f6f4Sm100 · 构造 1 SM MX 主循环](cutlass/gemm/sm100_mxf8f6f4_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 2 SM MX 主循环](cutlass/gemm/sm100_mxf8f6f4_2sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecializedBlockwise1SmSm100 · 构造 1 SM 指针数组缩放主循环](cutlass/gemm/sm100_ptr_array_blockwise_1sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecializedBlockwise2SmSm100 · 构造 2 SM 指针数组缩放主循环](cutlass/gemm/sm100_ptr_array_blockwise_2sm.cu)
-- ⬜ [KernelTmaWarpSpecialized2SmMixedInputSm100 · 构造 2 SM 混合位宽主循环](cutlass/gemm/sm100_mixed_input_2sm.cu)
-- ⬜ [TmaWarpSpecialized2SmMxf8f6f4 · 选择 2 SM MX 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_2sm.cu)
-- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized1SmSm100 · 为 1 SM 构造稠密混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_1sm.cu)
-- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmSm100 · 为 2 SM 构造稠密混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_2sm.cu)
-- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized1SmBlockScaledSm100 · 为 1 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_1sm.cu)
-- ⬜ [KernelMixedTmaCpAsyncWarpSpecialized2SmBlockScaledSm100 · 为 2 SM 构造块缩放混合加载](cutlass/gemm/sm100_mixed_tma_cpasync_block_scaled_2sm.cu)
 - ⬜ [ProducerRoleType · 选择生产者的依赖启动时机](cutlass/gemm/producer_role.cpp)
 - ⬜ [ConsumerRoleType · 选择消费者的依赖等待策略](cutlass/gemm/consumer_role.cpp)
-- ⬜ [MainloopSm100TmaUmmaWarpSpecialized · 配置密集 TMA 主循环的分派类型](cutlass/gemm/mainloop_sm100_dense_dispatch.cu)
-- ⬜ [MainloopSm107TmaUmmaWarpSpecialized · 指定 Rubin 主循环的依赖角色](cutlass/gemm/mainloop_sm107_dense_dispatch.cu)
-- ⬜ [collective::make_dependency_tracking · 为 Rubin 主循环重写依赖角色](cutlass/gemm/mainloop_make_dependency_tracking.cu)
 - ⬜ [SharedMemoryClearOption · 选择主循环的共享内存清零策略](cutlass/gemm/shared_memory_clear_option.cpp)
-- ⬜ [KernelSparseTmaWarpSpecialized2SmSm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_2sm.cu)
-- ⬜ [KernelSparseTmaWarpSpecialized2SmNvf4Sm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_nvf4_2sm.cu)
-- ⬜ [KernelSparseTmaWarpSpecialized2SmMxf8f6f4Sm100 · 构造 SM100 稀疏主循环](cutlass/gemm/sm100_sparse_mxf8f6f4_2sm.cu)
-- ⬜ [KernelSparseTmaWarpSpecializedMxf8f6f4Acc2x4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_mxf8f6f4_acc2x4.cu)
-- ⬜ [KernelSparseTmaWarpSpecializedNvf4Sm120 · 构造 SM120 稀疏主循环](cutlass/gemm/sm120_sparse_nvf4.cu)
-- ⬜ [Sm120BlockwiseScaleConfig · 构造 SM120 分组缩放坐标](cutlass/gemm/sm120_blockwise_scale_config.cpp)
 - ⬜ [Sm90BlockwiseScaleConfig · 配置 Hopper 块尺度布局](cutlass/gemm/sm90_blockwise_scale_config.cpp)
 - ⬜ [sm90_trivial_blockwise_scale_config · 用 SM90 乘加形状生成块尺度配置](cutlass/gemm/sm90_trivial_blockwise_scale_config.cpp)
-- ⬜ [sm100_trivial_blockwise_scale_config · 用 SM100 乘加形状生成块尺度配置](cutlass/gemm/sm100_trivial_blockwise_scale_config.cpp)
-- ⬜ [sm120_trivial_blockwise_scale_config · 用 SM120 乘加形状生成块尺度配置](cutlass/gemm/sm120_trivial_blockwise_scale_config.cpp)
-- ⬜ [Sm1xxBlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfa.cpp)
-- ⬜ [Sm1xxBlockwiseScaleConfig::deduce_layoutSFB · 推导B尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfb.cpp)
-- ⬜ [Sm100MixedInputBlockwiseScaleConfig · 配置混合输入的单路缩放](cutlass/gemm/sm100_mixed_input_blockwise_scale_config.cpp)
-- ⬜ [Sm100MixedInputBlockwiseScaleConfig::smem_atom_layout_scale · 建立 CTA 内的共享内存尺度布局](cutlass/gemm/sm100_mixed_input_smem_atom_layout_scale.cpp)
-- ⬜ [Sm100MixedInputBlockwiseScaleConfig::deduce_layout_scale · 推导混合输入的尺度布局类型](cutlass/gemm/mixed_input_deduce_layout_scale.cpp)
-- ⬜ [Sm100MixedInputBlockwiseScaleConfig::tile_atom_to_shape_scale · 生成混合输入的尺度布局](cutlass/gemm/mixed_input_tile_atom_to_shape_scale.cpp)
-- ⬜ [KernelWarpSpecialized1SmSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_cpasync_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized1SmBlockScaledSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_block_scaled_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized1SmMixedInputSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_mixed_input_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized2SmFastFP32SmemSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_fast_fp32_smem_2sm.cu)
-- ⬜ [KernelTmaWarpSpecializedBlockwise1SmSm100 · 构造矩阵乘主循环](cutlass/gemm/sm100_blockwise_1sm.cu)
-- ⬜ [KernelTmaWarpSpecializedBlockwisePingpongSm120 · 构造矩阵乘主循环](cutlass/gemm/sm120_blockwise_pingpong.cu)
-- ⬜ [KernelTmaWarpSpecializedNvf4Sm120 · 构造矩阵乘主循环](cutlass/gemm/sm120_nvf4.cu)
-- ⬜ [TmaWarpSpecialized1SmMxf8f6f4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_mxf8f6f4_1sm.cu)
-- ⬜ [TmaWarpSpecialized2SmNvf4 · 配置 SM100 TMA 尾处理](cutlass/gemm/sm100_epilogue_nvf4_2sm.cu)
+- ⬜ [Sm90BlockwiseScaleConfig::deduce_layoutSFA · 推导A尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfa.cpp)
+- ⬜ [Sm90BlockwiseScaleConfig::deduce_layoutSFB · 推导B尺度的布局类型](cutlass/gemm/blockwise_deduce_layout_sfb.cpp)
 - ⬜ [UnderlyingProblemShape · 声明分组 GEMM 中一个问题的形状类型](cutlass/gemm/underlying_problem_shape.cpp)
 - ⬜ [GroupedScheduler::WorkTileInfo · 读取分组调度器的工作项](cutlass/gemm/group_work_tile_info.cu)
 - ⬜ [GroupParams::get_tiled_cta_shape_mnl · 把分组 CTA 计数转换为逻辑网格](cutlass/gemm/grouped_tiled_cta_shape.cu)
-- ⬜ [BlackwellScheduler::get_grid_shape · 计算 Blackwell 动态调度的启动网格](cutlass/gemm/sm100_scheduler_grid_shape.cu)
 - ⬜ [Adapter::get_grid_shape · 从 GEMM 适配器读取启动网格](cutlass/gemm/adapter_grid_shape.cu)
 - ⬜ [get_work_k_tile_count · 读取当前工作项负责的 K tile 数](cutlass/gemm/work_k_tile_count.cu)
 - ⬜ [get_work_k_tile_start · 定位工作项的首个 K tile](cutlass/gemm/work_k_tile_start.cu)
@@ -1261,10 +966,7 @@
 - ⬜ [continue_current_work · 判断当前工作是否还有剩余 K 段](cutlass/gemm/scheduler_continue_work.cu)
 - ⬜ [fetch_next_work · 由当前工作取得下一工作项](cutlass/gemm/scheduler_fetch_next_work.cu)
 - ⬜ [fixup · 合并 Split-K 产生的寄存器累加片段](cutlass/gemm/scheduler_fixup.cu)
-- ⬜ [CLCResponse · 读取动态调度响应的字节数](cutlass/gemm/scheduler_clc_response.cu)
-- ⬜ [IsDynamicPersistent · 区分静态与动态持久调度器](cutlass/gemm/scheduler_is_dynamic.cu)
 - ⬜ [StaticPersistentScheduler · 显式请求静态持久调度](cutlass/gemm/static_persistent_scheduler.cu)
-- ⬜ [ThrottlePipeline · 读取调度背压对应的流水线类型](cutlass/gemm/scheduler_throttle_pipeline.cu)
 - ⬜ [KernelCpAsyncWarpSpecialized · 为 cp.async 传输分配生产 warp](cutlass/gemm/cpasync_warp_specialized.cu)
 - ⬜ [KernelCpAsyncWarpSpecializedPingpong · 交替使用两个计算 warp group](cutlass/gemm/cpasync_pingpong.cu)
 - ⬜ [KernelCpAsyncWarpSpecializedCooperative · 让计算 warp group 协作处理一个 tile](cutlass/gemm/cpasync_cooperative.cu)
@@ -1281,31 +983,16 @@
 - ⬜ [GemmUniversal::MaxThreadsPerBlock · 读取分组 GEMM 的 CTA 线程上限](cutlass/gemm/kernel_universal_max_threads.cu)
 - ⬜ [GemmUniversal::MinBlocksPerMultiprocessor · 读取分组 GEMM 的 launch bounds 最小驻留参数](cutlass/gemm/kernel_universal_min_blocks.cu)
 - ⬜ [MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput · SM90 指针数组的混合输入主循环](cutlass/gemm/sm90_ptr_array_mixed_dispatch.cu)
-- ⬜ [KernelScheduleSm100Blockwise · 区分按块缩放的 SM100 调度族](cutlass/gemm/sm100_blockwise_family.cu)
-- ⬜ [KernelScheduleSm120Blockwise · 区分按块缩放的 SM120 调度族](cutlass/gemm/sm120_blockwise_family.cu)
-- ⬜ [KernelScheduleSm100MixedInputGemm · 识别 SM100 混合输入调度族](cutlass/gemm/sm100_mixed_input_family.cu)
-- ⬜ [KernelScheduleSm100PtrArrayFastFP32Gemm · 识别 SM100 指针数组的快速 FP32 调度族](cutlass/gemm/sm100_ptr_array_fast_fp32_family.cu)
-- ⬜ [KernelTmaWarpSpecializedMixedInputSmemSm100 · 区分 SM100 共享内存混合输入调度族](cutlass/gemm/sm100_mixed_input_smem_family.cu)
-- ⬜ [KernelSchedule2Sm · 识别由两个 SM 协作的调度](cutlass/gemm/schedule_two_sm_family.cu)
 - ⬜ [KernelTmaWarpSpecializedCooperativeFP8Blockwise · 选择 Hopper 协作式 FP8 按块缩放](cutlass/gemm/hopper_blockwise_cooperative.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise · 选择指针数组协作式 FP8 按块缩放](cutlass/gemm/hopper_ptr_array_blockwise_cooperative.cu)
 - ⬜ [KernelPtrArrayTmaWarpSpecializedPingpongFP8Blockwise · 选择指针数组交替式 FP8 按块缩放](cutlass/gemm/hopper_ptr_array_blockwise_pingpong.cu)
-- ⬜ [KernelTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_fp4_vs16_1sm.cu)
-- ⬜ [KernelTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_fp4_vs16_2sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized1SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_ptr_array_fp4_vs16_1sm.cu)
-- ⬜ [KernelPtrArrayTmaWarpSpecialized2SmBlockScaledMxNvf4UltraVs16Sm103 · 选择 SM103 FP4 的向量长度 16 调度](cutlass/gemm/sm103_ptr_array_fp4_vs16_2sm.cu)
 - ⬜ [is_input_fp8 · 识别两个 Hopper FP8 输入类型](cutlass/gemm/hopper_input_fp8.cu)
 - ⬜ [is_use_rmem_A · 判断 GMMA 的 A 是否走寄存器](cutlass/gemm/hopper_use_rmem_a.cu)
 - ⬜ [gmma_ss_tag_to_major_A · 将 A 布局转换为 GMMA 主维](cutlass/gemm/hopper_ss_major_a.cu)
 - ⬜ [gmma_ss_tag_to_major_B · 将 B 布局转换为 GMMA 主维](cutlass/gemm/hopper_ss_major_b.cu)
 - ⬜ [gmma_rs_tag_to_major_A · 将 RS 路径的 A 布局转换为 GMMA 主维](cutlass/gemm/hopper_rs_major_a.cu)
 - ⬜ [gmma_rs_tag_to_major_B · 将 RS 路径的 B 布局转换为 GMMA 主维](cutlass/gemm/hopper_rs_major_b.cu)
-- ⬜ [sm100_cluster_shape_to_tma_atom_B · 为 B 的 cluster 广播选择 TMA 指令](cutlass/gemm/sm100_tma_atom_b.cu)
 - ⬜ [StageCountAutoCarveoutEpi · 按 epilogue 的共享内存计算预留字节](cutlass/gemm/stage_auto_carveout_epi.cu)
-- ⬜ [SparseTmaWarpSpecializedCooperativeSm120 · SM120 稀疏 GEMM 的协作式尾处理](cutlass/gemm/sparse_tma_warp_specialized_cooperative_sm_120.cu)
-- ⬜ [MainloopSm100TmaUmmaWarpSpecializedBlockScaled · 配置 SM100 按块缩放主循环的缓冲级数](cutlass/gemm/sm100_block_scaled_dispatch.cu)
-- ⬜ [MainloopSm100TmaUmmaWarpSpecializedMixedInput · 分别配置输入加载和转换的流水线](cutlass/gemm/sm100_mixed_input_dispatch.cu)
-- ⬜ [PersistentTileSchedulerSm100Params · 按 cluster 形状生成 SM100 调度参数](cutlass/gemm/sm100_scheduler_params.cu)
 - ⬜ [OpClassSimt · 为经典 GEMM 选择 SIMT 路径](cutlass/gemm/op_class_simt.cu)
 - ⬜ [Operand · 按 A、B、C、D 标记 GEMM 的角色](cutlass/gemm/operand.cpp)
 - ⬜ [HostTensor::resize · 在已有容量内调整逻辑范围](cutlass/gemm/host_tensor_resize.cu)
@@ -1318,13 +1005,6 @@
 - ⬜ [LinearCombination::ElementOutput · 确认输出片段的存储类型](cutlass/gemm/linear_combination_element_output.cu)
 - ⬜ [LinearCombination::ElementCompute · 读取缩放与加法使用的精度](cutlass/gemm/linear_combination_element_compute.cu)
 - ⬜ [LinearCombination::ElementScalar · 用输出算子的标量类型绑定分组系数](cutlass/gemm/linear_combination_element_scalar.cu)
-- ⬜ [组合 · 对照两种 Blackwell 尾处理的输出类型](cutlass/gemm/sm100_epilogue_output_routes.cu)
-- ⬜ [Sm1xxBlockScaledConfig · 配置 NVFP4 的尺度布局](cutlass/gemm/sm1xx_block_scaled_config.cu)
-- ⬜ [Sm1xxBlockScaledConfig::SFVecSize · 读取布局配置的尺度粒度](cutlass/gemm/sm1xx_block_scaled_config_sf_vec_size.cu)
-- ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFA · 生成 A 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfa.cu)
-- ⬜ [Sm1xxBlockScaledConfig::tile_atom_to_shape_SFB · 生成 B 的尺度坐标布局](cutlass/gemm/sm1xx_block_scaled_tile_sfb.cu)
-- ⬜ [CollectiveMma::Sm1xxBlkScaledConfig · 从 NVFP4 主循环取得尺度配置](cutlass/gemm/collective_mma_sm1xx_block_scaled_config.cu)
-- ⬜ [CollectiveMma::ElementSF · 读取主循环采用的尺度类型](cutlass/gemm/collective_mma_element_sf.cu)
 - ⬜ [Arguments::ptr_SFA · 绑定 A 的尺度存储地址](cutlass/gemm/block_scaled_arguments_ptr_sfa.cu)
 - ⬜ [Arguments::layout_SFA · 向主循环传递 A 的完整尺度布局](cutlass/gemm/block_scaled_arguments_layout_sfa.cu)
 - ⬜ [Arguments::ptr_SFB · 绑定 B 的尺度存储地址](cutlass/gemm/block_scaled_arguments_ptr_sfb.cu)
@@ -1333,23 +1013,15 @@
 - ⬜ [CollectiveMma::LayoutSFB · 读取 B 的尺度布局参数类型](cutlass/gemm/collective_mma_layout_sfb.cu)
 - ⬜ [CollectiveMma::InternalLayoutSFA · 读取 A 的内核尺度布局类型](cutlass/gemm/collective_mma_internal_layout_sfa.cu)
 - ⬜ [CollectiveMma::InternalLayoutSFB · 读取 B 的内核尺度布局类型](cutlass/gemm/collective_mma_internal_layout_sfb.cu)
-- ⬜ [GemmBlockwise · 构造 Ada FP8 块缩放 GEMM](cutlass/gemm/device_gemm_blockwise.cu)
-- ⬜ [GemmBlockwise::LayoutScale · 读取 Ada GEMM 的尺度布局](cutlass/gemm/device_gemm_blockwise_layout_scale.cu)
 - ⬜ [Has_SwapAB_v · 检查 GEMM 是否交换 A 和 B](cutlass/gemm/has_swap_ab.cpp)
 - ⬜ [HasAuxiliaryLoad_v · 检测主循环策略是否需要辅助加载](cutlass/gemm/has_auxiliary_load.cu)
-- ⬜ [Sm103BlockScaledConfig · 读取 SM103 Ultra 的尺度存储块](cutlass/gemm/sm103_block_scaled_config.cu)
-- ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFA · 为 SM103 Ultra 生成 A 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfa.cu)
-- ⬜ [Sm103BlockScaledConfig::tile_atom_to_shape_SFB · 为 SM103 Ultra 生成 B 的尺度布局](cutlass/gemm/sm103_block_scaled_tile_sfb.cu)
 - ⬜ [Gemm::GemmKernel · 读取经典 GEMM 实际选择的内核](cutlass/gemm/device_gemm_kernel.cu)
-- ⬜ [GemmBlockwise::GemmKernel · 读取设备包装器选定的内核](cutlass/gemm/device_gemm_blockwise_kernel.cu)
 - ⬜ [GemmUniversal::GemmKernel · 从经典通用 GEMM 取得内核](cutlass/gemm/device_gemm_universal_kernel.cu)
 - ⬜ [GemmGrouped::GemmKernel · 读取分组设备接口包装的内核](cutlass/gemm/device_grouped_gemm_kernel.cu)
 - ⬜ [IsCutlass3GemmKernel · 判断 GEMM 内核是否公开 ProblemShape](cutlass/gemm/is_cutlass_3_gemm_kernel.cu)
 - ⬜ [GemmUniversal::TileScheduler · 读取分组 GEMM 选择的调度器](cutlass/gemm/kernel_tile_scheduler.cu)
 - ⬜ [EllGemm · 执行 Blocked-ELL 稀疏矩阵乘法](cutlass/gemm/ell_gemm.cu)
 - ⬜ [EllGemm::GemmKernel · 读取 Blocked-ELL 内核类型](cutlass/gemm/ell_gemm_kernel.cu)
-- ⬜ [DefaultGemmGroupedPerGroupScale · 配置 Ada 按组缩放的分组 GEMM](cutlass/gemm/default_gemm_grouped_per_group_scale.cu)
-- ⬜ [DefaultGemmGroupedPerGroupScale::GemmKernel · 取得 Ada 按组缩放内核类型](cutlass/gemm/default_gemm_grouped_per_group_scale_kernel.cu)
 - ⬜ [CollectiveMma::TileShape · 读回构建器传入的 M、N、K 分块形状](cutlass/gemm/collective_mma_tile_shape.cu)
 - ⬜ [CollectiveMma::StrideA · 核对主循环 A 的步长类型](cutlass/gemm/collective_mma_stride_a.cu)
 - ⬜ [CollectiveMma::StrideB · 核对主循环 B 的步长类型](cutlass/gemm/collective_mma_stride_b.cu)
@@ -1358,21 +1030,15 @@
 - ⬜ [cutlass::detail::ConversionMode · 区分窄操作数的转换方式](cutlass/gemm/mixed_input_conversion_mode.cu)
 - ⬜ [CollectiveMma::KernelConversionMode · 读取主循环的转换模式](cutlass/gemm/collective_mma_kernel_conversion_mode.cu)
 - ⬜ [deduce_mixed_width_dtype_t · 提取操作数、尺度和零点类型](cutlass/gemm/deduce_mixed_width_dtype.cu)
-- ⬜ [sm10x_block_scale_runtime_input_t · 选择运行期块缩放格式类型](cutlass/gemm/sm10x_block_scale_runtime_input.cu)
-- ⬜ [is_sm100_mma_f8f6f4 · 识别 SM100 的 F8/F6/F4 MMA](cutlass/gemm/is_sm100_mma_f8f6f4.cu)
-- ⬜ [is_sm120_f8f6f4 · 识别 SM120 的 F8/F6/F4 MMA](cutlass/gemm/is_sm120_f8f6f4.cu)
-- ⬜ [组合 · 为单 CTA 和双 CTA 的 SM100 MMA 划分集群](cutlass/gemm/sm100_atom_cluster_layout.cu)
 - ⬜ [LinearCombinationClamp · 把线性尾处理结果限制在输出类型范围](cutlass/gemm/linear_combination_clamp.cu)
-- ⬜ [DynamicPersistentScheduler · 显式选择动态持久调度](cutlass/gemm/dynamic_persistent_scheduler.cu)
 - ⬜ [ArrayProblemShape · 保存指针数组 GEMM 的共同形状](cutlass/gemm/array_problem_shape.cu)
 - ⬜ [CollectiveMma::SmemLayoutA · 读取主循环的A共享内存布局](cutlass/gemm/collective_mma_smem_layout_a.cu)
 - ⬜ [CollectiveMma::SmemLayoutB · 读取主循环的B共享内存布局](cutlass/gemm/collective_mma_smem_layout_b.cu)
 - ⬜ [MainloopSm90CpAsyncGmmaWarpSpecialized · SM90 cp.async 主循环策略公开常量 Stages](cutlass/gemm/sm90_cpasync_dispatch.cu)
-- ⬜ [MainloopSm120TmaWarpSpecializedBlockScaled · SM120 块缩放 TMA 主循环的分派策略](cutlass/gemm/sm120_block_scaled_dispatch.cu)
 
 </details>
 
-<details><summary>cute/cluster · 集群启动与同步 · 0/18</summary>
+<details><summary>cute/cluster · 集群启动与同步 · 0/16</summary>
 
 [主题说明](cute/cluster/README.md)
 
@@ -1386,14 +1052,12 @@
 - ⬜ [SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块](cute/cluster/tma_multicast_3d.cu)
 - ⬜ [block_id_in_cluster · 读取集群内的三维块坐标](cute/cluster/block_id_in_cluster.cu)
 - ⬜ [cute::cluster_shape · 读取 cluster 各轴的 CTA 数](cute/cluster/cluster_shape.cu)
-- ⬜ [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](cute/cluster/tmem_allocator_2sm.cu)
 - ⬜ [cute::set_block_rank · 映射到集群内指定 CTA 的共享地址](cute/cluster/set_block_rank.cu)
 - ⬜ [cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数](cute/cluster/cluster_launcher_launch.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块](cute/cluster/tma_multicast_4d.cu)
 - ⬜ [SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块](cute/cluster/tma_multicast_5d.cu)
 - ⬜ [pipeline_init_arrive_relaxed · 开始等待流水线初始化同步](cute/cluster/pipeline_init_arrive_relaxed.cu)
 - ⬜ [pipeline_init_wait · 等待流水线初始化同步完成](cute/cluster/pipeline_init_wait.cu)
-- ⬜ [ColumnsPerAllocationSlice · 读取 Tensor Memory 分配粒度](cute/cluster/tmem_columns_per_slice.cu)
 
 </details>
 
@@ -1414,7 +1078,7 @@
 
 </details>
 
-<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/67</summary>
+<details><summary>cutlass/conv · 卷积尺寸与布局 · 0/63</summary>
 
 [主题说明](cutlass/conv/README.md)
 
@@ -1478,12 +1142,8 @@
 - ⬜ [DefaultConv2dWgradFusion · 实例化二维卷积的融合主循环](cutlass/conv/default_wgrad_fusion.cu)
 - ⬜ [DefaultConv3dFpropFusion · 实例化三维卷积的融合主循环](cutlass/conv/default_conv3d_fprop_fusion.cu)
 - ⬜ [ImplicitGemmConvolutionFusion · 包装带主循环融合的卷积设备接口](cutlass/conv/implicit_gemm_conv_fusion.cu)
-- ⬜ [DefaultDepthwiseDirect2dConvFprop · 选择固定步幅和膨胀的直接深度卷积内核](cutlass/conv/default_depthwise_direct_fprop.cu)
-- ⬜ [DirectConvolution · 构造直接卷积的设备侧适配类型](cutlass/conv/direct_convolution.cu)
-- ⬜ [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM100 集体主循环](cutlass/conv/conv_collective_builder.cu)
+- ⬜ [conv::collective::CollectiveBuilder · 由卷积方向和布局生成 SM90 集体主循环](cutlass/conv/conv_collective_builder.cu)
 - ⬜ [ConvUniversal · 组装三维输入梯度的 CUTLASS 3.x 卷积内核](cutlass/conv/conv_universal.cu)
-- ⬜ [ConvUniversal::StrideC · 核对三维卷积 C 的内核步长](cutlass/conv/conv_universal_stride_c.cu)
-- ⬜ [ConvUniversal::StrideD · 核对三维卷积 D 的内核步长](cutlass/conv/conv_universal_stride_d.cu)
 - ⬜ [ConvUniversalAdapter · 为 CUTLASS 3.x 卷积内核生成设备调用入口](cutlass/conv/conv_universal_adapter.cu)
 
 </details>
@@ -1522,7 +1182,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/91</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/88</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1550,9 +1210,6 @@
 - ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementCompute · 取得尾处理计算类型](cutlass/gemm/v2/linear_scaling_absmax_element_compute.cu)
 - ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementScalingFactor · 取得尾处理缩放系数类型](cutlass/gemm/v2/linear_scaling_absmax_element_scaling_factor.cu)
 - ⬜ [LinearCombinationGenericWithScalingAndAbsMax::ElementAbsmax · 取得最大绝对值统计类型](cutlass/gemm/v2/linear_scaling_absmax_element_absmax.cu)
-- ⬜ [DefaultGemmWithAbsMax · 从 FP8 GEMM 生成带 amax 的内核](cutlass/gemm/v2/default_gemm_absmax.cu)
-- ⬜ [GemmUniversalWithAbsMax · 暴露带 FP8 缩放与 amax 参数的设备接口](cutlass/gemm/v2/gemm_universal_absmax.cu)
-- ⬜ [GemmUniversalWithAbsMax::GemmKernel · 读取设备包装器选定的内核](cutlass/gemm/v2/gemm_universal_absmax_kernel.cu)
 - ⬜ [OutputTileThreadLayout · 从 CTA tile 生成尾处理线程图](cutlass/gemm/v2/output_tile_thread_layout.cu)
 - ⬜ [VisitorAccFetch · 将累加器片段作为尾处理树的输入](cutlass/gemm/v2/sm80_visitor_acc_fetch.cu)
 - ⬜ [VisitorAuxStore · 给旧版尾处理树指定外部输出和步长](cutlass/gemm/v2/sm80_visitor_aux_store.cu)
@@ -1671,7 +1328,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/44</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/34</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1683,15 +1340,10 @@
 - ⬜ [MmaTensorOpAccumulatorTileIterator · 按 warp 累加器的 lane 归属写回矩阵](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator::Fragment · 取得 TensorOp 累加迭代器的片段类型](cutlass/gemm/warp/mma_tensor_op_accumulator_tile_iterator_fragment.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Tensor Core 累加片段的矩阵坐标](cutlass/gemm/warp/mma_tensor_op_accumulator_tensor_coord.cu)
-- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator · 构造 Volta 累加片段迭代器](cutlass/gemm/warp/mma_volta_accumulator_tile_iterator.cu)
-- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::Fragment · 取得 Volta warp 累加器的片段类型](cutlass/gemm/warp/mma_volta_accumulator_tile_iterator_fragment.cu)
-- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::TensorCoord · 读取 Volta 累加片段的矩阵坐标](cutlass/gemm/warp/mma_volta_accumulator_tensor_coord.cu)
 - ⬜ [MmaSimtPolicy · 给 warp 内的 SIMT 运算配置 lane 网格](cutlass/gemm/warp/mma_simt_policy.cpp)
 - ⬜ [MmaSimt · 用 SIMT 的线程级矩阵乘组成 warp 运算](cutlass/gemm/warp/mma_simt.cu)
 - ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical · 从标准行主序矩阵装入 TensorOp 的 A 片段](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical.cu)
 - ⬜ [MmaTensorOpMultiplicandTileIteratorCanonical::add_tile_offset · 移动 warp 的乘数 tile](cutlass/gemm/warp/mma_tensor_op_multiplicand_tile_iterator_canonical_add_tile_offset.cu)
-- ⬜ [MmaVoltaTensorOpMultiplicandTileIterator · 从 Volta 布局装入 warp 乘数片段](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator.cu)
-- ⬜ [MmaVoltaTensorOpMultiplicandTileIterator::add_tile_offset · 移动 Volta 乘数的交错 tile](cutlass/gemm/warp/mma_volta_tensor_op_multiplicand_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaSimtTileIterator · 按 SIMT lane 布局读取每个线程的矩阵块](cutlass/gemm/warp/mma_simt_tile_iterator.cu)
 - ⬜ [MmaSimtTileIterator::Fragment · 取得 SIMT warp 的累加片段类型](cutlass/gemm/warp/mma_simt_tile_iterator_fragment.cu)
 - ⬜ [MmaSimtTileIterator::Iterations · 读出一个 lane 的累加块访问网格](cutlass/gemm/warp/mma_simt_tile_iterator_iterations.cu)
@@ -1705,18 +1357,13 @@
 - ⬜ [MmaSimt::Policy · 读取实际分派给每个 lane 的策略](cutlass/gemm/warp/mma_simt_policy_member.cu)
 - ⬜ [MmaTensorOp::IteratorB · 读取 TensorOp warp 的 B 输入迭代器](cutlass/gemm/warp/mma_tensor_op_iterator_b.cu)
 - ⬜ [MmaSimt::IteratorB · 读取 SIMT warp 的 B 输入迭代器](cutlass/gemm/warp/mma_simt_iterator_b.cu)
-- ⬜ [MmaVoltaTensorOp::IteratorB · 取得 Volta warp 的 B 乘数迭代器](cutlass/gemm/warp/mma_volta_tensor_op_iterator_b.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator::Policy · 取得 TensorOp 累加 tile 的指令划分](cutlass/gemm/warp/mma_tensor_op_accumulator_policy.cu)
-- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::Policy · 取得 Volta 累加 tile 的交错分块](cutlass/gemm/warp/mma_volta_accumulator_policy.cu)
 - ⬜ [MmaSimtTileIterator::Policy · 从 SIMT 累加器迭代器取得 lane 策略](cutlass/gemm/warp/mma_simt_tile_iterator_policy.cu)
 - ⬜ [MmaTensorOpFragmentIterator::Policy · 读取前一个 GEMM 累加片段的分段次数](cutlass/gemm/warp/mma_tensor_op_fragment_iterator_policy.cu)
-- ⬜ [MmaVoltaTensorOp::Policy · 取得 Volta warp 的指令策略](cutlass/gemm/warp/mma_volta_tensor_op_policy.cu)
 - ⬜ [MmaSimtPolicy::WarpShape · 读取 SIMT 的 lane 排布](cutlass/gemm/warp/mma_simt_policy_warp_shape.cu)
 - ⬜ [MmaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_tensor_op_instruction_shape.cu)
 - ⬜ [MmaSimt::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_simt_instruction_shape.cu)
-- ⬜ [MmaVoltaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_volta_tensor_op_instruction_shape.cu)
 - ⬜ [MmaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_tensor_op_accumulator_instruction_shape.cu)
-- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_volta_accumulator_instruction_shape.cu)
 - ⬜ [MmaTensorOpFastF32 · 使用 TF32 TensorOp 实现 FP32 warp 运算](cutlass/gemm/warp/mma_tensor_op_fast_f32.cu)
 - ⬜ [MmaTensorOpFastF32::InstructionShape · 读取 fast FP32 warp 的内部 TF32 指令分块](cutlass/gemm/warp/mma_tensor_op_fast_f32_instruction_shape.cu)
 
@@ -1731,7 +1378,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/16</summary>
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/12</summary>
 
 [主题说明](cutlass/epilogue/warp/README.md)
 
@@ -1739,17 +1386,13 @@
 - ⬜ [FragmentIteratorSimt::Fragment · 取得一次 SIMT 尾处理读取的片段类型](cutlass/epilogue/warp/fragment_iterator_simt_fragment.cu)
 - ⬜ [FragmentIteratorTensorOp · 把 TensorOp 累加器切成逐次写回的行片段](cutlass/epilogue/warp/fragment_iterator_tensor_op.cu)
 - ⬜ [FragmentIteratorTensorOp::Fragment · 取得一次 TensorOp 尾处理读取的片段类型](cutlass/epilogue/warp/fragment_iterator_tensor_op_fragment.cu)
-- ⬜ [FragmentIteratorVoltaTensorOp · 构造 Volta 尾处理的累加片段迭代器](cutlass/epilogue/warp/fragment_iterator_volta_tensor_op.cu)
-- ⬜ [FragmentIteratorVoltaTensorOp::Fragment · 取得 Volta 尾处理一次读取的类型](cutlass/epilogue/warp/fragment_iterator_volta_tensor_op_fragment.cu)
 - ⬜ [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](cutlass/epilogue/warp/tile_iterator_tensor_op_canonical.cu)
 - ⬜ [TileIteratorSimtCanonical · 把 SIMT 累加片段逐组写回标准矩阵](cutlass/epilogue/warp/tile_iterator_simt_canonical.cu)
 - ⬜ [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.cu)
 - ⬜ [TileIteratorTensorOp · 按 TensorOp 的线程分工读写带填充的共享内存 tile](cutlass/epilogue/warp/tile_iterator_tensor_op.cu)
 - ⬜ [TileIteratorTensorOp::add_tile_offset · 按行列 tile 移动累加片段](cutlass/epilogue/warp/tile_iterator_tensor_op_add_tile_offset.cu)
 - ⬜ [TileIteratorSimt · 将 warp 累加片段写入共享内存](cutlass/epilogue/warp/tile_iterator_simt.cu)
-- ⬜ [TileIteratorVoltaTensorOp · 将 warp 累加片段写入共享内存](cutlass/epilogue/warp/tile_iterator_volta_tensor_op.cu)
 - ⬜ [TileIteratorSimt::add_pointer_offset · 按元素调整 warp 共享内存写回基址](cutlass/epilogue/warp/tile_iterator_simt_add_pointer_offset.cu)
-- ⬜ [TileIteratorVoltaTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](cutlass/epilogue/warp/tile_iterator_volta_add_pointer_offset.cu)
 - ⬜ [TileIteratorTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](cutlass/epilogue/warp/tile_iterator_tensor_op_add_pointer_offset.cu)
 
 </details>

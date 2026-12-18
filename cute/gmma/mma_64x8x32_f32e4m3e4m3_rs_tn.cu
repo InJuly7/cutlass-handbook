@@ -6,30 +6,35 @@
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "primitive",
-  "title": "MMA_64x8x32_F32E4M3E4M3_RS_TN · 64×8×32 E4M3 与 FP32 累加",
+  "title": "MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B设备验证",
   "primitives": {
-    "MMA_64x8x32_F32E4M3E4M3_RS_TN": "由一个 warpgroup 执行 64×8×32 E4M3 与 FP32 累加。A 取自寄存器，B 取自共享内存。"
+    "MMA_64x8x8_F32TF32TF32_RS_TN": "WGMMA 寄存器 A、共享内存 B，通过类型选择 tile 形状及输入和累加格式。"
   },
   "knowledge_points": [
-    "A 取自寄存器，B 取自共享内存。输入随矩阵坐标变化，每个线程按输出坐标核对自己持有的 4 个 FP32 累加值."
+    "一个 warpgroup 按 tile 形状分担累加器。分别用代表性输入格式、形状和主序执行乘加，并逐元素检查结果。"
   ],
   "prerequisites": [
     "cute.gmma.shared_operands",
     "cute.gmma.warpgroup_fence_operand",
     "cute.tensor.make_identity_tensor",
-    "cute.atom.partition_fragment_a"
+    "cute.atom.partition_fragment_a",
+    "cute.arch.layout_mn_inter_atom",
+    "cute.gmma.rs_tf32"
   ],
   "cuda_arch": "sm_90a",
-  "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令."
+  "warp_reason": "WGMMA 由四个 warp 共同提供操作数并发出指令.",
+  "continuation_of": "cute.gmma.rs_tf32"
 }
 */
 #include "gmma_probe.hpp"
 
 using namespace cute::SM90;
-using Operation = GMMA::MMA_64x8x32_F32E4M3E4M3_RS_TN<>;
 
 __global__ void probe() {
-    handbook::assert_gmma<Operation, true, true>();
+    handbook::assert_gmma<GMMA::MMA_64x8x32_F32E4M3E4M3_RS_TN<>, true, true>();
+    handbook::assert_gmma<GMMA::MMA_64x16x16_F32F16F16_RS<GMMA::Major::K, GMMA::Major::K>, true, true>();
+    handbook::assert_gmma<GMMA::MMA_64x16x16_F32F16F16_RS<GMMA::Major::K, GMMA::Major::MN>, true, false>();
+    handbook::assert_gmma<GMMA::MMA_64x16x8_F32TF32TF32_RS_TN<>, true, true>();
 }
 
 int main() {

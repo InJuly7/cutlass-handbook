@@ -17,7 +17,7 @@
     "cutlass.epilogue.linear_relu",
     "cutlass.numeric.identity_activation"
   ],
-  "cuda_arch": "sm_80"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <cassert>

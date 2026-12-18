@@ -14,10 +14,12 @@
     "固定 M=64 和 K=16, 将 N 从 64 改为 192. 编译期核对两次选择得到的指令类型."
   ],
   "prerequisites": [
-    "cute.gmma.ss_64",
-    "cute.gmma.ss_192",
+    "cute.arch.gmma_n8",
     "cute.layout.shape",
-    "cutlass.numeric.half_t"
+    "cutlass.numeric.half_t",
+    "cute.gmma.major",
+    "cute.atom.c_registers",
+    "cutlass.pipeline.warpgroup_size"
   ]
 }
 */

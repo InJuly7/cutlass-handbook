@@ -26,18 +26,6 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [fragment_iterator_tensor_op.cu](fragment_iterator_tensor_op.cu), [default_mma_tensor_op.cu](../../gemm/v2/default_mma_tensor_op.cu)
 
-- [ ] [FragmentIteratorVoltaTensorOp · 构造 Volta 尾处理的累加片段迭代器](fragment_iterator_volta_tensor_op.cu)
-  - `FragmentIteratorVoltaTensorOp` 构造 Volta 尾处理的累加片段迭代器。
-  - 以一个 32×32×4 的交错 tile 构造行主序 FP32 迭代器，确认迭代器接收完整累加器并分两次读取。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [fragment_iterator_tensor_op.cu](fragment_iterator_tensor_op.cu)
-
-- [ ] [FragmentIteratorVoltaTensorOp::Fragment · 取得 Volta 尾处理一次读取的类型](fragment_iterator_volta_tensor_op_fragment.cu)
-  - `FragmentIteratorVoltaTensorOp::Fragment` 取得 Volta 尾处理一次读取的类型。
-  - 32×32 的 FP32 累加 tile 每 lane 保存 32 个元素，尾处理一次读取的片段有 16 个元素。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [fragment_iterator_volta_tensor_op.cu](fragment_iterator_volta_tensor_op.cu), [array.cpp](../../numeric/array.cpp)
-
 - [ ] [TileIteratorTensorOpCanonical · 用 warp 将 TensorOp 的行片段写回普通行主序矩阵](tile_iterator_tensor_op_canonical.cu)
   - `TileIteratorTensorOpCanonical` 用 warp 将 TensorOp 的行片段写回普通行主序矩阵
   - 逐 lane 写出两组各两个元素。比较前八行和后八行的精确归属及值。
@@ -74,23 +62,11 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_simt.cu](../../gemm/warp/mma_simt.cu), [mma_simt_policy.cpp](../../gemm/warp/mma_simt_policy.cpp)
 
-- [ ] [TileIteratorVoltaTensorOp · 将 warp 累加片段写入共享内存](tile_iterator_volta_tensor_op.cu)
-  - `TileIteratorVoltaTensorOp` 按 warp 线程映射把本次迭代的累加片段写入共享 tile。
-  - 用一个 warp 将 16×32 的共享 tile 全部写入并逐元素检查。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [row_major.cpp](../../layout/row_major.cpp)
-
 - [ ] [TileIteratorSimt::add_pointer_offset · 按元素调整 warp 共享内存写回基址](tile_iterator_simt_add_pointer_offset.cu)
   - `TileIteratorSimt::add_pointer_offset` 移动底层共享内存访问指针，保持 lane 布局。
   - 用两个 4×32 的连续共享 tile 核对正向偏移及负向复位。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tile_iterator_simt.cu](tile_iterator_simt.cu)
-
-- [ ] [TileIteratorVoltaTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](tile_iterator_volta_add_pointer_offset.cu)
-  - `TileIteratorVoltaTensorOp::add_pointer_offset` 移动底层共享内存访问指针，保持 lane 布局。
-  - 用两个 16×32 的连续共享 tile 核对正向偏移及负向复位。
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [tile_iterator_volta_tensor_op.cu](tile_iterator_volta_tensor_op.cu)
 
 - [ ] [TileIteratorTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](tile_iterator_tensor_op_add_pointer_offset.cu)
   - `TileIteratorTensorOp::add_pointer_offset` 移动底层共享内存访问指针，保持 lane 布局。

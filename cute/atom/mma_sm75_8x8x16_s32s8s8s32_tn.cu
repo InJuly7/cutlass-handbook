@@ -6,9 +6,9 @@
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
-  "title": "SM75_8x8x16_S32S8S8S32_TN · 8×8×16 S8×S8 整数累加",
+  "title": "SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证",
   "primitives": {
-    "SM75_8x8x16_S32S8S8S32_TN": "8×8×16 S8×S8 整数累加的设备操作类型，按 TN 排列做矩阵乘加."
+    "SM80_16x8x16_F16F16F16F16_TN": "warp 级 mma.sync，通过类型选择 tile 形状及输入和累加格式。"
   },
   "knowledge_points": [
     "按输入符号解释 A=-2、B=-3，验证每个累加结果的 32 位表示等于 3+16×(-2)×(-3)."
@@ -17,9 +17,11 @@
     "cute.atom.a_registers",
     "cute.atom.b_registers",
     "cute.atom.c_registers",
-    "cute.atom.d_registers"
+    "cute.atom.d_registers",
+    "cute.atom.sm80_mma_bf16_f32"
   ],
-  "cuda_arch": "sm_90a"
+  "cuda_arch": "sm_90a",
+  "continuation_of": "cute.atom.sm80_mma_bf16_f32"
 }
 */
 #include <cute/arch/mma_sm75.hpp>

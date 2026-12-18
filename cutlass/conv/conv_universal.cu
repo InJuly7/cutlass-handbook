@@ -25,9 +25,10 @@
     "cutlass.conv.tensor_ndhwc",
     "cutlass.conv.conv_collective_builder",
     "cutlass.conv.operator",
-    "cutlass.numeric.half_t"
+    "cutlass.numeric.half_t",
+    "cutlass.gemm.epi_tma"
   ],
-  "cuda_arch": "sm_100a"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <cassert>
@@ -40,15 +41,15 @@
 #include <cutlass/conv/convnd_problem_shape.hpp>
 
 using namespace cute;
-using Arch = cutlass::arch::Sm100;
+using Arch = cutlass::arch::Sm90;
 using H = cutlass::half_t;
 using NDHWC = cutlass::layout::TensorNDHWC;
 using Math = cutlass::arch::OpClassTensorOp;
-using TileMNK = Shape<_128,_128,Shape<_64>>;
+using TileMNK = Shape<_64,_64,Shape<_64>>;
 using Cluster = Shape<_1,_1,_1>;
 namespace epi = cutlass::epilogue::collective;
 using End = epi::CollectiveBuilder<Arch,Math,TileMNK,Cluster,epi::EpilogueTileAuto,float,float,
-    H,NDHWC,8,H,NDHWC,8,epi::EpilogueScheduleAuto>::CollectiveOp;
+    H,NDHWC,8,H,NDHWC,8,cutlass::epilogue::TmaWarpSpecialized>::CollectiveOp;
 using Main = cutlass::conv::collective::CollectiveBuilder<Arch,Math,cutlass::conv::Operator::kDgrad,
     H,NDHWC,8,H,NDHWC,8,float,TileMNK,Cluster,
     cutlass::conv::collective::StageCountAutoCarveout<sizeof(End::SharedStorage)>,

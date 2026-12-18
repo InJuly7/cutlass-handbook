@@ -16,7 +16,7 @@
   "prerequisites": [
     "cutlass.epilogue.linear_relu"
   ],
-  "cuda_arch": "sm_75"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <cassert>

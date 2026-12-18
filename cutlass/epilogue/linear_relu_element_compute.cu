@@ -17,7 +17,7 @@
     "cutlass.epilogue.linear_relu",
     "cutlass.numeric.half_t"
   ],
-  "cuda_arch": "sm_80"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <type_traits>

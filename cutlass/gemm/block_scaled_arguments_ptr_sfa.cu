@@ -11,14 +11,26 @@
     "Arguments::ptr_SFA": "绑定 A 的尺度存储地址"
   },
   "knowledge_points": [
-    "普通主循环绑定 A 的一个尺度数组，分组主循环绑定两个独立数组的地址表。检查地址层级和两个尺度值。"
+    "Hopper FP8 普通主循环绑定一个 float 尺度数组，分组主循环绑定两个独立数组的地址表。"
   ],
   "prerequisites": [
-    "cutlass.gemm.sm100_nvf4_1sm",
-    "cutlass.gemm.collective_mma_element_sf",
-    "cutlass.gemm.sm100_ptr_array_nvf4_1sm"
+    "cutlass.gemm.hopper_blockwise_cooperative",
+    "cutlass.gemm.hopper_ptr_array_blockwise_cooperative",
+    "cutlass.gemm.blockwise_deduce_layout_sfa",
+    "cutlass.gemm.blockwise_deduce_layout_sfb",
+    "cutlass.gemm.collective_builder",
+    "cutlass.gemm.stage_auto",
+    "cute.layout.size",
+    "cutlass.layout.row_major",
+    "cutlass.layout.column_major",
+    "cutlass.numeric.float_e2m1_t",
+    "cutlass.numeric.nv_float4_t",
+    "cutlass.gemm.tensor_op",
+    "cutlass.numeric.float_ue4m3_t",
+    "cutlass.epilogue.tuple",
+    "cute.arch.float_e4m3"
   ],
-  "cuda_arch": "sm_100a"
+  "cuda_arch": "sm_90a"
 }
 */
 #include <cassert>
@@ -26,36 +38,38 @@
 #include <cute/tensor.hpp>
 #include <cutlass/gemm/collective/collective_builder.hpp>
 
-using Element = cutlass::nv_float4_t<cutlass::float_e2m1_t>;
+using namespace cute;
+namespace G = cutlass::gemm;
+using Fp8 = cutlass::float_e4m3_t;
 using Row = cutlass::layout::RowMajor;
 using Column = cutlass::layout::ColumnMajor;
-using Tile = cute::Shape<cute::Int<128>, cute::Int<256>, cute::Int<256>>;
-using Cluster = cute::Shape<cute::_1, cute::_1, cute::_1>;
-using CollectiveMma = cutlass::gemm::collective::CollectiveBuilder<
-    cutlass::arch::Sm100, cutlass::arch::OpClassBlockScaledTensorOp,
-    Element, Row, 32, Element, Column, 32, float, Tile, Cluster,
-    cutlass::gemm::collective::StageCountAuto,
-    cutlass::gemm::KernelTmaWarpSpecialized1SmNvf4Sm100>::CollectiveOp;
-
-using GroupedMma = cutlass::gemm::collective::CollectiveBuilder<
-    cutlass::arch::Sm100, cutlass::arch::OpClassBlockScaledTensorOp,
-    Element, Row*, 32, Element, Column*, 32, float, Tile, Cluster,
-    cutlass::gemm::collective::StageCountAuto,
-    cutlass::gemm::KernelPtrArrayTmaWarpSpecialized1SmNvf4Sm100>::CollectiveOp;
+using TileShape = Shape<_128, _128, _128>;
+using Cluster = Shape<_1, _2, _1>;
+using ScaleConfig = cutlass::detail::Sm90BlockwiseScaleConfig<1, 128, 128>;
+using A = decltype(ScaleConfig::deduce_layoutSFA());
+using B = decltype(ScaleConfig::deduce_layoutSFB());
+using RegularMma = G::collective::CollectiveBuilder<
+    cutlass::arch::Sm90, cutlass::arch::OpClassTensorOp,
+    Fp8, cute::tuple<Row, A>, 16, Fp8, cute::tuple<Column, B>, 16,
+    float, TileShape, Cluster, G::collective::StageCountAutoCarveout<0>,
+    G::KernelTmaWarpSpecializedCooperativeFP8Blockwise>::CollectiveOp;
+using GroupedMma = G::collective::CollectiveBuilder<
+    cutlass::arch::Sm90, cutlass::arch::OpClassTensorOp,
+    Fp8, cute::tuple<Row*, A*>, 16, Fp8, cute::tuple<Column*, B*>, 16,
+    float, TileShape, Cluster, G::collective::StageCountAutoCarveout<0>,
+    G::KernelPtrArrayTmaWarpSpecializedCooperativeFP8Blockwise>::CollectiveOp;
 
 int main() {
-    using Scale = CollectiveMma::ElementSF;
-    using Arguments = CollectiveMma::Arguments;
+    using Arguments = RegularMma::Arguments;
     using GroupedArguments = GroupedMma::Arguments;
-    const Scale scales[]{Scale(2.f), Scale(4.f)};
-    const Scale* groups[]{&scales[0], &scales[1]};
+    const float scales[]{2.f, 4.f};
+    const float* groups[]{&scales[0], &scales[1]};
     Arguments regular{};
-    GroupedArguments batched{};
+    GroupedArguments grouped{};
     regular.ptr_SFA = scales;
-    batched.ptr_SFA = groups;
-    static_assert(std::is_same_v<decltype(Arguments::ptr_SFA), const Scale*>);
-    static_assert(std::is_same_v<decltype(GroupedArguments::ptr_SFA), const Scale**>);
-    assert(float(regular.ptr_SFA[1]) == 4.f);
-    assert(float(batched.ptr_SFA[0][0]) == 2.f);
-    assert(float(batched.ptr_SFA[1][0]) == 4.f);
+    grouped.ptr_SFA = groups;
+    static_assert(std::is_same_v<decltype(Arguments::ptr_SFA), const float*>);
+    static_assert(std::is_same_v<decltype(GroupedArguments::ptr_SFA), const float**>);
+    assert(regular.ptr_SFA[1] == 4.f);
+    assert(grouped.ptr_SFA[0][0] == 2.f && grouped.ptr_SFA[1][0] == 4.f);
 }

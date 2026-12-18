@@ -55,12 +55,6 @@
   - CUDA 目标架构 `sm_90a`
   - 先修 [block_id_in_cluster.cu](block_id_in_cluster.cu)
 
-- [ ] [Allocator2Sm · 分配和释放 2 SM 的 TMEM 列](tmem_allocator_2sm.cu)
-  - `Allocator2Sm` 由相邻两个 CTA 中编号相同的 warp 配对分配 TMEM.
-  - 分配 32 列. 获取写入共享内存的地址, 核对列对齐, 然后交回分配许可并释放同一段列.
-  - CUDA 目标架构 `sm_100a`
-  - 先修 [make_tmem_ptr.cpp](../tensor/make_tmem_ptr.cpp), [tmem_allocator_1sm.cu](../arch/tmem_allocator_1sm.cu), [cluster_sync.cu](cluster_sync.cu), [cluster_launch.cu](cluster_launch.cu)
-
 - [ ] [cute::set_block_rank · 映射到集群内指定 CTA 的共享地址](set_block_rank.cu)
   - `cute::set_block_rank` 把共享内存偏移映射到同一 cluster 内给定线性 rank 的 CTA。
   - 两个 CTA 各写一个共享值，再用对方的 rank 映射同一偏移并读回。两个块必须等到远程读取完成后才能退出。
@@ -99,9 +93,3 @@
   - 双 CTA 路径的每个线程块只启动一个 warp.
   - CUDA 目标架构 `sm_90a`
   - 先修 [pipeline_init_arrive_relaxed.cu](pipeline_init_arrive_relaxed.cu)
-
-- [ ] [ColumnsPerAllocationSlice · 读取 Tensor Memory 分配粒度](tmem_columns_per_slice.cu)
-  - `ColumnsPerAllocationSlice` 读取 Tensor Memory 分配粒度
-  - 单 CTA 和双 CTA 分配器均以 32 列为最小分配切片. 用该粒度检查 64 列对应两个切片.
-  - CUDA 目标架构 `sm_90a`
-  - 先修 [tmem_allocator_2sm.cu](tmem_allocator_2sm.cu)

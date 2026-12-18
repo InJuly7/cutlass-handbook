@@ -15,7 +15,8 @@
   ],
   "prerequisites": [
     "cute.layout.make_layout",
-    "cute.tensor.underscore", "cute.tensor.local_tile"
+    "cute.tensor.underscore",
+    "cute.tensor.local_tile"
   ]
 }
 */
