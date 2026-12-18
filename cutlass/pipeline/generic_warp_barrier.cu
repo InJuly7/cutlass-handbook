@@ -15,7 +15,7 @@
   ],
   "prerequisites": [
     "cutlass.pipeline.global_barrier",
-    "cutlass.pipeline.syncwarp_sync"
+    "cutlass.pipeline.syncwarp_sync_member"
   ]
 }
 */

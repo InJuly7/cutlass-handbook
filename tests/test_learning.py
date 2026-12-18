@@ -46,6 +46,15 @@ class Learning(unittest.TestCase):
         sync(self.root, "reset", ["cute.layout.int"])
         self.assertNotIn("12-03 17:33", tree.read_text())
 
+    def test_operator_link_preserves_learning_mark(self):
+        tree = self.root / "LEARNING.md"
+        link = "(cute/tensor/tensor_subscript.cu)"
+        self.assertIn("Tensor::operator&#91;&#93;", tree.read_text())
+        tree.write_text(tree.read_text().replace(link + " ⬜", link + " ✅ 12-03 17:33"))
+        sync(self.root, "progress")
+        sync(self.root, "check")
+        self.assertIn(link + " ✅ 12-03 17:33", tree.read_text())
+
     def test_learning_order_covers_all_prerequisites(self):
         stages = (self.root / "LEARNING_ORDER.md").read_text()
         rows = re.findall(r"^- (\d+)\. \[[^\]]+\]\(([^)]+)\)", stages, re.M)
@@ -176,6 +185,17 @@ class Learning(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing prerequisites.*DeviceAllocation::get"):
             sync(self.root, "index")
 
+    def test_engine_member_prerequisite_through_receiver(self):
+        page = self.root / "cute/tensor/tensor_engine.cu"
+        source = page.read_text()
+        page.write_text(source.replace(
+            "auto owned = make_tensor<int>(make_shape(_4{}));",
+            "auto owned = make_tensor<int>(make_shape(_4{}));\n"
+            "    auto ptr = view.engine().begin();",
+        ))
+        with self.assertRaisesRegex(ValueError, "missing prerequisites.*ViewEngine::begin"):
+            sync(self.root, "check")
+
     def test_warp_default(self):
         page = self.root / "cutlass/pipeline/pipeline_state.cu"
         page.write_text(page.read_text().replace("<<<1, 32>>>", "<<<1, 1>>>"))
@@ -198,7 +218,7 @@ class Learning(unittest.TestCase):
 
     def test_stride_function_and_type_are_distinct(self):
         self.assertIn("stride.cu", next(find(self.root, "stride")))
-        self.assertIn("stride_type.cpp", next(find(self.root, "Stride")))
+        self.assertIn("stride_type.cu", next(find(self.root, "Stride")))
 
     def test_continuation_requires_prior_lesson(self):
         first = dict(id="first", title="sample · A", lesson="primitive",

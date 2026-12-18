@@ -14,11 +14,11 @@ SM90 dense decode、sparse decode、sparse prefill 与 SplitKV 合并。
 - [002. min · 限制预览范围 · 源码接口](../cute/layout/min.cu) ⬜
 - [003. max · 比较两段空间需求 · 源码接口](../cute/layout/max.cu) ⬜
 - [004. make_shape · 按轴排列长度 · 源码接口](../cute/layout/make_shape.cu) ⬜
-- [005. Shape · 显式写出形状类型 · 源码接口](../cute/layout/shape.cpp) ⬜
-- [006. rank · 最外层有几个轴 · 先修](../cute/layout/rank.cu) ⬜
-- [007. get · 按下标取一项 · 先修](../cute/layout/get.cu) ⬜
+- [005. rank · 最外层有几个轴 · 先修](../cute/layout/rank.cu) ⬜
+- [006. get · 按下标取一项 · 先修](../cute/layout/get.cu) ⬜
+- [007. Shape · 显式写出形状类型 · 源码接口](../cute/layout/shape.cu) ⬜
 - [008. make_stride · 沿每个轴走一步有多远 · 源码接口](../cute/layout/make_stride.cu) ⬜
-- [009. Stride · 显式写出步长类型 · 源码接口](../cute/layout/stride_type.cpp) ⬜
+- [009. Stride · 显式写出步长类型 · 源码接口](../cute/layout/stride_type.cu) ⬜
 - [010. make_layout · 坐标如何变成偏移 · 源码接口](../cute/layout/make_layout.cu) ⬜
 - [011. size · 有多少个逻辑位置 · 源码接口](../cute/layout/size.cu) ⬜
 - [012. cosize · 偏移覆盖多少格 · 先修](../cute/layout/cosize.cu) ⬜
@@ -28,8 +28,8 @@ SM90 dense decode、sparse decode、sparse prefill 与 SplitKV 合并。
 - [016. composition · 组合两个布局 · 源码接口](../cute/layout/composition.cu) ⬜
 - [017. Swizzle · 按位重排偏移 · 先修](../cute/layout/swizzle.cu) ⬜
 - [018. logical_divide · 拆分布局的轴 · 先修](../cute/layout/logical_divide.cu) ⬜
-- [019. cute::Layout · 显式指定布局类型 · 源码接口](../cute/layout/layout.cpp) ⬜
-- [020. cosize_v · 按类型确定存储跨度 · 源码接口](../cute/layout/cosize_v.cpp) ⬜
+- [019. cute::Layout · 显式指定布局类型 · 源码接口](../cute/layout/layout.cu) ⬜
+- [020. cosize_v · 按类型确定存储跨度 · 源码接口](../cute/layout/cosize_v.cu) ⬜
 - [021. cute::shape · 从布局取回形状 · 先修](../cute/layout/shape_of.cu) ⬜
 - [022. ceil_div · 计算覆盖范围所需的块数 · 源码接口](../cute/layout/ceil_div.cu) ⬜
 - [023. LayoutRight · 末轴连续的紧凑布局 · 源码接口](../cute/layout/layout_right.cu) ⬜
@@ -91,9 +91,9 @@ SM90 dense decode、sparse decode、sparse prefill 与 SplitKV 合并。
 - [076. MMA_Traits::Shape_MNK · 读取乘加的 M、N、K · 先修](../cute/atom/mma_traits_shape_mnk.cpp) ⬜
 - [077. MMA_Atom · 把乘加操作封装为原子 · 先修](../cute/atom/mma_atom.cpp) ⬜
 - [078. make_tiled_mma · 从单个原子构造乘加计划 · 源码接口](../cute/atom/make_tiled_mma.cu) ⬜
-- [079. TiledMMA · 从返回值推导乘加计划类型 · 源码接口](../cute/atom/tiled_mma.cpp) ⬜
+- [079. TiledMMA · 从返回值推导乘加计划类型 · 源码接口](../cute/atom/tiled_mma.cu) ⬜
 - [080. tile_size · 读取三个轴的覆盖范围 · 先修](../cute/atom/tile_size.cu) ⬜
-- [081. print · 查看乘加布局 · 源码接口](../cute/atom/print.cpp) ⬜
+- [081. print · 查看乘加布局 · 源码接口](../cute/atom/print.cu) ⬜
 - [082. partition_A · 定位线程的左输入 · 先修](../cute/atom/partition_a.cu) ⬜
 - [083. partition_B · 定位线程的右输入 · 先修](../cute/atom/partition_b.cu) ⬜
 - [084. partition_C · 线程持有的输出视图 · 先修](../cute/atom/partition_c.cu) ⬜
@@ -175,7 +175,7 @@ SM90 dense decode、sparse decode、sparse prefill 与 SplitKV 合并。
 - [157. canonical_warp_idx_sync · 获得块内一致的 warp 编号 · 源码接口](../cutlass/pipeline/warp_idx.cu) ⬜
 - [158. canonical_warp_group_idx · 获得块内 warpgroup 编号 · 源码接口](../cutlass/pipeline/group_idx.cu) ⬜
 - [159. elect_one_sync · 从一个 warp 选出发起者 · 源码接口](../cutlass/pipeline/elect.cu) ⬜
-- [160. NamedBarrier · 按编号同步指定数量的线程 · 源码接口](../cutlass/pipeline/named_barrier.cu) ⬜
+- [160. NamedBarrier · 保存屏障编号与参与线程数 · 源码接口](../cutlass/pipeline/named_barrier.cu) ⬜
 - [161. NamedBarrier::arrive · 让生产 warp 到达后继续 · 源码接口](../cutlass/pipeline/named_barrier_arrive.cu) ⬜
 - [162. NamedBarrier::arrive_and_wait · 在同一命名屏障到达并等待其他 warp · 源码接口](../cutlass/pipeline/named_barrier_arrive_and_wait.cu) ⬜
 - [163. Status · 区分成功和失败 · 源码接口](../cutlass/gemm/status.cpp) ⬜

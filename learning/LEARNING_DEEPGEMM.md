@@ -1,8 +1,8 @@
-# DeepGEMM · Hopper · 学习进度 0/151
+# DeepGEMM · Hopper · 学习进度 0/153
 
 普通和分组 FP8/BF16 GEMM、MQA logits、TF32 预归一化及通用 JIT 入口。
 
-源码匹配 61 · 必要先修 86 · 代表实验 4。
+源码匹配 62 · 必要先修 87 · 代表实验 4。
 
 源码匹配包含项目对同类指令的包装；必要先修取自 demo 元数据。
 按编号学习，已学的共享 demo 可直接跳过。✅ 已学 · ⬜ 未学，完成时间格式 MM-DD HH:MM。
@@ -86,7 +86,7 @@
 - [071. MMA_Traits::ValTypeA · 读取操作 A 的逻辑元素类型 · 先修](../cute/atom/mma_traits_val_type_a.cpp) ⬜
 - [072. MMA_Traits::ValTypeB · 读取操作 B 的逻辑元素类型 · 先修](../cute/atom/mma_traits_val_type_b.cpp) ⬜
 
-## 屏障、TMA、流水线与 cluster（0/64）
+## 屏障、TMA、流水线与 cluster（0/66）
 
 - [073. Layout_K_SW128_Atom · 128 字节重排的连续方向 · 先修](../cute/arch/layout_k_sw128.cu) ⬜
 - [074. Layout_MN_SW128_Atom · 128 字节重排的连续方向 · 先修](../cute/arch/layout_mn_sw128.cu) ⬜
@@ -138,35 +138,37 @@
 - [120. NumThreadsPerWarpGroup · 一个 warpgroup 的线程数 · 先修](../cutlass/pipeline/warpgroup_size.cpp) ⬜
 - [121. canonical_warp_idx_sync · 获得块内一致的 warp 编号 · 源码接口](../cutlass/pipeline/warp_idx.cu) ⬜
 - [122. elect_one_sync · 从一个 warp 选出发起者 · 源码接口](../cutlass/pipeline/elect.cu) ⬜
-- [123. NamedBarrier · 按编号同步指定数量的线程 · 源码接口](../cutlass/pipeline/named_barrier.cu) ⬜
-- [124. Status · 区分成功和失败 · 先修](../cutlass/gemm/status.cpp) ⬜
-- [125. ClusterLaunchParams · 描述线程块怎样组成集群 · 先修](../cute/cluster/cluster_launch_params.cu) ⬜
-- [126. launch_kernel_on_cluster · 按集群配置提交 kernel · 先修](../cute/cluster/cluster_launch.cu) ⬜
-- [127. block_rank_in_cluster · 读取当前块在集群内的编号 · 源码接口](../cute/cluster/cluster_rank.cu) ⬜
-- [128. cluster_sync · 同步集群内的块 · 先修](../cute/cluster/cluster_sync.cu) ⬜
-- [129. cluster_wait · 等到已到达的集群屏障完成 · 源码接口](../cute/cluster/cluster_wait.cu) ⬜
-- [130. cluster_arrive_relaxed · 把集群到达与等待拆成两步 · 源码接口](../cute/cluster/cluster_arrive_relaxed.cu) ⬜
-- [131. SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块 · 源码接口](../cute/cluster/tma_multicast_2d.cu) ⬜
-- [132. SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块 · 源码接口](../cute/cluster/tma_multicast_3d.cu) ⬜
-- [133. block_id_in_cluster · 读取集群内的三维块坐标 · 先修](../cute/cluster/block_id_in_cluster.cu) ⬜
-- [134. SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块 · 源码接口](../cute/cluster/tma_multicast_4d.cu) ⬜
-- [135. SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块 · 源码接口](../cute/cluster/tma_multicast_5d.cu) ⬜
-- [136. cluster_id_in_grid · 读取网格中的集群坐标 · 源码接口](../cute/cluster/cluster_id_in_grid.cu) ⬜
+- [123. NamedBarrier · 保存屏障编号与参与线程数 · 源码接口](../cutlass/pipeline/named_barrier.cu) ⬜
+- [124. ReservedNamedBarriers · 区分库保留编号与用户屏障编号 · 先修](../cutlass/pipeline/reserved_named_barriers.cpp) ⬜
+- [125. NamedBarrier::sync · 在指定编号屏障同步 · 源码接口](../cutlass/pipeline/named_barrier_sync.cu) ⬜
+- [126. Status · 区分成功和失败 · 先修](../cutlass/gemm/status.cpp) ⬜
+- [127. ClusterLaunchParams · 描述线程块怎样组成集群 · 先修](../cute/cluster/cluster_launch_params.cu) ⬜
+- [128. launch_kernel_on_cluster · 按集群配置提交 kernel · 先修](../cute/cluster/cluster_launch.cu) ⬜
+- [129. block_rank_in_cluster · 读取当前块在集群内的编号 · 源码接口](../cute/cluster/cluster_rank.cu) ⬜
+- [130. cluster_sync · 同步集群内的块 · 先修](../cute/cluster/cluster_sync.cu) ⬜
+- [131. cluster_wait · 等到已到达的集群屏障完成 · 源码接口](../cute/cluster/cluster_wait.cu) ⬜
+- [132. cluster_arrive_relaxed · 把集群到达与等待拆成两步 · 源码接口](../cute/cluster/cluster_arrive_relaxed.cu) ⬜
+- [133. SM90_TMA_LOAD_MULTICAST_2D · 把 2 维 tile 送到两个线程块 · 源码接口](../cute/cluster/tma_multicast_2d.cu) ⬜
+- [134. SM90_TMA_LOAD_MULTICAST_3D · 把 3 维 tile 送到两个线程块 · 源码接口](../cute/cluster/tma_multicast_3d.cu) ⬜
+- [135. block_id_in_cluster · 读取集群内的三维块坐标 · 先修](../cute/cluster/block_id_in_cluster.cu) ⬜
+- [136. SM90_TMA_LOAD_MULTICAST_4D · 向两个块多播 4 维张量的一块 · 源码接口](../cute/cluster/tma_multicast_4d.cu) ⬜
+- [137. SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块 · 源码接口](../cute/cluster/tma_multicast_5d.cu) ⬜
+- [138. cluster_id_in_grid · 读取网格中的集群坐标 · 源码接口](../cute/cluster/cluster_id_in_grid.cu) ⬜
 
 ## WGMMA、设备调度与尾处理（0/15）
 
-- [137. GMMA::Major · 选择输入连续方向 · 源码接口](../cute/gmma/major.cpp) ⬜
-- [138. make_fragment_A · 从已分片的 A 构造操作数 · 先修](../cute/gmma/make_fragment_a.cu) ⬜
-- [139. make_fragment_B · 从已分片的 B 构造操作数 · 先修](../cute/gmma/make_fragment_b.cu) ⬜
-- [140. warpgroup_arrive · 为异步矩阵乘建立寄存器顺序 · 源码接口](../cute/gmma/warpgroup_arrive.cu) ⬜
-- [141. warpgroup_commit_batch · 提交当前异步乘加组 · 源码接口](../cute/gmma/warpgroup_commit_batch.cu) ⬜
-- [142. warpgroup_wait · 等到只剩指定数量的未完成组 · 源码接口](../cute/gmma/warpgroup_wait.cu) ⬜
-- [143. 组合 · 让整个 warpgroup 检查同一个内积 · 先修](../cute/gmma/shared_operands.cu) ⬜
-- [144. warpgroup_reg_dealloc · 减少每线程的寄存器预算 · 源码接口](../cute/gmma/warpgroup_reg_dealloc.cu) ⬜
-- [145. warpgroup_reg_alloc · 增加每线程的寄存器预算 · 源码接口](../cute/gmma/warpgroup_reg_alloc.cu) ⬜
-- [146. warpgroup_fence_operand · 约束编译器对累加值的排序 · 源码接口](../cute/gmma/warpgroup_fence_operand.cu) ⬜
-- [147. fma · 直接提交 WGMMA 寄存器乘加 · 源码接口](../cute/gmma/fma.cu) ⬜
-- [148. MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B指令家族 · 源码接口](../cute/gmma/rs_tf32.cpp) ⬜
-- [149. MMA_64x8x32_F32E4M3E4M3_SS_TN · WGMMA 共享内存 A、B设备验证 · 代表实验](../cute/gmma/mma_64x8x16_f32bf16bf16_ss.cu) ⬜
-- [150. MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B设备验证 · 代表实验](../cute/gmma/mma_64x8x32_f32e4m3e4m3_rs_tn.cu) ⬜
-- [151. cute::tuple · 组合不同类型的参数 · 源码接口](../cutlass/epilogue/tuple.cu) ⬜
+- [139. GMMA::Major · 选择输入连续方向 · 源码接口](../cute/gmma/major.cpp) ⬜
+- [140. make_fragment_A · 从已分片的 A 构造操作数 · 先修](../cute/gmma/make_fragment_a.cu) ⬜
+- [141. make_fragment_B · 从已分片的 B 构造操作数 · 先修](../cute/gmma/make_fragment_b.cu) ⬜
+- [142. warpgroup_arrive · 为异步矩阵乘建立寄存器顺序 · 源码接口](../cute/gmma/warpgroup_arrive.cu) ⬜
+- [143. warpgroup_commit_batch · 提交当前异步乘加组 · 源码接口](../cute/gmma/warpgroup_commit_batch.cu) ⬜
+- [144. warpgroup_wait · 等到只剩指定数量的未完成组 · 源码接口](../cute/gmma/warpgroup_wait.cu) ⬜
+- [145. 组合 · 让整个 warpgroup 检查同一个内积 · 先修](../cute/gmma/shared_operands.cu) ⬜
+- [146. warpgroup_reg_dealloc · 减少每线程的寄存器预算 · 源码接口](../cute/gmma/warpgroup_reg_dealloc.cu) ⬜
+- [147. warpgroup_reg_alloc · 增加每线程的寄存器预算 · 源码接口](../cute/gmma/warpgroup_reg_alloc.cu) ⬜
+- [148. warpgroup_fence_operand · 约束编译器对累加值的排序 · 源码接口](../cute/gmma/warpgroup_fence_operand.cu) ⬜
+- [149. fma · 直接提交 WGMMA 寄存器乘加 · 源码接口](../cute/gmma/fma.cu) ⬜
+- [150. MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B指令家族 · 源码接口](../cute/gmma/rs_tf32.cpp) ⬜
+- [151. MMA_64x8x32_F32E4M3E4M3_SS_TN · WGMMA 共享内存 A、B设备验证 · 代表实验](../cute/gmma/mma_64x8x16_f32bf16bf16_ss.cu) ⬜
+- [152. MMA_64x8x8_F32TF32TF32_RS_TN · WGMMA 寄存器 A、共享内存 B设备验证 · 代表实验](../cute/gmma/mma_64x8x32_f32e4m3e4m3_rs_tn.cu) ⬜
+- [153. cute::tuple · 组合不同类型的参数 · 源码接口](../cutlass/epilogue/tuple.cu) ⬜

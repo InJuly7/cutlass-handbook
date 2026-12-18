@@ -15,6 +15,10 @@ def read(path):
     return path.read_text() if path.exists() else ""
 
 
+def link_title(title):
+    return title.replace("[", "&#91;").replace("]", "&#93;")
+
+
 def read_learning_marks(tree, root):
     marks = {}
     pattern = re.compile(
@@ -95,7 +99,7 @@ def learning_order(root, lessons):
                 for d in meta["prerequisites"]
             ) or "无"
             kind = "CUDA" if meta["kind"] == "cuda" else "C++"
-            rows.append(f"- {number:03d}. [{meta['title']}]({path.relative_to(root)}) · {kind} · 先修 {links}")
+            rows.append(f"- {number:03d}. [{link_title(meta['title'])}]({path.relative_to(root)}) · {kind} · 先修 {links}")
             positions[meta["id"]] = number
         rows.append("")
     return "\n".join(rows)
@@ -145,7 +149,7 @@ def project_pages(root, lessons, projects, times):
                 stamp = times.get(key, "")
                 icon = "✅" if meta["learned"] else "⬜"
                 link = os.path.relpath(path, page.parent)
-                rows.append(f"- [{number:03d}. {meta['title']} · {role}]({link}) {icon} {stamp}".rstrip())
+                rows.append(f"- [{number:03d}. {link_title(meta['title'])} · {role}]({link}) {icon} {stamp}".rstrip())
             rows.append("")
         yield page, "\n".join(rows)
 
@@ -222,7 +226,8 @@ def check_lessons(lessons):
         parts = api.split("::")
         if len(parts) >= 2 and parts[-2][0].isupper():
             member_names[parts[-1]].append(api)
-    ambiguous = {"size", "get", "shape", "stride", "data", "layout", "arrive", "init", "wait"}
+    ambiguous = {"size", "get", "shape", "stride", "data", "layout", "arrive", "init", "wait",
+                 "begin", "value_type"}
     usage = {}
 
     def include_local_headers(path, source, visited):
@@ -241,22 +246,46 @@ def check_lessons(lessons):
         # These receivers have names shared with ordinary containers and other CuTe types.
         allocation_receivers = re.findall(r"\b(?:cutlass::)?DeviceAllocation(?:<[^>\n]+>)?\s+(\w+)\s*[({;]", code)
         tensor_receivers = re.findall(r"\b(?:auto|Tensor)\s+(\w+)\s*=\s*(?:cute::)?make_tensor(?:<[^>\n]+>)?\s*\(", code)
+        engine_receivers = re.findall(r"\b(?:cute::)?ArrayEngine<[^>\n]+>\s+(\w+)\s*[({;]", code)
         receiver_members = set()
         for receivers, owner, members in (
             (allocation_receivers, "DeviceAllocation", {"get", "size", "reset"}),
-            (tensor_receivers, "Tensor", {"size", "shape", "stride", "layout"}),
+            (tensor_receivers, "Tensor", {"size", "shape", "stride", "layout", "engine"}),
+            (engine_receivers, "ArrayEngine", {"begin"}),
         ):
             for receiver in receivers:
                 for name in re.findall(r"\b" + re.escape(receiver) + r"\s*\.\s*(\w+)\s*\(", code):
                     api = owner + "::" + name
                     if name in members and api in owners:
                         receiver_members.add(api)
+        for receiver in tensor_receivers:
+            if re.search(r"\b" + re.escape(receiver) + r"\s*\[", code):
+                if "Tensor::operator[]" in owners:
+                    receiver_members.add("Tensor::operator[]")
+            if re.search(r"\b" + re.escape(receiver) + r"\s*\.\s*engine\(\)\s*\.\s*begin\(", code):
+                if "ViewEngine::begin" in owners:
+                    receiver_members.add("ViewEngine::begin")
         code = re.sub(r"\bcutlass::gemm\b|\.(?:size|get)\(", "", code)
         used = {aliases.get(api, api) for api in pattern.findall(code)} | receiver_members
+        # The predefined _N constants are aliases of Int<N>.
+        if "Int" in owners and re.search(r"\b_\d+\b", code):
+            used.add("Int")
+        # These free functions also have common local variable spellings.
+        for api in ("thread", "depth"):
+            if api in used and not re.search(r"\b" + api + r"\s*\(", code):
+                used.discard(api)
+        # Qualified engine types disambiguate the same nested member on Tensor.
+        if "ViewEngine::value_type" in used and not re.search(
+            r"(?<!ViewEngine)::value_type\b", code
+        ):
+            used.discard("value_type")
         for name in re.findall(r"(?:\.|->|::)\s*(\w+)", code):
             options = member_names.get(name, [])
             if len(options) == 1 and name not in ambiguous:
                 used.add(options[0])
+            for api in options:
+                if re.search(r"\b" + re.escape(api) + r"\b", code):
+                    used.add(api)
         # ClusterTransactionBarrier inherits these ClusterBarrier operations.
         barrier_names = {"ClusterBarrier", "ClusterTransactionBarrier"}
         barrier_names.update(re.findall(r"\busing\s+(\w+)\s*=\s*cutlass::arch::(?:ClusterBarrier|ClusterTransactionBarrier)\s*;", code))
@@ -382,7 +411,7 @@ def sync(root, action, targets=()):
             links = ", ".join(f"[{d.name}]({os.path.relpath(d, folder)})" for d in deps)
 
             rows += [
-                f"- [{'x' if m['learned'] else ' '}] [{m['title']}]({path.name})",
+                f"- [{'x' if m['learned'] else ' '}] [{link_title(m['title'])}]({path.name})",
                 *[f"  - `{api}` {meaning}" for api, meaning in m["primitives"].items()],
                 *(["  - 同一指令家族包含 " + str(len(m["variants"])) + " 个已归档变体，见 demo 元数据。"] if m.get("variants") else []),
                 *["  - " + point for point in m["knowledge_points"]],
@@ -410,9 +439,13 @@ def sync(root, action, targets=()):
     rows = [
         "# 学习进度 " + count(sum(groups.values(), [])),
         "",
+        f"已学习 {sum(m['learned'] for m, _, _ in lessons)} / {len(lessons)}，"
+        f"未学习 {sum(not m['learned'] for m, _, _ in lessons)}。",
+        "",
         "[完整学习顺序](LEARNING_ORDER.md) · ✅ 已学 · ⬜ 未学",
         "",
-        "学习完成时间使用本机时区，格式 MM-DD HH:MM。",
+        "完成课程后将对应的 ⬜ 改成 ✅，运行 `python3 tools/learning.py progress` "
+        "同步并记录本机时区的完成时间，格式 MM-DD HH:MM。",
         "",
         "## 按目标项目学习",
         "",
@@ -432,7 +465,7 @@ def sync(root, action, targets=()):
             icon = "✅" if m["learned"] else "⬜"
             stamp = times.get(m["id"], "")
             rows.append(
-                f"- [{m['title']}]({path.relative_to(root)}) {icon} {stamp}".rstrip()
+                f"- [{link_title(m['title'])}]({path.relative_to(root)}) {icon} {stamp}".rstrip()
             )
         rows += ["", "</details>", ""]
     files[tree] = "\n".join(rows)

@@ -5,7 +5,7 @@
   "title": "TiledMMA · 从返回值推导乘加计划类型",
   "standard": "c++17",
   "section": "cute/atom",
-  "kind": "host",
+  "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
     "TiledMMA": "把乘加原子、线程布局和各轴的排布描述组合成计划类型. make_tiled_mma 返回这个类型的对象."
@@ -25,7 +25,7 @@
 
 using namespace cute;
 
-int main() {
+__global__ void probe() {
     using Atom = MMA_Atom<SM80_16x8x16_F16F16F16F16_TN>;
     auto threads = make_layout(make_shape(_1{}, _1{}, _1{}));
     using Coverage = cute::Tile<_16, _16, _16>;
@@ -34,4 +34,10 @@ int main() {
     static_assert(std::is_same_v<Explicit, Inferred>);
     Inferred plan;
     static_assert(size(plan) == 32);
+    assert(size(plan) == blockDim.x);
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

@@ -8,12 +8,14 @@
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "make_int_sequence": "核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列"
+    "make_int_sequence": "从编译期长度 N 生成 int 序列 0,1,...,N-1。"
   },
   "knowledge_points": [
     "核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列."
   ],
-  "prerequisites": []
+  "prerequisites": [
+    "cute.util.int_sequence"
+  ]
 }
 */
 #include <cute/numeric/integer_sequence.hpp>

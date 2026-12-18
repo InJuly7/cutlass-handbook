@@ -58,9 +58,9 @@
   - 32 个线程每人到达一次, 先后完成相位 0 和相位 1.
   - 先修 [cluster_barrier_wait.cu](../../cute/arch/cluster_barrier_wait.cu)
 
-- [ ] [NamedBarrier · 按编号同步指定数量的线程](named_barrier.cu)
-  - `NamedBarrier` sync 接受参与线程数和屏障编号. 同一组线程使用相同的编号和计数.
-  - 32 个线程各写一格, 同步后读取相邻线程写入的值.
+- [ ] [NamedBarrier · 保存屏障编号与参与线程数](named_barrier.cu)
+  - `NamedBarrier` 保存参与线程数和用户屏障编号，以便后续同步操作重用。
+  - 用户屏障构造函数接受参与线程数和用户编号。一个 warp 的线程数为 32，用户编号从 0 开始。
   - 先修 无
 
 - [ ] [PipelineTmaAsync · 定义多槽 TMA 流水线类型](pipeline_tma_async.cu)
@@ -177,15 +177,26 @@
   - 核对转置和尾处理使用不同保留编号，两者都在用户起点之前。
   - 先修 [named_barrier.cu](named_barrier.cu)
 
+- [ ] [NamedBarrier::sync · 在指定编号屏障同步](named_barrier_sync.cu)
+  - `NamedBarrier::sync` 让指定数量的线程在同一编号的命名屏障汇合。
+  - 32 个线程各写一格, 同步后读取相邻线程写入的值.
+  - 重载可接收 ReservedNamedBarriers 枚举值，使用库保留的屏障编号；第二次同步后读取另一个 lane 发布的值。
+  - 先修 [named_barrier.cu](named_barrier.cu), [reserved_named_barriers.cpp](reserved_named_barriers.cpp)
+
 - [ ] [cutlass::detail::SyncwarpSync · 使用 warp 同步策略](syncwarp_sync.cu)
   - `cutlass::detail::SyncwarpSync` GenericBarrier 可选的 warp 同步策略。
-  - 每个线程写共享内存，策略同步后检查相邻 lane 的值。
+  - SyncwarpSync 是不保存数据的同步策略类型，可以作为 GenericBarrier 的同步策略模板实参。
   - 先修 无
+
+- [ ] [SyncwarpSync::sync · 同步同一 warp 的线程](syncwarp_sync_member.cu)
+  - `SyncwarpSync::sync` 策略类的静态同步成员，执行 warp 范围的同步。
+  - 每个线程写共享内存，策略同步后检查相邻 lane 的值。
+  - 先修 [syncwarp_sync.cu](syncwarp_sync.cu)
 
 - [ ] [GenericBarrier · 选择 warp 内同步策略传递全局标志](generic_warp_barrier.cu)
   - `GenericBarrier` 全局标志的原子发布与读取保持不变. Sync 策略指定 CTA 内由哪些线程同步.
   - 选择 SyncwarpSync 得到 warp 级同步信号量类型，与默认 CTA 同步的 cutlass::Barrier 类型不同。
-  - 先修 [global_barrier.cu](global_barrier.cu), [syncwarp_sync.cu](syncwarp_sync.cu)
+  - 先修 [global_barrier.cu](global_barrier.cu), [syncwarp_sync_member.cu](syncwarp_sync_member.cu)
 
 - [ ] [GenericBarrier::arrive_inc · 递增全局计数以发布数据](generic_barrier_arrive_inc.cu)
   - `GenericBarrier::arrive_inc` 指定计数位置和增量，组内同步后由 leader 原子递增。

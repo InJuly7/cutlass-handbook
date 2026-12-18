@@ -13,10 +13,15 @@
   - 分别核对每次调用收到的值和调用次数。
   - 先修 [make_tuple.cu](../layout/make_tuple.cu)
 
+- [ ] [cute::int_sequence · 用类型携带编译期 int 序列](int_sequence.cpp)
+  - `cute::int_sequence` 将 int 值包编码为类型，序列本身不需要运行期数组。
+  - 0,1,2 对应同一个序列类型；2,1,0 为不同类型。
+  - 先修 [index_sequence.cpp](../layout/index_sequence.cpp)
+
 - [ ] [make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列](make_int_sequence.cpp)
-  - `make_int_sequence` 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列
+  - `make_int_sequence` 从编译期长度 N 生成 int 序列 0,1,...,N-1。
   - 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列.
-  - 先修 无
+  - 先修 [int_sequence.cpp](int_sequence.cpp)
 
 - [ ] [bool_constant · 把布尔值保留在类型中](bool_constant.cpp)
   - `bool_constant` 把布尔值保留在类型中
@@ -31,4 +36,14 @@
 - [ ] [cute::abs · 取得标量的绝对值](abs.cu)
   - `cute::abs` 取得标量的绝对值
   - 负数变为正数，非负值保持不变。
+  - 先修 无
+
+- [ ] [is_std_integral · 辨别标准整数类型](is_std_integral.cpp)
+  - `is_std_integral` 辨别标准整数类型
+  - 接受普通整数和带 const 的整数. CuTe 自身的整数常量包装类型不属于该集合.
+  - 先修 [int.cpp](../layout/int.cpp)
+
+- [ ] [thread · 筛选指定 block 中的 lane](thread.cu)
+  - `thread` 判断当前 CUDA 线程的线性编号与 block 编号是否等于指定值。
+  - 在每个 32 线程块里仅 block 0 的 lane 7 满足 thread(7,0)。
   - 先修 无

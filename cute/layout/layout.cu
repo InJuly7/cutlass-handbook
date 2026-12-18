@@ -5,7 +5,7 @@
   "title": "cute::Layout · 显式指定布局类型",
   "standard": "c++17",
   "section": "cute/layout",
-  "kind": "host",
+  "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
     "cute::Layout": "用形状类型和步长类型描述从坐标到偏移的映射. 静态布局可以默认构造."
@@ -26,9 +26,16 @@
 
 using namespace cute;
 
-int main() {
+__global__ void probe() {
     using L = cute::Layout<Shape<_2, _3>, Stride<_3, _1>>;
     auto inferred = make_layout(make_shape(_2{}, _3{}), make_stride(_3{}, _1{}));
     static_assert(std::is_same_v<L, decltype(inferred)>);
     static_assert(L{}(1, 2) == 5);
+    int row = threadIdx.x % 2;
+    assert(L{}(row, 2) == 3 * row + 2);
+}
+
+int main() {
+    probe<<<1, 32>>>();
+    assert(cudaDeviceSynchronize() == cudaSuccess);
 }

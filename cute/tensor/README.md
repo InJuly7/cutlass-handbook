@@ -115,7 +115,7 @@
 - [ ] [array_aligned · 按布局和字节对齐分配存储](array_aligned.cu)
   - `array_aligned` 模板参数依次给出元素类型、元素个数与字节对齐.
   - 7 个 float 需要 28 字节有效容量. 对齐到 16 字节后对象大小为 32 字节.
-  - 先修 [cosize_v.cpp](../layout/cosize_v.cpp), [data.cu](data.cu)
+  - 先修 [cosize_v.cu](../layout/cosize_v.cu), [data.cu](data.cu)
 
 - [ ] [lazy::transform · 按需生成坐标谓词](lazy_transform.cu)
   - `lazy::transform` 把函数应用到张量元素, 在访问结果时计算, 不预先分配结果张量.
@@ -186,3 +186,87 @@
   - `cute::layout` 通过自由函数取得张量布局
   - 取得整体布局以及单个轴的布局，核对同一坐标下的偏移。
   - 先修 [tensor_layout.cu](tensor_layout.cu), [make_layout.cu](../layout/make_layout.cu), [make_stride.cu](../layout/make_stride.cu)
+
+- [ ] [make_ordered_layout · 指定各轴紧凑排列的优先级](make_ordered_layout.cu)
+  - `make_ordered_layout` 顺序元组中 0 所在的轴最先变化, 后续轴依次乘上前面各轴的长度.
+  - 对 (2,3,4) 使用顺序 (1,0,2), 第 1 轴连续, 步长为 (3,1,6).
+  - 先修 [step.cu](step.cu), [stride.cu](../layout/stride.cu)
+
+- [ ] [outer_partition · 固定块内坐标并取出各块对应的元素](outer_partition.cu)
+  - `outer_partition` 固定块内坐标并取出各块对应的元素
+  - 把 12 个槽位按 3 个元素分块，再取每块内索引 1。结果为 1、4、7、10。
+  - 4×4 张量按 2×2 切块，固定每块内的 (1,0) 后，取得四个块的同位置元素。
+  - 先修 [make_layout.cu](../layout/make_layout.cu), [make_tensor.cu](make_tensor.cu), [make_coord.cu](make_coord.cu)
+
+- [ ] [print_tensor · 按逻辑坐标查看数值](print_tensor.cu)
+  - `print_tensor` 按张量的逻辑轴输出元素. 第二个参数为 false 时省略类型和布局信息.
+  - 同一段连续内存按列主序解释, 首行应为 1,3,5, 次行为 2,4,6.
+  - 先修 [make_tensor.cu](make_tensor.cu)
+
+- [ ] [zipped_divide · 把块内坐标与块编号分成两个模式](zipped_divide.cu)
+  - `zipped_divide` 将多个轴的块内坐标归到同一模式, 将块间编号归到第二个模式.
+  - 将 4×6 视图按 2×3 切成四块. 用两个坐标元组逐项核对原始偏移.
+  - Tensor 重载返回借用同一存储的分块视图，修改第 (1,0) 块内 (1,2) 会写回源坐标 (3,2)。
+  - 先修 [logical_divide.cu](../layout/logical_divide.cu), [local_tile.cu](local_tile.cu), [rank.cu](../layout/rank.cu)
+
+- [ ] [elem_less · 逐轴判断是否在边界内](elem_less.cu)
+  - `elem_less` 对两个等结构的坐标逐项做严格小于比较, 每轴都要满足.
+  - 对形状 (3,5), (2,4) 有效, (2,5) 和 (3,0) 越过边界.
+  - 先修 [make_coord.cu](make_coord.cu), [make_shape.cu](../layout/make_shape.cu)
+
+- [ ] [cute::filter · 消去广播和退化轴](filter.cu)
+  - `cute::filter` 过滤零步长模式, 去掉长度为一的模式并合并相邻的连续模式. Tensor 重载保留同一底层存储.
+  - 对比布局和张量重载, 核对有效偏移及视图写回.
+  - 先修 [coalesce.cu](../layout/coalesce.cu), [make_tensor.cu](make_tensor.cu), [rank.cu](../layout/rank.cu), [size.cu](../layout/size.cu)
+
+- [ ] [ArrayEngine · 查看张量的自有元素存储](array_engine.cu)
+  - `ArrayEngine` 为固定数量的元素提供自有存储；将其与布局组合成 Tensor。
+  - 两个张量分别复制 ArrayEngine 的存储，修改其中一个张量不会修改另一个。
+  - 先修 [tensor.cu](tensor.cu), [make_layout.cu](../layout/make_layout.cu)
+
+- [ ] [Layout::compose · 为布局应用新的索引映射](compose.cu)
+  - `Layout::compose` 在现有布局上组合新的索引映射，可以逐模式传入布局和通配符。
+  - 内布局先把 3 映射为 6，外布局再映射为 12。
+  - 逐模式组合时第 0 轴隔项取值，第 1 轴原样保留。
+  - 先修 [composition.cu](../layout/composition.cu), [underscore.cu](underscore.cu)
+
+- [ ] [ArrayEngine::begin · 取得自有存储的首地址](array_engine_begin.cu)
+  - `ArrayEngine::begin` 返回 ArrayEngine 的元素迭代器，可用于读写其存储。
+  - 一个 warp 共用 ArrayEngine 的 32 项共享内存；各 lane 经 begin 返回的地址写数据，同步后读取相邻 lane 写入的值。
+  - 先修 [array_engine.cu](array_engine.cu)
+
+- [ ] [ViewEngine · 保存借用型迭代器](view_engine.cu)
+  - `ViewEngine` 借用外部存储的引擎类型，复制引擎只复制迭代器。
+  - 两个 Tensor 由同一 ViewEngine 构造，修改其中一个会写回原始数组和另一个视图。
+  - 先修 [tensor.cu](tensor.cu), [make_layout.cu](../layout/make_layout.cu)
+
+- [ ] [Tensor::engine · 取回张量存储引擎](tensor_engine.cu)
+  - `Tensor::engine` 返回张量内部引擎的引用；引擎负责持有或借用底层存储。
+  - 指针视图返回 ViewEngine<int*>&，自有张量返回 ArrayEngine<int,4>&，因此都能直接访问内部引擎。
+  - 先修 [view_engine.cu](view_engine.cu), [array_engine.cu](array_engine.cu)
+
+- [ ] [Tensor::operator&#91;&#93; · 用中括号访问元素](tensor_subscript.cu)
+  - `Tensor::operator[]` 按布局把坐标转换成元素地址，并返回该元素的引用。
+  - 行主序二维张量用线性逻辑编号 3 访问坐标 (1,1)，修改结果反映在底层数组。
+  - 先修 [make_tensor.cu](make_tensor.cu)
+
+- [ ] [ViewEngine::begin · 读取借用存储迭代器](view_engine_begin.cu)
+  - `ViewEngine::begin` 返回借用型引擎内部保存的迭代器引用。
+  - 通过 engine().begin() 取回原数组指针，写入元素会修改张量视图。
+  - 先修 [tensor_engine.cu](tensor_engine.cu)
+
+- [ ] [ViewEngine::value_type · 借用引擎的元素类型](view_engine_value_type.cu)
+  - `ViewEngine::value_type` 从引擎的迭代器类型提取元素值类型。
+  - 借用 float 数组时，引擎的 value_type 是 float，即使引擎表达式本身是引用。
+  - 先修 [tensor_engine.cu](tensor_engine.cu)
+
+- [ ] [counting_iterator · 用整数序列代替实际数组](counting_iterator.cu)
+  - `counting_iterator` 保存起始整数；解引用和偏移计算产生整数值，无需为每个位置分配数据。
+  - 以 42 为起点的 (4,8) 张量，lane i 读取 42+i。
+  - 先修 [make_tensor.cu](make_tensor.cu)
+
+- [ ] [inner_partition · 固定块编号取块内视图](inner_partition.cu)
+  - `inner_partition` 按 tiler 分块后固定块间坐标，返回对应块内的张量视图。
+  - 长度 12 按 3 分块，取第 2 块得到索引 6、7、8；写入视图会修改原数组。
+  - 4×4 张量按 2×2 切块，固定块编号 (1,0) 后取得 m=2,3、n=0,1 四项。
+  - 先修 [make_tensor.cu](make_tensor.cu), [logical_divide.cu](../layout/logical_divide.cu), [make_coord.cu](make_coord.cu)
