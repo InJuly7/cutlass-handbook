@@ -17,18 +17,21 @@ def read(path):
 def find(root, term):
     exact, folded, related = [], [], []
     query = term.strip().removeprefix("cute::").removeprefix("cutlass::")
+    query = re.sub(r"^(?:SM90::)?GMMA::(?=MMA_64x)", "", query)
     for section in json.loads((root / "curriculum.json").read_text()):
         for name in section["demos"]:
             path = Path(section["path"]) / name
             meta = json.loads(META.match(read(root / path))[1])
             definitions = meta["primitives"]
             points = meta["knowledge_points"]
-            fields = [meta["id"], meta["title"], *definitions, *definitions.values(), *points]
+            variants = meta.get("variants", [])
+            fields = [meta["id"], meta["title"], *definitions, *definitions.values(), *points, *variants]
+            names = [api.removeprefix("cute::").removeprefix("cutlass::") for api in [*definitions, *variants]]
             if any(query.casefold() in field.casefold() for field in fields):
                 matches = related
-                if query in definitions:
+                if query in names:
                     matches = exact
-                elif query.casefold() in map(str.casefold, definitions):
+                elif query.casefold() in map(str.casefold, names):
                     matches = folded
                 lines = [f"{key}  {value}" for key, value in definitions.items()]
                 matches.append(f"{path}  {meta['title']}\n  " + "\n  ".join(lines + points))
@@ -39,6 +42,7 @@ def check_lessons(lessons):
     """Check declared concepts and direct spellings of catalogued APIs."""
     owners = {}
     closure = {}
+    aliases = {}
     for meta, path, source in lessons:
         key = meta["id"]
         deps = meta["prerequisites"]
@@ -49,15 +53,23 @@ def check_lessons(lessons):
             if len(definitions) != 1 or len(source.splitlines()) > 100:
                 raise ValueError(f"{path}: one primitive, at most 100 lines")
             name = next(iter(definitions))
+            if name in aliases:
+                raise ValueError(f"{path}: instruction variant already belongs to {aliases[name]}")
             if name in owners:
                 if previous != owners[name] or previous not in deps:
                     raise ValueError(f"{path}: extend {owners[name]} first")
             elif previous is not None:
                 raise ValueError(f"{path}: unknown continuation")
             owners[name] = key
+            if previous and meta.get("variants"):
+                raise ValueError(f"{path}: declare variants in the family introduction")
+            for variant in meta.get("variants", []):
+                if variant == name or variant in aliases or variant in owners:
+                    raise ValueError(f"{path}: duplicate instruction variant {variant}")
+                aliases[variant] = name
             known.add(name)
         elif meta["lesson"] == "combination":
-            if definitions or previous or len(known) < 2:
+            if definitions or previous or meta.get("variants") or len(known) < 2:
                 raise ValueError(f"{path}: combinations require prior primitives")
             name = "组合"
         else:
@@ -67,13 +79,16 @@ def check_lessons(lessons):
         closure[key] = known
 
     # Match direct names only. Aliases and overloads still need manual review.
-    names = "|".join(map(re.escape, sorted(owners, key=len, reverse=True)))
+    names = "|".join(map(re.escape, sorted(set(owners) | set(aliases), key=len, reverse=True)))
     pattern = re.compile(r"\b(?:" + names + r")\b")
     for meta, path, source in lessons:
         code = META.sub("", source, count=1)
         code = re.sub(r'(?m)^#include.*|//.*|"(?:\\.|[^"\\])*"', "", code)
         code = re.sub(r"\bcutlass::gemm\b|\.(?:size|get)\(", "", code)
-        used = set(pattern.findall(code))
+        used = {aliases.get(api, api) for api in pattern.findall(code)}
+        # Only member calls refer to Tensor::data, not declarations like int data[4].
+        if not re.search(r"(?:\.|->)\s*data\s*\(", code):
+            used.discard("data")
         if not used.issuperset(meta["primitives"]):
             raise ValueError(f"{path}: example must use the declared primitive")
         missing = used - closure[meta["id"]]
@@ -117,7 +132,17 @@ def sync(root, action, targets=()):
                 or type(meta["learned"]) != bool
                 or not isinstance(meta.get("primitives"), dict)
                 or not all(k.strip() and v.strip() for k, v in meta["primitives"].items())
+                or ("variants" in meta and (not isinstance(meta["variants"], list)
+                    or not all(isinstance(v, str) and v.strip() for v in meta["variants"])))
                 or "references" in meta
+                or ("cuda_arch" in meta and (
+                    meta["kind"] != "cuda"
+                    or meta["cuda_arch"] != "sm_90a"
+                ))
+                or any(
+                    flag in meta and (meta["kind"] != "cuda" or type(meta[flag]) is not bool)
+                    for flag in ("compile_only", "cuda_rdc")
+                )
                 or "lesson" not in meta
                 or not all(
                     meta[k]
@@ -166,8 +191,12 @@ def sync(root, action, targets=()):
             rows += [
                 f"- [{'x' if m['learned'] else ' '}] [{m['title']}]({path.name})",
                 *[f"  - `{api}` {meaning}" for api, meaning in m["primitives"].items()],
+                *(["  - 同一指令家族包含 " + str(len(m["variants"])) + " 个已归档变体，见 demo 元数据。"] if m.get("variants") else []),
                 *["  - " + point for point in m["knowledge_points"]],
                 *(["  - " + m["warp_reason"]] if m.get("warp_reason") else []),
+                *([f"  - CUDA 目标架构 `{m['cuda_arch']}`"] if m.get("cuda_arch") else []),
+                *(["  - 验证方式为编译生成 PTX."] if m.get("compile_only") else []),
+                *(["  - NVCC 需要 `-rdc=true` 以链接设备变量."] if m.get("cuda_rdc") else []),
                 "  - 先修 " + (links or "无"),
                 "",
             ]

@@ -6,7 +6,18 @@
   - `make_tensor` 用指针和布局创建借用原存储的视图, 用显式元素类型和静态形状可以创建自有存储
   - 指针加布局创建视图. 写 view(1,2) 会修改 data[5]. 显式给出类型可另建独立存储.
   - 同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素.
+  - 还可以直接传入指针、形状和步长. 行步长来自运行时整数, 列步长固定为 1.
   - 先修 [gen_row_major.cpp](../layout/gen_row_major.cpp), [gen_col_major.cpp](../layout/gen_col_major.cpp)
+
+- [ ] [Tensor · 由构造结果推导张量类型](tensor.cpp)
+  - `Tensor` 将存储引擎与布局组合为张量类型. 用已有视图初始化时可推导模板参数.
+  - 用 Tensor 接收 make_tensor 的结果. 拷贝这种指针视图仍指向同一数组.
+  - 先修 [make_tensor.cpp](make_tensor.cpp)
+
+- [ ] [value_type · 从张量类型取得元素类型](value_type.cpp)
+  - `value_type` 张量的嵌套类型, 用于在泛型代码中声明一个元素值.
+  - 指向 float 数组的视图以 float 作为元素值类型.
+  - 先修 [tensor.cpp](tensor.cpp)
 
 - [ ] [make_coord · 用一组下标定位元素](make_coord.cpp)
   - `make_coord` 把各轴索引组合成一个坐标
@@ -18,6 +29,11 @@
   - 固定第 1 行后还剩 4 个元素, 修改切片会写回原张量.
   - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp)
 
+- [ ] [data · 取得切片的存储起点](data.cpp)
+  - `data` 对指针视图返回当前起点的迭代器, 不复制数据, 也不包含原视图的步长信息.
+  - 切出第 1 行后起点前移 4 格. 以同一起点创建短视图, 写入仍落在原数组.
+  - 先修 [underscore.cpp](underscore.cpp), [gen_row_major.cpp](../layout/gen_row_major.cpp)
+
 - [ ] [make_identity_tensor · 用坐标追踪元素](make_identity_tensor.cpp)
   - `make_identity_tensor` 创建按坐标返回坐标本身的张量, 无需存放一张坐标表
   - 切片后的下标 2 对应原坐标 (1,2). 可让坐标张量与数据经历同样的分块来检查边界.
@@ -28,20 +44,26 @@
   - 长度 8 按 4 拆成两块. 第 1 号块的局部下标 0 对应原下标 4.
   - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [logical_divide.cpp](../layout/logical_divide.cpp)
 
-- [ ] [local_partition · 按线程编号选取元素](local_partition.cpp)
-  - `local_partition` 根据线程布局和线程编号取出该线程负责的元素视图
-  - 两个线程交替取值. 编号 0 得到 0,2,4,6, 编号 1 得到 1,3,5,7. 划分不搬运数据.
-  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp)
-
 - [ ] [make_tile · 组合各轴分块描述](make_tile.cpp)
   - `make_tile` 把各轴的分块描述组合在一起. 此处两个整数分别是块的行数和列数.
   - (2,4) 描述一个 2 行 4 列的块. 这里只构造描述, 不切分数据.
   - 先修 [get.cpp](../layout/get.cpp)
 
+- [ ] [cute::Tile · 显式写出分块类型](tile.cpp)
+  - `cute::Tile` 将每个轴的分块描述保存为元组类型, 与 make_tile 的推导结果对应.
+  - 类型中的轴顺序为 16, 8, 16. 这里只描述分块, 没有划分张量.
+  - 先修 [make_tile.cpp](make_tile.cpp)
+
 - [ ] [local_tile · 按块坐标选取元素](local_tile.cpp)
   - `local_tile` 按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴
   - 对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).
-  - 先修 [tiled_divide.cpp](tiled_divide.cpp), [make_tile.cpp](make_tile.cpp)
+  - 两个块坐标都指定时, 结果仅保留块内的两个轴. 块号 (1,1) 的左上角是 (2,4).
+  - 先修 [tiled_divide.cpp](tiled_divide.cpp), [make_tile.cpp](make_tile.cpp), [rank.cpp](../layout/rank.cpp)
+
+- [ ] [group_modes · 把相邻轴合成一个可索引的轴](group_modes.cpp)
+  - `group_modes` 用半开区间 [B,E) 指定要合并的轴. 返回共享存储的分层视图, 不改变元素位置.
+  - group_modes<1,3> 把 (2,3,4) 变成 (2,(3,4)). 合并轴长度 12, 下标 j + 3*k 对应原来的 (j,k).
+  - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp), [rank.cpp](../layout/rank.cpp)
 
 - [ ] [select · 提取指定的轴](select.cpp)
   - `select` 从元组按下标抽取指定轴
@@ -53,6 +75,12 @@
   - select<0,2> 从 (4,6,8) 取出 (4,8). Step 中间的 X 忽略第 1 轴, 仅改变这个轴的块号不会改变视图.
   - 先修 [select.cpp](select.cpp), [local_tile.cpp](local_tile.cpp)
 
+- [ ] [local_partition · 按线程编号选取元素](local_partition.cpp)
+  - `local_partition` 根据线程布局和线程编号取出该线程负责的元素视图
+  - 两个线程交替取值. 编号 0 得到 0,2,4,6, 编号 1 得到 1,3,5,7. 划分不搬运数据.
+  - 投影 Step<_1,X> 将二维线程网格的列轴忽略. 同一行的线程取得相同的一维视图.
+  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [step.cpp](step.cpp)
+
 - [ ] [uint128_t · 128 位访问单位](uint128.cpp)
   - `uint128_t` 提供 128 位无符号整数类型, 可以表示一组连续数据的访问宽度
   - 一个 128 位整数占 16 字节.
@@ -62,7 +90,7 @@
   - `recast` 用新的元素类型解释同一段存储, 相应调整连续轴长度和步长
   - recast 沿连续轴把 8 个 half 合成一个访问单位
   - local_partition 在新单位上分工, 不能继续用原元素数作边界
-  - 先修 [local_partition.cpp](local_partition.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [uint128.cpp](uint128.cpp)
+  - 先修 [local_partition.cpp](local_partition.cpp), [half_t.cpp](../../cutlass/numeric/half_t.cpp), [uint128.cpp](uint128.cpp), [data.cpp](data.cpp)
 
 - [ ] [make_gmem_ptr · 全局内存指针标签](make_gmem_ptr.cpp)
   - `make_gmem_ptr` 标记全局内存指针
@@ -78,3 +106,68 @@
   - `make_rmem_ptr` 标记寄存器空间指针
   - CuTe 把未标为全局或共享空间的普通指针视为寄存器空间指针. 再次标记会返回原指针.
   - 先修 无
+
+- [ ] [flat_divide · 将块内轴和块号轴并列](flat_divide.cpp)
+  - `flat_divide` 将每个轴分为块内位置和块编号, 先列出所有块内轴, 再列出所有块号轴.
+  - 4×6 按 2×3 分块得到 (2,3,2,2). 块号 (1,1) 内的 (1,2) 对应原坐标 (3,5).
+  - 先修 [make_identity_tensor.cpp](make_identity_tensor.cpp), [make_tile.cpp](make_tile.cpp), [rank.cpp](../layout/rank.cpp)
+
+- [ ] [array_aligned · 按布局和字节对齐分配存储](array_aligned.cpp)
+  - `array_aligned` 模板参数依次给出元素类型、元素个数与字节对齐.
+  - 7 个 float 需要 28 字节有效容量. 对齐到 16 字节后对象大小为 32 字节.
+  - 先修 [cosize_v.cpp](../layout/cosize_v.cpp), [data.cpp](data.cpp)
+
+- [ ] [lazy::transform · 按需生成坐标谓词](lazy_transform.cpp)
+  - `lazy::transform` 把函数应用到张量元素, 在访问结果时计算, 不预先分配结果张量.
+  - 改变原张量元素后, 谓词视图读到的新结果随之变化.
+  - 先修 [make_tensor.cpp](make_tensor.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [domain_offset · 从共享缓冲区切到某条序列的起点](domain_offset.cpp)
+  - `domain_offset` 从给定坐标移动张量视图的原点, 保留视图形状. 有效访问范围由调用者控制.
+  - 原点移动到 (2, 0) 后, 用 local_tile 只访问剩余的两行. 读写仍作用在原来的存储.
+  - 先修 [local_tile.cpp](local_tile.cpp), [data.cpp](data.cpp)
+
+- [ ] [raw_pointer_cast · 从张量指针提取底层地址](raw_pointer_cast.cpp)
+  - `raw_pointer_cast` 解开带地址空间标记的 CuTe 指针, 返回相同位置的原始指针.
+  - 张量切到第二行后取得其地址, 核对地址和切片位置相同.
+  - 先修 [data.cpp](data.cpp), [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [underscore.cpp](underscore.cpp)
+
+- [ ] [aligned_struct · 为自定义缓冲区声明起始对齐](aligned_struct.cpp)
+  - `aligned_struct` 作为共享存储结构的基类, 提供要求的字节对齐.
+  - 验证 16 和 128 字节对齐, 并检查结构数组的每个元素保持 128 字节对齐.
+  - 先修 无
+
+- [ ] [is_rmem · 核对寄存器张量的地址空间标签](is_rmem.cpp)
+  - `is_rmem` 通过指针或张量引擎的类型检查寄存器视图. 显式 GMEM 和 SMEM 标记会给出 false.
+  - 用同一整数构造三种带标签的视图, 在编译期核对判断结果.
+  - 先修 [make_gmem_ptr.cpp](make_gmem_ptr.cpp), [make_smem_ptr.cpp](make_smem_ptr.cpp), [make_rmem_ptr.cpp](make_rmem_ptr.cpp), [make_tensor.cpp](make_tensor.cpp), [make_layout.cpp](../layout/make_layout.cpp)
+
+- [ ] [uint_bit · 按逻辑位宽选无符号访问类型](uint_bit.cpp)
+  - `uint_bit` 按指定位宽查找对应的整数类型，使用 type 取得结果。
+  - 核对 32 位访问和 128 位向量访问对应的类型。
+  - 先修 [uint128.cpp](uint128.cpp)
+
+- [ ] [uint_bit_t · 直接取得按位宽选出的类型](uint_bit_t.cpp)
+  - `uint_bit_t` 按编译期位数返回对应的无符号标量或宽向量类型。
+  - 将两个 8 字节元素所需的位宽换算为一个 128 位访问类型。
+  - 先修 [uint_bit.cpp](uint_bit.cpp)
+
+- [ ] [uint_byte_t · 按字节数选择向量访问类型](uint_byte_t.cpp)
+  - `uint_byte_t` 以字节为单位查询无符号访问类型。
+  - 用四个 4 字节元素组成一组，核对查询返回 16 字节类型。
+  - 先修 [uint_bit_t.cpp](uint_bit_t.cpp)
+
+- [ ] [cute::Coord · 显式构造坐标类型](coord_type.cpp)
+  - `cute::Coord` 显式构造坐标类型
+  - 编译期坐标轴可以混合动态坐标；构造结果与 make_coord 一致。
+  - 先修 [make_coord.cpp](make_coord.cpp), [get.cpp](../layout/get.cpp)
+
+- [ ] [Tensor::layout · 取出张量的布局对象](tensor_layout.cpp)
+  - `Tensor::layout` 取出张量的布局对象
+  - 从有填充的视图读取布局，核对其坐标偏移和张量读取的元素。
+  - 先修 [tensor.cpp](tensor.cpp), [make_layout.cpp](../layout/make_layout.cpp), [make_stride.cpp](../layout/make_stride.cpp), [get.cpp](../layout/get.cpp)
+
+- [ ] [cute::layout · 通过自由函数取得张量布局](layout_of.cpp)
+  - `cute::layout` 通过自由函数取得张量布局
+  - 取得整体布局以及单个轴的布局，核对同一坐标下的偏移。
+  - 先修 [tensor_layout.cpp](tensor_layout.cpp), [make_layout.cpp](../layout/make_layout.cpp), [make_stride.cpp](../layout/make_stride.cpp)

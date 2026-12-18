@@ -12,7 +12,8 @@
   },
   "knowledge_points": [
     "tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage",
-    "cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B"
+    "cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B",
+    "扩展带 Swizzle 的布局时, 先扩展内层布局, 再对完整偏移做重排. 8×32 的第二个块从偏移 256 开始, 其首个逻辑元素映到 288."
   ],
   "prerequisites": [
     "cute.arch.layout_k_sw128",
@@ -29,11 +30,25 @@
 using namespace cute;
 
 int main() {
-    using H = cutlass::half_t;
-    using Atom = GMMA::Layout_K_SW128_Atom<H>;
-    auto a = tile_to_shape(Atom{}, make_shape(_128{}, _64{}, _2{}));
-    auto b = tile_to_shape(Atom{}, make_shape(_64{}, _64{}, _2{}));
-    constexpr int tx = (size(a(_, _, 0)) + size(b(_, _, 0))) * sizeof(H);
-    static_assert(tx == 24576);
-    static_assert((cosize(a) + cosize(b)) * sizeof(H) == 2 * tx);
+    {
+        using H = cutlass::half_t;
+        using Atom = GMMA::Layout_K_SW128_Atom<H>;
+        auto a = tile_to_shape(Atom{}, make_shape(_128{}, _64{}, _2{}));
+        auto b = tile_to_shape(Atom{}, make_shape(_64{}, _64{}, _2{}));
+        constexpr int tx = (size(a(_, _, 0)) + size(b(_, _, 0))) * sizeof(H);
+        static_assert(tx == 24576);
+        static_assert((cosize(a) + cosize(b)) * sizeof(H) == 2 * tx);
+    }
+    {
+        auto block = make_layout(make_shape(_8{}, _32{}), GenRowMajor{});
+        auto reorder = Swizzle<3, 3, 3>{};
+        auto shape = make_shape(_16{}, _32{});
+        auto expanded = tile_to_shape(composition(reorder, block), shape);
+        auto plain = tile_to_shape(block, shape);
+        static_assert(plain(8, 0) == 256);
+        static_assert(expanded(8, 0) == 288);
+        for (int i = 0; i < 16; ++i)
+            for (int j = 0; j < 32; ++j)
+                assert(expanded(i, j) == reorder(plain(i, j)));
+    }
 }

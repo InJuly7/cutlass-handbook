@@ -1,10 +1,14 @@
 # CuTe / CUTLASS 原语手册
 
+面向 Hopper SM90 (H20)，围绕 FlashAttention-3、FlashMLA、DeepGEMM 和 MegaMoE 的 CuTe/CUTLASS 源码建立先验知识。课程收录目标源码实际使用的接口、必要先修和代表性组合实验，包含 294 个独立原语和 9 个组合实验，共 306 个 demo。
+
+此前收录 1182 个独立原语的完整手册见 [codex/hopper-full-handbook](https://github.com/InJuly7/cutlass-handbook/tree/codex/hopper-full-handbook)。
+
 从 [形状、步长与偏移](cute/layout/README.md) 开始. [学习目录](LEARNING.md) 按接口名列出实验. 每个主题先解释原语的含义, 再给出能用断言验证的结果和先修链接.
 
 ## 怎么读一个实验
 
-- **基础实验**只引入一个新原语. 同一接口的多种用法在同一文件分段验证, 含元数据和空行最多 100 行. 超长时才拆成有先修关系的后篇.
+- **基础实验**只引入一个新原语. 每个常用公开成员独立成课。指令家族的 tile 形状和数据类型变体归为一个知识点，在元数据 variants 中登记，并验证代表性变体。同一接口的多种用法在同一文件分段验证, 含元数据和空行最多 100 行. 超长时才拆成有先修关系的后篇.
 - **组合实验**复用已学接口, 不限行数. 例如先读 [make_tiled_copy](cute/atom/make_tiled_copy.cpp)、[partition_S](cute/atom/partition_s.cpp) 和 [partition_D](cute/atom/partition_d.cpp), 再看 [按线程复制](cute/atom/tiled_copy.cpp).
 - **CUDA 实验**默认每个手写线程块使用一个 warp (32 个线程). 单线程发起的操作只由指定线程提交. 调用设备算子时, 线程分工由库配置决定.
 
@@ -32,7 +36,7 @@
 
 ## 查一个接口
 
-`python3 tools/learning.py find make_layout` 直接从 demo-meta 读取定义和验证结果. 优先匹配完整接口名, 找不到再搜索标题、描述和知识点. 也可在 [结构化索引](index.json) 查询 primitives.
+`python3 tools/learning.py find make_layout` 直接从 demo-meta 读取定义和验证结果. 优先匹配完整接口名, 找不到再搜索标题、描述和知识点. 也可在 [结构化索引](index.json) 查询 primitives 和 variants.
 
 ## 运行
 
@@ -46,7 +50,7 @@ g++ -std=c++17 -Ithird-party/cutlass/include -I"$CUDA_HOME/include" -I"$CUDA_HOM
 codex-output/demo
 ```
 
-断言通过时没有输出. `tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行全部实验. 设置 `CXX=clang++` 可切换主机编译器.
+除 [print](cute/atom/print.cpp) 展示打印结果外, 实验默认用断言验证. `tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行主机和 SM90a 实验. 指定只编译的示例生成 PTX. 设置 `CXX=clang++` 可切换主机编译器.
 
 ## 记录学习进度
 
