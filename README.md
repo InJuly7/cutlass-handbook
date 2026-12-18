@@ -6,6 +6,15 @@
 
 从 [形状、步长与偏移](cute/layout/README.md) 开始. [完整学习顺序](LEARNING_ORDER.md) 按先修关系排列所有实验。[学习进度](LEARNING.md) 记录学习状态和时间。 每个主题先解释原语的含义, 再给出能用断言验证的结果和先修链接.
 
+## 按目标项目学习
+
+每份目录包含目标源码的接口、全部先修和代表实验，按先修关系独立排序。共享 demo 的学习状态和时间统一同步。
+
+- [FlashAttention-3](learning/LEARNING_FLASH_ATTN3.md)
+- [FlashMLA](learning/LEARNING_FLASHMLA.md)
+- [DeepGEMM](learning/LEARNING_DEEPGEMM.md)
+- MegaMoE：[nv_dev](learning/LEARNING_MEGAMOE_NV_DEV.md)、[PR #323](learning/LEARNING_MEGAMOE_PR323.md)、[vLLM](learning/LEARNING_MEGAMOE_VLLM.md)
+
 ## 怎么读一个实验
 
 - **基础实验**只引入一个新原语. 每个常用公开成员独立成课。指令家族的 tile 形状和数据类型变体归为一个知识点，在元数据 variants 中登记，并验证代表性变体。同一接口的多种用法在同一文件分段验证, 含元数据和空行最多 100 行. 超长时才拆成有先修关系的后篇.

@@ -4,6 +4,15 @@
 
 学习完成时间使用本机时区，格式 MM-DD HH:MM。
 
+## 按目标项目学习
+
+- [FlashAttention-3 · Hopper](learning/LEARNING_FLASH_ATTN3.md)
+- [FlashMLA · Hopper](learning/LEARNING_FLASHMLA.md)
+- [DeepGEMM · Hopper](learning/LEARNING_DEEPGEMM.md)
+- [MegaMoE · nv_dev Hopper](learning/LEARNING_MEGAMOE_NV_DEV.md)
+- [MegaMoE · PR #323 Hopper](learning/LEARNING_MEGAMOE_PR323.md)
+- [MegaMoE · vLLM Hopper](learning/LEARNING_MEGAMOE_VLLM.md)
+
 <details><summary>cute/layout · 形状、步长与偏移 · 0/37</summary>
 
 [主题说明](cute/layout/README.md)
