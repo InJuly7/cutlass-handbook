@@ -504,3 +504,21 @@
   - 分别检查读 C 与写 D 的缓冲级数、每个片段的元素个数和共享内存复用选项。指针数组策略还记录参与尾处理的 warp group 数。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [dGELU · 由前向输入计算 GELU 梯度](dgelu.cu)
+  - `dGELU` 将上游梯度乘以 tanh 近似 GELU 对原输入的导数。
+  - 对正负输入用中心差分独立核对梯度，输入为零时导数等于 0.5。核对四元素片段与标量结果一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gelu_taylor.cu](gelu_taylor.cu), [array.cpp](../numeric/array.cpp)
+
+- [ ] [dReLU · 按前向掩码选择上游梯度](drelu.cu)
+  - `dReLU` 前向 ReLU 通过的位置保留梯度，其余置零。
+  - 核对标量和四元素片段的布尔掩码，保留负的上游梯度，并清零未通过的梯度。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [relu.cu](relu.cu), [array.cpp](../numeric/array.cpp)
+
+- [ ] [Tanh · 计算双曲正切激活](tanh.cu)
+  - `Tanh` 对标量或片段逐元素施加 tanh。
+  - 核对正、负、零和较大输入的数值，以及四元素片段的逐元素结果。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [fast_tanh.cu](../numeric/fast_tanh.cu), [array.cpp](../numeric/array.cpp)

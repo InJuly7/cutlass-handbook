@@ -11,15 +11,24 @@
     "GettCommandLine": "parse 从 A、B、C 的轴名交集区分行、列、归约及批次轴. 按各操作数的轴顺序计算连续步长."
   },
   "knowledge_points": [
-    "为 A 指定 m,k,l, 为 B 指定 n,k,l, 为 C 指定 m,n,l. 核对四类轴的长度与三个张量的步长."
+    "为 A 指定 m,k,l, 为 B 指定 n,k,l, 为 C 指定 m,n,l. 核对四类轴的长度与三个张量的步长.",
+    "print_usage 输出四类选项的说明。"
   ],
   "prerequisites": []
 }
 */
 #include <cassert>
+#include <sstream>
+#include <string>
 #include <cutlass/util/gett_commandline.hpp>
 
 int main() {
+    std::ostringstream help;
+    auto* previous = std::cout.rdbuf(help.rdbuf());
+    cutlass::GettCommandLine::print_usage();
+    std::cout.rdbuf(previous);
+    for (const char* option : {"--modeA", "--modeB", "--modeC", "--extents"})
+        assert(help.str().find(option) != std::string::npos);
     const char* arguments[]{
         "gett", "--modeA=m,k,l", "--modeB=n,k,l", "--modeC=m,n,l",
         "--extents=m:2,n:3,k:4,l:5"

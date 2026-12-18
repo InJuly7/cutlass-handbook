@@ -1,4 +1,4 @@
-# 学习进度 0/1513
+# 学习进度 0/1527
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -250,7 +250,7 @@
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/131</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/132</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -385,6 +385,7 @@
 - ⬜ [TiledMMA::AtomShape_MNK · 读取单条 MMA 的指令形状](cute/atom/tiled_mma_atom_shape_mnk.cpp)
 - ⬜ [TiledCopy::Tiler_MN · 读取复制 tile 的坐标范围](cute/atom/tiled_copy_tiler_mn.cpp)
 - ⬜ [TiledCopy::TiledLayout_TV · 读取从线程和值到 tile 的布局](cute/atom/tiled_copy_tiled_layout_tv.cpp)
+- ⬜ [TiledCopy::tidfrg_D · 将目标布局转成线程和片段坐标](cute/atom/tidfrg_d.cpp)
 
 </details>
 
@@ -604,7 +605,7 @@
 
 </details>
 
-<details><summary>cutlass/layout · 矩阵布局与维度 · 0/91</summary>
+<details><summary>cutlass/layout · 矩阵布局与维度 · 0/94</summary>
 
 [主题说明](cutlass/layout/README.md)
 
@@ -699,6 +700,9 @@
 - ⬜ [PackedVectorLayout::TensorCoord · 读取逻辑坐标类型](cutlass/layout/packed_vector_layout_tensor_coord.cpp)
 - ⬜ [TensorRef::TensorCoord · 读取逻辑坐标类型](cutlass/layout/tensor_ref_tensor_coord.cpp)
 - ⬜ [TensorView::TensorCoord · 读取逻辑坐标类型](cutlass/layout/tensor_view_tensor_coord.cpp)
+- ⬜ [VoltaTensorOpMultiplicandCongruous · 把乘数坐标映射到交错共享内存](cutlass/layout/volta_tensor_op_multiplicand_congruous.cpp)
+- ⬜ [VoltaTensorOpMultiplicandCrosswise · 把乘数坐标映射到交错共享内存](cutlass/layout/volta_tensor_op_multiplicand_crosswise.cpp)
+- ⬜ [TensorOpMultiplicand64bCrosswise · 把乘数坐标映射到交错共享内存](cutlass/layout/tensor_op_multiplicand_64b_crosswise.cpp)
 
 </details>
 
@@ -749,7 +753,7 @@
 
 </details>
 
-<details><summary>cutlass/reference · 张量参考工具 · 0/37</summary>
+<details><summary>cutlass/reference · 张量参考工具 · 0/38</summary>
 
 [主题说明](cutlass/reference/README.md)
 
@@ -790,6 +794,7 @@
 - ⬜ [TensorFillRandomUniform · 在主机视图中填充均匀分布数据](cutlass/reference/tensor_fill_random_uniform.cu)
 - ⬜ [TensorFillRandomGaussian · 在主机视图中填充高斯数据](cutlass/reference/tensor_fill_random_gaussian.cu)
 - ⬜ [cutlass::reference::device::TensorForEach · 遍历 GPU 张量的逻辑坐标](cutlass/reference/tensor_for_each_device.cu)
+- ⬜ [cutlass::reference::device::gett · 在 GPU 上生成通用张量乘加参考值](cutlass/reference/gett_device.cu)
 
 </details>
 
@@ -979,7 +984,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue · 尾处理表达式 · 0/88</summary>
+<details><summary>cutlass/epilogue · 尾处理表达式 · 0/91</summary>
 
 [主题说明](cutlass/epilogue/README.md)
 
@@ -1071,10 +1076,13 @@
 - ⬜ [Sm90PtrArrayTmaWarpSpecialized · Hopper 指针数组尾处理流水线](cutlass/epilogue/sm90_ptr_array_tma_dispatch.cu)
 - ⬜ [Sm100TmaWarpSpecialized · SM100 尾处理的流水线静态参数](cutlass/epilogue/sm100_tma_dispatch.cu)
 - ⬜ [Sm120PtrArrayTmaWarpSpecialized · SM120 指针数组尾处理流水线](cutlass/epilogue/sm120_ptr_array_tma_dispatch.cu)
+- ⬜ [dGELU · 由前向输入计算 GELU 梯度](cutlass/epilogue/dgelu.cu)
+- ⬜ [dReLU · 按前向掩码选择上游梯度](cutlass/epilogue/drelu.cu)
+- ⬜ [Tanh · 计算双曲正切激活](cutlass/epilogue/tanh.cu)
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/276</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/279</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1354,6 +1362,9 @@
 - ⬜ [is_sm100_mma_f8f6f4 · 识别 SM100 的 F8/F6/F4 MMA](cutlass/gemm/is_sm100_mma_f8f6f4.cu)
 - ⬜ [is_sm120_f8f6f4 · 识别 SM120 的 F8/F6/F4 MMA](cutlass/gemm/is_sm120_f8f6f4.cu)
 - ⬜ [组合 · 为单 CTA 和双 CTA 的 SM100 MMA 划分集群](cutlass/gemm/sm100_atom_cluster_layout.cu)
+- ⬜ [LinearCombinationClamp · 把线性尾处理结果限制在输出类型范围](cutlass/gemm/linear_combination_clamp.cu)
+- ⬜ [DynamicPersistentScheduler · 显式选择动态持久调度](cutlass/gemm/dynamic_persistent_scheduler.cu)
+- ⬜ [ArrayProblemShape · 保存指针数组 GEMM 的共同形状](cutlass/gemm/array_problem_shape.cu)
 
 </details>
 
@@ -1507,7 +1518,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/75</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/77</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1586,6 +1597,8 @@
 - ⬜ [DefaultGemmConfiguration::EpilogueOutputOp · 读取架构的默认输出算子](cutlass/gemm/v2/default_gemm_configuration_output_op.cu)
 - ⬜ [Rank2K::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](cutlass/gemm/v2/rank_2k_epilogue_output_op.cu)
 - ⬜ [Rank2KGrouped::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](cutlass/gemm/v2/rank_2k_grouped_epilogue_output_op.cu)
+- ⬜ [GemmHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块](cutlass/gemm/v2/gemm_horizontal_threadblock_swizzle.cu)
+- ⬜ [GemmSplitKHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块](cutlass/gemm/v2/gemm_splitk_horizontal_threadblock_swizzle.cu)
 
 </details>
 
@@ -1694,7 +1707,7 @@
 
 </details>
 
-<details><summary>cute/util · CuTe 转发与调试工具 · 0/11</summary>
+<details><summary>cute/util · CuTe 转发与调试工具 · 0/12</summary>
 
 [主题说明](cute/util/README.md)
 
@@ -1709,6 +1722,7 @@
 - ⬜ [bool_constant · 把布尔值保留在类型中](cute/util/bool_constant.cpp)
 - ⬜ [is_any_of_v · 查询类型是否属于候选列表](cute/util/is_any_of_v.cpp)
 - ⬜ [is_std_integral · 辨别标准整数类型](cute/util/is_std_integral.cpp)
+- ⬜ [TikzColor_BWx8 · 按元素序号重复使用八种灰度](cute/util/tikz_color_bwx8.cpp)
 
 </details>
 

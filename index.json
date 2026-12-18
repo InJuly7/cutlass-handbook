@@ -694,7 +694,8 @@
       "cute::tuple_element_t": "取得元组或形状中指定位置的类型"
     },
     "knowledge_points": [
-      "读取 tile 的首轴和末轴类型。对嵌套的序列轴再取一层，区分静态整数和运行期整数。"
+      "读取 tile 的首轴和末轴类型。对嵌套的序列轴再取一层，区分静态整数和运行期整数。",
+      "核对公开 tuple_element<I,T>::type 与简写 tuple_element_t<I,T> 的类型等价。"
     ],
     "prerequisites": [
       "cute.layout.make_shape",
@@ -6815,6 +6816,26 @@
     ]
   },
   {
+    "id": "cute.atom.tidfrg_d",
+    "learned": false,
+    "title": "TiledCopy::tidfrg_D · 将目标布局转成线程和片段坐标",
+    "standard": "c++17",
+    "section": "cute/atom",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TiledCopy::tidfrg_D": "把目标布局分为逻辑线程、每线程的片段和值及剩余 tile 坐标。"
+    },
+    "knowledge_points": [
+      "对 4 线程每线程 2 元素的复制计划，用 16 个目标元素验证两个 tile 中的全部线程和值偏移。"
+    ],
+    "prerequisites": [
+      "cute.atom.make_tiled_copy",
+      "cute.atom.partition_d",
+      "cute.atom.tiled_copy_type"
+    ]
+  },
+  {
     "id": "cute.arch.layout_k_sw128",
     "learned": false,
     "title": "Layout_K_SW128_Atom · 128 字节重排的连续方向",
@@ -12390,6 +12411,60 @@
     ]
   },
   {
+    "id": "cutlass.layout.volta_tensor_op_multiplicand_congruous",
+    "learned": false,
+    "title": "VoltaTensorOpMultiplicandCongruous · 把乘数坐标映射到交错共享内存",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "VoltaTensorOpMultiplicandCongruous": "将 pitch-linear 的连续轴、跨距轴映射到物理元素偏移。"
+    },
+    "knowledge_points": [
+      "对 64×64 的坐标检查完整双射及连续 8 元素的向量访问，核对代表坐标的偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.volta_tensor_op_multiplicand_crosswise",
+    "learned": false,
+    "title": "VoltaTensorOpMultiplicandCrosswise · 把乘数坐标映射到交错共享内存",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "VoltaTensorOpMultiplicandCrosswise": "将 pitch-linear 的连续轴、跨距轴映射到物理元素偏移。"
+    },
+    "knowledge_points": [
+      "对 64×64 的坐标检查完整双射及连续 4 元素的向量访问，核对代表坐标的偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
+    "id": "cutlass.layout.tensor_op_multiplicand_64b_crosswise",
+    "learned": false,
+    "title": "TensorOpMultiplicand64bCrosswise · 把乘数坐标映射到交错共享内存",
+    "standard": "c++17",
+    "section": "cutlass/layout",
+    "kind": "cpp",
+    "lesson": "primitive",
+    "primitives": {
+      "TensorOpMultiplicand64bCrosswise": "将 pitch-linear 的连续轴、跨距轴映射到物理元素偏移。"
+    },
+    "knowledge_points": [
+      "对 64×64 的坐标检查完整双射及连续 1 元素的向量访问，核对代表坐标的偏移。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.pitch_linear_coord"
+    ]
+  },
+  {
     "id": "cutlass.transform.pitch_linear_stripmined_thread_map",
     "learned": false,
     "title": "PitchLinearStripminedThreadMap · 按连续轴优先为一个 warp 分配向量访问",
@@ -13212,7 +13287,8 @@
       "GettCommandLine": "parse 从 A、B、C 的轴名交集区分行、列、归约及批次轴. 按各操作数的轴顺序计算连续步长."
     },
     "knowledge_points": [
-      "为 A 指定 m,k,l, 为 B 指定 n,k,l, 为 C 指定 m,n,l. 核对四类轴的长度与三个张量的步长."
+      "为 A 指定 m,k,l, 为 B 指定 n,k,l, 为 C 指定 m,n,l. 核对四类轴的长度与三个张量的步长.",
+      "print_usage 输出四类选项的说明。"
     ],
     "prerequisites": []
   },
@@ -13720,6 +13796,26 @@
       "为 4×8 张量安排一个 warp。回调把每个二维坐标编码到独立槽位，主机逐项核对。"
     ],
     "prerequisites": [],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.reference.gett_device",
+    "learned": false,
+    "title": "cutlass::reference::device::gett · 在 GPU 上生成通用张量乘加参考值",
+    "standard": "c++17",
+    "section": "cutlass/reference",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "cutlass::reference::device::gett": "依据 MNKL 和四种逐轴步长计算 alpha × A × B + beta × C，并写入 D。"
+    },
+    "knowledge_points": [
+      "在两批 2×2×2 乘加中使用非零 beta，逐个输出与独立标量循环比较。"
+    ],
+    "prerequisites": [
+      "cutlass.reference.gemm3x",
+      "cute.layout.make_stride"
+    ],
     "cuda_arch": "sm_90a"
   },
   {
@@ -19156,6 +19252,66 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.dgelu",
+    "learned": false,
+    "title": "dGELU · 由前向输入计算 GELU 梯度",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "dGELU": "将上游梯度乘以 tanh 近似 GELU 对原输入的导数。"
+    },
+    "knowledge_points": [
+      "对正负输入用中心差分独立核对梯度，输入为零时导数等于 0.5。核对四元素片段与标量结果一致。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.gelu_taylor",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.drelu",
+    "learned": false,
+    "title": "dReLU · 按前向掩码选择上游梯度",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "dReLU": "前向 ReLU 通过的位置保留梯度，其余置零。"
+    },
+    "knowledge_points": [
+      "核对标量和四元素片段的布尔掩码，保留负的上游梯度，并清零未通过的梯度。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.relu",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.tanh",
+    "learned": false,
+    "title": "Tanh · 计算双曲正切激活",
+    "standard": "c++17",
+    "section": "cutlass/epilogue",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Tanh": "对标量或片段逐元素施加 tanh。"
+    },
+    "knowledge_points": [
+      "核对正、负、零和较大输入的数值，以及四元素片段的逐元素结果。"
+    ],
+    "prerequisites": [
+      "cutlass.numeric.fast_tanh",
+      "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.mx_float8_t",
     "learned": false,
     "title": "mx_float8_t · 绑定数据类型与缩放类型",
@@ -19485,7 +19641,8 @@
       "Sm120": "为 Blackwell SM120 模板提供适用的共享内存上限。"
     },
     "knowledge_points": [
-      "验证标签计算能力为 120，且 101376 字节的共享内存配额小于 SM100。"
+      "验证标签计算能力为 120，且 101376 字节的共享内存配额小于 SM100。",
+      "直接读取 sm120_smem_capacity_bytes 时，与架构标签给出的共享内存配额相等。"
     ],
     "prerequisites": [
       "cutlass.gemm.sm100"
@@ -24910,6 +25067,64 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.linear_combination_clamp",
+    "learned": false,
+    "title": "LinearCombinationClamp · 把线性尾处理结果限制在输出类型范围",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "LinearCombinationClamp": "计算 alpha × accumulator + beta × source 后饱和到输出元素的数值上下界。"
+    },
+    "knowledge_points": [
+      "在单 warp 上使用 INT4 输出核对八元素向量的正负越界饱和，以及非零 beta 时正常输出保持正确。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.linear_combination",
+      "cutlass.numeric.int4"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.dynamic_persistent_scheduler",
+    "learned": false,
+    "title": "DynamicPersistentScheduler · 显式选择动态持久调度",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DynamicPersistentScheduler": "用动态持久调度标签选择按设备工作队列动态领取 tile 的调度类型。"
+    },
+    "knowledge_points": [
+      "对 SM100 的同一 tile 和 cluster，核对显式动态标签与默认 PersistentScheduler 选择相同类型，并与静态标签区分。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.static_persistent_scheduler"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.array_problem_shape",
+    "learned": false,
+    "title": "ArrayProblemShape · 保存指针数组 GEMM 的共同形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "ArrayProblemShape": "所有批次共享一组 MNKL，groups 固定为 1，L 是批次数。"
+    },
+    "knowledge_points": [
+      "对三批相同形状的 GEMM 同时核对主机和单 warp 的设备读取。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.group_problem_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cute.cluster.cluster_launch_params",
     "learned": false,
     "title": "ClusterLaunchParams · 描述线程块怎样组成集群",
@@ -28925,6 +29140,46 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.gemm_horizontal_threadblock_swizzle",
+    "learned": false,
+    "title": "GemmHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmHorizontalThreadblockSwizzle": "逻辑切分为 (M,N,K)，CUDA 网格将 N 映射到 x，M 映射到 y，K 切片映射到 z。"
+    },
+    "knowledge_points": [
+      "对非方形矩阵和四个 K 分区核对网格形状，并用每块一个 warp 逐项校验设备端映射。"
+    ],
+    "prerequisites": [
+      "cutlass.conv.identity_swizzle",
+      "cutlass.layout.gemm_coord"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.gemm_splitk_horizontal_threadblock_swizzle",
+    "learned": false,
+    "title": "GemmSplitKHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "GemmSplitKHorizontalThreadblockSwizzle": "逻辑切分为 (M,N,K)，CUDA 网格将 N 映射到 x，M 映射到 y，K 切片映射到 z。"
+    },
+    "knowledge_points": [
+      "对非方形矩阵和四个 K 分区核对网格形状，并用每块一个 warp 逐项校验设备端映射。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.gemm_horizontal_threadblock_swizzle",
+      "cutlass.layout.gemm_coord"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
     "learned": false,
     "title": "make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述",
@@ -30544,6 +30799,24 @@
     ],
     "prerequisites": [
       "cute.layout.int"
+    ]
+  },
+  {
+    "id": "cute.util.tikz_color_bwx8",
+    "learned": false,
+    "title": "TikzColor_BWx8 · 按元素序号重复使用八种灰度",
+    "standard": "c++17",
+    "section": "cute/util",
+    "kind": "host",
+    "lesson": "primitive",
+    "primitives": {
+      "TikzColor_BWx8": "提供 TikZ 布局可视化的颜色函数，索引每增加 8 重复。"
+    },
+    "knowledge_points": [
+      "核对八个颜色的具体顺序及第二组八个索引的重复行为。"
+    ],
+    "prerequisites": [
+      "cute.atom.print_latex"
     ]
   },
   {

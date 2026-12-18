@@ -95,6 +95,7 @@
 - [ ] [Sm120 · 为 Blackwell SM120 模板提供适用的共享内存上限](sm120.cpp)
   - `Sm120` 为 Blackwell SM120 模板提供适用的共享内存上限。
   - 验证标签计算能力为 120，且 101376 字节的共享内存配额小于 SM100。
+  - 直接读取 sm120_smem_capacity_bytes 时，与架构标签给出的共享内存配额相等。
   - 先修 [sm100.cpp](sm100.cpp)
 
 - [ ] [OpClassTensorOp · 选择张量核心操作类别](tensor_op.cu)
@@ -1564,3 +1565,21 @@
   - 用 AtomThrID 划分集群后，双 CTA 的两个 V 坐标对应原 M 轴相邻的两个 CTA。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tiled_mma_atom_thr_id.cpp](../../cute/atom/tiled_mma_atom_thr_id.cpp), [sm100_mma_f16bf16_ss.cu](../../cute/arch/sm100_mma_f16bf16_ss.cu), [sm100_mma_f16bf16_2x1sm_ss.cu](../../cute/arch/sm100_mma_f16bf16_2x1sm_ss.cu), [tiled_divide.cpp](../../cute/tensor/tiled_divide.cpp), [make_tile.cpp](../../cute/tensor/make_tile.cpp), [make_layout.cpp](../../cute/layout/make_layout.cpp), [make_shape.cpp](../../cute/layout/make_shape.cpp), [size.cpp](../../cute/layout/size.cpp), [half_t.cpp](../numeric/half_t.cpp)
+
+- [ ] [LinearCombinationClamp · 把线性尾处理结果限制在输出类型范围](linear_combination_clamp.cu)
+  - `LinearCombinationClamp` 计算 alpha × accumulator + beta × source 后饱和到输出元素的数值上下界。
+  - 在单 warp 上使用 INT4 输出核对八元素向量的正负越界饱和，以及非零 beta 时正常输出保持正确。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [linear_combination.cu](linear_combination.cu), [int4.cpp](../numeric/int4.cpp)
+
+- [ ] [DynamicPersistentScheduler · 显式选择动态持久调度](dynamic_persistent_scheduler.cu)
+  - `DynamicPersistentScheduler` 用动态持久调度标签选择按设备工作队列动态领取 tile 的调度类型。
+  - 对 SM100 的同一 tile 和 cluster，核对显式动态标签与默认 PersistentScheduler 选择相同类型，并与静态标签区分。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [static_persistent_scheduler.cu](static_persistent_scheduler.cu)
+
+- [ ] [ArrayProblemShape · 保存指针数组 GEMM 的共同形状](array_problem_shape.cu)
+  - `ArrayProblemShape` 所有批次共享一组 MNKL，groups 固定为 1，L 是批次数。
+  - 对三批相同形状的 GEMM 同时核对主机和单 warp 的设备读取。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [group_problem_shape.cu](group_problem_shape.cu)

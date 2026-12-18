@@ -196,6 +196,7 @@
 - [ ] [cute::tuple_element_t · 按索引提取形状元素的类型](tuple_element_t.cpp)
   - `cute::tuple_element_t` 取得元组或形状中指定位置的类型
   - 读取 tile 的首轴和末轴类型。对嵌套的序列轴再取一层，区分静态整数和运行期整数。
+  - 核对公开 tuple_element<I,T>::type 与简写 tuple_element_t<I,T> 的类型等价。
   - 先修 [make_shape.cpp](make_shape.cpp), [make_tuple.cpp](make_tuple.cpp), [int.cpp](int.cpp)
 
 - [ ] [cute::tuple_size · 读取元组类型的顶层元素个数](tuple_size.cpp)

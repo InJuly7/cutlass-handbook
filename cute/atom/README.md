@@ -735,3 +735,8 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 四条线程各复制两个值。验证 8 对 (线程, 值) 映射到 8 个互不重复的 tile 位置。
   - 32 个线程各复制两个值。比较两个计划的映射可以确认它们采用同一线程和值分工。
   - 先修 [tiled_copy_type.cpp](tiled_copy_type.cpp), [size.cpp](../layout/size.cpp)
+
+- [ ] [TiledCopy::tidfrg_D · 将目标布局转成线程和片段坐标](tidfrg_d.cpp)
+  - `TiledCopy::tidfrg_D` 把目标布局分为逻辑线程、每线程的片段和值及剩余 tile 坐标。
+  - 对 4 线程每线程 2 元素的复制计划，用 16 个目标元素验证两个 tile 中的全部线程和值偏移。
+  - 先修 [make_tiled_copy.cpp](make_tiled_copy.cpp), [partition_d.cpp](partition_d.cpp), [tiled_copy_type.cpp](tiled_copy_type.cpp)

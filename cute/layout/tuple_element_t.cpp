@@ -11,7 +11,8 @@
     "cute::tuple_element_t": "取得元组或形状中指定位置的类型"
   },
   "knowledge_points": [
-    "读取 tile 的首轴和末轴类型。对嵌套的序列轴再取一层，区分静态整数和运行期整数。"
+    "读取 tile 的首轴和末轴类型。对嵌套的序列轴再取一层，区分静态整数和运行期整数。",
+    "核对公开 tuple_element<I,T>::type 与简写 tuple_element_t<I,T> 的类型等价。"
   ],
   "prerequisites": [
     "cute.layout.make_shape",
@@ -30,6 +31,7 @@ int main() {
     using DepthTile = cute::tuple_element_t<2, TileShape>;
     static_assert(std::is_same_v<HeadTile, cute::_64>);
     static_assert(std::is_same_v<DepthTile, cute::_32>);
+    static_assert(std::is_same_v<typename cute::tuple_element<2, TileShape>::type, DepthTile>);
 
     using ProblemShape = decltype(cute::make_shape(cute::make_shape(cute::_4{}, 9), cute::_64{}));
     using SequenceMode = cute::tuple_element_t<0, ProblemShape>;

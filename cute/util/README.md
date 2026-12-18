@@ -57,3 +57,8 @@
   - `is_std_integral` 辨别标准整数类型
   - 接受普通整数和带 const 的整数. CuTe 自身的整数常量包装类型不属于该集合.
   - 先修 [int.cpp](../layout/int.cpp)
+
+- [ ] [TikzColor_BWx8 · 按元素序号重复使用八种灰度](tikz_color_bwx8.cpp)
+  - `TikzColor_BWx8` 提供 TikZ 布局可视化的颜色函数，索引每增加 8 重复。
+  - 核对八个颜色的具体顺序及第二组八个索引的重复行为。
+  - 先修 [print_latex.cpp](../atom/print_latex.cpp)

@@ -55,6 +55,7 @@
 - [ ] [GettCommandLine · 从轴名解析 GETT 问题](gett_commandline.cpp)
   - `GettCommandLine` parse 从 A、B、C 的轴名交集区分行、列、归约及批次轴. 按各操作数的轴顺序计算连续步长.
   - 为 A 指定 m,k,l, 为 B 指定 n,k,l, 为 C 指定 m,n,l. 核对四类轴的长度与三个张量的步长.
+  - print_usage 输出四类选项的说明。
   - 先修 无
 
 - [ ] [TensorNorm · 求逻辑张量的二范数](tensor_norm.cu)
@@ -201,3 +202,9 @@
   - 为 4×8 张量安排一个 warp。回调把每个二维坐标编码到独立槽位，主机逐项核对。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
+
+- [ ] [cutlass::reference::device::gett · 在 GPU 上生成通用张量乘加参考值](gett_device.cu)
+  - `cutlass::reference::device::gett` 依据 MNKL 和四种逐轴步长计算 alpha × A × B + beta × C，并写入 D。
+  - 在两批 2×2×2 乘加中使用非零 beta，逐个输出与独立标量循环比较。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm3x.cu](gemm3x.cu), [make_stride.cpp](../../cute/layout/make_stride.cpp)

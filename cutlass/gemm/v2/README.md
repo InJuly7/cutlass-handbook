@@ -449,3 +449,15 @@
   - Rank2KGrouped 经 BaseGrouped 转发内核的尾处理算子。核对它与配置中指定的 FP64 线性组合一致。
   - CUDA 目标架构 `sm_90a`
   - 先修 [rank_2k_grouped_device.cu](rank_2k_grouped_device.cu), [linear_combination.cu](../linear_combination.cu)
+
+- [ ] [GemmHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块](gemm_horizontal_threadblock_swizzle.cu)
+  - `GemmHorizontalThreadblockSwizzle` 逻辑切分为 (M,N,K)，CUDA 网格将 N 映射到 x，M 映射到 y，K 切片映射到 z。
+  - 对非方形矩阵和四个 K 分区核对网格形状，并用每块一个 warp 逐项校验设备端映射。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [identity_swizzle.cu](../../conv/identity_swizzle.cu), [gemm_coord.cpp](../../layout/gemm_coord.cpp)
+
+- [ ] [GemmSplitKHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块](gemm_splitk_horizontal_threadblock_swizzle.cu)
+  - `GemmSplitKHorizontalThreadblockSwizzle` 逻辑切分为 (M,N,K)，CUDA 网格将 N 映射到 x，M 映射到 y，K 切片映射到 z。
+  - 对非方形矩阵和四个 K 分区核对网格形状，并用每块一个 warp 逐项校验设备端映射。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_horizontal_threadblock_swizzle.cu](gemm_horizontal_threadblock_swizzle.cu), [gemm_coord.cpp](../../layout/gemm_coord.cpp)

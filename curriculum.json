@@ -382,7 +382,8 @@
       "tiled_mma_thr_layout_vmnk.cpp",
       "tiled_mma_atom_shape_mnk.cpp",
       "tiled_copy_tiler_mn.cpp",
-      "tiled_copy_tiled_layout_tv.cpp"
+      "tiled_copy_tiled_layout_tv.cpp",
+      "tidfrg_d.cpp"
     ]
   },
   {
@@ -696,7 +697,10 @@
       "column_major_interleaved_tensor_coord.cpp",
       "packed_vector_layout_tensor_coord.cpp",
       "tensor_ref_tensor_coord.cpp",
-      "tensor_view_tensor_coord.cpp"
+      "tensor_view_tensor_coord.cpp",
+      "volta_tensor_op_multiplicand_congruous.cpp",
+      "volta_tensor_op_multiplicand_crosswise.cpp",
+      "tensor_op_multiplicand_64b_crosswise.cpp"
     ]
   },
   {
@@ -787,7 +791,8 @@
       "compute_gemm.cu",
       "tensor_fill_random_uniform.cu",
       "tensor_fill_random_gaussian.cu",
-      "tensor_for_each_device.cu"
+      "tensor_for_each_device.cu",
+      "gett_device.cu"
     ]
   },
   {
@@ -1068,7 +1073,10 @@
       "fast_f32no_smem_warp_specialized_2sm.cu",
       "sm90_ptr_array_tma_dispatch.cu",
       "sm100_tma_dispatch.cu",
-      "sm120_ptr_array_tma_dispatch.cu"
+      "sm120_ptr_array_tma_dispatch.cu",
+      "dgelu.cu",
+      "drelu.cu",
+      "tanh.cu"
     ]
   },
   {
@@ -1351,7 +1359,10 @@
       "sm10x_block_scale_runtime_input.cu",
       "is_sm100_mma_f8f6f4.cu",
       "is_sm120_f8f6f4.cu",
-      "sm100_atom_cluster_layout.cu"
+      "sm100_atom_cluster_layout.cu",
+      "linear_combination_clamp.cu",
+      "dynamic_persistent_scheduler.cu",
+      "array_problem_shape.cu"
     ]
   },
   {
@@ -1583,7 +1594,9 @@
       "rank_2k_grouped_problem_visitor.cu",
       "default_gemm_configuration_output_op.cu",
       "rank_2k_epilogue_output_op.cu",
-      "rank_2k_grouped_epilogue_output_op.cu"
+      "rank_2k_grouped_epilogue_output_op.cu",
+      "gemm_horizontal_threadblock_swizzle.cu",
+      "gemm_splitk_horizontal_threadblock_swizzle.cu"
     ]
   },
   {
@@ -1706,7 +1719,8 @@
       "tuple_seq.cpp",
       "bool_constant.cpp",
       "is_any_of_v.cpp",
-      "is_std_integral.cpp"
+      "is_std_integral.cpp",
+      "tikz_color_bwx8.cpp"
     ]
   },
   {
