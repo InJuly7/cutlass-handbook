@@ -468,7 +468,8 @@
       "descriptor_replace_address.cu",
       "descriptor_replace_shape_stride.cu",
       "load_im2col.cu",
-      "store_im2col.cu"
+      "store_im2col.cu",
+      "store_5d.cu"
     ]
   },
   {
@@ -712,7 +713,8 @@
       "ordered_sequence_length.cu",
       "ordered_sequence_shared_storage.cu",
       "pipeline_tma_async_stages.cu",
-      "pipeline_async_stages.cu"
+      "pipeline_async_stages.cu",
+      "named_barrier_arrive_and_wait.cu"
     ]
   },
   {
@@ -746,7 +748,8 @@
       "alayout_64x16.cpp",
       "tiled_mma_atom_layout_a_tv.cpp",
       "tiled_mma_frg_type_a.cpp",
-      "tiled_mma_frg_type_b.cpp"
+      "tiled_mma_frg_type_b.cpp",
+      "tiled_mma_accumulate.cu"
     ]
   },
   {
