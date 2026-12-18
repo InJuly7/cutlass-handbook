@@ -1,0 +1,58 @@
+/* demo-meta
+{
+  "id": "cute.tma.load_4d",
+  "learned": false,
+  "title": "SM90_TMA_LOAD_4D · 加载 4 维张量的一块",
+  "standard": "c++17",
+  "section": "cute/tma",
+  "kind": "cuda",
+  "lesson": "primitive",
+  "primitives": {
+    "SM90_TMA_LOAD_4D": "加载 4 维张量的一块"
+  },
+  "knowledge_points": [
+    "通过带填充的轴步长保留各轴. 从 (0, 1, 1, 1) 加载 16 个 float, 核对全局偏移 672 开始的元素."
+  ],
+  "prerequisites": [
+    "cute.tma.load_3d"
+  ],
+  "cuda_arch": "sm_90a"
+}
+*/
+#include <cassert>
+#include <cute/tensor.hpp>
+#include <cute/atom/copy_traits_sm90_tma.hpp>
+#include <cutlass/arch/barrier.h>
+
+using namespace cute;
+using Barrier = cutlass::arch::ClusterTransactionBarrier;
+
+__global__ void probe(CUTE_GRID_CONSTANT TmaDescriptor const map) {
+    alignas(128) __shared__ float scratch[16];
+    __shared__ uint64_t barrier;
+    if (threadIdx.x == 0) {
+        Barrier::init(&barrier, 1);
+        cutlass::arch::fence_barrier_init();
+        Barrier::arrive_and_expect_tx(&barrier, sizeof(scratch));
+        constexpr auto hint = static_cast<uint64_t>(TMA::CacheHintSm90::EVICT_NORMAL);
+        SM90_TMA_LOAD_4D::copy(&map, &barrier, hint, scratch, 0, 1, 1, 1);
+    }
+    __syncthreads();
+    Barrier::wait(&barrier, 0);
+    if (threadIdx.x < 16) assert(scratch[threadIdx.x] == 673 + threadIdx.x);
+}
+
+int main() {
+    float* data;
+    auto status = cudaMallocManaged(&data, 688 * sizeof(float));
+    assert(status == cudaSuccess);
+    for (int i = 0; i < 688; ++i) data[i] = i + 1;
+    auto g = make_tensor(make_gmem_ptr(data), make_layout(make_shape(_16{}, _2{}, _2{}, _2{}), make_stride(_1{}, 32, 128, 512)));
+    auto tile = make_shape(_16{}, _1{}, _1{}, _1{});
+    auto atom = make_tma_atom(SM90_TMA_LOAD{}, g, make_layout(tile), tile);
+    probe<<<1, 32>>>(*atom.get_tma_descriptor());
+    status = cudaDeviceSynchronize();
+    assert(status == cudaSuccess);
+    status = cudaFree(data);
+    assert(status == cudaSuccess);
+}

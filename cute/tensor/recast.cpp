@@ -17,7 +17,8 @@
   "prerequisites": [
     "cute.tensor.local_partition",
     "cutlass.numeric.half_t",
-    "cute.tensor.uint128"
+    "cute.tensor.uint128",
+    "cute.tensor.data"
   ]
 }
 */

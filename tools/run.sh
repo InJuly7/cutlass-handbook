@@ -13,12 +13,27 @@ if [[ ! -x "$nvcc" ]]; then nvcc=nvcc; fi
 includes=(-Ithird-party/cutlass/include -Ithird-party/cutlass/tools/util/include)
 mkdir -p codex-output/bin
 python3 tools/learning.py check
-for src in cute/*/*.cpp cutlass/*/*.cpp cutlass/*/*.cu cute/*/*.cu; do
+shopt -s globstar nullglob
+for src in cute/**/*.cpp cutlass/**/*.cpp cutlass/**/*.cu cute/**/*.cu; do
     [[ -f "$src" ]] || continue
     bin=codex-output/bin/${src//\//-}
     if [[ "$src" == *.cu ]]; then
         if [[ "$mode" == host ]]; then continue; fi
-        "$nvcc" -std=c++17 --expt-relaxed-constexpr -arch=sm_90a "${includes[@]}" "$src" -o "$bin"
+        arch=$(sed -n 's/^  "cuda_arch": "\([^"]*\)"[, ]*$/\1/p' "$src")
+        arch=${arch:-sm_90a}
+        if [[ "$mode" == h20 && "$arch" != sm_90a ]]; then continue; fi
+        if grep -q '^  "compile_only": true,' "$src"; then
+            "$nvcc" -std=c++17 --expt-relaxed-constexpr -arch="$arch" "${includes[@]}" \
+                -rdc=true --ptx "$src" -o "$bin.ptx"
+            echo "PTX $src"
+            continue
+        fi
+        cuda_link_flags=()
+        if grep -q '^  "cuda_rdc": true[, ]*$' "$src"; then
+            cuda_link_flags+=(-rdc=true)
+        fi
+        "$nvcc" -std=c++17 --expt-relaxed-constexpr -arch="$arch" "${includes[@]}" \
+            "${cuda_link_flags[@]}" "$src" -o "$bin"
         if [[ "$mode" == build ]]; then
             echo "BUILT $src"
             continue

@@ -11,7 +11,7 @@
     "LayoutType": "选择 GMMA 描述符采用的地址排列方式."
   },
   "knowledge_points": [
-    "B128 对应编码 1, B64 对应 2."
+    "INTERLEAVE 对应 0，B128、B64、B32 分别对应 1、2、3。"
   ],
   "prerequisites": []
 }
@@ -22,5 +22,6 @@
 
 int main() {
     using L = cute::SM90::GMMA::LayoutType;
-    static_assert(int(L::B128) == 1 && int(L::B64) == 2);
+    static_assert(int(L::INTERLEAVE) == 0 && int(L::B128) == 1);
+    static_assert(int(L::B64) == 2 && int(L::B32) == 3);
 }

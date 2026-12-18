@@ -22,28 +22,34 @@
   - copy 之后清空源, 目标仍为 5. 这和指针视图共享写入的行为不同.
   - 先修 [clear.cpp](clear.cpp), [make_fragment_like.cpp](make_fragment_like.cpp)
 
-- [ ] [copy_if · 逐元素控制写入](copy_if.cpp)
-  - `copy_if` 只在谓词为真时复制对应元素, 其余目标位置保持原值
-  - 目标初值为 -1. 中间的谓词为假, 对应位置仍是 -1, 不会自动补零.
-  - 先修 [copy.cpp](copy.cpp)
-
-- [ ] [组合 · 用原坐标过滤分片](copy_partition.cpp)
-  - tiled_divide 和 local_partition 让线程 t 负责 t 与 t+2
-  - make_identity_tensor 提供元素坐标, get<0> 取出下标生成谓词, copy_if 保持越界位置的哨兵值
-  - 先修 [copy_if.cpp](copy_if.cpp), [tiled_divide.cpp](../tensor/tiled_divide.cpp), [local_partition.cpp](../tensor/local_partition.cpp)
-
 - [ ] [make_tensor_like · 为带空位的视图创建紧凑副本](make_tensor_like.cpp)
   - `make_tensor_like` 按已有张量的形状和布局特征创建独立的紧凑存储
   - 原视图有 6 个元素但跨度为 7. 新张量有 6 个元素, 跨度也是 6. 复制后清空源不会影响目标.
-  - 先修 [copy.cpp](copy.cpp), [cosize.cpp](../layout/cosize.cpp)
-
-- [ ] [axpby · 缩放相加与条件写回](axpby.cpp)
-  - `axpby` 对每个位置计算 alpha × x + beta × y, 结果写回 y
-  - beta 为 -1 时得到 2×3 - 5 = 1. beta 为 0 时直接覆盖旧值.
-  - 第五个参数是谓词. 中间一项为假, 目标保持 -1.
-  - 先修 [fill.cpp](fill.cpp)
+  - 显式指定目标元素类型可以改变存储类型. 分配后仍需 copy 才写入转换后的值.
+  - 先修 [copy.cpp](copy.cpp), [cosize.cpp](../layout/cosize.cpp), [value_type.cpp](../tensor/value_type.cpp)
 
 - [ ] [gemm · 沿共同轴累加](gemm.cpp)
   - `gemm` 对二维输入 A(M,K) 与 B(N,K) 沿 K 计算内积并加到 C(M,N)
   - B 的每一行参与一次内积. C 初值为 1, 两个结果分别为 15 和 29, 可以看出原值参与了累加.
+  - 四参数形式先用 K=1 演示独立的输出 D. 多次累加时把 D 同时作为输入和输出, 下一次才能接着旧结果加.
   - 先修 [fill.cpp](fill.cpp)
+
+- [ ] [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](auto_vector.cpp)
+  - `AutoVectorizingCopyWithAssumedAlignment` 将对齐假设按位传给复制算法, 让它在布局允许时选择向量访问. 调用者保证实际地址对齐.
+  - 两个数组都按 16 字节对齐. 128 表示位数, 验证 8 个元素的复制结果, 不推断实际指令宽度.
+  - 先修 [copy.cpp](copy.cpp)
+
+- [ ] [组合 · 分块计算注意力并重标定旧输出](online_attention.cpp)
+  - 依次处理两个 K/V tile. 第二个 tile 抬高最大分数时, 按相同尺度更新旧分母和旧输出.
+  - 最后的输出和 log-sum-exp 与直接逐元素参考实现一致.
+  - 先修 [gemm.cpp](gemm.cpp), [clear.cpp](clear.cpp), [make_tensor.cpp](../tensor/make_tensor.cpp)
+
+- [ ] [组合 · 从 log-sum-exp 重算概率并求注意力梯度](attention_backward.cpp)
+  - 从 QK 和前向 log-sum-exp 重算 P. 从输出和 dO 的内积求行校正项, 再得到 softmax 对 QK 的梯度.
+  - 用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对.
+  - 先修 [online_attention.cpp](online_attention.cpp), [data.cpp](../tensor/data.cpp), [make_stride.cpp](../layout/make_stride.cpp)
+
+- [ ] [组合 · 按 log-sum-exp 合并独立的 KV 分片](split_kv_combine.cpp)
+  - 每个分片保存已归一化的局部输出和局部 log-sum-exp. 合并时按分片分母占全局分母的比例加权.
+  - 验证空分片权重为零. 全部位置被遮蔽的行输出为零, log-sum-exp 为负无穷.
+  - 先修 [online_attention.cpp](online_attention.cpp), [local_tile.cpp](../tensor/local_tile.cpp), [fill.cpp](fill.cpp)

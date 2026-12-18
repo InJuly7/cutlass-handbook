@@ -7,6 +7,16 @@
   - _3 是 Int<3> 的别名, _3{} 构造这个类型的值. 普通整数 3 的类型是 int.
   - 先修 无
 
+- [ ] [min · 限制预览范围](min.cpp)
+  - `min` 返回两个算术值中较小的值.
+  - 上限设为 8, 长度 3 保留 3, 长度 12 截为 8.
+  - 先修 无
+
+- [ ] [max · 比较两段空间需求](max.cpp)
+  - `max` 返回两个算术值中较大的值.
+  - 两段数据分时复用同一块存储时要容纳较大者. 同时存活的两份数据仍需相加.
+  - 先修 无
+
 - [ ] [make_shape · 按轴排列长度](make_shape.cpp)
   - `make_shape` 把各轴长度按给定次序组成形状, 不分配元素
   - 静态长度可以用 _3{} 表示, 动态长度可以用 int 表示. 交换轴顺序会改变形状.
@@ -79,6 +89,7 @@
   - `Swizzle` 用一组偏移位异或另一组位, 改变元素的存放位置
   - composition 先算布局再变换偏移
   - Swizzle<2,0,2> 把行号异或到列号, 验证映射无碰撞
+  - Swizzle<2,3,3> 保留低 3 位, 只交换每组 8 个连续元素所在的位置. 偏移 64 到 71 被映射到 72 到 79.
   - 先修 [composition.cpp](composition.cpp), [gen_row_major.cpp](gen_row_major.cpp)
 
 - [ ] [logical_divide · 拆分布局的轴](logical_divide.cpp)
@@ -86,3 +97,98 @@
   - logical_divide 把长度 4 的首维拆成两个 2
   - make_layout 分别组合行列, 注意原首维的低位给列
   - 先修 [size.cpp](size.cpp), [get.cpp](get.cpp)
+
+- [ ] [cute::Layout · 显式指定布局类型](layout.cpp)
+  - `cute::Layout` 用形状类型和步长类型描述从坐标到偏移的映射. 静态布局可以默认构造.
+  - 形状 (2,3) 配步长 (3,1), 类型与 make_layout 推导的结果一致.
+  - 先修 [shape.cpp](shape.cpp), [stride_type.cpp](stride_type.cpp), [make_layout.cpp](make_layout.cpp)
+
+- [ ] [cosize_v · 按类型确定存储跨度](cosize_v.cpp)
+  - `cosize_v` 在编译期读取静态布局的偏移跨度, 可直接用作数组长度.
+  - 2×3 的两行起点相隔 4, 最后一个元素偏移为 6, 总跨度为 7.
+  - 先修 [layout.cpp](layout.cpp), [cosize.cpp](cosize.cpp)
+
+- [ ] [cute::shape · 从布局取回形状](shape_of.cpp)
+  - `cute::shape` 读取布局各轴的长度或指定子轴的形状, 不把步长算进长度.
+  - 步长 (8,1) 不改变 (3,4) 的逻辑范围.
+  - 先修 [make_layout.cpp](make_layout.cpp)
+
+- [ ] [ceil_div · 计算覆盖范围所需的块数](ceil_div.cpp)
+  - `ceil_div` 对非负长度和正块长计算向上取整的商, 也可逐轴处理形状.
+  - 长度 17 分成 8 个元素一块需要 3 块, 长度 16 恰好需要 2 块.
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [round_up · 补齐到指定倍数](round_up.cpp)
+  - `round_up` 返回不小于给定长度的最小对齐倍数.
+  - 17 向上对齐到 8 的倍数得到 24. 先求块数再乘块长得到相同结果.
+  - 先修 [ceil_div.cpp](ceil_div.cpp)
+
+- [ ] [take · 截取连续的轴](take.cpp)
+  - `take` 保留下标属于半开区间 [B,E) 的项, 不包含 E.
+  - 对 (M,N,K) 取 [0,2) 得到 (M,N), 取 [1,3) 得到 (N,K).
+  - 先修 [make_shape.cpp](make_shape.cpp)
+
+- [ ] [LayoutRight · 末轴连续的紧凑布局](layout_right.cpp)
+  - `LayoutRight` 为 make_layout 选择末轴连续的步长, 与 GenRowMajor 为同一类型.
+  - 3×4 的坐标 (1,2) 对应偏移 6.
+  - 先修 [gen_row_major.cpp](gen_row_major.cpp)
+
+- [ ] [coalesce · 合并可线性表达的相邻模式](coalesce.cpp)
+  - `coalesce` 简化布局层次, 保持按逻辑线性索引访问时的偏移.
+  - 紧凑的 4×2 视图合成一轴. 第二轴带填充时保留两轴, 每个逻辑索引仍映射到原地址.
+  - 先修 [make_layout.cpp](make_layout.cpp), [rank.cpp](rank.cpp), [size.cpp](size.cpp), [make_stride.cpp](make_stride.cpp)
+
+- [ ] [conditional_return · 按布局条件选择不同返回类型](conditional_return.cpp)
+  - `conditional_return` 用编译期布尔条件选择一个返回值, 允许两个分支拥有不同的类型.
+  - 为零步长选择静态零, 为普通步长保留运行时整数. 核对选出的值与类型.
+  - 先修 [int.cpp](int.cpp), [make_stride.cpp](make_stride.cpp)
+
+- [ ] [flatten · 展开层次形状和布局](flatten.cpp)
+  - `flatten` 按原有顺序移除 mode 内的元组层次. 展开布局时形状与步长同步展开.
+  - 用三个展开后的轴核对原有的嵌套坐标, 并验证每点仍映射到原偏移.
+  - 先修 [rank.cpp](rank.cpp), [make_layout.cpp](make_layout.cpp), [get.cpp](get.cpp)
+
+- [ ] [make_tuple · 保留异构值的元组类型](make_tuple.cpp)
+  - `make_tuple` 构造 CuTe 异构元组. 静态整数保留其类型, 运行期整数保留值.
+  - 读取由静态常量、普通整数和嵌套元组构成的三个位置.
+  - 先修 [get.cpp](get.cpp)
+
+- [ ] [cute::is_valid · 探测某个表达式能否实例化](is_valid.cpp)
+  - `cute::is_valid` 返回编译期布尔结果. 可以先创建可复用的探测器, 也可以同时传入被探测参数.
+  - 检测有无 stride 成员的两个类型, 并核对单次调用与探测器结果一致.
+  - 先修 无
+
+- [ ] [cute::Underscore · 切片时保留一个维度](underscore.cpp)
+  - `cute::Underscore` 用 Underscore 类型占位，表示保留整个坐标轴。
+  - 对 2×3 布局选择不同的固定坐标，依次保留长度为 2 和 3 的轴。
+  - 先修 [make_layout.cpp](make_layout.cpp), [make_shape.cpp](make_shape.cpp), [size.cpp](size.cpp)
+
+- [ ] [cute::array · 固定长度容器也支持零元素模式](array.cpp)
+  - `cute::array` 固定长度容器也支持零元素模式
+  - 读取普通 CuTe 数组的元素和长度。零长度数组可参与模板实例化，begin 和 end 相等。
+  - 先修 无
+
+- [ ] [cute::index_sequence · 用类型携带编译期下标包](index_sequence.cpp)
+  - `cute::index_sequence` 用类型携带编译期下标包
+  - 在不需要运行期数组的情况下区分不同的下标包，并检查相同下标产生同一类型。
+  - 先修 无
+
+- [ ] [cute::make_index_sequence · 生成从零到上界之前的编译期下标](make_index_sequence.cpp)
+  - `cute::make_index_sequence` 生成从零到上界之前的编译期下标
+  - 对 N=4 验证类型包含 0、1、2、3，供模板参数包展开使用。
+  - 先修 [index_sequence.cpp](index_sequence.cpp)
+
+- [ ] [CUTE_STATIC_V · 从静态表达式读取编译期整数](static_v.cpp)
+  - `CUTE_STATIC_V` 从静态表达式读取编译期整数
+  - 形状中两个轴相乘得到静态大小，可作为普通 constexpr 整数使用。
+  - 先修 [size.cpp](size.cpp), [make_shape.cpp](make_shape.cpp), [int.cpp](int.cpp)
+
+- [ ] [CUTE_STATIC_ASSERT_V · 检查静态布尔表达式](static_assert_v.cpp)
+  - `CUTE_STATIC_ASSERT_V` 检查静态布尔表达式
+  - 对 CuTe 静态形状的大小和轴数进行编译期断言。
+  - 先修 [size.cpp](size.cpp), [rank.cpp](rank.cpp), [make_shape.cpp](make_shape.cpp)
+
+- [ ] [Layout::rank · 读取布局最外层轴数](layout_rank.cpp)
+  - `Layout::rank` 读取布局最外层轴数
+  - 普通二维布局与含嵌套轴的二维布局都具有 rank 2。
+  - 先修 [layout.cpp](layout.cpp), [rank.cpp](rank.cpp), [make_shape.cpp](make_shape.cpp)

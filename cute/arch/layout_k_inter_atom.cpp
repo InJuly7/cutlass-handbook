@@ -1,0 +1,34 @@
+/* demo-meta
+{
+  "id": "cute.arch.layout_k_inter_atom",
+  "learned": false,
+  "title": "Layout_K_INTER_Atom · K 连续的 16 字节基本布局",
+  "standard": "c++17",
+  "section": "cute/arch",
+  "kind": "host",
+  "lesson": "primitive",
+  "primitives": {
+    "Layout_K_INTER_Atom": "给出 GMMA 共享内存布局的基本单元. 第 1 轴为连续方向, 不做异或重排."
+  },
+  "knowledge_points": [
+    "将 float 换成 half, 连续轴的元素数从 4 增至 8, 总字节数不变."
+  ],
+  "prerequisites": [
+    "cute.layout.size",
+    "cutlass.numeric.half_t"
+  ]
+}
+*/
+#include <cassert>
+#include <cute/tensor.hpp>
+#include <cute/atom/mma_traits_sm90_gmma.hpp>
+
+using namespace cute;
+
+int main() {
+    using F = GMMA::Layout_K_INTER_Atom<float>;
+    using H = GMMA::Layout_K_INTER_Atom<cutlass::half_t>;
+    static_assert(size<1>(F{}) == 4);
+    static_assert(size<1>(H{}) == 8);
+    static_assert(size(F{}) * sizeof(float) == size(H{}) * sizeof(cutlass::half_t));
+}
