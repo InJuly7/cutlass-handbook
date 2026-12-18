@@ -461,3 +461,46 @@
   - 对非方形矩阵和四个 K 分区核对网格形状，并用每块一个 warp 逐项校验设备端映射。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemm_horizontal_threadblock_swizzle.cu](gemm_horizontal_threadblock_swizzle.cu), [gemm_coord.cpp](../../layout/gemm_coord.cpp)
+
+- [ ] [BaseGrouped::ThreadblockShape · 读取分组设备包装器的 CTA 分块](base_grouped_threadblock_shape.cu)
+  - `BaseGrouped::ThreadblockShape` 从底层 GEMM 主循环转发线程块的 M、N、K 形状。
+  - 用 128×128×32 FP16 TensorOp 分块验证 BaseGrouped 与 GemmGrouped 继承的形状等于底层主循环。
+  - 用 64×64×16 FP64 Rank2K 分块核对同一基类成员也由 Rank2KGrouped 公开。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [base_grouped_gemm.cu](base_grouped_gemm.cu), [device_grouped.cu](../device_grouped.cu), [rank_2k_grouped_device.cu](rank_2k_grouped_device.cu)
+
+- [ ] [Rank2K::ThreadblockShape · 从秩 2K 设备接口取得 CTA 分块](rank_2k_threadblock_shape.cu)
+  - `Rank2K::ThreadblockShape` 转发设备 Rank2K 配置的 M、N、K 分块形状。
+  - 用 FP64 列主序的 32×32×16 分块验证公开类型，按向上取整计算 129×65 矩阵的 15 个逻辑输出 tile。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [rank_2k.cu](rank_2k.cu)
+
+- [ ] [MmaMultistage::Policy · 读取 CTA 主循环的乘加策略](mma_multistage_policy.cu)
+  - `MmaMultistage::Policy` 读取 CTA 主循环的乘加策略
+  - 核对主循环公开的 Policy 与 DefaultMmaCore 选出的 MmaPolicy 完全相同，并核对其中的 warp 乘加算子。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_multistage.cu](mma_multistage.cu), [default_mma_core_mma_policy.cu](default_mma_core_mma_policy.cu)
+
+- [ ] [MmaPipelined::Policy · 读取 CTA 主循环的乘加策略](mma_pipelined_policy.cu)
+  - `MmaPipelined::Policy` 读取 CTA 主循环的乘加策略
+  - 核对主循环公开的 Policy 与 DefaultMmaCore 选出的 MmaPolicy 完全相同，并核对其中的 warp 乘加算子。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_pipelined.cu](mma_pipelined.cu), [default_mma_core_mma_policy.cu](default_mma_core_mma_policy.cu)
+
+- [ ] [DefaultMma::IteratorB · 从默认 MMA 配置读取全局 B 迭代器](default_mma_iterator_b.cu)
+  - `DefaultMma::IteratorB` 从架构、布局和对齐参数生成的默认配置公开 B 输入迭代器。
+  - SM80 FP16 配置使用每次八个元素的 B 访问，并核对输入迭代器的 TensorCoord 类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma.cu](default_mma.cu), [matrix_coord.cpp](../../layout/matrix_coord.cpp)
+
+- [ ] [MmaPipelined::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器](mma_pipelined_iterator_b.cu)
+  - `MmaPipelined::IteratorB` 主循环公开构造时传入的全局 B 输入迭代器类型。
+  - 核对默认配置选出的 B 迭代器与实际主循环公开的类型一致，以及 B 的元素类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_pipelined.cu](mma_pipelined.cu), [default_mma_iterator_b.cu](default_mma_iterator_b.cu)
+
+- [ ] [MmaMultistage::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器](mma_multistage_iterator_b.cu)
+  - `MmaMultistage::IteratorB` 主循环公开构造时传入的全局 B 输入迭代器类型。
+  - 核对默认配置选出的 B 迭代器与实际主循环公开的类型一致，以及 B 的元素类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_multistage.cu](mma_multistage.cu), [default_mma_iterator_b.cu](default_mma_iterator_b.cu), [mma_pipelined_iterator_b.cu](mma_pipelined_iterator_b.cu)

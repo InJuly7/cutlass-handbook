@@ -1,4 +1,4 @@
-# 学习进度 0/1527
+# 学习进度 0/1544
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1518,7 +1518,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/77</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/84</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1599,6 +1599,13 @@
 - ⬜ [Rank2KGrouped::EpilogueOutputOp · 读取对称秩 2K 更新的输出算子](cutlass/gemm/v2/rank_2k_grouped_epilogue_output_op.cu)
 - ⬜ [GemmHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块](cutlass/gemm/v2/gemm_horizontal_threadblock_swizzle.cu)
 - ⬜ [GemmSplitKHorizontalThreadblockSwizzle · 按 N 轴优先映射线程块](cutlass/gemm/v2/gemm_splitk_horizontal_threadblock_swizzle.cu)
+- ⬜ [BaseGrouped::ThreadblockShape · 读取分组设备包装器的 CTA 分块](cutlass/gemm/v2/base_grouped_threadblock_shape.cu)
+- ⬜ [Rank2K::ThreadblockShape · 从秩 2K 设备接口取得 CTA 分块](cutlass/gemm/v2/rank_2k_threadblock_shape.cu)
+- ⬜ [MmaMultistage::Policy · 读取 CTA 主循环的乘加策略](cutlass/gemm/v2/mma_multistage_policy.cu)
+- ⬜ [MmaPipelined::Policy · 读取 CTA 主循环的乘加策略](cutlass/gemm/v2/mma_pipelined_policy.cu)
+- ⬜ [DefaultMma::IteratorB · 从默认 MMA 配置读取全局 B 迭代器](cutlass/gemm/v2/default_mma_iterator_b.cu)
+- ⬜ [MmaPipelined::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器](cutlass/gemm/v2/mma_pipelined_iterator_b.cu)
+- ⬜ [MmaMultistage::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器](cutlass/gemm/v2/mma_multistage_iterator_b.cu)
 
 </details>
 
@@ -1647,7 +1654,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/26</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/36</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1677,6 +1684,16 @@
 - ⬜ [MmaSimtTileIterator::add_tile_offset · 以逻辑 tile 坐标移动 SIMT 乘数](cutlass/gemm/warp/mma_simt_tile_iterator_add_tile_offset.cu)
 - ⬜ [MmaTensorOpFragmentIterator · 将第一个 GEMM 的累加片段分段变换为后续计算输入](cutlass/gemm/warp/mma_tensor_op_fragment_iterator.cu)
 - ⬜ [MmaTensorOpFragmentIterator::Fragment · 双 GEMM 累加切片的输出片段](cutlass/gemm/warp/mma_tensor_op_fragment_iterator_fragment.cu)
+- ⬜ [MmaTensorOp::Policy · 取得 TensorOp warp 指令策略](cutlass/gemm/warp/mma_tensor_op_policy.cu)
+- ⬜ [MmaSimt::Policy · 读取实际分派给每个 lane 的策略](cutlass/gemm/warp/mma_simt_policy_member.cu)
+- ⬜ [MmaTensorOp::IteratorB · 读取 TensorOp warp 的 B 输入迭代器](cutlass/gemm/warp/mma_tensor_op_iterator_b.cu)
+- ⬜ [MmaSimt::IteratorB · 读取 SIMT warp 的 B 输入迭代器](cutlass/gemm/warp/mma_simt_iterator_b.cu)
+- ⬜ [MmaVoltaTensorOp::IteratorB · 取得 Volta warp 的 B 乘数迭代器](cutlass/gemm/warp/mma_volta_tensor_op_iterator_b.cu)
+- ⬜ [MmaTensorOpAccumulatorTileIterator::Policy · 取得 TensorOp 累加 tile 的指令划分](cutlass/gemm/warp/mma_tensor_op_accumulator_policy.cu)
+- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::Policy · 取得 Volta 累加 tile 的交错分块](cutlass/gemm/warp/mma_volta_accumulator_policy.cu)
+- ⬜ [MmaSimtTileIterator::Policy · 从 SIMT 累加器迭代器取得 lane 策略](cutlass/gemm/warp/mma_simt_tile_iterator_policy.cu)
+- ⬜ [MmaTensorOpFragmentIterator::Policy · 读取前一个 GEMM 累加片段的分段次数](cutlass/gemm/warp/mma_tensor_op_fragment_iterator_policy.cu)
+- ⬜ [MmaVoltaTensorOp::Policy · 取得 Volta warp 的指令策略](cutlass/gemm/warp/mma_volta_tensor_op_policy.cu)
 
 </details>
 

@@ -1596,7 +1596,14 @@
       "rank_2k_epilogue_output_op.cu",
       "rank_2k_grouped_epilogue_output_op.cu",
       "gemm_horizontal_threadblock_swizzle.cu",
-      "gemm_splitk_horizontal_threadblock_swizzle.cu"
+      "gemm_splitk_horizontal_threadblock_swizzle.cu",
+      "base_grouped_threadblock_shape.cu",
+      "rank_2k_threadblock_shape.cu",
+      "mma_multistage_policy.cu",
+      "mma_pipelined_policy.cu",
+      "default_mma_iterator_b.cu",
+      "mma_pipelined_iterator_b.cu",
+      "mma_multistage_iterator_b.cu"
     ]
   },
   {
@@ -1674,7 +1681,17 @@
       "mma_simt_tile_iterator_tensor_coord.cu",
       "mma_simt_tile_iterator_add_tile_offset.cu",
       "mma_tensor_op_fragment_iterator.cu",
-      "mma_tensor_op_fragment_iterator_fragment.cu"
+      "mma_tensor_op_fragment_iterator_fragment.cu",
+      "mma_tensor_op_policy.cu",
+      "mma_simt_policy_member.cu",
+      "mma_tensor_op_iterator_b.cu",
+      "mma_simt_iterator_b.cu",
+      "mma_volta_tensor_op_iterator_b.cu",
+      "mma_tensor_op_accumulator_policy.cu",
+      "mma_volta_accumulator_policy.cu",
+      "mma_simt_tile_iterator_policy.cu",
+      "mma_tensor_op_fragment_iterator_policy.cu",
+      "mma_volta_tensor_op_policy.cu"
     ]
   },
   {

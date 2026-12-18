@@ -156,3 +156,63 @@
   - 用 16×8 切片核对每线程取得四个元素，原 16×16 累加 tile 每线程保存八个元素。
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_tensor_op_fragment_iterator.cu](mma_tensor_op_fragment_iterator.cu), [array.cpp](../../numeric/array.cpp)
+
+- [ ] [MmaTensorOp::Policy · 取得 TensorOp warp 指令策略](mma_tensor_op_policy.cu)
+  - `MmaTensorOp::Policy` 取得 TensorOp warp 指令策略
+  - 对 FP64 8×8×4 指令，核对 warp 公开策略的 Operator 与底层指令类型一致，并用 OpDelta 检查相邻指令间距。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_tensor_op.cu](../v2/default_mma_tensor_op.cu)
+
+- [ ] [MmaSimt::Policy · 读取实际分派给每个 lane 的策略](mma_simt_policy_member.cu)
+  - `MmaSimt::Policy` 读取实际分派给每个 lane 的策略
+  - 校验 SIMT warp 保留传入的 4×8 线程排列，每个 lane 的乘加 tile 为 4×4×1。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt.cu](mma_simt.cu)
+
+- [ ] [MmaTensorOp::IteratorB · 读取 TensorOp warp 的 B 输入迭代器](mma_tensor_op_iterator_b.cu)
+  - `MmaTensorOp::IteratorB` 读取 TensorOp warp 的 B 输入迭代器
+  - FP64 的 4×32 B tile 均分给 32 个 lane，迭代器片段与 warp MMA 的 B 片段相同，并核对元素类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_policy.cu](mma_tensor_op_policy.cu), [mma_tensor_op_multiplicand_tile_iterator_fragment.cu](mma_tensor_op_multiplicand_tile_iterator_fragment.cu)
+
+- [ ] [MmaSimt::IteratorB · 读取 SIMT warp 的 B 输入迭代器](mma_simt_iterator_b.cu)
+  - `MmaSimt::IteratorB` 读取 SIMT warp 的 B 输入迭代器
+  - 用 16×32×8 的 warp tile 核对每 lane 一次取得四个 FP32 输入，与 ThreadPlan 的列分片一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_policy_member.cu](mma_simt_policy_member.cu), [mma_simt_tile_iterator.cu](mma_simt_tile_iterator.cu)
+
+- [ ] [MmaVoltaTensorOp::IteratorB · 取得 Volta warp 的 B 乘数迭代器](mma_volta_tensor_op_iterator_b.cu)
+  - `MmaVoltaTensorOp::IteratorB` 从 Volta warp 乘加类型取得 B 共享内存乘数迭代器。
+  - SM70 的 32×32×32 warp tile 使用 FP16 B 迭代器，片段类型和 warp 的 FragmentB 一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_pipelined_policy.cu](../v2/mma_pipelined_policy.cu), [sm70_arch_tag.cpp](../../arch/sm70_arch_tag.cpp), [mma_volta_tensor_op_multiplicand_tile_iterator.cu](mma_volta_tensor_op_multiplicand_tile_iterator.cu)
+
+- [ ] [MmaTensorOpAccumulatorTileIterator::Policy · 取得 TensorOp 累加 tile 的指令划分](mma_tensor_op_accumulator_policy.cu)
+  - `MmaTensorOpAccumulatorTileIterator::Policy` 取得 TensorOp 累加 tile 的指令划分
+  - 对 32×32 FP32 累加 tile 和 16×8×16 指令，验证 M、N 分别有 2 和 4 个指令 tile。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_accumulator_tile_iterator_fragment.cu](mma_tensor_op_accumulator_tile_iterator_fragment.cu)
+
+- [ ] [MmaVoltaTensorOpAccumulatorTileIterator::Policy · 取得 Volta 累加 tile 的交错分块](mma_volta_accumulator_policy.cu)
+  - `MmaVoltaTensorOpAccumulatorTileIterator::Policy` 取得 Volta 累加 tile 的交错分块
+  - 对 64×32 FP32 累加 tile，核对两个 32×32 的交错 tile 及每个交错 tile 中 2×2 个 16×16 指令位置。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_volta_accumulator_tile_iterator_fragment.cu](mma_volta_accumulator_tile_iterator_fragment.cu)
+
+- [ ] [MmaSimtTileIterator::Policy · 从 SIMT 累加器迭代器取得 lane 策略](mma_simt_tile_iterator_policy.cu)
+  - `MmaSimtTileIterator::Policy` 从 SIMT 累加器迭代器取得 lane 策略
+  - 核对 C 迭代器保存构造时传入的 4×8 线程布局和 4×4 lane 分块。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_tile_iterator_fragment.cu](mma_simt_tile_iterator_fragment.cu)
+
+- [ ] [MmaTensorOpFragmentIterator::Policy · 读取前一个 GEMM 累加片段的分段次数](mma_tensor_op_fragment_iterator_policy.cu)
+  - `MmaTensorOpFragmentIterator::Policy` 读取前一个 GEMM 累加片段的分段次数
+  - 把 16×32 累加 tile 划成四个 16×8 片段，对照 16×16 累加 tile 只有两段。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_fragment_iterator.cu](mma_tensor_op_fragment_iterator.cu)
+
+- [ ] [MmaVoltaTensorOp::Policy · 取得 Volta warp 的指令策略](mma_volta_tensor_op_policy.cu)
+  - `MmaVoltaTensorOp::Policy` 从 Volta warp 乘加类型读取底层指令策略。
+  - SM70 使用 FP16 8×8×4 指令，将 warp 公开的 Policy 与其 ArchMmaOperator 对照并核对 OpDelta。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_volta_tensor_op_iterator_b.cu](mma_volta_tensor_op_iterator_b.cu)

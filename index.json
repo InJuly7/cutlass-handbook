@@ -29180,6 +29180,148 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.base_grouped_threadblock_shape",
+    "learned": false,
+    "title": "BaseGrouped::ThreadblockShape · 读取分组设备包装器的 CTA 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BaseGrouped::ThreadblockShape": "从底层 GEMM 主循环转发线程块的 M、N、K 形状。"
+    },
+    "knowledge_points": [
+      "用 128×128×32 FP16 TensorOp 分块验证 BaseGrouped 与 GemmGrouped 继承的形状等于底层主循环。",
+      "用 64×64×16 FP64 Rank2K 分块核对同一基类成员也由 Rank2KGrouped 公开。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.base_grouped_gemm",
+      "cutlass.gemm.device_grouped",
+      "cutlass.gemm.v2.rank_2k_grouped_device"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.rank_2k_threadblock_shape",
+    "learned": false,
+    "title": "Rank2K::ThreadblockShape · 从秩 2K 设备接口取得 CTA 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "Rank2K::ThreadblockShape": "转发设备 Rank2K 配置的 M、N、K 分块形状。"
+    },
+    "knowledge_points": [
+      "用 FP64 列主序的 32×32×16 分块验证公开类型，按向上取整计算 129×65 矩阵的 15 个逻辑输出 tile。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.rank_2k"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_multistage_policy",
+    "learned": false,
+    "title": "MmaMultistage::Policy · 读取 CTA 主循环的乘加策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaMultistage::Policy": "读取 CTA 主循环的乘加策略"
+    },
+    "knowledge_points": [
+      "核对主循环公开的 Policy 与 DefaultMmaCore 选出的 MmaPolicy 完全相同，并核对其中的 warp 乘加算子。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.mma_multistage",
+      "cutlass.gemm.v2.default_mma_core_mma_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_pipelined_policy",
+    "learned": false,
+    "title": "MmaPipelined::Policy · 读取 CTA 主循环的乘加策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaPipelined::Policy": "读取 CTA 主循环的乘加策略"
+    },
+    "knowledge_points": [
+      "核对主循环公开的 Policy 与 DefaultMmaCore 选出的 MmaPolicy 完全相同，并核对其中的 warp 乘加算子。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.mma_pipelined",
+      "cutlass.gemm.v2.default_mma_core_mma_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma_iterator_b",
+    "learned": false,
+    "title": "DefaultMma::IteratorB · 从默认 MMA 配置读取全局 B 迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMma::IteratorB": "从架构、布局和对齐参数生成的默认配置公开 B 输入迭代器。"
+    },
+    "knowledge_points": [
+      "SM80 FP16 配置使用每次八个元素的 B 访问，并核对输入迭代器的 TensorCoord 类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma",
+      "cutlass.layout.matrix_coord"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_pipelined_iterator_b",
+    "learned": false,
+    "title": "MmaPipelined::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaPipelined::IteratorB": "主循环公开构造时传入的全局 B 输入迭代器类型。"
+    },
+    "knowledge_points": [
+      "核对默认配置选出的 B 迭代器与实际主循环公开的类型一致，以及 B 的元素类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.mma_pipelined",
+      "cutlass.gemm.v2.default_mma_iterator_b"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.mma_multistage_iterator_b",
+    "learned": false,
+    "title": "MmaMultistage::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaMultistage::IteratorB": "主循环公开构造时传入的全局 B 输入迭代器类型。"
+    },
+    "knowledge_points": [
+      "核对默认配置选出的 B 迭代器与实际主循环公开的类型一致，以及 B 的元素类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.mma_multistage",
+      "cutlass.gemm.v2.default_mma_iterator_b",
+      "cutlass.gemm.v2.mma_pipelined_iterator_b"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
     "learned": false,
     "title": "make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述",
@@ -30346,6 +30488,200 @@
     "prerequisites": [
       "cutlass.gemm.warp.mma_tensor_op_fragment_iterator",
       "cutlass.numeric.array"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_policy",
+    "learned": false,
+    "title": "MmaTensorOp::Policy · 取得 TensorOp warp 指令策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOp::Policy": "取得 TensorOp warp 指令策略"
+    },
+    "knowledge_points": [
+      "对 FP64 8×8×4 指令，核对 warp 公开策略的 Operator 与底层指令类型一致，并用 OpDelta 检查相邻指令间距。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_tensor_op"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_policy_member",
+    "learned": false,
+    "title": "MmaSimt::Policy · 读取实际分派给每个 lane 的策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimt::Policy": "读取实际分派给每个 lane 的策略"
+    },
+    "knowledge_points": [
+      "校验 SIMT warp 保留传入的 4×8 线程排列，每个 lane 的乘加 tile 为 4×4×1。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_iterator_b",
+    "learned": false,
+    "title": "MmaTensorOp::IteratorB · 读取 TensorOp warp 的 B 输入迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOp::IteratorB": "读取 TensorOp warp 的 B 输入迭代器"
+    },
+    "knowledge_points": [
+      "FP64 的 4×32 B tile 均分给 32 个 lane，迭代器片段与 warp MMA 的 B 片段相同，并核对元素类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_policy",
+      "cutlass.gemm.warp.mma_tensor_op_multiplicand_tile_iterator_fragment"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_iterator_b",
+    "learned": false,
+    "title": "MmaSimt::IteratorB · 读取 SIMT warp 的 B 输入迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimt::IteratorB": "读取 SIMT warp 的 B 输入迭代器"
+    },
+    "knowledge_points": [
+      "用 16×32×8 的 warp tile 核对每 lane 一次取得四个 FP32 输入，与 ThreadPlan 的列分片一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt_policy_member",
+      "cutlass.gemm.warp.mma_simt_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_tensor_op_iterator_b",
+    "learned": false,
+    "title": "MmaVoltaTensorOp::IteratorB · 取得 Volta warp 的 B 乘数迭代器",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOp::IteratorB": "从 Volta warp 乘加类型取得 B 共享内存乘数迭代器。"
+    },
+    "knowledge_points": [
+      "SM70 的 32×32×32 warp tile 使用 FP16 B 迭代器，片段类型和 warp 的 FragmentB 一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.mma_pipelined_policy",
+      "cutlass.arch.sm70_arch_tag",
+      "cutlass.gemm.warp.mma_volta_tensor_op_multiplicand_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_accumulator_policy",
+    "learned": false,
+    "title": "MmaTensorOpAccumulatorTileIterator::Policy · 取得 TensorOp 累加 tile 的指令划分",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpAccumulatorTileIterator::Policy": "取得 TensorOp 累加 tile 的指令划分"
+    },
+    "knowledge_points": [
+      "对 32×32 FP32 累加 tile 和 16×8×16 指令，验证 M、N 分别有 2 和 4 个指令 tile。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_accumulator_tile_iterator_fragment"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_accumulator_policy",
+    "learned": false,
+    "title": "MmaVoltaTensorOpAccumulatorTileIterator::Policy · 取得 Volta 累加 tile 的交错分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOpAccumulatorTileIterator::Policy": "取得 Volta 累加 tile 的交错分块"
+    },
+    "knowledge_points": [
+      "对 64×32 FP32 累加 tile，核对两个 32×32 的交错 tile 及每个交错 tile 中 2×2 个 16×16 指令位置。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_volta_accumulator_tile_iterator_fragment"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_tile_iterator_policy",
+    "learned": false,
+    "title": "MmaSimtTileIterator::Policy · 从 SIMT 累加器迭代器取得 lane 策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtTileIterator::Policy": "从 SIMT 累加器迭代器取得 lane 策略"
+    },
+    "knowledge_points": [
+      "核对 C 迭代器保存构造时传入的 4×8 线程布局和 4×4 lane 分块。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt_tile_iterator_fragment"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_fragment_iterator_policy",
+    "learned": false,
+    "title": "MmaTensorOpFragmentIterator::Policy · 读取前一个 GEMM 累加片段的分段次数",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpFragmentIterator::Policy": "读取前一个 GEMM 累加片段的分段次数"
+    },
+    "knowledge_points": [
+      "把 16×32 累加 tile 划成四个 16×8 片段，对照 16×16 累加 tile 只有两段。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_fragment_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_tensor_op_policy",
+    "learned": false,
+    "title": "MmaVoltaTensorOp::Policy · 取得 Volta warp 的指令策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOp::Policy": "从 Volta warp 乘加类型读取底层指令策略。"
+    },
+    "knowledge_points": [
+      "SM70 使用 FP16 8×8×4 指令，将 warp 公开的 Policy 与其 ArchMmaOperator 对照并核对 OpDelta。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_volta_tensor_op_iterator_b"
     ],
     "cuda_arch": "sm_90a"
   },
