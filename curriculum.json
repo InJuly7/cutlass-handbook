@@ -1364,7 +1364,9 @@
       "dynamic_persistent_scheduler.cu",
       "array_problem_shape.cu",
       "collective_mma_smem_layout_a.cu",
-      "collective_mma_smem_layout_b.cu"
+      "collective_mma_smem_layout_b.cu",
+      "sm90_cpasync_dispatch.cu",
+      "sm120_block_scaled_dispatch.cu"
     ]
   },
   {

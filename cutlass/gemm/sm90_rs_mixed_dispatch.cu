@@ -11,7 +11,8 @@
     "MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput": "SM90 通过寄存器路径处理混合输入"
   },
   "knowledge_points": [
-    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+    "MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput::Stages 给出混合输入主循环的共享内存缓冲级数。"
   ],
   "prerequisites": [
     "cute.layout.shape",

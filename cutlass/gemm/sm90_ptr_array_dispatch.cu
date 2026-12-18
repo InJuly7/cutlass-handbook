@@ -11,7 +11,8 @@
     "MainloopSm90ArrayTmaGmmaWarpSpecialized": "SM90 指针数组主循环"
   },
   "knowledge_points": [
-    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。 指针数组策略的异步 MMA 级数固定为 1。"
+    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。 指针数组策略的异步 MMA 级数固定为 1。",
+    "MainloopSm90ArrayTmaGmmaWarpSpecialized::Stages 公开每个 CTA 的 A/B 输入流水线级数。"
   ],
   "prerequisites": [
     "cute.layout.shape",

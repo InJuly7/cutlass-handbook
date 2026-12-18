@@ -23249,7 +23249,8 @@
       "MainloopSm90TmaGmmaWarpSpecialized": "SM90 TMA 与 GMMA 主循环"
     },
     "knowledge_points": [
-      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+      "MainloopSm90TmaGmmaWarpSpecialized::Stages 是 TMA 加载与 GMMA 消费之间的共享存储槽数。"
     ],
     "prerequisites": [
       "cute.layout.shape",
@@ -23291,7 +23292,8 @@
       "MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput": "SM90 通过寄存器路径处理混合输入"
     },
     "knowledge_points": [
-      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+      "MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput::Stages 给出混合输入主循环的共享内存缓冲级数。"
     ],
     "prerequisites": [
       "cute.layout.shape",
@@ -23312,7 +23314,8 @@
       "MainloopSm90TmaGmmaWarpSpecializedFP8": "SM90 单独描述 FP8 主循环"
     },
     "knowledge_points": [
-      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+      "MainloopSm90TmaGmmaWarpSpecializedFP8::Stages 继承普通 SM90 TMA 主循环策略的静态级数。"
     ],
     "prerequisites": [
       "cute.layout.shape",
@@ -23333,7 +23336,8 @@
       "MainloopSm90ArrayTmaGmmaWarpSpecialized": "SM90 指针数组主循环"
     },
     "knowledge_points": [
-      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。 指针数组策略的异步 MMA 级数固定为 1。"
+      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。 指针数组策略的异步 MMA 级数固定为 1。",
+      "MainloopSm90ArrayTmaGmmaWarpSpecialized::Stages 公开每个 CTA 的 A/B 输入流水线级数。"
     ],
     "prerequisites": [
       "cute.layout.shape",
@@ -23404,7 +23408,8 @@
       "MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput": "SM90 指针数组的混合输入主循环"
     },
     "knowledge_points": [
-      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+      "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+      "MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput::Stages 公开分组混合输入的流水线级数。"
     ],
     "prerequisites": [
       "cute.layout.shape",
@@ -23840,7 +23845,8 @@
       "MainloopSm100TmaUmmaWarpSpecializedBlockScaled": "配置 SM100 按块缩放主循环的缓冲级数"
     },
     "knowledge_points": [
-      "对比累加器流水线为一级和两级的策略。一级会标记累加重叠，两级不会。"
+      "对比累加器流水线为一级和两级的策略。一级会标记累加重叠，两级不会。",
+      "MainloopSm100TmaUmmaWarpSpecializedBlockScaled::Stages 是 A/B 与尺度加载的流水线级数，保持为 3 时仍可独立调整累加器流水线。"
     ],
     "prerequisites": [],
     "cuda_arch": "sm_90a"
@@ -25175,6 +25181,48 @@
       "cute.layout.size",
       "cutlass.gemm.sm100_dense_2sm",
       "cute.arch.float_e4m3"
+    ],
+    "cuda_arch": "sm_120a"
+  },
+  {
+    "id": "cutlass.gemm.sm90_cpasync_dispatch",
+    "learned": false,
+    "title": "MainloopSm90CpAsyncGmmaWarpSpecialized · SM90 cp.async 主循环策略公开常量 Stages",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MainloopSm90CpAsyncGmmaWarpSpecialized": "SM90 cp.async 主循环策略公开常量 Stages"
+    },
+    "knowledge_points": [
+      "以两个不同的主循环槽数实例化同一个策略，核对 Stages 和调度标签。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cutlass.gemm.cpasync_cooperative",
+      "cutlass.gemm.cpasync_pingpong",
+      "cutlass.gemm.sm90"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.sm120_block_scaled_dispatch",
+    "learned": false,
+    "title": "MainloopSm120TmaWarpSpecializedBlockScaled · SM120 块缩放 TMA 主循环的分派策略",
+    "standard": "c++17",
+    "section": "cutlass/gemm",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MainloopSm120TmaWarpSpecializedBlockScaled": "SM120 块缩放 TMA 主循环的分派策略"
+    },
+    "knowledge_points": [
+      "核对 Stages 随 A/B 共享存储级数变化，且调度器流水线级数可独立设置。"
+    ],
+    "prerequisites": [
+      "cute.layout.shape",
+      "cutlass.gemm.sm120_nvf4"
     ],
     "cuda_arch": "sm_120a"
   },

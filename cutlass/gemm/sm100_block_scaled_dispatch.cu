@@ -11,7 +11,8 @@
     "MainloopSm100TmaUmmaWarpSpecializedBlockScaled": "配置 SM100 按块缩放主循环的缓冲级数"
   },
   "knowledge_points": [
-    "对比累加器流水线为一级和两级的策略。一级会标记累加重叠，两级不会。"
+    "对比累加器流水线为一级和两级的策略。一级会标记累加重叠，两级不会。",
+    "MainloopSm100TmaUmmaWarpSpecializedBlockScaled::Stages 是 A/B 与尺度加载的流水线级数，保持为 3 时仍可独立调整累加器流水线。"
   ],
   "prerequisites": [],
   "cuda_arch": "sm_90a"

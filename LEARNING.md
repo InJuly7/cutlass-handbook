@@ -1,4 +1,4 @@
-# 学习进度 0/1557
+# 学习进度 0/1559
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1082,7 +1082,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm · 设备接口参数 · 0/281</summary>
+<details><summary>cutlass/gemm · 设备接口参数 · 0/283</summary>
 
 [主题说明](cutlass/gemm/README.md)
 
@@ -1367,6 +1367,8 @@
 - ⬜ [ArrayProblemShape · 保存指针数组 GEMM 的共同形状](cutlass/gemm/array_problem_shape.cu)
 - ⬜ [CollectiveMma::SmemLayoutA · 读取主循环的A共享内存布局](cutlass/gemm/collective_mma_smem_layout_a.cu)
 - ⬜ [CollectiveMma::SmemLayoutB · 读取主循环的B共享内存布局](cutlass/gemm/collective_mma_smem_layout_b.cu)
+- ⬜ [MainloopSm90CpAsyncGmmaWarpSpecialized · SM90 cp.async 主循环策略公开常量 Stages](cutlass/gemm/sm90_cpasync_dispatch.cu)
+- ⬜ [MainloopSm120TmaWarpSpecializedBlockScaled · SM120 块缩放 TMA 主循环的分派策略](cutlass/gemm/sm120_block_scaled_dispatch.cu)
 
 </details>
 

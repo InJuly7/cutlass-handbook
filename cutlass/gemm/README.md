@@ -1036,6 +1036,7 @@
 - [ ] [MainloopSm90TmaGmmaWarpSpecialized · SM90 TMA 与 GMMA 主循环](sm90_ss_dispatch.cu)
   - `MainloopSm90TmaGmmaWarpSpecialized` SM90 TMA 与 GMMA 主循环
   - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - MainloopSm90TmaGmmaWarpSpecialized::Stages 是 TMA 加载与 GMMA 消费之间的共享存储槽数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_cooperative.cu](kernel_cooperative.cu), [sm90.cpp](sm90.cpp)
 
@@ -1048,18 +1049,21 @@
 - [ ] [MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput · SM90 通过寄存器路径处理混合输入](sm90_rs_mixed_dispatch.cu)
   - `MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput` SM90 通过寄存器路径处理混合输入
   - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - MainloopSm90TmaGmmaRmemAWarpSpecializedMixedInput::Stages 给出混合输入主循环的共享内存缓冲级数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [sm90.cpp](sm90.cpp)
 
 - [ ] [MainloopSm90TmaGmmaWarpSpecializedFP8 · SM90 单独描述 FP8 主循环](sm90_fp8_dispatch.cu)
   - `MainloopSm90TmaGmmaWarpSpecializedFP8` SM90 单独描述 FP8 主循环
   - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - MainloopSm90TmaGmmaWarpSpecializedFP8::Stages 继承普通 SM90 TMA 主循环策略的静态级数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_tma_warp_specialized.cu](kernel_tma_warp_specialized.cu), [sm90.cpp](sm90.cpp)
 
 - [ ] [MainloopSm90ArrayTmaGmmaWarpSpecialized · SM90 指针数组主循环](sm90_ptr_array_dispatch.cu)
   - `MainloopSm90ArrayTmaGmmaWarpSpecialized` SM90 指针数组主循环
   - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。 指针数组策略的异步 MMA 级数固定为 1。
+  - MainloopSm90ArrayTmaGmmaWarpSpecialized::Stages 公开每个 CTA 的 A/B 输入流水线级数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_ptr_array_cooperative.cu](kernel_ptr_array_cooperative.cu), [sm90.cpp](sm90.cpp)
 
@@ -1078,6 +1082,7 @@
 - [ ] [MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput · SM90 指针数组的混合输入主循环](sm90_ptr_array_mixed_dispatch.cu)
   - `MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput` SM90 指针数组的混合输入主循环
   - 用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。
+  - MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput::Stages 公开分组混合输入的流水线级数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [shape.cpp](../../cute/layout/shape.cpp), [kernel_ptr_array_pingpong.cu](kernel_ptr_array_pingpong.cu), [sm90.cpp](sm90.cpp)
 
@@ -1216,6 +1221,7 @@
 - [ ] [MainloopSm100TmaUmmaWarpSpecializedBlockScaled · 配置 SM100 按块缩放主循环的缓冲级数](sm100_block_scaled_dispatch.cu)
   - `MainloopSm100TmaUmmaWarpSpecializedBlockScaled` 配置 SM100 按块缩放主循环的缓冲级数
   - 对比累加器流水线为一级和两级的策略。一级会标记累加重叠，两级不会。
+  - MainloopSm100TmaUmmaWarpSpecializedBlockScaled::Stages 是 A/B 与尺度加载的流水线级数，保持为 3 时仍可独立调整累加器流水线。
   - CUDA 目标架构 `sm_90a`
   - 先修 无
 
@@ -1595,3 +1601,15 @@
   - Hopper 的 SS、RS 及 SM120 块缩放主循环布局为三阶，SM100 单 CTA、双 CTA 的 UMMA 主循环布局为四阶。核对每个 stage 的完整地址映射及互不重叠的存储范围，双 CTA 的 A 和 B 局部 tile 各覆盖全局 tile 的一半。
   - CUDA 目标架构 `sm_120a`
   - 先修 [collective_mma_tiled_mma.cu](collective_mma_tiled_mma.cu), [sm100_dense_1sm.cu](sm100_dense_1sm.cu), [sm120_nvf4.cu](sm120_nvf4.cu), [kernel_cooperative.cu](kernel_cooperative.cu), [rank.cpp](../../cute/layout/rank.cpp), [cosize.cpp](../../cute/layout/cosize.cpp), [size.cpp](../../cute/layout/size.cpp), [sm100_dense_2sm.cu](sm100_dense_2sm.cu), [float_e4m3.cpp](../../cute/arch/float_e4m3.cpp)
+
+- [ ] [MainloopSm90CpAsyncGmmaWarpSpecialized · SM90 cp.async 主循环策略公开常量 Stages](sm90_cpasync_dispatch.cu)
+  - `MainloopSm90CpAsyncGmmaWarpSpecialized` SM90 cp.async 主循环策略公开常量 Stages
+  - 以两个不同的主循环槽数实例化同一个策略，核对 Stages 和调度标签。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [cpasync_cooperative.cu](cpasync_cooperative.cu), [cpasync_pingpong.cu](cpasync_pingpong.cu), [sm90.cpp](sm90.cpp)
+
+- [ ] [MainloopSm120TmaWarpSpecializedBlockScaled · SM120 块缩放 TMA 主循环的分派策略](sm120_block_scaled_dispatch.cu)
+  - `MainloopSm120TmaWarpSpecializedBlockScaled` SM120 块缩放 TMA 主循环的分派策略
+  - 核对 Stages 随 A/B 共享存储级数变化，且调度器流水线级数可独立设置。
+  - CUDA 目标架构 `sm_120a`
+  - 先修 [shape.cpp](../../cute/layout/shape.cpp), [sm120_nvf4.cu](sm120_nvf4.cu)

@@ -11,7 +11,8 @@
     "MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput": "SM90 指针数组的混合输入主循环"
   },
   "knowledge_points": [
-    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+    "MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInput::Stages 公开分组混合输入的流水线级数。"
   ],
   "prerequisites": [
     "cute.layout.shape",

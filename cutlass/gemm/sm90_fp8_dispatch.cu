@@ -11,7 +11,8 @@
     "MainloopSm90TmaGmmaWarpSpecializedFP8": "SM90 单独描述 FP8 主循环"
   },
   "knowledge_points": [
-    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+    "MainloopSm90TmaGmmaWarpSpecializedFP8::Stages 继承普通 SM90 TMA 主循环策略的静态级数。"
   ],
   "prerequisites": [
     "cute.layout.shape",

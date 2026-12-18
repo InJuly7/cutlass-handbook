@@ -11,7 +11,8 @@
     "MainloopSm90TmaGmmaWarpSpecialized": "SM90 TMA 与 GMMA 主循环"
   },
   "knowledge_points": [
-    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。"
+    "用静态断言核对架构、共享内存流水级数、cluster 形状、以及调度标签。",
+    "MainloopSm90TmaGmmaWarpSpecialized::Stages 是 TMA 加载与 GMMA 消费之间的共享存储槽数。"
   ],
   "prerequisites": [
     "cute.layout.shape",
