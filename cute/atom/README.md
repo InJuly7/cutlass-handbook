@@ -129,7 +129,7 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 在 GPU 上创建计划，核对实际 warp 的线程数。
   - 先修 [mma_atom.cpp](mma_atom.cpp), [tile.cpp](../tensor/tile.cpp)
 
-- [ ] [TiledMMA · 从返回值推导乘加计划类型](tiled_mma.cpp)
+- [ ] [TiledMMA · 从返回值推导乘加计划类型](tiled_mma.cu)
   - `TiledMMA` 把乘加原子、线程布局和各轴的排布描述组合成计划类型. make_tiled_mma 返回这个类型的对象.
   - 显式指定三个模板参数得到的类型与 decltype(make_tiled_mma(...)) 相同.
   - 静态计划可以按类型重新构造. 一个 warp 仍有 32 个线程, 不会因构造对象而启动设备计算.
@@ -143,9 +143,10 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - 一个实际 warp 的计划宽度与线程块宽度匹配。
   - 先修 [make_tiled_mma.cu](make_tiled_mma.cu)
 
-- [ ] [print · 查看乘加布局](print.cpp)
+- [ ] [print · 查看乘加布局](print.cu)
   - `print` 输出对象的结构信息. 对 TiledMMA 可查看线程布局、覆盖描述和指令形状.
   - 输出中的 ThrLayoutVMNK 包含 32 个线程, 指令形状为 16×8×16. 不执行乘加.
+  - 只有 lane 0 输出计划，所有线程核对计划中的线程数。
   - 先修 [make_tiled_mma.cu](make_tiled_mma.cu)
 
 - [ ] [partition_A · 定位线程的左输入](partition_a.cu)
@@ -263,3 +264,55 @@ MMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名�
   - `MMA_Traits::ValTypeB` 读取乘法操作的 B 元素类型。
   - 比较 FP16 与 BF16 操作，B 类型分别是 half_t 与 bfloat16_t。
   - 先修 [mma_traits_val_type_a.cpp](mma_traits_val_type_a.cpp)
+
+- [ ] [UniversalFMA · 用标量乘加作为操作原子](universal_fma.cu)
+  - `UniversalFMA` 接受结果、左输入、右输入和累加值四种类型, 对每组标量计算 a×b+c.
+  - 传入 2、3 和 5 得到 11, 累加输入保持为 5.
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [gemm.cu](../algorithm/gemm.cu)
+
+- [ ] [print_latex · 绘制线程和值的分块映射](print_latex.cpp)
+  - `print_latex` 将分块复制或乘加计划的线程和值映射写成 LaTeX TikZ 源码
+  - TiledCopy 的两个 TikZ 网格分别描述源和目的位置。
+  - TiledMMA 的三个 TikZ 网格分别描述输出 C、输入 A 和输入 B。
+  - 这里两个计划都使用 32 个线程。无参数时输出复制图，传入 mma 时输出乘加图。
+  - 先修 [make_tiled_copy.cu](make_tiled_copy.cu), [make_tiled_mma.cu](make_tiled_mma.cu)
+
+- [ ] [TiledMMA::get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局](get_thr_layout_vmnk.cu)
+  - `TiledMMA::get_thr_layout_vmnk` 读取 TiledMMA 的四轴线程布局
+  - 检查单个 SM80 MMA atom 对应 V 轴 32 线程、M/N/K 三个复制轴各为 1。
+  - 先修 [mma_atom.cpp](mma_atom.cpp), [sm80_mma.cpp](sm80_mma.cpp), [make_tiled_mma.cu](make_tiled_mma.cu), [rank.cu](../layout/rank.cu), [size.cu](../layout/size.cu)
+
+- [ ] [ThrMMA::make_fragment_C · 由输出视图构造累加片段](make_fragment_c.cu)
+  - `ThrMMA::make_fragment_C` 以已分好的输出视图为输入, 创建本线程的私有片段.
+  - 输出视图有 4 个元素, 寄存器片段有同样的元素数. 写片段不会修改输出视图.
+  - 先修 [partition_fragment_c.cu](partition_fragment_c.cu), [fill.cu](../algorithm/fill.cu)
+
+- [ ] [MMA_Traits::ALayout · 线程与A元素的映射](mma_traits_alayout.cu)
+  - `MMA_Traits::ALayout` 将逻辑线程编号与线程内 A 元素编号映射到 A 的 (M,K) 线性坐标。
+  - 32 个线程每线程 8 项，总计 256 个元素；每个线程与值编号组合都映射到合法偏移。
+  - 先修 [mma_traits.cpp](mma_traits.cpp), [size.cu](../layout/size.cu)
+
+- [ ] [MMA_Traits::BLayout · 线程与B元素的映射](mma_traits_blayout.cu)
+  - `MMA_Traits::BLayout` 将逻辑线程编号与线程内 B 元素编号映射到 B 的 (N,K) 线性坐标。
+  - 32 个线程每线程 4 项，总计 128 个元素；每个线程与值编号组合都映射到合法偏移。
+  - 先修 [mma_traits.cpp](mma_traits.cpp), [size.cu](../layout/size.cu)
+
+- [ ] [MMA_Traits::CLayout · 线程与C元素的映射](mma_traits_clayout.cu)
+  - `MMA_Traits::CLayout` 将逻辑线程编号与线程内累加值编号映射到 C 的 (M,N) 线性坐标。
+  - 32 个线程每线程 4 项，总计 128 个元素；每个线程与值编号组合都映射到合法偏移。
+  - 先修 [mma_traits.cpp](mma_traits.cpp), [size.cu](../layout/size.cu)
+
+- [ ] [MMA_Traits::ThrID · 原子逻辑线程到物理线程](mma_traits_thrid.cu)
+  - `MMA_Traits::ThrID` 乘加指令 traits 中的线程编号映射。
+  - 该 SM80 原子使用一个 warp，32 个逻辑线程分别映射到同编号的实际 lane。
+  - 先修 [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [MMA_Traits::ValTypeC · 累加值 C的元素类型](mma_traits_valtypec.cu)
+  - `MMA_Traits::ValTypeC` 乘加指令 traits 中声明的累加值 C类型。
+  - FP16 输入、FP32 累加的指令中，累加值 C是 float。
+  - 先修 [mma_traits.cpp](mma_traits.cpp)
+
+- [ ] [MMA_Traits::ValTypeD · 结果 D的元素类型](mma_traits_valtyped.cu)
+  - `MMA_Traits::ValTypeD` 乘加指令 traits 中声明的结果 D类型。
+  - FP16 输入、FP32 累加的指令中，结果 D是 float。
+  - 先修 [mma_traits.cpp](mma_traits.cpp)

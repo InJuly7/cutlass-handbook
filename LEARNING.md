@@ -1,8 +1,10 @@
-# 学习进度 0/341
+# 学习进度 0/414
+
+已学习 0 / 414，未学习 414。
 
 [完整学习顺序](LEARNING_ORDER.md) · ✅ 已学 · ⬜ 未学
 
-学习完成时间使用本机时区，格式 MM-DD HH:MM。
+完成课程后将对应的 ⬜ 改成 ✅，运行 `python3 tools/learning.py progress` 同步并记录本机时区的完成时间，格式 MM-DD HH:MM。
 
 ## 按目标项目学习
 
@@ -13,7 +15,7 @@
 - [MegaMoE · PR #323 Hopper](learning/LEARNING_MEGAMOE_PR323.md)
 - [MegaMoE · vLLM Hopper](learning/LEARNING_MEGAMOE_VLLM.md)
 
-<details><summary>cute/layout · 形状、步长与偏移 · 0/37</summary>
+<details><summary>cute/layout · 形状、步长与偏移 · 0/75</summary>
 
 [主题说明](cute/layout/README.md)
 
@@ -21,11 +23,11 @@
 - [min · 限制预览范围](cute/layout/min.cu) ⬜
 - [max · 比较两段空间需求](cute/layout/max.cu) ⬜
 - [make_shape · 按轴排列长度](cute/layout/make_shape.cu) ⬜
-- [Shape · 显式写出形状类型](cute/layout/shape.cpp) ⬜
 - [rank · 最外层有几个轴](cute/layout/rank.cu) ⬜
 - [get · 按下标取一项](cute/layout/get.cu) ⬜
+- [Shape · 显式写出形状类型](cute/layout/shape.cu) ⬜
 - [make_stride · 沿每个轴走一步有多远](cute/layout/make_stride.cu) ⬜
-- [Stride · 显式写出步长类型](cute/layout/stride_type.cpp) ⬜
+- [Stride · 显式写出步长类型](cute/layout/stride_type.cu) ⬜
 - [make_layout · 坐标如何变成偏移](cute/layout/make_layout.cu) ⬜
 - [size · 有多少个逻辑位置](cute/layout/size.cu) ⬜
 - [cosize · 偏移覆盖多少格](cute/layout/cosize.cu) ⬜
@@ -35,8 +37,8 @@
 - [composition · 组合两个布局](cute/layout/composition.cu) ⬜
 - [Swizzle · 按位重排偏移](cute/layout/swizzle.cu) ⬜
 - [logical_divide · 拆分布局的轴](cute/layout/logical_divide.cu) ⬜
-- [cute::Layout · 显式指定布局类型](cute/layout/layout.cpp) ⬜
-- [cosize_v · 按类型确定存储跨度](cute/layout/cosize_v.cpp) ⬜
+- [cute::Layout · 显式指定布局类型](cute/layout/layout.cu) ⬜
+- [cosize_v · 按类型确定存储跨度](cute/layout/cosize_v.cu) ⬜
 - [cute::shape · 从布局取回形状](cute/layout/shape_of.cu) ⬜
 - [ceil_div · 计算覆盖范围所需的块数](cute/layout/ceil_div.cu) ⬜
 - [round_up · 补齐到指定倍数](cute/layout/round_up.cu) ⬜
@@ -54,6 +56,44 @@
 - [CUTE_STATIC_V · 从静态表达式读取编译期整数](cute/layout/static_v.cpp) ⬜
 - [CUTE_STATIC_ASSERT_V · 检查静态布尔表达式](cute/layout/static_assert_v.cpp) ⬜
 - [Layout::rank · 读取布局最外层轴数](cute/layout/layout_rank.cpp) ⬜
+- [append · 在尾部追加模式或补齐秩](cute/layout/append.cu) ⬜
+- [blocked_product · 按轴保留块内与块间坐标的层次](cute/layout/blocked_product.cu) ⬜
+- [congruent · 比较轴的嵌套结构](cute/layout/congruent.cu) ⬜
+- [flat_product · 把块内模式与块间模式展开到同一层](cute/layout/flat_product.cu) ⬜
+- [cute::group · 把相邻布局模式收进一个坐标](cute/layout/group.cu) ⬜
+- [idx2crd · 把线性索引分解成坐标](cute/layout/idx2crd.cu) ⬜
+- [is_static · 检查长度是否编码在类型中](cute/layout/is_static.cu) ⬜
+- [left_inverse · 在布局像集上恢复逻辑坐标](cute/layout/left_inverse.cu) ⬜
+- [logical_product · 将基础布局按互补偏移复制到多个块](cute/layout/logical_product.cu) ⬜
+- [max_common_vector · 计算两个布局共同支持的连续向量长度](cute/layout/max_common_vector.cu) ⬜
+- [prepend · 在前端拼入或填充模式](cute/layout/prepend.cu) ⬜
+- [recast_layout · 按新元素宽度重解释布局](cute/layout/recast_layout.cu) ⬜
+- [cute::replace · 替换形状或步长的一个轴](cute/layout/replace.cu) ⬜
+- [right_inverse · 反求紧凑偏移对应的输入编号](cute/layout/right_inverse.cu) ⬜
+- [upcast · 把布局转换为宽元素单位](cute/layout/upcast.cu) ⬜
+- [cute::is_integral · 同时识别运行期整数与静态整数](cute/layout/cute_is_integral.cpp) ⬜
+- [cute::is_constant · 区分静态整数与运行时值](cute/layout/is_constant.cpp) ⬜
+- [cute::product_each · 把嵌套形状每个顶层轴压成长度](cute/layout/product_each.cu) ⬜
+- [make_arithmetic_tuple · 直接构造支持逐轴运算的坐标](cute/layout/make_arithmetic_tuple.cu) ⬜
+- [ScaledBasis · 把标量附到分层坐标指定的叶子位置](cute/layout/scaled_basis.cu) ⬜
+- [Layout::get_flat_coord · 把存储偏移转换为逐轴坐标](cute/layout/get_flat_coord.cu) ⬜
+- [Layout::get_hier_coord · 从紧凑布局的偏移反算分层坐标](cute/layout/get_hier_coord.cu) ⬜
+- [Layout::with_shape · 按线性坐标重新解释布局](cute/layout/with_shape.cu) ⬜
+- [ArithmeticTupleIterator · 把坐标作为迭代器值](cute/layout/arithmetic_tuple_iterator.cu) ⬜
+- [make_inttuple_iter · 用坐标元组作为迭代器的元素](cute/layout/make_inttuple_iter.cu) ⬜
+- [Layout::get_1d_coord · 偏移反算线性逻辑坐标](cute/layout/get_1d_coord.cu) ⬜
+- [basis_value · 取坐标基向量的系数](cute/layout/basis_value.cu) ⬜
+- [compatible · 检查形状能否细分](cute/layout/compatible.cu) ⬜
+- [complement · 补齐布局覆盖的偏移](cute/layout/complement.cu) ⬜
+- [crd2idx · 坐标换算成线性偏移](cute/layout/crd2idx.cu) ⬜
+- [depth · 形状的嵌套层数](cute/layout/depth.cu) ⬜
+- [downcast · 用更窄元素的单位描述布局](cute/layout/downcast.cu) ⬜
+- [max_alignment · 布局允许的元素对齐因子](cute/layout/max_alignment.cu) ⬜
+- [max_common_layout · 两布局可共用的连续索引段](cute/layout/max_common_layout.cu) ⬜
+- [print_layout · 打印坐标到偏移的表格](cute/layout/print_layout.cu) ⬜
+- [raked_product · 将布局块交错展开](cute/layout/raked_product.cu) ⬜
+- [zipped_product · 将逐模式乘积的块坐标归组](cute/layout/zipped_product.cu) ⬜
+- [tiled_product · 保留块内组并展开块间模式](cute/layout/tiled_product.cu) ⬜
 
 </details>
 
@@ -82,7 +122,7 @@
 
 </details>
 
-<details><summary>cute/tensor · 张量、坐标与切片 · 0/36</summary>
+<details><summary>cute/tensor · 张量、坐标与切片 · 0/52</summary>
 
 [主题说明](cute/tensor/README.md)
 
@@ -122,10 +162,26 @@
 - [Tensor::size · 返回视图的逻辑元素数量](cute/tensor/tensor_size.cu) ⬜
 - [Tensor::stride · 返回视图的各轴步长](cute/tensor/tensor_stride.cu) ⬜
 - [cute::layout · 通过自由函数取得张量布局](cute/tensor/layout_of.cu) ⬜
+- [make_ordered_layout · 指定各轴紧凑排列的优先级](cute/tensor/make_ordered_layout.cu) ⬜
+- [outer_partition · 固定块内坐标并取出各块对应的元素](cute/tensor/outer_partition.cu) ⬜
+- [print_tensor · 按逻辑坐标查看数值](cute/tensor/print_tensor.cu) ⬜
+- [zipped_divide · 把块内坐标与块编号分成两个模式](cute/tensor/zipped_divide.cu) ⬜
+- [elem_less · 逐轴判断是否在边界内](cute/tensor/elem_less.cu) ⬜
+- [cute::filter · 消去广播和退化轴](cute/tensor/filter.cu) ⬜
+- [ArrayEngine · 查看张量的自有元素存储](cute/tensor/array_engine.cu) ⬜
+- [Layout::compose · 为布局应用新的索引映射](cute/tensor/compose.cu) ⬜
+- [ArrayEngine::begin · 取得自有存储的首地址](cute/tensor/array_engine_begin.cu) ⬜
+- [ViewEngine · 保存借用型迭代器](cute/tensor/view_engine.cu) ⬜
+- [Tensor::engine · 取回张量存储引擎](cute/tensor/tensor_engine.cu) ⬜
+- [Tensor::operator&#91;&#93; · 用中括号访问元素](cute/tensor/tensor_subscript.cu) ⬜
+- [ViewEngine::begin · 读取借用存储迭代器](cute/tensor/view_engine_begin.cu) ⬜
+- [ViewEngine::value_type · 借用引擎的元素类型](cute/tensor/view_engine_value_type.cu) ⬜
+- [counting_iterator · 用整数序列代替实际数组](cute/tensor/counting_iterator.cu) ⬜
+- [inner_partition · 固定块编号取块内视图](cute/tensor/inner_partition.cu) ⬜
 
 </details>
 
-<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/10</summary>
+<details><summary>cute/algorithm · 赋值、复制与乘加 · 0/13</summary>
 
 [主题说明](cute/algorithm/README.md)
 
@@ -135,14 +191,17 @@
 - [copy · 分配片段与复制数据](cute/algorithm/copy.cu) ⬜
 - [make_tensor_like · 为带空位的视图创建紧凑副本](cute/algorithm/make_tensor_like.cu) ⬜
 - [gemm · 沿共同轴累加](cute/algorithm/gemm.cu) ⬜
+- [gemm · 由输入与输出的秩选择乘加形式](cute/algorithm/gemm_dispatch.cu) ⬜
 - [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](cute/algorithm/auto_vector.cu) ⬜
 - [组合 · 分块计算注意力并重标定旧输出](cute/algorithm/online_attention.cu) ⬜
 - [组合 · 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cu) ⬜
 - [组合 · 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cu) ⬜
+- [axpby · 缩放相加与条件写回](cute/algorithm/axpby.cu) ⬜
+- [copy_if · 逐元素控制写入](cute/algorithm/copy_if.cu) ⬜
 
 </details>
 
-<details><summary>cute/atom · 复制与乘加原子 · 0/49</summary>
+<details><summary>cute/atom · 复制与乘加原子 · 0/59</summary>
 
 [主题说明](cute/atom/README.md)
 
@@ -170,9 +229,9 @@
 - [MMA_Atom · 把乘加操作封装为原子](cute/atom/mma_atom.cpp) ⬜
 - [MMA_Atom::ThrID · 读取参与线程的布局](cute/atom/mma_atom_thr_id.cpp) ⬜
 - [make_tiled_mma · 从单个原子构造乘加计划](cute/atom/make_tiled_mma.cu) ⬜
-- [TiledMMA · 从返回值推导乘加计划类型](cute/atom/tiled_mma.cpp) ⬜
+- [TiledMMA · 从返回值推导乘加计划类型](cute/atom/tiled_mma.cu) ⬜
 - [tile_size · 读取三个轴的覆盖范围](cute/atom/tile_size.cu) ⬜
-- [print · 查看乘加布局](cute/atom/print.cpp) ⬜
+- [print · 查看乘加布局](cute/atom/print.cu) ⬜
 - [partition_A · 定位线程的左输入](cute/atom/partition_a.cu) ⬜
 - [partition_B · 定位线程的右输入](cute/atom/partition_b.cu) ⬜
 - [partition_C · 线程持有的输出视图](cute/atom/partition_c.cu) ⬜
@@ -195,6 +254,16 @@
 - [cute::ThrMMA · 用具名类型表示 MMA 的线程切片](cute/atom/thr_mma.cu) ⬜
 - [MMA_Traits::ValTypeA · 读取操作 A 的逻辑元素类型](cute/atom/mma_traits_val_type_a.cpp) ⬜
 - [MMA_Traits::ValTypeB · 读取操作 B 的逻辑元素类型](cute/atom/mma_traits_val_type_b.cpp) ⬜
+- [UniversalFMA · 用标量乘加作为操作原子](cute/atom/universal_fma.cu) ⬜
+- [print_latex · 绘制线程和值的分块映射](cute/atom/print_latex.cpp) ⬜
+- [TiledMMA::get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局](cute/atom/get_thr_layout_vmnk.cu) ⬜
+- [ThrMMA::make_fragment_C · 由输出视图构造累加片段](cute/atom/make_fragment_c.cu) ⬜
+- [MMA_Traits::ALayout · 线程与A元素的映射](cute/atom/mma_traits_alayout.cu) ⬜
+- [MMA_Traits::BLayout · 线程与B元素的映射](cute/atom/mma_traits_blayout.cu) ⬜
+- [MMA_Traits::CLayout · 线程与C元素的映射](cute/atom/mma_traits_clayout.cu) ⬜
+- [MMA_Traits::ThrID · 原子逻辑线程到物理线程](cute/atom/mma_traits_thrid.cu) ⬜
+- [MMA_Traits::ValTypeC · 累加值 C的元素类型](cute/atom/mma_traits_valtypec.cu) ⬜
+- [MMA_Traits::ValTypeD · 结果 D的元素类型](cute/atom/mma_traits_valtyped.cu) ⬜
 
 </details>
 
@@ -315,7 +384,7 @@
 
 </details>
 
-<details><summary>cutlass/pipeline · 流水线状态 · 0/51</summary>
+<details><summary>cutlass/pipeline · 流水线状态 · 0/53</summary>
 
 [主题说明](cutlass/pipeline/README.md)
 
@@ -330,7 +399,7 @@
 - [canonical_warp_group_idx · 获得块内 warpgroup 编号](cutlass/pipeline/group_idx.cu) ⬜
 - [elect_one_sync · 从一个 warp 选出发起者](cutlass/pipeline/elect.cu) ⬜
 - [组合 · 按到达数完成连续两个屏障相位](cutlass/pipeline/cluster_barrier.cu) ⬜
-- [NamedBarrier · 按编号同步指定数量的线程](cutlass/pipeline/named_barrier.cu) ⬜
+- [NamedBarrier · 保存屏障编号与参与线程数](cutlass/pipeline/named_barrier.cu) ⬜
 - [PipelineTmaAsync · 定义多槽 TMA 流水线类型](cutlass/pipeline/pipeline_tma_async.cu) ⬜
 - [Pipeline::ThreadCategory · 标记流水线线程的参与角色](cutlass/pipeline/tma_thread_category.cu) ⬜
 - [PipelineTmaAsync::Params::transaction_bytes · 每次 TMA 事务等待的字节数，与槽数无关](cutlass/pipeline/tma_transaction_bytes.cu) ⬜
@@ -353,7 +422,9 @@
 - [cutlass::Barrier · 全局计数信号量类型](cutlass/pipeline/global_barrier.cu) ⬜
 - [NamedBarrier::arrive · 让生产 warp 到达后继续](cutlass/pipeline/named_barrier_arrive.cu) ⬜
 - [ReservedNamedBarriers · 区分库保留编号与用户屏障编号](cutlass/pipeline/reserved_named_barriers.cpp) ⬜
+- [NamedBarrier::sync · 在指定编号屏障同步](cutlass/pipeline/named_barrier_sync.cu) ⬜
 - [cutlass::detail::SyncwarpSync · 使用 warp 同步策略](cutlass/pipeline/syncwarp_sync.cu) ⬜
+- [SyncwarpSync::sync · 同步同一 warp 的线程](cutlass/pipeline/syncwarp_sync_member.cu) ⬜
 - [GenericBarrier · 选择 warp 内同步策略传递全局标志](cutlass/pipeline/generic_warp_barrier.cu) ⬜
 - [GenericBarrier::arrive_inc · 递增全局计数以发布数据](cutlass/pipeline/generic_barrier_arrive_inc.cu) ⬜
 - [GenericBarrier::wait_eq · 等待全局计数等于指定编号](cutlass/pipeline/generic_barrier_wait_eq.cu) ⬜
@@ -373,7 +444,7 @@
 
 </details>
 
-<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/27</summary>
+<details><summary>cute/gmma · 共享内存操作数与异步乘加 · 0/28</summary>
 
 [主题说明](cute/gmma/README.md)
 
@@ -404,6 +475,7 @@
 - [Layout_SW128_Atom · 按主序选择 128 字节 swizzle 原子](cute/gmma/layout_sw128_atom.cpp) ⬜
 - [Layout_INTER_Atom · 按主序选择无 swizzle 的交错原子](cute/gmma/layout_inter_atom.cpp) ⬜
 - [iter_adaptor::get · 逐层取得被包装的指针](cute/gmma/iter_adaptor_get.cu) ⬜
+- [as_position_independent_swizzle_layout · 将地址 swizzle 转成元素布局](cute/gmma/as_position_independent_swizzle_layout.cu) ⬜
 
 </details>
 
@@ -446,15 +518,18 @@
 
 </details>
 
-<details><summary>cute/util · CuTe 转发与调试工具 · 0/6</summary>
+<details><summary>cute/util · CuTe 转发与调试工具 · 0/9</summary>
 
 [主题说明](cute/util/README.md)
 
 - [thread0 · 只让整个网格的首线程执行](cute/util/thread0.cu) ⬜
 - [cute::for_each · 将同一操作应用到元组的各轴](cute/util/for_each.cu) ⬜
+- [cute::int_sequence · 用类型携带编译期 int 序列](cute/util/int_sequence.cpp) ⬜
 - [make_int_sequence · 核对长度 3 的 int 序列从 0 开始, 长度 0 产生空序列](cute/util/make_int_sequence.cpp) ⬜
 - [bool_constant · 把布尔值保留在类型中](cute/util/bool_constant.cpp) ⬜
 - [cute::gcd · 计算公约数选择共用分块粒度](cute/util/gcd.cu) ⬜
 - [cute::abs · 取得标量的绝对值](cute/util/abs.cu) ⬜
+- [is_std_integral · 辨别标准整数类型](cute/util/is_std_integral.cpp) ⬜
+- [thread · 筛选指定 block 中的 lane](cute/util/thread.cu) ⬜
 
 </details>

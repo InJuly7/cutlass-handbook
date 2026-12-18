@@ -34,6 +34,14 @@
   - 四参数形式先用 K=1 演示独立的输出 D. 多次累加时把 D 同时作为输入和输出, 下一次才能接着旧结果加.
   - 先修 [fill.cu](fill.cu)
 
+- [ ] [gemm · 由输入与输出的秩选择乘加形式](gemm_dispatch.cu)
+  - `gemm` 根据 A、B、C 的秩选择线程本地乘加形式。
+  - (V)×(V)→(V)：默认标量乘加在 V=1 的片段上累加。
+  - (M)×(N)→(M,N)：外积将 A、B 的每对元素相乘并累加。
+  - (V,M)×(V,N)→(V,M,N)：显式保留每线程的值轴 V。
+  - (V,M,K)×(V,N,K)→(V,M,N)：保留值轴并沿 K 累加，默认标量原子要求 V=1。
+  - 先修 [gemm.cu](gemm.cu)
+
 - [ ] [AutoVectorizingCopyWithAssumedAlignment · 声明复制可利用的对齐](auto_vector.cu)
   - `AutoVectorizingCopyWithAssumedAlignment` 将对齐假设按位传给复制算法, 让它在布局允许时选择向量访问. 调用者保证实际地址对齐.
   - 两个数组都按 16 字节对齐. 128 表示位数, 验证 8 个元素的复制结果, 不推断实际指令宽度.
@@ -53,3 +61,15 @@
   - 每个分片保存已归一化的局部输出和局部 log-sum-exp. 合并时按分片分母占全局分母的比例加权.
   - 验证空分片权重为零. 全部位置被遮蔽的行输出为零, log-sum-exp 为负无穷.
   - 先修 [online_attention.cu](online_attention.cu), [local_tile.cu](../tensor/local_tile.cu), [fill.cu](fill.cu)
+
+- [ ] [axpby · 缩放相加与条件写回](axpby.cu)
+  - `axpby` 对每个位置计算 alpha × x + beta × y, 结果写回 y
+  - beta 为 -1 时得到 2×3 - 5 = 1. beta 为 0 时直接覆盖旧值.
+  - 第五个参数是谓词. 中间一项为假, 目标保持 -1.
+  - 先修 [fill.cu](fill.cu)
+
+- [ ] [copy_if · 逐元素控制写入](copy_if.cu)
+  - `copy_if` 只在谓词为真时复制对应元素, 其余目标位置保持原值
+  - 目标初值为 -1. 中间的谓词为假, 对应位置仍是 -1, 不会自动补零.
+  - 从全局内存复制到共享内存时，每个 lane 负责两个值，掩码控制第二项是否复制。
+  - 先修 [copy.cu](copy.cu), [make_gmem_ptr.cu](../tensor/make_gmem_ptr.cu), [make_smem_ptr.cu](../tensor/make_smem_ptr.cu)

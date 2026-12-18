@@ -37,6 +37,6 @@ int main() {
     using A = decltype(GMMA::rs_op_selector<H, H, float, Small>());
     using B = decltype(GMMA::rs_op_selector<H, H, float, Wide>());
     constexpr auto k = GMMA::Major::K;
-    static_assert(std::is_same_v<A, SM90_64x64x16_F32F16F16_RS<k,k>>);
-    static_assert(std::is_same_v<B, SM90_64x128x16_F32F16F16_RS<k,k>>);
+    static_assert(std::is_same_v<A, GMMA::MMA_64x64x16_F32F16F16_RS<k,k>>);
+    static_assert(std::is_same_v<B, GMMA::MMA_64x128x16_F32F16F16_RS<k,k>>);
 }

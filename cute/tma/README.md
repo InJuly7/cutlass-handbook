@@ -22,7 +22,7 @@ SM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度
 - [ ] [tma_partition · 配对全局坐标和共享内存](tma_partition.cu)
   - `tma_partition` 把首轴按 TMA 原子的传输单位切分. 调用时先传共享张量, 返回时共享分片排在最后.
   - 将前两轴合并后得到 256 个值. 单播简写与显式的单参与者布局给出同样的分片大小.
-  - 先修 [make_tma_atom.cu](make_tma_atom.cu), [get_tma_tensor.cu](../arch/get_tma_tensor.cu), [make_smem_ptr.cu](../tensor/make_smem_ptr.cu), [group_modes.cu](../tensor/group_modes.cu), [layout.cpp](../layout/layout.cpp)
+  - 先修 [make_tma_atom.cu](make_tma_atom.cu), [get_tma_tensor.cu](../arch/get_tma_tensor.cu), [make_smem_ptr.cu](../tensor/make_smem_ptr.cu), [group_modes.cu](../tensor/group_modes.cu), [layout.cu](../layout/layout.cu)
 
 - [ ] [SM90_TMA_LOAD_MULTICAST · 构造多播加载计划](multicast.cu)
   - `SM90_TMA_LOAD_MULTICAST` 让一次 TMA 加载可以向同一集群内多个线程块发送数据. 计划还需指定参与者数量.

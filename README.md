@@ -1,6 +1,6 @@
 # CuTe / CUTLASS 原语手册
 
-面向 Hopper SM90 (H20)，围绕 FlashAttention-3、FlashMLA、DeepGEMM 和 MegaMoE 的 CuTe/CUTLASS 源码建立先验知识。课程收录目标源码实际使用的接口、必要先修和代表性组合实验，包含 328 个独立原语和 10 个组合实验，共 341 个 demo，其中 280 个 CUDA 源文件。
+面向 Hopper SM90 (H20)，围绕 FlashAttention-3、FlashMLA、DeepGEMM 和 MegaMoE 的 CuTe/CUTLASS 源码建立先验知识，并补充通用布局代数、坐标迭代器与张量操作。课程包含 400 个独立原语和 10 个组合实验，共 414 个 demo，其中 354 个 CUDA 源文件。
 
 此前收录 1182 个独立原语的完整手册见 [codex/hopper-full-handbook](https://github.com/InJuly7/cutlass-handbook/tree/codex/hopper-full-handbook)。
 
@@ -49,7 +49,7 @@
 
 ## 运行
 
-设备端实验在 H20 上执行，纯类型和编译期知识用 C++ 验证，TMA 描述符等 CUDA 主机配置使用 NVCC。在仓库根目录编译并运行第一个布局实验。
+可在设备端观察的行为用 CUDA 实验在 H20 上验证，纯编译期类型和主机专用接口用 C++ 验证，TMA 描述符等 CUDA 主机配置使用 NVCC。在仓库根目录编译并运行第一个布局实验。
 
 ```sh
 git submodule update --init
@@ -59,7 +59,7 @@ mkdir -p codex-output
 codex-output/demo
 ```
 
-除 [print](cute/atom/print.cpp) 展示打印结果外, 实验默认用断言验证. `tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行主机和 SM90a 实验. 指定只编译的示例生成 PTX. 设置 `CXX=clang++` 可切换主机编译器.
+实验默认用断言验证，打印接口同时查看输出。`tools/run.sh host` 运行全部 .cpp, `tools/run.sh build` 还会用 NVCC 编译 .cu. 在 H20 上用 `tools/run.sh h20` 编译并运行主机和 SM90a 实验. 指定只编译的示例生成 PTX. 设置 `CXX=clang++` 可切换主机编译器.
 
 ## 记录学习进度
 

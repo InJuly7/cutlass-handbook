@@ -8,11 +8,11 @@
       "min.cu",
       "max.cu",
       "make_shape.cu",
-      "shape.cpp",
       "rank.cu",
       "get.cu",
+      "shape.cu",
       "make_stride.cu",
-      "stride_type.cpp",
+      "stride_type.cu",
       "make_layout.cu",
       "size.cu",
       "cosize.cu",
@@ -22,8 +22,8 @@
       "composition.cu",
       "swizzle.cu",
       "logical_divide.cu",
-      "layout.cpp",
-      "cosize_v.cpp",
+      "layout.cu",
+      "cosize_v.cu",
       "shape_of.cu",
       "ceil_div.cu",
       "round_up.cu",
@@ -40,7 +40,45 @@
       "make_index_sequence.cpp",
       "static_v.cpp",
       "static_assert_v.cpp",
-      "layout_rank.cpp"
+      "layout_rank.cpp",
+      "append.cu",
+      "blocked_product.cu",
+      "congruent.cu",
+      "flat_product.cu",
+      "group.cu",
+      "idx2crd.cu",
+      "is_static.cu",
+      "left_inverse.cu",
+      "logical_product.cu",
+      "max_common_vector.cu",
+      "prepend.cu",
+      "recast_layout.cu",
+      "replace.cu",
+      "right_inverse.cu",
+      "upcast.cu",
+      "cute_is_integral.cpp",
+      "is_constant.cpp",
+      "product_each.cu",
+      "make_arithmetic_tuple.cu",
+      "scaled_basis.cu",
+      "get_flat_coord.cu",
+      "get_hier_coord.cu",
+      "with_shape.cu",
+      "arithmetic_tuple_iterator.cu",
+      "make_inttuple_iter.cu",
+      "get_1d_coord.cu",
+      "basis_value.cu",
+      "compatible.cu",
+      "complement.cu",
+      "crd2idx.cu",
+      "depth.cu",
+      "downcast.cu",
+      "max_alignment.cu",
+      "max_common_layout.cu",
+      "print_layout.cu",
+      "raked_product.cu",
+      "zipped_product.cu",
+      "tiled_product.cu"
     ]
   },
   {
@@ -108,7 +146,23 @@
       "tensor_shape.cu",
       "tensor_size.cu",
       "tensor_stride.cu",
-      "layout_of.cu"
+      "layout_of.cu",
+      "make_ordered_layout.cu",
+      "outer_partition.cu",
+      "print_tensor.cu",
+      "zipped_divide.cu",
+      "elem_less.cu",
+      "filter.cu",
+      "array_engine.cu",
+      "compose.cu",
+      "array_engine_begin.cu",
+      "view_engine.cu",
+      "tensor_engine.cu",
+      "tensor_subscript.cu",
+      "view_engine_begin.cu",
+      "view_engine_value_type.cu",
+      "counting_iterator.cu",
+      "inner_partition.cu"
     ]
   },
   {
@@ -122,10 +176,13 @@
       "copy.cu",
       "make_tensor_like.cu",
       "gemm.cu",
+      "gemm_dispatch.cu",
       "auto_vector.cu",
       "online_attention.cu",
       "attention_backward.cu",
-      "split_kv_combine.cu"
+      "split_kv_combine.cu",
+      "axpby.cu",
+      "copy_if.cu"
     ]
   },
   {
@@ -157,9 +214,9 @@
       "mma_atom.cpp",
       "mma_atom_thr_id.cpp",
       "make_tiled_mma.cu",
-      "tiled_mma.cpp",
+      "tiled_mma.cu",
       "tile_size.cu",
-      "print.cpp",
+      "print.cu",
       "partition_a.cu",
       "partition_b.cu",
       "partition_c.cu",
@@ -181,7 +238,17 @@
       "thr_copy.cu",
       "thr_mma.cu",
       "mma_traits_val_type_a.cpp",
-      "mma_traits_val_type_b.cpp"
+      "mma_traits_val_type_b.cpp",
+      "universal_fma.cu",
+      "print_latex.cpp",
+      "get_thr_layout_vmnk.cu",
+      "make_fragment_c.cu",
+      "mma_traits_alayout.cu",
+      "mma_traits_blayout.cu",
+      "mma_traits_clayout.cu",
+      "mma_traits_thrid.cu",
+      "mma_traits_valtypec.cu",
+      "mma_traits_valtyped.cu"
     ]
   },
   {
@@ -340,7 +407,9 @@
       "global_barrier.cu",
       "named_barrier_arrive.cu",
       "reserved_named_barriers.cpp",
+      "named_barrier_sync.cu",
       "syncwarp_sync.cu",
+      "syncwarp_sync_member.cu",
       "generic_warp_barrier.cu",
       "generic_barrier_arrive_inc.cu",
       "generic_barrier_wait_eq.cu",
@@ -390,7 +459,8 @@
       "tiled_mma_accumulate.cu",
       "layout_sw128_atom.cpp",
       "layout_inter_atom.cpp",
-      "iter_adaptor_get.cu"
+      "iter_adaptor_get.cu",
+      "as_position_independent_swizzle_layout.cu"
     ]
   },
   {
@@ -439,10 +509,13 @@
     "demos": [
       "thread0.cu",
       "for_each.cu",
+      "int_sequence.cpp",
       "make_int_sequence.cpp",
       "bool_constant.cpp",
       "gcd.cu",
-      "abs.cu"
+      "abs.cu",
+      "is_std_integral.cpp",
+      "thread.cu"
     ]
   }
 ]

@@ -12,7 +12,7 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
 - [ ] [ss_op_selector · 根据静态块形状选择指令](ss_op_selector.cpp)
   - `ss_op_selector` 从输入类型、累加类型和目标形状推导共享内存到共享内存输入的 GMMA 操作类型.
   - 固定 M=64 和 K=16, 将 N 从 64 改为 192. 编译期核对两次选择得到的指令类型.
-  - 先修 [gmma_n8.cpp](../arch/gmma_n8.cpp), [shape.cpp](../layout/shape.cpp), [half_t.cu](../../cutlass/numeric/half_t.cu), [major.cpp](major.cpp), [c_registers.cpp](../atom/c_registers.cpp), [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)
+  - 先修 [gmma_n8.cpp](../arch/gmma_n8.cpp), [shape.cu](../layout/shape.cu), [half_t.cu](../../cutlass/numeric/half_t.cu), [major.cpp](major.cpp), [c_registers.cpp](../atom/c_registers.cpp), [warpgroup_size.cpp](../../cutlass/pipeline/warpgroup_size.cpp)
 
 - [ ] [SM90_U32x4_STSM_N · 非转置写入共享内存](stsm.cu)
   - `SM90_U32x4_STSM_N` 一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字.
@@ -132,7 +132,7 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
 - [ ] [TiledMMA::FrgTypeA · 检查 A 片段的存储形式](tiled_mma_frg_type_a.cpp)
   - `TiledMMA::FrgTypeA` 读取由 MMA traits 决定的 A 片段类型
   - SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。
-  - 先修 [tiled_mma.cpp](../atom/tiled_mma.cpp), [rs_tf32.cpp](rs_tf32.cpp), [descriptor_iterator.cu](../arch/descriptor_iterator.cu)
+  - 先修 [tiled_mma.cu](../atom/tiled_mma.cu), [rs_tf32.cpp](rs_tf32.cpp), [descriptor_iterator.cu](../arch/descriptor_iterator.cu)
 
 - [ ] [TiledMMA::accumulate_ · 控制 WGMMA 是否保留累加片段](tiled_mma_accumulate.cu)
   - `TiledMMA::accumulate_` 控制 WGMMA 是否保留累加片段
@@ -155,3 +155,8 @@ SS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 
   - `iter_adaptor::get` 返回指针适配器内部保存的指针或下一层适配器
   - 普通共享指针的一次 get 返回原始地址；带 swizzle 的共享指针需要逐层解包，最终地址和原始缓冲区一致。
   - 先修 [make_smem_ptr.cu](../tensor/make_smem_ptr.cu), [make_tensor.cu](../tensor/make_tensor.cu), [data.cu](../tensor/data.cu), [swizzle.cu](../layout/swizzle.cu), [layout_k_sw128.cu](../arch/layout_k_sw128.cu), [tile_to_shape.cu](../arch/tile_to_shape.cu), [half_t.cu](../../cutlass/numeric/half_t.cu)
+
+- [ ] [as_position_independent_swizzle_layout · 将地址 swizzle 转成元素布局](as_position_independent_swizzle_layout.cu)
+  - `as_position_independent_swizzle_layout` 将带共享内存指针标记的布局转换为以零为起点、可直接计算元素偏移的布局。
+  - 128B K-major half 布局在第二行的第 0 列偏移为 72，而普通连续行的偏移为 64。
+  - 先修 [layout_k_sw128.cu](../arch/layout_k_sw128.cu), [half_t.cu](../../cutlass/numeric/half_t.cu), [swizzle.cu](../layout/swizzle.cu)

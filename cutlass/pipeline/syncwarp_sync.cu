@@ -11,23 +11,14 @@
     "cutlass::detail::SyncwarpSync": "GenericBarrier 可选的 warp 同步策略。"
   },
   "knowledge_points": [
-    "每个线程写共享内存，策略同步后检查相邻 lane 的值。"
+    "SyncwarpSync 是不保存数据的同步策略类型，可以作为 GenericBarrier 的同步策略模板实参。"
   ],
   "prerequisites": []
 }
 */
-#include <cassert>
+#include <type_traits>
 #include <cutlass/barrier.h>
 
-__global__ void probe() {
-    __shared__ int values[32];
-    int lane = threadIdx.x;
-    values[lane] = lane + 7;
-    cutlass::detail::SyncwarpSync::sync();
-    assert(values[lane ^ 1] == (lane ^ 1) + 7);
-}
-
 int main() {
-    probe<<<1, 32>>>();
-    assert(cudaDeviceSynchronize() == cudaSuccess);
+    static_assert(std::is_empty_v<cutlass::detail::SyncwarpSync>);
 }
