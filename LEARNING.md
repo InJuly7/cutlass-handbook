@@ -1,4 +1,4 @@
-# 学习进度 0/1544
+# 学习进度 0/1555
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1609,7 +1609,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/26</summary>
+<details><summary>cutlass/epilogue/threadblock · 经典 epilogue 的线程和指针参数 · 0/32</summary>
 
 [主题说明](cutlass/epilogue/threadblock/README.md)
 
@@ -1639,6 +1639,12 @@
 - ⬜ [GemvEpilogueWithScalingFactor::ElementCompute · 读取输出缩放的计算精度](cutlass/epilogue/threadblock/gemv_epilogue_elementcompute.cu)
 - ⬜ [GemvEpilogueWithScalingFactor::ElementD · 读取量化结果的元素类型](cutlass/epilogue/threadblock/gemv_epilogue_elementd.cu)
 - ⬜ [GemvEpilogueWithScalingFactor::kVectorSize · 读取每个输出尺度覆盖的元素数](cutlass/epilogue/threadblock/gemv_epilogue_vector_size.cu)
+- ⬜ [SharedLoadIterator::add_pointer_offset · 按元素移动共享内存读取位置](cutlass/epilogue/threadblock/shared_load_iterator_add_pointer_offset.cu)
+- ⬜ [PredicatedTileIterator::add_pointer_offset · 偏移尾处理输出与读取的基址](cutlass/epilogue/threadblock/output_predicated_tile_iterator_add_pointer_offset.cu)
+- ⬜ [InterleavedConvOutputTileThreadMap · 为交错卷积输出分配 lane 坐标](cutlass/epilogue/threadblock/interleaved_conv_output_tile_thread_map.cu)
+- ⬜ [DefaultInterleavedConvThreadMapTensorOp · 由卷积输出形状选择线程映射](cutlass/epilogue/threadblock/default_interleaved_conv_thread_map_tensor_op.cu)
+- ⬜ [InterleavedConvPredicatedTileIterator · 写回交错卷积输出](cutlass/epilogue/threadblock/interleaved_conv_predicated_tile_iterator.cu)
+- ⬜ [InterleavedConvPredicatedTileIterator::add_pointer_offset · 调整交错卷积输出的基址](cutlass/epilogue/threadblock/interleaved_conv_predicated_tile_iterator_add_pointer_offset.cu)
 
 </details>
 
@@ -1706,7 +1712,7 @@
 
 </details>
 
-<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/11</summary>
+<details><summary>cutlass/epilogue/warp · 经典 epilogue 的 warp 片段与存储 · 0/16</summary>
 
 [主题说明](cutlass/epilogue/warp/README.md)
 
@@ -1721,6 +1727,11 @@
 - ⬜ [FragmentIteratorComplexTensorOp · 把独立累加的实部和虚部重新组成复数片段](cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.cu)
 - ⬜ [TileIteratorTensorOp · 按 TensorOp 的线程分工读写带填充的共享内存 tile](cutlass/epilogue/warp/tile_iterator_tensor_op.cu)
 - ⬜ [TileIteratorTensorOp::add_tile_offset · 按行列 tile 移动累加片段](cutlass/epilogue/warp/tile_iterator_tensor_op_add_tile_offset.cu)
+- ⬜ [TileIteratorSimt · 将 warp 累加片段写入共享内存](cutlass/epilogue/warp/tile_iterator_simt.cu)
+- ⬜ [TileIteratorVoltaTensorOp · 将 warp 累加片段写入共享内存](cutlass/epilogue/warp/tile_iterator_volta_tensor_op.cu)
+- ⬜ [TileIteratorSimt::add_pointer_offset · 按元素调整 warp 共享内存写回基址](cutlass/epilogue/warp/tile_iterator_simt_add_pointer_offset.cu)
+- ⬜ [TileIteratorVoltaTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](cutlass/epilogue/warp/tile_iterator_volta_add_pointer_offset.cu)
+- ⬜ [TileIteratorTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](cutlass/epilogue/warp/tile_iterator_tensor_op_add_pointer_offset.cu)
 
 </details>
 

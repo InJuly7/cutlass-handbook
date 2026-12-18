@@ -29862,6 +29862,122 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.epilogue.threadblock.shared_load_iterator_add_pointer_offset",
+    "learned": false,
+    "title": "SharedLoadIterator::add_pointer_offset · 按元素移动共享内存读取位置",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "SharedLoadIterator::add_pointer_offset": "在保持输出线程映射的前提下偏移共享内存读取指针。"
+    },
+    "knowledge_points": [
+      "同一 warp 从两个连续 tile 读取相同的逻辑坐标，核对第二 tile 每元素相对第一 tile 增加 1024，并验证倒退复位。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.shared_load_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.output_predicated_tile_iterator_add_pointer_offset",
+    "learned": false,
+    "title": "PredicatedTileIterator::add_pointer_offset · 偏移尾处理输出与读取的基址",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "PredicatedTileIterator::add_pointer_offset": "同步移动受谓词保护的读写基址，偏移单位为元素。"
+    },
+    "knowledge_points": [
+      "把相同边界掩码应用于第二批 32×32 数据，核对所有有效元素读取、写回和边界哨兵，再复位验证首批数据。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.output_predicated_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.interleaved_conv_output_tile_thread_map",
+    "learned": false,
+    "title": "InterleavedConvOutputTileThreadMap · 为交错卷积输出分配 lane 坐标",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "InterleavedConvOutputTileThreadMap": "以八行、四个向量访问为单位组织 warp 的输出映射。"
+    },
+    "knowledge_points": [
+      "核对 32×32 中的每个元素恰好被一个 lane 覆盖。"
+    ],
+    "prerequisites": [
+      "cutlass.layout.matrix_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.default_interleaved_conv_thread_map_tensor_op",
+    "learned": false,
+    "title": "DefaultInterleavedConvThreadMapTensorOp · 由卷积输出形状选择线程映射",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultInterleavedConvThreadMapTensorOp": "由 CTA 与 warp 形状、交错通道数计算输出线程映射。"
+    },
+    "knowledge_points": [
+      "核对单 warp 的实际类型具有四次行迭代和一次列迭代。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.interleaved_conv_output_tile_thread_map",
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.interleaved_conv_predicated_tile_iterator",
+    "learned": false,
+    "title": "InterleavedConvPredicatedTileIterator · 写回交错卷积输出",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "InterleavedConvPredicatedTileIterator": "根据 TensorNCxHWx 输出布局和线程映射读写带边界保护的片段。"
+    },
+    "knowledge_points": [
+      "单 warp 写入完整 32×32 输出并逐元素读回。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.default_interleaved_conv_thread_map_tensor_op",
+      "cutlass.conv.tensor_ncxhwx"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.threadblock.interleaved_conv_predicated_tile_iterator_add_pointer_offset",
+    "learned": false,
+    "title": "InterleavedConvPredicatedTileIterator::add_pointer_offset · 调整交错卷积输出的基址",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/threadblock",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "InterleavedConvPredicatedTileIterator::add_pointer_offset": "以 Element 为单位向前或向后移动底层输出指针。"
+    },
+    "knowledge_points": [
+      "分别向相邻两个完整输出 tile 写入不同值，核对所有元素。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.threadblock.interleaved_conv_predicated_tile_iterator"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.gemm.gemv.kernel_gemv_block_scaled",
     "learned": false,
     "title": "kernel::GemvBlockScaled · 为输入 FP4 元素配对 E4M3 尺度",
@@ -30946,6 +31062,103 @@
     "prerequisites": [
       "cutlass.epilogue.warp.tile_iterator_tensor_op",
       "cutlass.layout.row_major"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_simt",
+    "learned": false,
+    "title": "TileIteratorSimt · 将 warp 累加片段写入共享内存",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorSimt": "按 warp 线程映射把本次迭代的累加片段写入共享 tile。"
+    },
+    "knowledge_points": [
+      "用一个 warp 将 4×32 的共享 tile 全部写入并逐元素检查。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt",
+      "cutlass.gemm.warp.mma_simt_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_volta_tensor_op",
+    "learned": false,
+    "title": "TileIteratorVoltaTensorOp · 将 warp 累加片段写入共享内存",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorVoltaTensorOp": "按 warp 线程映射把本次迭代的累加片段写入共享 tile。"
+    },
+    "knowledge_points": [
+      "用一个 warp 将 16×32 的共享 tile 全部写入并逐元素检查。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.gemm_shape",
+      "cutlass.layout.row_major"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_simt_add_pointer_offset",
+    "learned": false,
+    "title": "TileIteratorSimt::add_pointer_offset · 按元素调整 warp 共享内存写回基址",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorSimt::add_pointer_offset": "移动底层共享内存访问指针，保持 lane 布局。"
+    },
+    "knowledge_points": [
+      "用两个 4×32 的连续共享 tile 核对正向偏移及负向复位。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.warp.tile_iterator_simt"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_volta_add_pointer_offset",
+    "learned": false,
+    "title": "TileIteratorVoltaTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorVoltaTensorOp::add_pointer_offset": "移动底层共享内存访问指针，保持 lane 布局。"
+    },
+    "knowledge_points": [
+      "用两个 16×32 的连续共享 tile 核对正向偏移及负向复位。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.warp.tile_iterator_volta_tensor_op"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.epilogue.warp.tile_iterator_tensor_op_add_pointer_offset",
+    "learned": false,
+    "title": "TileIteratorTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址",
+    "standard": "c++17",
+    "section": "cutlass/epilogue/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "TileIteratorTensorOp::add_pointer_offset": "移动底层共享内存访问指针，保持 lane 布局。"
+    },
+    "knowledge_points": [
+      "用两个 8×8 的连续共享 tile 核对正向偏移及负向复位。"
+    ],
+    "prerequisites": [
+      "cutlass.epilogue.warp.tile_iterator_tensor_op"
     ],
     "cuda_arch": "sm_90a"
   },

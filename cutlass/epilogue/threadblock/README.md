@@ -158,3 +158,39 @@
   - 每个尺度对应 16 个 FP4 输出，等于协作计算的行数。
   - CUDA 目标架构 `sm_90a`
   - 先修 [gemv_epilogue_with_scaling_factor.cu](gemv_epilogue_with_scaling_factor.cu)
+
+- [ ] [SharedLoadIterator::add_pointer_offset · 按元素移动共享内存读取位置](shared_load_iterator_add_pointer_offset.cu)
+  - `SharedLoadIterator::add_pointer_offset` 在保持输出线程映射的前提下偏移共享内存读取指针。
+  - 同一 warp 从两个连续 tile 读取相同的逻辑坐标，核对第二 tile 每元素相对第一 tile 增加 1024，并验证倒退复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [shared_load_iterator.cu](shared_load_iterator.cu)
+
+- [ ] [PredicatedTileIterator::add_pointer_offset · 偏移尾处理输出与读取的基址](output_predicated_tile_iterator_add_pointer_offset.cu)
+  - `PredicatedTileIterator::add_pointer_offset` 同步移动受谓词保护的读写基址，偏移单位为元素。
+  - 把相同边界掩码应用于第二批 32×32 数据，核对所有有效元素读取、写回和边界哨兵，再复位验证首批数据。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [output_predicated_tile_iterator.cu](output_predicated_tile_iterator.cu)
+
+- [ ] [InterleavedConvOutputTileThreadMap · 为交错卷积输出分配 lane 坐标](interleaved_conv_output_tile_thread_map.cu)
+  - `InterleavedConvOutputTileThreadMap` 以八行、四个向量访问为单位组织 warp 的输出映射。
+  - 核对 32×32 中的每个元素恰好被一个 lane 覆盖。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [matrix_shape.cpp](../../layout/matrix_shape.cpp)
+
+- [ ] [DefaultInterleavedConvThreadMapTensorOp · 由卷积输出形状选择线程映射](default_interleaved_conv_thread_map_tensor_op.cu)
+  - `DefaultInterleavedConvThreadMapTensorOp` 由 CTA 与 warp 形状、交错通道数计算输出线程映射。
+  - 核对单 warp 的实际类型具有四次行迭代和一次列迭代。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [interleaved_conv_output_tile_thread_map.cu](interleaved_conv_output_tile_thread_map.cu), [gemm_shape.cu](../../gemm/gemm_shape.cu)
+
+- [ ] [InterleavedConvPredicatedTileIterator · 写回交错卷积输出](interleaved_conv_predicated_tile_iterator.cu)
+  - `InterleavedConvPredicatedTileIterator` 根据 TensorNCxHWx 输出布局和线程映射读写带边界保护的片段。
+  - 单 warp 写入完整 32×32 输出并逐元素读回。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_interleaved_conv_thread_map_tensor_op.cu](default_interleaved_conv_thread_map_tensor_op.cu), [tensor_ncxhwx.cpp](../../conv/tensor_ncxhwx.cpp)
+
+- [ ] [InterleavedConvPredicatedTileIterator::add_pointer_offset · 调整交错卷积输出的基址](interleaved_conv_predicated_tile_iterator_add_pointer_offset.cu)
+  - `InterleavedConvPredicatedTileIterator::add_pointer_offset` 以 Element 为单位向前或向后移动底层输出指针。
+  - 分别向相邻两个完整输出 tile 写入不同值，核对所有元素。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [interleaved_conv_predicated_tile_iterator.cu](interleaved_conv_predicated_tile_iterator.cu)

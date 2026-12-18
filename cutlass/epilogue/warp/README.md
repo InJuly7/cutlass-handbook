@@ -67,3 +67,33 @@
   - 一个 warp 在行距为 24 的共享内存中移动到第 8 行第 8 列，写入 8×8 tile，再倒退一步读回原点。
   - CUDA 目标架构 `sm_90a`
   - 先修 [tile_iterator_tensor_op.cu](tile_iterator_tensor_op.cu), [row_major.cpp](../../layout/row_major.cpp)
+
+- [ ] [TileIteratorSimt · 将 warp 累加片段写入共享内存](tile_iterator_simt.cu)
+  - `TileIteratorSimt` 按 warp 线程映射把本次迭代的累加片段写入共享 tile。
+  - 用一个 warp 将 4×32 的共享 tile 全部写入并逐元素检查。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt.cu](../../gemm/warp/mma_simt.cu), [mma_simt_policy.cpp](../../gemm/warp/mma_simt_policy.cpp)
+
+- [ ] [TileIteratorVoltaTensorOp · 将 warp 累加片段写入共享内存](tile_iterator_volta_tensor_op.cu)
+  - `TileIteratorVoltaTensorOp` 按 warp 线程映射把本次迭代的累加片段写入共享 tile。
+  - 用一个 warp 将 16×32 的共享 tile 全部写入并逐元素检查。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [gemm_shape.cu](../../gemm/gemm_shape.cu), [row_major.cpp](../../layout/row_major.cpp)
+
+- [ ] [TileIteratorSimt::add_pointer_offset · 按元素调整 warp 共享内存写回基址](tile_iterator_simt_add_pointer_offset.cu)
+  - `TileIteratorSimt::add_pointer_offset` 移动底层共享内存访问指针，保持 lane 布局。
+  - 用两个 4×32 的连续共享 tile 核对正向偏移及负向复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tile_iterator_simt.cu](tile_iterator_simt.cu)
+
+- [ ] [TileIteratorVoltaTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](tile_iterator_volta_add_pointer_offset.cu)
+  - `TileIteratorVoltaTensorOp::add_pointer_offset` 移动底层共享内存访问指针，保持 lane 布局。
+  - 用两个 16×32 的连续共享 tile 核对正向偏移及负向复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tile_iterator_volta_tensor_op.cu](tile_iterator_volta_tensor_op.cu)
+
+- [ ] [TileIteratorTensorOp::add_pointer_offset · 按元素调整 warp 共享内存写回基址](tile_iterator_tensor_op_add_pointer_offset.cu)
+  - `TileIteratorTensorOp::add_pointer_offset` 移动底层共享内存访问指针，保持 lane 布局。
+  - 用两个 8×8 的连续共享 tile 核对正向偏移及负向复位。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [tile_iterator_tensor_op.cu](tile_iterator_tensor_op.cu)

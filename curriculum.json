@@ -1636,7 +1636,13 @@
       "gemv_epilogue_elementsfd.cu",
       "gemv_epilogue_elementcompute.cu",
       "gemv_epilogue_elementd.cu",
-      "gemv_epilogue_vector_size.cu"
+      "gemv_epilogue_vector_size.cu",
+      "shared_load_iterator_add_pointer_offset.cu",
+      "output_predicated_tile_iterator_add_pointer_offset.cu",
+      "interleaved_conv_output_tile_thread_map.cu",
+      "default_interleaved_conv_thread_map_tensor_op.cu",
+      "interleaved_conv_predicated_tile_iterator.cu",
+      "interleaved_conv_predicated_tile_iterator_add_pointer_offset.cu"
     ]
   },
   {
@@ -1718,7 +1724,12 @@
       "tile_iterator_simt_canonical.cu",
       "fragment_iterator_complex_tensor_op.cu",
       "tile_iterator_tensor_op.cu",
-      "tile_iterator_tensor_op_add_tile_offset.cu"
+      "tile_iterator_tensor_op_add_tile_offset.cu",
+      "tile_iterator_simt.cu",
+      "tile_iterator_volta_tensor_op.cu",
+      "tile_iterator_simt_add_pointer_offset.cu",
+      "tile_iterator_volta_add_pointer_offset.cu",
+      "tile_iterator_tensor_op_add_pointer_offset.cu"
     ]
   },
   {
