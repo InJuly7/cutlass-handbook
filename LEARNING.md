@@ -1,4 +1,4 @@
-# 学习进度 0/1559
+# 学习进度 0/1574
 
 ✅ 已学 · ⬜ 未学 · 点接口名看断言, 点主题说明看定义和先修.
 
@@ -1522,7 +1522,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/84</summary>
+<details><summary>cutlass/gemm/v2 · CUTLASS 2.x GEMM 与融合尾处理 · 0/91</summary>
 
 [主题说明](cutlass/gemm/v2/README.md)
 
@@ -1610,6 +1610,13 @@
 - ⬜ [DefaultMma::IteratorB · 从默认 MMA 配置读取全局 B 迭代器](cutlass/gemm/v2/default_mma_iterator_b.cu)
 - ⬜ [MmaPipelined::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器](cutlass/gemm/v2/mma_pipelined_iterator_b.cu)
 - ⬜ [MmaMultistage::IteratorB · 取得 CTA 主循环的全局 B 输入迭代器](cutlass/gemm/v2/mma_multistage_iterator_b.cu)
+- ⬜ [DefaultGemmConfiguration::WarpShape · 读取默认配置的warp 的 MNK 分块](cutlass/gemm/v2/default_gemm_configuration_warp_shape.cu)
+- ⬜ [DefaultMmaCore::WarpShape · 读取经典主循环配置的warp 的 MNK 分块](cutlass/gemm/v2/default_mma_core_warp_shape.cu)
+- ⬜ [BaseGrouped::WarpShape · 读取分组设备包装器的warp 的 MNK 分块](cutlass/gemm/v2/base_grouped_warp_shape.cu)
+- ⬜ [DefaultGemmConfiguration::InstructionShape · 读取默认配置的单条乘加指令的 MNK 分块](cutlass/gemm/v2/default_gemm_configuration_instruction_shape.cu)
+- ⬜ [DefaultMmaCore::InstructionShape · 读取经典主循环配置的单条乘加指令的 MNK 分块](cutlass/gemm/v2/default_mma_core_instruction_shape.cu)
+- ⬜ [BaseGrouped::InstructionShape · 读取分组设备包装器的单条乘加指令的 MNK 分块](cutlass/gemm/v2/base_grouped_instruction_shape.cu)
+- ⬜ [OpMultiplyAddFastF32 · 选择 TF32 组合实现 FP32 TensorOp 乘加](cutlass/gemm/v2/op_multiply_add_fast_f32.cu)
 
 </details>
 
@@ -1664,7 +1671,7 @@
 
 </details>
 
-<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/36</summary>
+<details><summary>cutlass/gemm/warp · 经典 GEMM 的 warp 迭代器 · 0/44</summary>
 
 [主题说明](cutlass/gemm/warp/README.md)
 
@@ -1704,6 +1711,14 @@
 - ⬜ [MmaSimtTileIterator::Policy · 从 SIMT 累加器迭代器取得 lane 策略](cutlass/gemm/warp/mma_simt_tile_iterator_policy.cu)
 - ⬜ [MmaTensorOpFragmentIterator::Policy · 读取前一个 GEMM 累加片段的分段次数](cutlass/gemm/warp/mma_tensor_op_fragment_iterator_policy.cu)
 - ⬜ [MmaVoltaTensorOp::Policy · 取得 Volta warp 的指令策略](cutlass/gemm/warp/mma_volta_tensor_op_policy.cu)
+- ⬜ [MmaSimtPolicy::WarpShape · 读取 SIMT 的 lane 排布](cutlass/gemm/warp/mma_simt_policy_warp_shape.cu)
+- ⬜ [MmaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_tensor_op_instruction_shape.cu)
+- ⬜ [MmaSimt::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_simt_instruction_shape.cu)
+- ⬜ [MmaVoltaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_volta_tensor_op_instruction_shape.cu)
+- ⬜ [MmaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_tensor_op_accumulator_instruction_shape.cu)
+- ⬜ [MmaVoltaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](cutlass/gemm/warp/mma_volta_accumulator_instruction_shape.cu)
+- ⬜ [MmaTensorOpFastF32 · 使用 TF32 TensorOp 实现 FP32 warp 运算](cutlass/gemm/warp/mma_tensor_op_fast_f32.cu)
+- ⬜ [MmaTensorOpFastF32::InstructionShape · 读取 fast FP32 warp 的内部 TF32 指令分块](cutlass/gemm/warp/mma_tensor_op_fast_f32_instruction_shape.cu)
 
 </details>
 

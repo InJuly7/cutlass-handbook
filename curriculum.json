@@ -1607,7 +1607,14 @@
       "mma_pipelined_policy.cu",
       "default_mma_iterator_b.cu",
       "mma_pipelined_iterator_b.cu",
-      "mma_multistage_iterator_b.cu"
+      "mma_multistage_iterator_b.cu",
+      "default_gemm_configuration_warp_shape.cu",
+      "default_mma_core_warp_shape.cu",
+      "base_grouped_warp_shape.cu",
+      "default_gemm_configuration_instruction_shape.cu",
+      "default_mma_core_instruction_shape.cu",
+      "base_grouped_instruction_shape.cu",
+      "op_multiply_add_fast_f32.cu"
     ]
   },
   {
@@ -1701,7 +1708,15 @@
       "mma_volta_accumulator_policy.cu",
       "mma_simt_tile_iterator_policy.cu",
       "mma_tensor_op_fragment_iterator_policy.cu",
-      "mma_volta_tensor_op_policy.cu"
+      "mma_volta_tensor_op_policy.cu",
+      "mma_simt_policy_warp_shape.cu",
+      "mma_tensor_op_instruction_shape.cu",
+      "mma_simt_instruction_shape.cu",
+      "mma_volta_tensor_op_instruction_shape.cu",
+      "mma_tensor_op_accumulator_instruction_shape.cu",
+      "mma_volta_accumulator_instruction_shape.cu",
+      "mma_tensor_op_fast_f32.cu",
+      "mma_tensor_op_fast_f32_instruction_shape.cu"
     ]
   },
   {

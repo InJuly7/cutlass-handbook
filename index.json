@@ -29424,6 +29424,149 @@
     "cuda_arch": "sm_90a"
   },
   {
+    "id": "cutlass.gemm.v2.default_gemm_configuration_warp_shape",
+    "learned": false,
+    "title": "DefaultGemmConfiguration::WarpShape · 读取默认配置的warp 的 MNK 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmConfiguration::WarpShape": "读取默认配置的warp 的 MNK 分块"
+    },
+    "knowledge_points": [
+      "核对 SM80 SIMT FP32 与 TensorOp FP16 的实际默认形状。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_configuration",
+      "cutlass.gemm.op_class_simt",
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma_core_warp_shape",
+    "learned": false,
+    "title": "DefaultMmaCore::WarpShape · 读取经典主循环配置的warp 的 MNK 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore::WarpShape": "读取经典主循环配置的warp 的 MNK 分块"
+    },
+    "knowledge_points": [
+      "核对普通行列主序与 32 元素交错的 SM75、SM80 整数矩阵乘配置，公开形状等于实例化传入的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core",
+      "cutlass.layout.columnmajorinterleaved",
+      "cutlass.layout.rowmajorinterleaved",
+      "cutlass.gemm.op_saturate"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.base_grouped_warp_shape",
+    "learned": false,
+    "title": "BaseGrouped::WarpShape · 读取分组设备包装器的warp 的 MNK 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BaseGrouped::WarpShape": "读取分组设备包装器的warp 的 MNK 分块"
+    },
+    "knowledge_points": [
+      "核对 FP16 GemmGrouped 与 FP64 Rank2KGrouped 均从 kernel 转发相应的形状。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.base_grouped_threadblock_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_gemm_configuration_instruction_shape",
+    "learned": false,
+    "title": "DefaultGemmConfiguration::InstructionShape · 读取默认配置的单条乘加指令的 MNK 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultGemmConfiguration::InstructionShape": "读取默认配置的单条乘加指令的 MNK 分块"
+    },
+    "knowledge_points": [
+      "核对 SM80 SIMT FP32 与 TensorOp FP16 的实际默认形状。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_gemm_configuration",
+      "cutlass.gemm.op_class_simt",
+      "cutlass.gemm.gemm_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.default_mma_core_instruction_shape",
+    "learned": false,
+    "title": "DefaultMmaCore::InstructionShape · 读取经典主循环配置的单条乘加指令的 MNK 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "DefaultMmaCore::InstructionShape": "读取经典主循环配置的单条乘加指令的 MNK 分块"
+    },
+    "knowledge_points": [
+      "核对普通行列主序与 32 元素交错的 SM75、SM80 整数矩阵乘配置，公开形状等于实例化传入的类型。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_core",
+      "cutlass.layout.columnmajorinterleaved",
+      "cutlass.layout.rowmajorinterleaved",
+      "cutlass.gemm.op_saturate"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.base_grouped_instruction_shape",
+    "learned": false,
+    "title": "BaseGrouped::InstructionShape · 读取分组设备包装器的单条乘加指令的 MNK 分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "BaseGrouped::InstructionShape": "读取分组设备包装器的单条乘加指令的 MNK 分块"
+    },
+    "knowledge_points": [
+      "核对 FP16 GemmGrouped 与 FP64 Rank2KGrouped 均从 kernel 转发相应的形状。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.base_grouped_threadblock_shape"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.v2.op_multiply_add_fast_f32",
+    "learned": false,
+    "title": "OpMultiplyAddFastF32 · 选择 TF32 组合实现 FP32 TensorOp 乘加",
+    "standard": "c++17",
+    "section": "cutlass/gemm/v2",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "OpMultiplyAddFastF32": "选择 TF32 组合实现 FP32 TensorOp 乘加"
+    },
+    "knowledge_points": [
+      "用 FP32 操作数构造 warp 运算，确认数学运算标签与 fast FP32 一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.default_mma_tensor_op"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
     "id": "cutlass.epilogue.threadblock.make_output_tile_thread_map_desc",
     "learned": false,
     "title": "make_OutputTileThreadMapDesc · 把 epilogue 的线程映射实例化为可传递的描述",
@@ -30900,6 +31043,158 @@
     ],
     "prerequisites": [
       "cutlass.gemm.warp.mma_volta_tensor_op_iterator_b"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_policy_warp_shape",
+    "learned": false,
+    "title": "MmaSimtPolicy::WarpShape · 读取 SIMT 的 lane 排布",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimtPolicy::WarpShape": "读取 SIMT 的 lane 排布"
+    },
+    "knowledge_points": [
+      "对比两种共 32 个 lane 的二维分工，WarpShape 是 lane 网格而不是 MNK tile。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt_policy_member"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_instruction_shape",
+    "learned": false,
+    "title": "MmaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOp::InstructionShape": "读取 warp 乘加或累加迭代器的指令形状"
+    },
+    "knowledge_points": [
+      "核对公开指令形状与构造的指令 tile 一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_simt_instruction_shape",
+    "learned": false,
+    "title": "MmaSimt::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaSimt::InstructionShape": "读取 warp 乘加或累加迭代器的指令形状"
+    },
+    "knowledge_points": [
+      "核对公开指令形状与构造的指令 tile 一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_simt_policy_member"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_tensor_op_instruction_shape",
+    "learned": false,
+    "title": "MmaVoltaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOp::InstructionShape": "读取 warp 乘加或累加迭代器的指令形状"
+    },
+    "knowledge_points": [
+      "Volta 架构配置输入 8×8×4，warp 运算的 InstructionShape 公开内部组合指令 16×16×4。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_volta_tensor_op_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_accumulator_instruction_shape",
+    "learned": false,
+    "title": "MmaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpAccumulatorTileIterator::InstructionShape": "读取 warp 乘加或累加迭代器的指令形状"
+    },
+    "knowledge_points": [
+      "核对公开指令形状与构造的指令 tile 一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_accumulator_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_volta_accumulator_instruction_shape",
+    "learned": false,
+    "title": "MmaVoltaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaVoltaTensorOpAccumulatorTileIterator::InstructionShape": "读取 warp 乘加或累加迭代器的指令形状"
+    },
+    "knowledge_points": [
+      "核对公开指令形状与构造的指令 tile 一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_volta_accumulator_policy"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_fast_f32",
+    "learned": false,
+    "title": "MmaTensorOpFastF32 · 使用 TF32 TensorOp 实现 FP32 warp 运算",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpFastF32": "使用 TF32 TensorOp 实现 FP32 warp 运算"
+    },
+    "knowledge_points": [
+      "核对 fast FP32 构建器的实际类型与显式 warp 类实例化一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.v2.op_multiply_add_fast_f32"
+    ],
+    "cuda_arch": "sm_90a"
+  },
+  {
+    "id": "cutlass.gemm.warp.mma_tensor_op_fast_f32_instruction_shape",
+    "learned": false,
+    "title": "MmaTensorOpFastF32::InstructionShape · 读取 fast FP32 warp 的内部 TF32 指令分块",
+    "standard": "c++17",
+    "section": "cutlass/gemm/warp",
+    "kind": "cuda",
+    "lesson": "primitive",
+    "primitives": {
+      "MmaTensorOpFastF32::InstructionShape": "读取 fast FP32 warp 的内部 TF32 指令分块"
+    },
+    "knowledge_points": [
+      "核对 FP32 输入使用 16×8×8 TF32 指令，公开类型与硬件运算一致。"
+    ],
+    "prerequisites": [
+      "cutlass.gemm.warp.mma_tensor_op_fast_f32"
     ],
     "cuda_arch": "sm_90a"
   },

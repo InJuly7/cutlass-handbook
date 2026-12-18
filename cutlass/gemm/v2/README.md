@@ -504,3 +504,45 @@
   - 核对默认配置选出的 B 迭代器与实际主循环公开的类型一致，以及 B 的元素类型。
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_multistage.cu](mma_multistage.cu), [default_mma_iterator_b.cu](default_mma_iterator_b.cu), [mma_pipelined_iterator_b.cu](mma_pipelined_iterator_b.cu)
+
+- [ ] [DefaultGemmConfiguration::WarpShape · 读取默认配置的warp 的 MNK 分块](default_gemm_configuration_warp_shape.cu)
+  - `DefaultGemmConfiguration::WarpShape` 读取默认配置的warp 的 MNK 分块
+  - 核对 SM80 SIMT FP32 与 TensorOp FP16 的实际默认形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_configuration.cu](default_gemm_configuration.cu), [op_class_simt.cu](../op_class_simt.cu), [gemm_shape.cu](../gemm_shape.cu)
+
+- [ ] [DefaultMmaCore::WarpShape · 读取经典主循环配置的warp 的 MNK 分块](default_mma_core_warp_shape.cu)
+  - `DefaultMmaCore::WarpShape` 读取经典主循环配置的warp 的 MNK 分块
+  - 核对普通行列主序与 32 元素交错的 SM75、SM80 整数矩阵乘配置，公开形状等于实例化传入的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu), [columnmajorinterleaved.cpp](../../layout/columnmajorinterleaved.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp), [op_saturate.cu](../op_saturate.cu)
+
+- [ ] [BaseGrouped::WarpShape · 读取分组设备包装器的warp 的 MNK 分块](base_grouped_warp_shape.cu)
+  - `BaseGrouped::WarpShape` 读取分组设备包装器的warp 的 MNK 分块
+  - 核对 FP16 GemmGrouped 与 FP64 Rank2KGrouped 均从 kernel 转发相应的形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [base_grouped_threadblock_shape.cu](base_grouped_threadblock_shape.cu)
+
+- [ ] [DefaultGemmConfiguration::InstructionShape · 读取默认配置的单条乘加指令的 MNK 分块](default_gemm_configuration_instruction_shape.cu)
+  - `DefaultGemmConfiguration::InstructionShape` 读取默认配置的单条乘加指令的 MNK 分块
+  - 核对 SM80 SIMT FP32 与 TensorOp FP16 的实际默认形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_gemm_configuration.cu](default_gemm_configuration.cu), [op_class_simt.cu](../op_class_simt.cu), [gemm_shape.cu](../gemm_shape.cu)
+
+- [ ] [DefaultMmaCore::InstructionShape · 读取经典主循环配置的单条乘加指令的 MNK 分块](default_mma_core_instruction_shape.cu)
+  - `DefaultMmaCore::InstructionShape` 读取经典主循环配置的单条乘加指令的 MNK 分块
+  - 核对普通行列主序与 32 元素交错的 SM75、SM80 整数矩阵乘配置，公开形状等于实例化传入的类型。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_core.cu](default_mma_core.cu), [columnmajorinterleaved.cpp](../../layout/columnmajorinterleaved.cpp), [rowmajorinterleaved.cpp](../../layout/rowmajorinterleaved.cpp), [op_saturate.cu](../op_saturate.cu)
+
+- [ ] [BaseGrouped::InstructionShape · 读取分组设备包装器的单条乘加指令的 MNK 分块](base_grouped_instruction_shape.cu)
+  - `BaseGrouped::InstructionShape` 读取分组设备包装器的单条乘加指令的 MNK 分块
+  - 核对 FP16 GemmGrouped 与 FP64 Rank2KGrouped 均从 kernel 转发相应的形状。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [base_grouped_threadblock_shape.cu](base_grouped_threadblock_shape.cu)
+
+- [ ] [OpMultiplyAddFastF32 · 选择 TF32 组合实现 FP32 TensorOp 乘加](op_multiply_add_fast_f32.cu)
+  - `OpMultiplyAddFastF32` 选择 TF32 组合实现 FP32 TensorOp 乘加
+  - 用 FP32 操作数构造 warp 运算，确认数学运算标签与 fast FP32 一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [default_mma_tensor_op.cu](default_mma_tensor_op.cu)

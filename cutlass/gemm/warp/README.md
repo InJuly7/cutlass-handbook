@@ -216,3 +216,51 @@
   - SM70 使用 FP16 8×8×4 指令，将 warp 公开的 Policy 与其 ArchMmaOperator 对照并核对 OpDelta。
   - CUDA 目标架构 `sm_90a`
   - 先修 [mma_volta_tensor_op_iterator_b.cu](mma_volta_tensor_op_iterator_b.cu)
+
+- [ ] [MmaSimtPolicy::WarpShape · 读取 SIMT 的 lane 排布](mma_simt_policy_warp_shape.cu)
+  - `MmaSimtPolicy::WarpShape` 读取 SIMT 的 lane 排布
+  - 对比两种共 32 个 lane 的二维分工，WarpShape 是 lane 网格而不是 MNK tile。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_policy_member.cu](mma_simt_policy_member.cu)
+
+- [ ] [MmaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](mma_tensor_op_instruction_shape.cu)
+  - `MmaTensorOp::InstructionShape` 读取 warp 乘加或累加迭代器的指令形状
+  - 核对公开指令形状与构造的指令 tile 一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_policy.cu](mma_tensor_op_policy.cu)
+
+- [ ] [MmaSimt::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](mma_simt_instruction_shape.cu)
+  - `MmaSimt::InstructionShape` 读取 warp 乘加或累加迭代器的指令形状
+  - 核对公开指令形状与构造的指令 tile 一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_simt_policy_member.cu](mma_simt_policy_member.cu)
+
+- [ ] [MmaVoltaTensorOp::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](mma_volta_tensor_op_instruction_shape.cu)
+  - `MmaVoltaTensorOp::InstructionShape` 读取 warp 乘加或累加迭代器的指令形状
+  - Volta 架构配置输入 8×8×4，warp 运算的 InstructionShape 公开内部组合指令 16×16×4。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_volta_tensor_op_policy.cu](mma_volta_tensor_op_policy.cu)
+
+- [ ] [MmaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](mma_tensor_op_accumulator_instruction_shape.cu)
+  - `MmaTensorOpAccumulatorTileIterator::InstructionShape` 读取 warp 乘加或累加迭代器的指令形状
+  - 核对公开指令形状与构造的指令 tile 一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_accumulator_policy.cu](mma_tensor_op_accumulator_policy.cu)
+
+- [ ] [MmaVoltaTensorOpAccumulatorTileIterator::InstructionShape · 读取 warp 乘加或累加迭代器的指令形状](mma_volta_accumulator_instruction_shape.cu)
+  - `MmaVoltaTensorOpAccumulatorTileIterator::InstructionShape` 读取 warp 乘加或累加迭代器的指令形状
+  - 核对公开指令形状与构造的指令 tile 一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_volta_accumulator_policy.cu](mma_volta_accumulator_policy.cu)
+
+- [ ] [MmaTensorOpFastF32 · 使用 TF32 TensorOp 实现 FP32 warp 运算](mma_tensor_op_fast_f32.cu)
+  - `MmaTensorOpFastF32` 使用 TF32 TensorOp 实现 FP32 warp 运算
+  - 核对 fast FP32 构建器的实际类型与显式 warp 类实例化一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [op_multiply_add_fast_f32.cu](../v2/op_multiply_add_fast_f32.cu)
+
+- [ ] [MmaTensorOpFastF32::InstructionShape · 读取 fast FP32 warp 的内部 TF32 指令分块](mma_tensor_op_fast_f32_instruction_shape.cu)
+  - `MmaTensorOpFastF32::InstructionShape` 读取 fast FP32 warp 的内部 TF32 指令分块
+  - 核对 FP32 输入使用 16×8×8 TF32 指令，公开类型与硬件运算一致。
+  - CUDA 目标架构 `sm_90a`
+  - 先修 [mma_tensor_op_fast_f32.cu](mma_tensor_op_fast_f32.cu)
