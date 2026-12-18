@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.cluster_rank",
   "learned": false,
-  "title": "block_rank_in_cluster · 读取当前块在集群内的编号",
+  "title": "block_rank_in_cluster - 读取当前块在集群内的编号",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

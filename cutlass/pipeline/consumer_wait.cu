@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.consumer_wait",
   "learned": false,
-  "title": "consumer_wait · 等待当前槽完成事务",
+  "title": "consumer_wait - 等待当前槽完成事务",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

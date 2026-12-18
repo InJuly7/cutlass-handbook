@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.default_copy",
   "learned": false,
-  "title": "DefaultCopy · 用默认复制策略处理动态步长",
+  "title": "DefaultCopy - 用默认复制策略处理动态步长",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "DefaultCopy": "选择对地址和动态步长没有额外向量对齐前提的自动复制策略."
   },
   "knowledge_points": [
-    "从步长 2 的视图复制到偏移一格、步长 2 的视图, 核对目标及空隙."
+    "从步长 2 的视图复制到偏移一格, 步长 2 的视图, 核对目标及空隙."
   ],
   "prerequisites": [
     "cute.algorithm.copy",

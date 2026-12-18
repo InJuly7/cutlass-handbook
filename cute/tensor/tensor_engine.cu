@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.tensor_engine",
   "learned": false,
-  "title": "Tensor::engine · 取回张量存储引擎",
+  "title": "Tensor::engine - 取回张量存储引擎",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "Tensor::engine": "返回张量内部引擎的引用；引擎负责持有或借用底层存储。"
+    "Tensor::engine": "返回张量内部引擎的引用; 引擎负责持有或借用底层存储."
   },
   "knowledge_points": [
-    "指针视图返回 ViewEngine<int*>&，自有张量返回 ArrayEngine<int,4>&，因此都能直接访问内部引擎。"
+    "指针视图返回 ViewEngine<int*>&, 自有张量返回 ArrayEngine<int,4>&, 因此都能直接访问内部引擎."
   ],
   "prerequisites": [
     "cute.tensor.view_engine",

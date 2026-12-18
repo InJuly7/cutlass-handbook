@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.d_registers",
   "learned": false,
-  "title": "DRegisters · 每个线程的 D 寄存器",
+  "title": "DRegisters - 每个线程的 D 寄存器",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",

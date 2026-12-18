@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.sm90_tma_store",
   "learned": false,
-  "title": "SM90_TMA_STORE · TMA 写出",
+  "title": "SM90_TMA_STORE - TMA 写出",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

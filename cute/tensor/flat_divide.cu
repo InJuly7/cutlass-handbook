@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.flat_divide",
   "learned": false,
-  "title": "flat_divide · 将块内轴和块号轴并列",
+  "title": "flat_divide - 将块内轴和块号轴并列",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "flat_divide": "将每个轴分为块内位置和块编号, 先列出所有块内轴, 再列出所有块号轴."
   },
   "knowledge_points": [
-    "4×6 按 2×3 分块得到 (2,3,2,2). 块号 (1,1) 内的 (1,2) 对应原坐标 (3,5)."
+    "4x6 按 2x3 分块得到 (2,3,2,2). 块号 (1,1) 内的 (1,2) 对应原坐标 (3,5)."
   ],
   "prerequisites": [
     "cute.tensor.make_identity_tensor",

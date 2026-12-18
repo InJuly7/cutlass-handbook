@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.attention_backward",
   "learned": false,
-  "title": "组合 · 从 log-sum-exp 重算概率并求注意力梯度",
+  "title": "组合 - 从 log-sum-exp 重算概率并求注意力梯度",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",
@@ -10,7 +10,7 @@
   "primitives": {},
   "knowledge_points": [
     "从 QK 和前向 log-sum-exp 重算 P. 从输出和 dO 的内积求行校正项, 再得到 softmax 对 QK 的梯度.",
-    "用 gemm 累加 dQ、dK、dV, 并以标量参考前向的中心差分逐项核对."
+    "用 gemm 累加 dQ, dK, dV, 并以标量参考前向的中心差分逐项核对."
   ],
   "prerequisites": [
     "cute.algorithm.online_attention",

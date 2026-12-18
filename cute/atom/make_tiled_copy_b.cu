@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.make_tiled_copy_b",
   "learned": false,
-  "title": "make_tiled_copy_B · 从 B 反推加载分工",
+  "title": "make_tiled_copy_B - 从 B 反推加载分工",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,9 +11,9 @@
     "make_tiled_copy_B": "按乘加右输入的线程和值布局建立复制计划. B 的第一个轴是 N."
   },
   "knowledge_points": [
-    "单个 warp 的 8×16 右输入对应 32 个线程. 每线程的复制目标与 B 片段同为 4 个值.",
+    "单个 warp 的 8x16 右输入对应 32 个线程. 每线程的复制目标与 B 片段同为 4 个值.",
     "N 的覆盖扩至 16 时, 每线程有 8 个 half, 恰好匹配一次 SM75_U32x4_LDSM_N 的目标宽度. 这里只核对布局, 不执行加载.",
-    "实际 lane 取得目标视图，通过该视图写入并验证设备端可访问。"
+    "实际 lane 取得目标视图, 通过该视图写入并验证设备端可访问."
   ],
   "prerequisites": [
     "cute.atom.partition_fragment_b",

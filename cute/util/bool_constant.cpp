@@ -2,7 +2,7 @@
 {
   "id": "cute.util.bool_constant",
   "learned": false,
-  "title": "bool_constant · 把布尔值保留在类型中",
+  "title": "bool_constant - 把布尔值保留在类型中",
   "standard": "c++17",
   "section": "cute/util",
   "kind": "host",

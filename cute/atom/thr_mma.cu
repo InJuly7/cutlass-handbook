@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.thr_mma",
   "learned": false,
-  "title": "cute::ThrMMA · 用具名类型表示 MMA 的线程切片",
+  "title": "cute::ThrMMA - 用具名类型表示 MMA 的线程切片",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cute::ThrMMA": "把 TiledMMA 与线程坐标绑定为一个对象，后续可用它划分操作数。"
+    "cute::ThrMMA": "把 TiledMMA 与线程坐标绑定为一个对象, 后续可用它划分操作数."
   },
   "knowledge_points": [
-    "两个 lane 的 ThrMMA 类型相同，但切出的输出坐标各自不同。"
+    "两个 lane 的 ThrMMA 类型相同, 但切出的输出坐标各自不同."
   ],
   "prerequisites": [
     "cute.atom.make_tiled_mma",

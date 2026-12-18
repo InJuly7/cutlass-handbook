@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.generic_barrier_wait_eq",
   "learned": false,
-  "title": "GenericBarrier::wait_eq · 等待全局计数等于指定编号",
+  "title": "GenericBarrier::wait_eq - 等待全局计数等于指定编号",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "GenericBarrier::wait_eq": "等待指定计数等于目标值，等待不改变计数。"
+    "GenericBarrier::wait_eq": "等待指定计数等于目标值, 等待不改变计数."
   },
   "knowledge_points": [
-    "两个 CTA 各用一个 warp。生产者写入并发布计数，消费者等待后核对，重复等待不会递减计数。"
+    "两个 CTA 各用一个 warp. 生产者写入并发布计数, 消费者等待后核对, 重复等待不会递减计数."
   ],
   "prerequisites": [
     "cutlass.pipeline.generic_barrier_arrive_inc"

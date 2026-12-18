@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.prefetch",
   "learned": false,
-  "title": "cute::prefetch · 用复制原子预取 TMA 源数据",
+  "title": "cute::prefetch - 用复制原子预取 TMA 源数据",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.cluster_barrier_test_wait",
   "learned": false,
-  "title": "ClusterBarrier::test_wait · 非阻塞查询屏障相位完成状态",
+  "title": "ClusterBarrier::test_wait - 非阻塞查询屏障相位完成状态",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "ClusterBarrier::test_wait": "非阻塞查询屏障相位完成状态"
   },
   "knowledge_points": [
-    "一次到达之前查询返回未完成，完成该相位后查询返回已完成。"
+    "一次到达之前查询返回未完成, 完成该相位后查询返回已完成."
   ],
   "prerequisites": [
     "cutlass.pipeline.cluster_barrier",

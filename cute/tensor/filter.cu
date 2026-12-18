@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.filter",
   "learned": false,
-  "title": "cute::filter · 消去广播和退化轴",
+  "title": "cute::filter - 消去广播和退化轴",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

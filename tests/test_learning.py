@@ -22,7 +22,7 @@ class Learning(unittest.TestCase):
     def test_roundtrip(self):
         for name, old, new in [
             ("cute/layout/README.md", "[ ]", "[x]"),
-            ("LEARNING.md", "(cute/layout/int.cpp) ⬜", "(cute/layout/int.cpp) ✅"),
+            ("LEARNING.md", "(cute/layout/int.cpp) [ ]", "(cute/layout/int.cpp) [x]"),
             ("cute/layout/int.cpp", "false", "true"),
         ]:
             page = self.root / name
@@ -31,18 +31,18 @@ class Learning(unittest.TestCase):
                 sync(self.root, "check")
             sync(self.root, "progress")
             sync(self.root, "check")
-            self.assertRegex((self.root / "LEARNING.md").read_text(), r"\(cute/layout/int.cpp\) ✅ \d{2}-\d{2} \d{2}:\d{2}")
+            self.assertRegex((self.root / "LEARNING.md").read_text(), r"\(cute/layout/int.cpp\) \[x\] \d{2}-\d{2} \d{2}:\d{2}")
             sync(self.root, "reset", ["cute.layout.int"])
-            self.assertIn("(cute/layout/int.cpp) ⬜", (self.root / "LEARNING.md").read_text())
+            self.assertIn("(cute/layout/int.cpp) [ ]", (self.root / "LEARNING.md").read_text())
 
     def test_timestamp_survives_missing_local_cache(self):
         tree = self.root / "LEARNING.md"
-        tree.write_text(tree.read_text().replace("(cute/layout/int.cpp) ⬜", "(cute/layout/int.cpp) ✅ 12-03 17:33"))
+        tree.write_text(tree.read_text().replace("(cute/layout/int.cpp) [ ]", "(cute/layout/int.cpp) \u2705 12-03 17:33"))
         sync(self.root, "progress")
         (self.root / "codex-output/learning/progress.json").unlink()
         sync(self.root, "check")
         sync(self.root, "progress")
-        self.assertIn("(cute/layout/int.cpp) ✅ 12-03 17:33", tree.read_text())
+        self.assertIn("(cute/layout/int.cpp) [x] 12-03 17:33", tree.read_text())
         sync(self.root, "reset", ["cute.layout.int"])
         self.assertNotIn("12-03 17:33", tree.read_text())
 
@@ -50,10 +50,10 @@ class Learning(unittest.TestCase):
         tree = self.root / "LEARNING.md"
         link = "(cute/tensor/tensor_subscript.cu)"
         self.assertIn("Tensor::operator&#91;&#93;", tree.read_text())
-        tree.write_text(tree.read_text().replace(link + " ⬜", link + " ✅ 12-03 17:33"))
+        tree.write_text(tree.read_text().replace(link + " [ ]", link + " [x] 12-03 17:33"))
         sync(self.root, "progress")
         sync(self.root, "check")
-        self.assertIn(link + " ✅ 12-03 17:33", tree.read_text())
+        self.assertIn(link + " [x] 12-03 17:33", tree.read_text())
 
     def test_learning_order_covers_all_prerequisites(self):
         stages = (self.root / "LEARNING_ORDER.md").read_text()
@@ -76,7 +76,7 @@ class Learning(unittest.TestCase):
         sizes = set()
         for project in projects:
             page = self.root / project["path"]
-            rows = re.findall(r"^- \[(\d+)\. [^\]]+\]\(([^)]+)\) (?:✅|⬜)", page.read_text(), re.M)
+            rows = re.findall(r"^- \[(\d+)\. [^\]]+\]\(([^)]+)\) \[[ x]\]", page.read_text(), re.M)
             expected = set(project["direct"]) | set(project["practice"])
             pending = list(expected)
             while pending:
@@ -104,18 +104,18 @@ class Learning(unittest.TestCase):
         containing = [page for page in pages if link in page.read_text()]
         self.assertGreaterEqual(len(containing), 2)
         page = containing[0]
-        page.write_text(page.read_text().replace(link + " ⬜", link + " ✅ 12-03 17:33"))
+        page.write_text(page.read_text().replace(link + " [ ]", link + " [x] 12-03 17:33"))
         with self.assertRaises(ValueError):
             sync(self.root, "check")
         sync(self.root, "progress")
-        self.assertIn("(cute/layout/int.cpp) ✅ 12-03 17:33", (self.root / "LEARNING.md").read_text())
+        self.assertIn("(cute/layout/int.cpp) [x] 12-03 17:33", (self.root / "LEARNING.md").read_text())
         for page in containing:
-            self.assertIn(link + " ✅ 12-03 17:33", page.read_text())
+            self.assertIn(link + " [x] 12-03 17:33", page.read_text())
         (self.root / "codex-output/learning/progress.json").unlink()
         sync(self.root, "check")
         sync(self.root, "reset", ["cute.layout.int"])
         for page in containing:
-            self.assertIn(link + " ⬜", page.read_text())
+            self.assertIn(link + " [ ]", page.read_text())
 
     def test_invalid_target(self):
         with self.assertRaises(ValueError):
@@ -153,7 +153,7 @@ class Learning(unittest.TestCase):
 
     def test_scenario_only_title_is_rejected(self):
         page = self.root / "cute/layout/cosize.cu"
-        page.write_text(page.read_text().replace("cosize · 偏移覆盖多少格", "padding"))
+        page.write_text(page.read_text().replace("cosize - 偏移覆盖多少格", "padding"))
         with self.assertRaises(ValueError):
             sync(self.root, "index")
 
@@ -221,9 +221,9 @@ class Learning(unittest.TestCase):
         self.assertIn("stride_type.cu", next(find(self.root, "Stride")))
 
     def test_continuation_requires_prior_lesson(self):
-        first = dict(id="first", title="sample · A", lesson="primitive",
+        first = dict(id="first", title="sample - A", lesson="primitive",
                      prerequisites=[], primitives={"sample": "A"})
-        second = dict(first, id="second", title="sample · B")
+        second = dict(first, id="second", title="sample - B")
         pair = [(first, "first.cpp", "sample();"), (second, "second.cpp", "sample();")]
         with self.assertRaises(ValueError):
             check_lessons(pair)
@@ -237,9 +237,9 @@ class Learning(unittest.TestCase):
         self.assertEqual(matches, list(find(self.root, "cute::SM90::GMMA::" + term)))
         self.assertIn("cute/arch/gmma_n8.cpp", matches[0])
 
-        first = dict(id="first", title="OpA · A", lesson="primitive",
+        first = dict(id="first", title="OpA - A", lesson="primitive",
                      prerequisites=[], primitives={"OpA": "family"}, variants=["OpB"])
-        second = dict(id="second", title="Other · B", lesson="primitive",
+        second = dict(id="second", title="Other - B", lesson="primitive",
                       prerequisites=["first"], primitives={"Other": "other"})
         pair = [(first, "first.cpp", "OpA();"), (second, "second.cpp", "OpB(); Other();")]
         check_lessons(pair)
@@ -248,7 +248,7 @@ class Learning(unittest.TestCase):
             check_lessons(pair)
 
     def test_warp_cooperation_requires_reason(self):
-        meta = dict(id="first", title="sample · A", lesson="primitive",
+        meta = dict(id="first", title="sample - A", lesson="primitive",
                     prerequisites=[], primitives={"sample": "A"})
         demo = [(meta, "first.cu", "sample<<<1, 64>>>();")]
         with self.assertRaisesRegex(ValueError, "warp"):

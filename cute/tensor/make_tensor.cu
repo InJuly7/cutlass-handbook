@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_tensor",
   "learned": false,
-  "title": "make_tensor · 视图、自有存储和别名",
+  "title": "make_tensor - 视图, 自有存储和别名",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -13,7 +13,7 @@
   "knowledge_points": [
     "指针加布局创建视图. 写 view(1,2) 会修改 data[5]. 显式给出类型可另建独立存储.",
     "同一个指针配两种布局, a(1,2) 和 b(2,1) 指向同一元素.",
-    "还可以直接传入指针、形状和步长. 行步长来自运行时整数, 列步长固定为 1."
+    "还可以直接传入指针, 形状和步长. 行步长来自运行时整数, 列步长固定为 1."
   ],
   "prerequisites": [
     "cute.layout.gen_row_major",

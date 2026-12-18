@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.array",
   "learned": false,
-  "title": "Array · 固定长度数组",
+  "title": "Array - 固定长度数组",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",

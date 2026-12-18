@@ -2,13 +2,13 @@
 {
   "id": "cute.gmma.ss_op_selector",
   "learned": false,
-  "title": "ss_op_selector · 根据静态块形状选择指令",
+  "title": "ss_op_selector - 根据静态块形状选择指令",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "ss_op_selector": "从输入类型、累加类型和目标形状推导共享内存到共享内存输入的 GMMA 操作类型."
+    "ss_op_selector": "从输入类型, 累加类型和目标形状推导共享内存到共享内存输入的 GMMA 操作类型."
   },
   "knowledge_points": [
     "固定 M=64 和 K=16, 将 N 从 64 改为 192. 编译期核对两次选择得到的指令类型."

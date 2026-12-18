@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.rs_op_selector",
   "learned": false,
-  "title": "rs_op_selector · 选择寄存器 A 与共享内存 B 的 GMMA",
+  "title": "rs_op_selector - 选择寄存器 A 与共享内存 B 的 GMMA",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "host",

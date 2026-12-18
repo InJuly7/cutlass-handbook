@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.consumer_try_wait",
   "learned": false,
-  "title": "consumer_try_wait · 取得槽位等待令牌",
+  "title": "consumer_try_wait - 取得槽位等待令牌",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

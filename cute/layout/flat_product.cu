@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.flat_product",
   "learned": false,
-  "title": "flat_product · 把块内模式与块间模式展开到同一层",
+  "title": "flat_product - 把块内模式与块间模式展开到同一层",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,8 +11,8 @@
     "flat_product": "把块内模式与块间模式展开到同一层"
   },
   "knowledge_points": [
-    "按两个轴复制 2×2 的块，验证结果有四个顶层模式，每个顶层模式分别表示块内或块间坐标。",
-    "按模式 tiler 的块内、块间坐标全部展开成四个顶层轴。 对块内 (1,3) 和块间 (2,1)，偏移为 5+3+20+30=58。"
+    "按两个轴复制 2x2 的块, 验证结果有四个顶层模式, 每个顶层模式分别表示块内或块间坐标.",
+    "按模式 tiler 的块内, 块间坐标全部展开成四个顶层轴. 对块内 (1,3) 和块间 (2,1), 偏移为 5+3+20+30=58."
   ],
   "prerequisites": [
     "cute.layout.shape",

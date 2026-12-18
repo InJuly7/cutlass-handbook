@@ -2,16 +2,16 @@
 {
   "id": "cutlass.layout.fast_divmod_mod",
   "learned": false,
-  "title": "FastDivmod::divmod · 返回商并写回余数",
+  "title": "FastDivmod::divmod - 返回商并写回余数",
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "FastDivmod::divmod": "以返回值传递商，引用参数接收余数。"
+    "FastDivmod::divmod": "以返回值传递商, 引用参数接收余数."
   },
   "knowledge_points": [
-    "warp 中每个线程用固定除数 5 计算其编号的商与余数。"
+    "warp 中每个线程用固定除数 5 计算其编号的商与余数."
   ],
   "prerequisites": [
     "cutlass.layout.fast_divmod"

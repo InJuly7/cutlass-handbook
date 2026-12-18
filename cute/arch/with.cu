@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.with",
   "learned": false,
-  "title": "with · 绑定加载完成屏障",
+  "title": "with - 绑定加载完成屏障",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "with": "把加载描述符和完成屏障绑定成可执行的加载对象."
   },
   "knowledge_points": [
-    "在真实共享内存屏障上绑定 TMA 加载计划，线程 0 提交一次 1024 字节加载；整个 warp 等待相位结束并核对数据。"
+    "在真实共享内存屏障上绑定 TMA 加载计划, 线程 0 提交一次 1024 字节加载; 整个 warp 等待相位结束并核对数据."
   ],
   "prerequisites": [
     "cute.arch.make_tma_copy",

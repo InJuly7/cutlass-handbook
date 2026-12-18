@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.warp_idx",
   "learned": false,
-  "title": "canonical_warp_idx_sync · 获得块内一致的 warp 编号",
+  "title": "canonical_warp_idx_sync - 获得块内一致的 warp 编号",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

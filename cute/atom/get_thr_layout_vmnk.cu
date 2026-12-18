@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.get_thr_layout_vmnk",
   "learned": false,
-  "title": "TiledMMA::get_thr_layout_vmnk · 读取 TiledMMA 的四轴线程布局",
+  "title": "TiledMMA::get_thr_layout_vmnk - 读取 TiledMMA 的四轴线程布局",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "TiledMMA::get_thr_layout_vmnk": "读取 TiledMMA 的四轴线程布局"
   },
   "knowledge_points": [
-    "检查单个 SM80 MMA atom 对应 V 轴 32 线程、M/N/K 三个复制轴各为 1。"
+    "检查单个 SM80 MMA atom 对应 V 轴 32 线程, M/N/K 三个复制轴各为 1."
   ],
   "prerequisites": [
     "cute.atom.mma_atom",

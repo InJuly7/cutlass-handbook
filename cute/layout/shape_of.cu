@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.shape_of",
   "learned": false,
-  "title": "cute::shape · 从布局取回形状",
+  "title": "cute::shape - 从布局取回形状",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

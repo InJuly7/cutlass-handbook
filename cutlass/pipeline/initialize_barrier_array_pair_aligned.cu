@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.initialize_barrier_array_pair_aligned",
   "learned": false,
-  "title": "initialize_barrier_array_pair_aligned · 批量初始化每个流水线槽的成对屏障",
+  "title": "initialize_barrier_array_pair_aligned - 批量初始化每个流水线槽的成对屏障",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "initialize_barrier_array_pair_aligned": "批量初始化每个流水线槽的成对屏障"
   },
   "knowledge_points": [
-    "两个槽位的 full/empty 屏障各需一次到达；单 warp 逐个完成事务后等待对应相位。"
+    "两个槽位的 full/empty 屏障各需一次到达; 单 warp 逐个完成事务后等待对应相位."
   ],
   "prerequisites": [
     "cutlass.pipeline.cluster_barrier",

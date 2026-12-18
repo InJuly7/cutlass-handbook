@@ -2,17 +2,17 @@
 {
   "id": "cute.atom.sm80_mma",
   "learned": false,
-  "title": "SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync指令家族",
+  "title": "SM80_16x8x16_F16F16F16F16_TN - warp 级 mma.sync指令家族",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "SM80_16x8x16_F16F16F16F16_TN": "warp 级 mma.sync，通过类型选择 tile 形状及输入和累加格式。"
+    "SM80_16x8x16_F16F16F16F16_TN": "warp 级 mma.sync, 通过类型选择 tile 形状及输入和累加格式."
   },
   "knowledge_points": [
-    "名称中的 16×8×16 对应 M,N,K. 本例只检查操作类型, 不执行设备指令.",
-    "指令类型的形状或数据格式变化属于同一指令家族。后续设备实验验证代表性用法。"
+    "名称中的 16x8x16 对应 M,N,K. 本例只检查操作类型, 不执行设备指令.",
+    "指令类型的形状或数据格式变化属于同一指令家族. 后续设备实验验证代表性用法."
   ],
   "prerequisites": [
     "cutlass.numeric.half_t"

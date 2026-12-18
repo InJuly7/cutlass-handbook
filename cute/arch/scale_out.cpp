@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.scale_out",
   "learned": false,
-  "title": "ScaleOut · 是否使用旧的累加值",
+  "title": "ScaleOut - 是否使用旧的累加值",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "host",

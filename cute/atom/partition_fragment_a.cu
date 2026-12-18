@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_fragment_a",
   "learned": false,
-  "title": "partition_fragment_A · 左输入的私有片段",
+  "title": "partition_fragment_A - 左输入的私有片段",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "partition_fragment_A": "为线程分配 A 的输入片段"
   },
   "knowledge_points": [
-    "一个 warp 分摊 16×16 个半精度输入, 单线程有 8 个元素.",
+    "一个 warp 分摊 16x16 个半精度输入, 单线程有 8 个元素.",
     "用 partition_A 访问原值, 用 partition_fragment_A 暂存. 修改片段不会改变原视图."
   ],
   "prerequisites": [

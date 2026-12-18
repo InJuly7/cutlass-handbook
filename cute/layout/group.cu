@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.group",
   "learned": false,
-  "title": "cute::group · 把相邻布局模式收进一个坐标",
+  "title": "cute::group - 把相邻布局模式收进一个坐标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

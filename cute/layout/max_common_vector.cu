@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.max_common_vector",
   "learned": false,
-  "title": "max_common_vector · 计算两个布局共同支持的连续向量长度",
+  "title": "max_common_vector - 计算两个布局共同支持的连续向量长度",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "max_common_vector": "计算两个布局共同支持的连续向量长度"
   },
   "knowledge_points": [
-    "同一个列优先布局可共同连续访问 4 个元素，改为另一布局沿第二轴连续后，只剩 1 个。"
+    "同一个列优先布局可共同连续访问 4 个元素, 改为另一布局沿第二轴连续后, 只剩 1 个."
   ],
   "prerequisites": [
     "cute.layout.shape",

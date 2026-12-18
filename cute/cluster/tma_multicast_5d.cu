@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.tma_multicast_5d",
   "learned": false,
-  "title": "SM90_TMA_LOAD_MULTICAST_5D · 向两个块多播 5 维张量的一块",
+  "title": "SM90_TMA_LOAD_MULTICAST_5D - 向两个块多播 5 维张量的一块",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

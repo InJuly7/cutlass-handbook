@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.get_thread_slice",
   "learned": false,
-  "title": "get_thread_slice · 按编号取得复制对象",
+  "title": "get_thread_slice - 按编号取得复制对象",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

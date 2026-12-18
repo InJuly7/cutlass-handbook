@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.identity_activation",
   "learned": false,
-  "title": "cutlass::epilogue::thread::Identity · 在尾处理传递数值而不应用激活",
+  "title": "cutlass::epilogue::thread::Identity - 在尾处理传递数值而不应用激活",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cutlass::epilogue::thread::Identity": "在尾处理传递数值而不应用激活"
   },
   "knowledge_points": [
-    "比较两个元素的输出和输入，包括负值。尾处理可以用同一套激活模板选择恒等操作。"
+    "比较两个元素的输出和输入, 包括负值. 尾处理可以用同一套激活模板选择恒等操作."
   ],
   "prerequisites": [
     "cutlass.numeric.array"

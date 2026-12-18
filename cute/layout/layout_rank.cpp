@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.layout_rank",
   "learned": false,
-  "title": "Layout::rank · 读取布局最外层轴数",
+  "title": "Layout::rank - 读取布局最外层轴数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
@@ -11,7 +11,7 @@
     "Layout::rank": "读取布局最外层轴数"
   },
   "knowledge_points": [
-    "普通二维布局与含嵌套轴的二维布局都具有 rank 2。"
+    "普通二维布局与含嵌套轴的二维布局都具有 rank 2."
   ],
   "prerequisites": [
     "cute.layout.layout",

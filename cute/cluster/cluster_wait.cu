@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.cluster_wait",
   "learned": false,
-  "title": "cluster_wait · 等到已到达的集群屏障完成",
+  "title": "cluster_wait - 等到已到达的集群屏障完成",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cluster_wait": "等待当前集群屏障到达阶段完成, 与同一轮的 arrive 配对."
   },
   "knowledge_points": [
-    "两个 CTA 中的所有线程先发出 CUDA cluster 到达指令，再调用 CuTe cluster_wait，等待同相位完成。CUDA 到达指令在这里直接使用。"
+    "两个 CTA 中的所有线程先发出 CUDA cluster 到达指令, 再调用 CuTe cluster_wait, 等待同相位完成. CUDA 到达指令在这里直接使用."
   ],
   "prerequisites": [
     "cute.cluster.cluster_sync",

@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.clear",
   "learned": false,
-  "title": "clear · 将所有位置清零",
+  "title": "clear - 将所有位置清零",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

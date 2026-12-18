@@ -2,13 +2,13 @@
 {
   "id": "cute.gmma.stsm",
   "learned": false,
-  "title": "SM90_U32x4_STSM_N · 非转置写入共享内存",
+  "title": "SM90_U32x4_STSM_N - 非转置写入共享内存",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SM90_U32x4_STSM_N": "一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字."
+    "SM90_U32x4_STSM_N": "一个 warp 每次存储 4 个 8x8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字."
   },
   "knowledge_points": [
     "同一逻辑元素从寄存器写入非转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."

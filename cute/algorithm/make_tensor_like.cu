@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.make_tensor_like",
   "learned": false,
-  "title": "make_tensor_like · 为带空位的视图创建紧凑副本",
+  "title": "make_tensor_like - 为带空位的视图创建紧凑副本",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

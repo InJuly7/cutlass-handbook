@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.major",
   "learned": false,
-  "title": "GMMA::Major · 选择输入连续方向",
+  "title": "GMMA::Major - 选择输入连续方向",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "host",

@@ -2,16 +2,16 @@
 {
   "id": "cute.arch.descriptor_iterator",
   "learned": false,
-  "title": "cute::SM90::GMMA::DescriptorIterator · 移动 Hopper GMMA 共享操作数描述符",
+  "title": "cute::SM90::GMMA::DescriptorIterator - 移动 Hopper GMMA 共享操作数描述符",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cute::SM90::GMMA::DescriptorIterator": "解引用得到硬件描述符。偏移沿其低 32 位表示递增。"
+    "cute::SM90::GMMA::DescriptorIterator": "解引用得到硬件描述符. 偏移沿其低 32 位表示递增."
   },
   "knowledge_points": [
-    "对同一个起点描述符做两次位置计算，核对地址单位为 16 字节且高位的步长字段保持一致。"
+    "对同一个起点描述符做两次位置计算, 核对地址单位为 16 字节且高位的步长字段保持一致."
   ],
   "prerequisites": [
     "cute.arch.gmma_descriptor",

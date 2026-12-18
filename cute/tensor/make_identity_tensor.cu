@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_identity_tensor",
   "learned": false,
-  "title": "make_identity_tensor · 用坐标追踪元素",
+  "title": "make_identity_tensor - 用坐标追踪元素",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

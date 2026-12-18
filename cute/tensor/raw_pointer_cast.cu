@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.raw_pointer_cast",
   "learned": false,
-  "title": "raw_pointer_cast · 从张量指针提取底层地址",
+  "title": "raw_pointer_cast - 从张量指针提取底层地址",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

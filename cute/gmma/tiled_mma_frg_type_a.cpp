@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.tiled_mma_frg_type_a",
   "learned": false,
-  "title": "TiledMMA::FrgTypeA · 检查 A 片段的存储形式",
+  "title": "TiledMMA::FrgTypeA - 检查 A 片段的存储形式",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "host",
@@ -11,7 +11,7 @@
     "TiledMMA::FrgTypeA": "读取由 MMA traits 决定的 A 片段类型"
   },
   "knowledge_points": [
-    "SS 的 A 是共享内存描述符，RS 的 A 保存寄存器元素。"
+    "SS 的 A 是共享内存描述符, RS 的 A 保存寄存器元素."
   ],
   "prerequisites": [
     "cute.atom.tiled_mma",

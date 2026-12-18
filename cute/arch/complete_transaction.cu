@@ -2,17 +2,17 @@
 {
   "id": "cute.arch.complete_transaction",
   "learned": false,
-  "title": "complete_transaction · 扣减屏障等待的事务字节数",
+  "title": "complete_transaction - 扣减屏障等待的事务字节数",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "cuda_arch": "sm_90a",
   "lesson": "primitive",
   "primitives": {
-    "complete_transaction": "在模拟异步传输完成时显式扣减 ClusterTransactionBarrier 的待完成字节数；事务结束和到达计数共同推进相位。"
+    "complete_transaction": "在模拟异步传输完成时显式扣减 ClusterTransactionBarrier 的待完成字节数; 事务结束和到达计数共同推进相位."
   },
   "knowledge_points": [
-    "一个 warp 协作，lane 0 先填充一个共享值，再分两次完成 8 字节，所有 lane 等待后检查该值。"
+    "一个 warp 协作, lane 0 先填充一个共享值, 再分两次完成 8 字节, 所有 lane 等待后检查该值."
   ],
   "prerequisites": [
     "cute.arch.transaction_barrier",

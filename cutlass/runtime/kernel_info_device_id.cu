@@ -2,16 +2,16 @@
 {
   "id": "cutlass.runtime.kernel_info_device_id",
   "learned": false,
-  "title": "KernelHardwareInfo::device_id · 记录 GPU 的设备编号",
+  "title": "KernelHardwareInfo::device_id - 记录 GPU 的设备编号",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "KernelHardwareInfo::device_id": "记录 GPU 的设备编号。"
+    "KernelHardwareInfo::device_id": "记录 GPU 的设备编号."
   },
   "knowledge_points": [
-    "记录 GPU 的设备编号，对照 CUDA runtime 的结果。"
+    "记录 GPU 的设备编号, 对照 CUDA runtime 的结果."
   ],
   "prerequisites": [
     "cutlass.runtime.kernel_info"

@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_smem_ptr",
   "learned": false,
-  "title": "make_smem_ptr · 共享内存指针标签",
+  "title": "make_smem_ptr - 共享内存指针标签",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "make_smem_ptr": "标记共享内存指针"
   },
   "knowledge_points": [
-    "每个线程包装共享内存地址并写入，warp 同步后读取相邻线程的数据。包装只改变指针类型。"
+    "每个线程包装共享内存地址并写入, warp 同步后读取相邻线程的数据. 包装只改变指针类型."
   ],
   "prerequisites": []
 }

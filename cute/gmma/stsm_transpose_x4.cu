@@ -2,13 +2,13 @@
 {
   "id": "cute.gmma.stsm_transpose_x4",
   "learned": false,
-  "title": "SM90_U16x8_STSM_T · 转置写入共享内存",
+  "title": "SM90_U16x8_STSM_T - 转置写入共享内存",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SM90_U16x8_STSM_T": "一个 warp 每次存储 4 个 8×8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字."
+    "SM90_U16x8_STSM_T": "一个 warp 每次存储 4 个 8x8 的 16 位矩阵. 每线程提供 4 个打包的 32 位源字."
   },
   "knowledge_points": [
     "同一逻辑元素从寄存器写入转置布局的共享视图. 按物理偏移核对每个值, 同时验证源字数量."

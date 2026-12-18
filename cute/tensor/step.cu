@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.step",
   "learned": false,
-  "title": "Step · 分块时忽略一个轴",
+  "title": "Step - 分块时忽略一个轴",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

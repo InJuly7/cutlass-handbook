@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.numeric_array_converter",
   "learned": false,
-  "title": "NumericArrayConverter · 批量转换元素类型",
+  "title": "NumericArrayConverter - 批量转换元素类型",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",

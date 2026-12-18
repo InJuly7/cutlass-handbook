@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.tma_roundtrip",
   "learned": false,
-  "title": "组合 · 一个 warp 协同完成 TMA 往返复制",
+  "title": "组合 - 一个 warp 协同完成 TMA 往返复制",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

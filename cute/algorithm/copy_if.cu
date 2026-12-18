@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.copy_if",
   "learned": false,
-  "title": "copy_if · 逐元素控制写入",
+  "title": "copy_if - 逐元素控制写入",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",
@@ -12,7 +12,7 @@
   },
   "knowledge_points": [
     "目标初值为 -1. 中间的谓词为假, 对应位置仍是 -1, 不会自动补零.",
-    "从全局内存复制到共享内存时，每个 lane 负责两个值，掩码控制第二项是否复制。"
+    "从全局内存复制到共享内存时, 每个 lane 负责两个值, 掩码控制第二项是否复制."
   ],
   "prerequisites": [
     "cute.algorithm.copy",

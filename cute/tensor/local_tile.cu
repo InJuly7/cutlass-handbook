@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.local_tile",
   "learned": false,
-  "title": "local_tile · 按块坐标选取元素",
+  "title": "local_tile - 按块坐标选取元素",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "local_tile": "按块形状和块坐标取局部视图, 未固定的块坐标成为保留轴"
   },
   "knowledge_points": [
-    "对 4×8 的坐标张量取 2×4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).",
+    "对 4x8 的坐标张量取 2x4 的块, 行块固定为 1. 两个列块交界处的原坐标分别为 (2,3) 和 (2,4).",
     "两个块坐标都指定时, 结果仅保留块内的两个轴. 块号 (1,1) 的左上角是 (2,4)."
   ],
   "prerequisites": [

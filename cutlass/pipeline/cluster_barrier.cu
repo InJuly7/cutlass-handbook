@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.cluster_barrier",
   "learned": false,
-  "title": "组合 · 按到达数完成连续两个屏障相位",
+  "title": "组合 - 按到达数完成连续两个屏障相位",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

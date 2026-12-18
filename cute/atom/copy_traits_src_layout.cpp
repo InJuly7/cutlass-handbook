@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.copy_traits_src_layout",
   "learned": false,
-  "title": "Copy_Traits::SrcLayout · 32 位 int 的源布局中每线程负责 32 个 bit",
+  "title": "Copy_Traits::SrcLayout - 32 位 int 的源布局中每线程负责 32 个 bit",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "Copy_Traits::SrcLayout": "32 位 int 的源布局中每线程负责 32 个 bit。"
+    "Copy_Traits::SrcLayout": "32 位 int 的源布局中每线程负责 32 个 bit."
   },
   "knowledge_points": [
-    "32 位 int 的源布局中每线程负责 32 个 bit。"
+    "32 位 int 的源布局中每线程负责 32 个 bit."
   ],
   "prerequisites": [
     "cute.atom.copy_traits"

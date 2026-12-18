@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.mma_atom_thr_id",
   "learned": false,
-  "title": "MMA_Atom::ThrID · 读取参与线程的布局",
+  "title": "MMA_Atom::ThrID - 读取参与线程的布局",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "MMA_Atom::ThrID": "描述一个乘加原子中参与线程的编号映射。"
+    "MMA_Atom::ThrID": "描述一个乘加原子中参与线程的编号映射."
   },
   "knowledge_points": [
-    "mma.sync 的线程布局包含 32 个位置。"
+    "mma.sync 的线程布局包含 32 个位置."
   ],
   "prerequisites": [
     "cute.atom.mma_atom",

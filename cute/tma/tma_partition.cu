@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.tma_partition",
   "learned": false,
-  "title": "tma_partition · 配对全局坐标和共享内存",
+  "title": "tma_partition - 配对全局坐标和共享内存",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

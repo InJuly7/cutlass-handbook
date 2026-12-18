@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.take",
   "learned": false,
-  "title": "take · 截取连续的轴",
+  "title": "take - 截取连续的轴",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

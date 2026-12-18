@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.sm90_cluster_shape_to_tma_atom",
   "learned": false,
-  "title": "sm90_cluster_shape_to_tma_atom · 从单轴 CTA 集群大小选择 TMA 加载类型",
+  "title": "sm90_cluster_shape_to_tma_atom - 从单轴 CTA 集群大小选择 TMA 加载类型",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "host",
@@ -11,7 +11,7 @@
     "sm90_cluster_shape_to_tma_atom": "从单轴 CTA 集群大小选择 TMA 加载类型"
   },
   "knowledge_points": [
-    "静态集群轴为 1 时选择普通加载，轴为 2 时选择 multicast。"
+    "静态集群轴为 1 时选择普通加载, 轴为 2 时选择 multicast."
   ],
   "prerequisites": [
     "cute.arch.sm90_tma_load",

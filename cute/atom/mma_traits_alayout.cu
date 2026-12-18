@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.mma_traits_alayout",
   "learned": false,
-  "title": "MMA_Traits::ALayout · 线程与A元素的映射",
+  "title": "MMA_Traits::ALayout - 线程与A元素的映射",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "MMA_Traits::ALayout": "将逻辑线程编号与线程内 A 元素编号映射到 A 的 (M,K) 线性坐标。"
+    "MMA_Traits::ALayout": "将逻辑线程编号与线程内 A 元素编号映射到 A 的 (M,K) 线性坐标."
   },
   "knowledge_points": [
-    "32 个线程每线程 8 项，总计 256 个元素；每个线程与值编号组合都映射到合法偏移。"
+    "32 个线程每线程 8 项, 总计 256 个元素; 每个线程与值编号组合都映射到合法偏移."
   ],
   "prerequisites": [
     "cute.atom.mma_traits",

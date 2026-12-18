@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.pipeline_async",
   "learned": false,
-  "title": "PipelineAsync · 用两组屏障管理普通共享内存槽",
+  "title": "PipelineAsync - 用两组屏障管理普通共享内存槽",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

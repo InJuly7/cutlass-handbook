@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.gen_col_major",
   "learned": false,
-  "title": "GenColMajor · 列主序",
+  "title": "GenColMajor - 列主序",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "GenColMajor": "为形状生成首轴连续的紧凑步长"
   },
   "knowledge_points": [
-    "3×4 的步长是 (1,3), 坐标 (1,2) 落在偏移 7."
+    "3x4 的步长是 (1,3), 坐标 (1,2) 落在偏移 7."
   ],
   "prerequisites": [
     "cute.layout.stride"

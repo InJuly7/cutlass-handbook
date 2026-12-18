@@ -2,16 +2,16 @@
 {
   "id": "cute.gmma.fma",
   "learned": false,
-  "title": "fma · 直接提交 WGMMA 寄存器乘加",
+  "title": "fma - 直接提交 WGMMA 寄存器乘加",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "fma": "直接使用两端操作数与累加寄存器调用矩阵乘加指令。"
+    "fma": "直接使用两端操作数与累加寄存器调用矩阵乘加指令."
   },
   "knowledge_points": [
-    "从 shared operand fragment 取得两个描述符，直接传给四个独立的累加寄存器引用。ScaleOut::Zero 写出第一次 K=32 乘加, ScaleOut::One 叠加第二次。"
+    "从 shared operand fragment 取得两个描述符, 直接传给四个独立的累加寄存器引用. ScaleOut::Zero 写出第一次 K=32 乘加, ScaleOut::One 叠加第二次."
   ],
   "prerequisites": [
     "cute.gmma.shared_operands",
@@ -20,7 +20,7 @@
     "cute.arch.gmma_descriptor",
     "cute.arch.float_e4m3"
   ],
-  "warp_reason": "Hopper WGMMA 由完整的 128 线程 warpgroup 共同发出。"
+  "warp_reason": "Hopper WGMMA 由完整的 128 线程 warpgroup 共同发出."
 }
 */
 #include <cassert>

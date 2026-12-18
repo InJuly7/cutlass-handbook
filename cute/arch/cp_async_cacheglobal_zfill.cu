@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cp_async_cacheglobal_zfill",
   "learned": false,
-  "title": "SM80_CP_ASYNC_CACHEGLOBAL_ZFILL · 在无效载入位置补零",
+  "title": "SM80_CP_ASYNC_CACHEGLOBAL_ZFILL - 在无效载入位置补零",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

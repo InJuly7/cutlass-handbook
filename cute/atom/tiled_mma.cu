@@ -2,13 +2,13 @@
 {
   "id": "cute.atom.tiled_mma",
   "learned": false,
-  "title": "TiledMMA · 从返回值推导乘加计划类型",
+  "title": "TiledMMA - 从返回值推导乘加计划类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "TiledMMA": "把乘加原子、线程布局和各轴的排布描述组合成计划类型. make_tiled_mma 返回这个类型的对象."
+    "TiledMMA": "把乘加原子, 线程布局和各轴的排布描述组合成计划类型. make_tiled_mma 返回这个类型的对象."
   },
   "knowledge_points": [
     "显式指定三个模板参数得到的类型与 decltype(make_tiled_mma(...)) 相同.",

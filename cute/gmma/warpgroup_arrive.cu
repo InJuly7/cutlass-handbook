@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.warpgroup_arrive",
   "learned": false,
-  "title": "warpgroup_arrive · 为异步矩阵乘建立寄存器顺序",
+  "title": "warpgroup_arrive - 为异步矩阵乘建立寄存器顺序",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",

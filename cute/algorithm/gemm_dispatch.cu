@@ -2,19 +2,19 @@
 {
   "id": "cute.algorithm.gemm_dispatch",
   "learned": false,
-  "title": "gemm · 由输入与输出的秩选择乘加形式",
+  "title": "gemm - 由输入与输出的秩选择乘加形式",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "gemm": "根据 A、B、C 的秩选择线程本地乘加形式。"
+    "gemm": "根据 A, B, C 的秩选择线程本地乘加形式."
   },
   "knowledge_points": [
-    "(V)×(V)→(V)：默认标量乘加在 V=1 的片段上累加。",
-    "(M)×(N)→(M,N)：外积将 A、B 的每对元素相乘并累加。",
-    "(V,M)×(V,N)→(V,M,N)：显式保留每线程的值轴 V。",
-    "(V,M,K)×(V,N,K)→(V,M,N)：保留值轴并沿 K 累加，默认标量原子要求 V=1。"
+    "(V) x (V) -> (V): 默认标量乘加在 V=1 的片段上累加.",
+    "(M) x (N) -> (M,N): 外积将 A, B 的每对元素相乘并累加.",
+    "(V,M) x (V,N) -> (V,M,N): 显式保留每线程的值轴 V.",
+    "(V,M,K) x (V,N,K) -> (V,M,N): 保留值轴并沿 K 累加, 默认标量原子要求 V=1."
   ],
   "prerequisites": [
     "cute.algorithm.gemm"

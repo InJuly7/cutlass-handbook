@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.producer_tail",
   "learned": false,
-  "title": "producer_tail · 退出前等所有槽释放",
+  "title": "producer_tail - 退出前等所有槽释放",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

@@ -1,8 +1,8 @@
 [
   {
     "path": "learning/LEARNING_FLASH_ATTN3.md",
-    "title": "FlashAttention-3 · Hopper",
-    "summary": "SM90 前向、反向、Paged KV、SplitKV 与共享的调度和尾处理。",
+    "title": "FlashAttention-3 - Hopper",
+    "summary": "SM90 前向, 反向, Paged KV, SplitKV 与共享的调度和尾处理.",
     "direct": [
       "cute.layout.int",
       "cute.layout.min",
@@ -243,8 +243,8 @@
   },
   {
     "path": "learning/LEARNING_FLASHMLA.md",
-    "title": "FlashMLA · Hopper",
-    "summary": "SM90 dense decode、sparse decode、sparse prefill 与 SplitKV 合并。",
+    "title": "FlashMLA - Hopper",
+    "summary": "SM90 dense decode, sparse decode, sparse prefill 与 SplitKV 合并.",
     "direct": [
       "cute.layout.int",
       "cute.layout.min",
@@ -375,8 +375,8 @@
   },
   {
     "path": "learning/LEARNING_DEEPGEMM.md",
-    "title": "DeepGEMM · Hopper",
-    "summary": "普通和分组 FP8/BF16 GEMM、MQA logits、TF32 预归一化及通用 JIT 入口。",
+    "title": "DeepGEMM - Hopper",
+    "summary": "普通和分组 FP8/BF16 GEMM, MQA logits, TF32 预归一化及通用 JIT 入口.",
     "direct": [
       "cute.layout.int",
       "cute.layout.min",
@@ -450,8 +450,8 @@
   },
   {
     "path": "learning/LEARNING_MEGAMOE_NV_DEV.md",
-    "title": "MegaMoE · nv_dev Hopper",
-    "summary": "Hopper FP8 MegaMoE，覆盖 dispatch、L1/L2 计算、调度器及共享辅助代码。",
+    "title": "MegaMoE - nv_dev Hopper",
+    "summary": "Hopper FP8 MegaMoE, 覆盖 dispatch, L1/L2 计算, 调度器及共享辅助代码.",
     "direct": [
       "cute.layout.min",
       "cute.layout.max",
@@ -512,8 +512,8 @@
   },
   {
     "path": "learning/LEARNING_MEGAMOE_PR323.md",
-    "title": "MegaMoE · PR #323 Hopper",
-    "summary": "Hopper FP8 与 FP8×FP4 MegaMoE，包含软件反量化和预 dispatch 实现。",
+    "title": "MegaMoE - PR #323 Hopper",
+    "summary": "Hopper FP8 与 FP8xFP4 MegaMoE, 包含软件反量化和预 dispatch 实现.",
     "direct": [
       "cute.layout.min",
       "cute.layout.max",
@@ -572,8 +572,8 @@
   },
   {
     "path": "learning/LEARNING_MEGAMOE_VLLM.md",
-    "title": "MegaMoE · vLLM Hopper",
-    "summary": "Hopper FP8×FP4 MegaMoE，包含推理调度、FP4 到 FP8 转换及 CTA/warpgroup 协作。",
+    "title": "MegaMoE - vLLM Hopper",
+    "summary": "Hopper FP8xFP4 MegaMoE, 包含推理调度, FP4 到 FP8 转换及 CTA/warpgroup 协作.",
     "direct": [
       "cute.layout.int",
       "cute.layout.min",

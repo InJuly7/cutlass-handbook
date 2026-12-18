@@ -2,7 +2,7 @@
 {
   "id": "cutlass.runtime.launch_dependent_grids",
   "learned": false,
-  "title": "launch_dependent_grids · 在生产者内发出依赖启动信号",
+  "title": "launch_dependent_grids - 在生产者内发出依赖启动信号",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",

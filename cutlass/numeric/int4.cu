@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.int4",
   "learned": false,
-  "title": "int4b_t · 用 4 位表示量化权重",
+  "title": "int4b_t - 用 4 位表示量化权重",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",

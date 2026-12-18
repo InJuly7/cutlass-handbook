@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.thr_copy",
   "learned": false,
-  "title": "ThrCopy · 显式表达复制计划中某个线程的视图",
+  "title": "ThrCopy - 显式表达复制计划中某个线程的视图",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

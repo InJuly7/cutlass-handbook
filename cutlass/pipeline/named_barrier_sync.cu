@@ -2,17 +2,17 @@
 {
   "id": "cutlass.pipeline.named_barrier_sync",
   "learned": false,
-  "title": "NamedBarrier::sync · 在指定编号屏障同步",
+  "title": "NamedBarrier::sync - 在指定编号屏障同步",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "NamedBarrier::sync": "让指定数量的线程在同一编号的命名屏障汇合。"
+    "NamedBarrier::sync": "让指定数量的线程在同一编号的命名屏障汇合."
   },
   "knowledge_points": [
     "32 个线程各写一格, 同步后读取相邻线程写入的值.",
-    "重载可接收 ReservedNamedBarriers 枚举值，使用库保留的屏障编号；第二次同步后读取另一个 lane 发布的值。"
+    "重载可接收 ReservedNamedBarriers 枚举值, 使用库保留的屏障编号; 第二次同步后读取另一个 lane 发布的值."
   ],
   "prerequisites": [
     "cutlass.pipeline.named_barrier",

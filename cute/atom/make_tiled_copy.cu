@@ -2,18 +2,18 @@
 {
   "id": "cute.atom.make_tiled_copy",
   "learned": false,
-  "title": "make_tiled_copy · 把线程布局和值布局组合为复制计划",
+  "title": "make_tiled_copy - 把线程布局和值布局组合为复制计划",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "make_tiled_copy": "组合复制原子、线程布局和值布局"
+    "make_tiled_copy": "组合复制原子, 线程布局和值布局"
   },
   "knowledge_points": [
     "4 个线程各负责 2 个值. size(plan) 得到线程数 4, 不会发起搬运.",
     "用二维线程布局 (8,4) 配合值布局 (1,8). 每个线程沿第二轴取 8 个连续 half, 总线程数仍为 32.",
-    "在设备端验证完整 32 线程复制计划与实际线程块宽度相同。"
+    "在设备端验证完整 32 线程复制计划与实际线程块宽度相同."
   ],
   "prerequisites": [
     "cute.atom.copy_atom",

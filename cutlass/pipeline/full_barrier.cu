@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.full_barrier",
   "learned": false,
-  "title": "FullBarrier · 识别流水线满槽屏障",
+  "title": "FullBarrier - 识别流水线满槽屏障",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

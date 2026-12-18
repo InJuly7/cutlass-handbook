@@ -2,7 +2,7 @@
 {
   "id": "cutlass.layout.fast_divmod_div",
   "learned": false,
-  "title": "FastDivmod::div · 用预计算除数求商",
+  "title": "FastDivmod::div - 用预计算除数求商",
   "standard": "c++17",
   "section": "cutlass/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "FastDivmod::div": "用预计算除数求商"
   },
   "knowledge_points": [
-    "固定除数 5，13 的商为 2。"
+    "固定除数 5, 13 的商为 2."
   ],
   "prerequisites": [
     "cutlass.layout.fast_divmod"

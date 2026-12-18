@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.tma_num_consumers",
   "learned": false,
-  "title": "PipelineTmaAsync::Params::num_consumers · 指定消费端参加释放屏障的线程数",
+  "title": "PipelineTmaAsync::Params::num_consumers - 指定消费端参加释放屏障的线程数",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineTmaAsync::Params::num_consumers": "指定消费端参加释放屏障的线程数。"
+    "PipelineTmaAsync::Params::num_consumers": "指定消费端参加释放屏障的线程数."
   },
   "knowledge_points": [
-    "指定消费端参加释放屏障的线程数。"
+    "指定消费端参加释放屏障的线程数."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_tma_async"

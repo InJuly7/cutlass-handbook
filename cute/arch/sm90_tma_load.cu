@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.sm90_tma_load",
   "learned": false,
-  "title": "SM90_TMA_LOAD · TMA 读入",
+  "title": "SM90_TMA_LOAD - TMA 读入",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

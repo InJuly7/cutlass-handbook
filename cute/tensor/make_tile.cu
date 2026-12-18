@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_tile",
   "learned": false,
-  "title": "make_tile · 组合各轴分块描述",
+  "title": "make_tile - 组合各轴分块描述",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.swap",
   "learned": false,
-  "title": "cutlass::swap · 交换两个标量值",
+  "title": "cutlass::swap - 交换两个标量值",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cutlass::swap": "交换两个标量值"
   },
   "knowledge_points": [
-    "两个值经交换后各自等于对方的初值。"
+    "两个值经交换后各自等于对方的初值."
   ],
   "prerequisites": []
 }

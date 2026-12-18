@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.float_ue8m0_t",
   "learned": false,
-  "title": "float_ue8m0_t · 用八位指数表示正的缩放因子",
+  "title": "float_ue8m0_t - 用八位指数表示正的缩放因子",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "float_ue8m0_t": "UE8M0 没有符号位和尾数位, 精确表示二的幂, 适用于块缩放因子."
   },
   "knowledge_points": [
-    "检查 1/2、1 和 8 的往返转换及逻辑存储位宽."
+    "检查 1/2, 1 和 8 的往返转换及逻辑存储位宽."
   ],
   "prerequisites": [
     "cutlass.numeric.sizeof_bits"

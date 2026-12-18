@@ -2,16 +2,16 @@
 {
   "id": "cute.arch.cluster_barrier_type",
   "learned": false,
-  "title": "ClusterBarrier · 共享内存中的屏障对象",
+  "title": "ClusterBarrier - 共享内存中的屏障对象",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ClusterBarrier": "Hopper mbarrier 的 CUTLASS 封装。屏障存储须位于共享内存，通过初始化方法设置。"
+    "ClusterBarrier": "Hopper mbarrier 的 CUTLASS 封装. 屏障存储须位于共享内存, 通过初始化方法设置."
   },
   "knowledge_points": [
-    "完整对象不能直接默认构造，底层占一个 uint64_t。"
+    "完整对象不能直接默认构造, 底层占一个 uint64_t."
   ],
   "prerequisites": []
 }

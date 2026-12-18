@@ -2,16 +2,16 @@
 {
   "id": "cute.arch.cluster_barrier_init",
   "learned": false,
-  "title": "ClusterBarrier::init · 初始化到达计数",
+  "title": "ClusterBarrier::init - 初始化到达计数",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ClusterBarrier::init": "在共享内存初始化屏障，并指定每轮预期的到达次数。"
+    "ClusterBarrier::init": "在共享内存初始化屏障, 并指定每轮预期的到达次数."
   },
   "knowledge_points": [
-    "线程 0 初始化一个期待 32 次到达的屏障，发布初始化供其他线程使用。"
+    "线程 0 初始化一个期待 32 次到达的屏障, 发布初始化供其他线程使用."
   ],
   "prerequisites": [
     "cute.arch.cluster_barrier_type",

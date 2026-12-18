@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.flatten",
   "learned": false,
-  "title": "flatten · 展开层次形状和布局",
+  "title": "flatten - 展开层次形状和布局",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.stride",
   "learned": false,
-  "title": "stride · 读取某一轴的步长",
+  "title": "stride - 读取某一轴的步长",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

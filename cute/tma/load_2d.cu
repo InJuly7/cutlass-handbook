@@ -2,13 +2,13 @@
 {
   "id": "cute.tma.load_2d",
   "learned": false,
-  "title": "SM90_TMA_LOAD_2D · 从 2 维描述符读取一块",
+  "title": "SM90_TMA_LOAD_2D - 从 2 维描述符读取一块",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SM90_TMA_LOAD_2D": "用原始描述符、完成屏障、共享内存地址和各轴坐标发起拷贝."
+    "SM90_TMA_LOAD_2D": "用原始描述符, 完成屏障, 共享内存地址和各轴坐标发起拷贝."
   },
   "knowledge_points": [
     "从坐标 (0, 2) 读取连续 16 个 float. 完成屏障翻转 phase 后, 逐项核对源位置和值."

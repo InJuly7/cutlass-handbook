@@ -2,16 +2,16 @@
 {
   "id": "cute.tensor.tensor_shape",
   "learned": false,
-  "title": "Tensor::shape · 返回视图的各轴形状",
+  "title": "Tensor::shape - 返回视图的各轴形状",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "Tensor::shape": "返回视图的各轴形状。"
+    "Tensor::shape": "返回视图的各轴形状."
   },
   "knowledge_points": [
-    "同一个带 padding 的视图，成员返回逻辑形状。"
+    "同一个带 padding 的视图, 成员返回逻辑形状."
   ],
   "prerequisites": [
     "cute.tensor.tensor_layout",

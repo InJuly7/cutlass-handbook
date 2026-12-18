@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.iter_adaptor_get",
   "learned": false,
-  "title": "iter_adaptor::get · 逐层取得被包装的指针",
+  "title": "iter_adaptor::get - 逐层取得被包装的指针",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "iter_adaptor::get": "返回指针适配器内部保存的指针或下一层适配器"
   },
   "knowledge_points": [
-    "普通共享指针的一次 get 返回原始地址；带 swizzle 的共享指针需要逐层解包，最终地址和原始缓冲区一致。"
+    "普通共享指针的一次 get 返回原始地址; 带 swizzle 的共享指针需要逐层解包, 最终地址和原始缓冲区一致."
   ],
   "prerequisites": [
     "cute.tensor.make_smem_ptr",

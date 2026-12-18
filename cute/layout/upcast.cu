@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.upcast",
   "learned": false,
-  "title": "upcast · 把布局转换为宽元素单位",
+  "title": "upcast - 把布局转换为宽元素单位",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

@@ -2,17 +2,17 @@
 {
   "id": "cute.util.thread0",
   "learned": false,
-  "title": "thread0 · 只让整个网格的首线程执行",
+  "title": "thread0 - 只让整个网格的首线程执行",
   "standard": "c++17",
   "section": "cute/util",
   "kind": "cuda",
   "cuda_arch": "sm_90a",
   "lesson": "primitive",
   "primitives": {
-    "thread0": "在设备端只选中第一个 block 的第一个线程。"
+    "thread0": "在设备端只选中第一个 block 的第一个线程."
   },
   "knowledge_points": [
-    "两个 block 各启动一个 warp，只允许索引 0 的线程写 1。"
+    "两个 block 各启动一个 warp, 只允许索引 0 的线程写 1."
   ],
   "prerequisites": []
 }

@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.make_fragment_like",
   "learned": false,
-  "title": "make_fragment_like · 创建独立片段",
+  "title": "make_fragment_like - 创建独立片段",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.store_5d",
   "learned": false,
-  "title": "SM90_TMA_STORE_5D · 向五维全局张量写回",
+  "title": "SM90_TMA_STORE_5D - 向五维全局张量写回",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "SM90_TMA_STORE_5D": "向五维全局张量写回"
   },
   "knowledge_points": [
-    "通过带填充的轴步长保留五维坐标。从 (0, 1, 1, 1, 1) 写入 16 个 float，检查其余元素保持初值。"
+    "通过带填充的轴步长保留五维坐标. 从 (0, 1, 1, 1, 1) 写入 16 个 float, 检查其余元素保持初值."
   ],
   "prerequisites": [
     "cute.tma.store_3d",

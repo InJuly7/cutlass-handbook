@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.make_index_sequence",
   "learned": false,
-  "title": "cute::make_index_sequence · 生成从零到上界之前的编译期下标",
+  "title": "cute::make_index_sequence - 生成从零到上界之前的编译期下标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
@@ -11,7 +11,7 @@
     "cute::make_index_sequence": "生成从零到上界之前的编译期下标"
   },
   "knowledge_points": [
-    "对 N=4 验证类型包含 0、1、2、3，供模板参数包展开使用。"
+    "对 N=4 验证类型包含 0, 1, 2, 3, 供模板参数包展开使用."
   ],
   "prerequisites": [
     "cute.layout.index_sequence"

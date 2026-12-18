@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.transaction_barrier_value_type",
   "learned": false,
-  "title": "ClusterTransactionBarrier::ValueType · 读取共享内存屏障的存储类型",
+  "title": "ClusterTransactionBarrier::ValueType - 读取共享内存屏障的存储类型",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "host",
@@ -11,7 +11,7 @@
     "ClusterTransactionBarrier::ValueType": "读取共享内存屏障的存储类型"
   },
   "knowledge_points": [
-    "事务屏障的 ValueType 为 64 位无符号整数，可用原始共享内存保存屏障。"
+    "事务屏障的 ValueType 为 64 位无符号整数, 可用原始共享内存保存屏障."
   ],
   "prerequisites": [
     "cute.arch.transaction_barrier"

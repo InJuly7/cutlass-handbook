@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.make_gmem_ptr",
   "learned": false,
-  "title": "make_gmem_ptr · 全局内存指针标签",
+  "title": "make_gmem_ptr - 全局内存指针标签",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "make_gmem_ptr": "标记全局内存指针"
   },
   "knowledge_points": [
-    "每个线程包装全局内存中的一个地址并写入，主机核对原始缓冲区的 32 个值。包装只改变指针类型。"
+    "每个线程包装全局内存中的一个地址并写入, 主机核对原始缓冲区的 32 个值. 包装只改变指针类型."
   ],
   "prerequisites": []
 }

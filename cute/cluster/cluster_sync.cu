@@ -2,7 +2,7 @@
 {
   "id": "cute.cluster.cluster_sync",
   "learned": false,
-  "title": "cluster_sync · 同步集群内的块",
+  "title": "cluster_sync - 同步集群内的块",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",

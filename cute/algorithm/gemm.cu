@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.gemm",
   "learned": false,
-  "title": "gemm · 沿共同轴累加",
+  "title": "gemm - 沿共同轴累加",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

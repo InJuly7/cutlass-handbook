@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.tile_to_shape",
   "learned": false,
-  "title": "tile_to_shape · 扩展布局到指定形状",
+  "title": "tile_to_shape - 扩展布局到指定形状",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -13,7 +13,7 @@
   "knowledge_points": [
     "tile_to_shape 扩展 GMMA 的 K 连续布局, 第三维是 stage",
     "cosize 预留全部槽位, 单次事务只统计当前槽 A 和 B",
-    "扩展带 Swizzle 的布局时, 先扩展内层布局, 再对完整偏移做重排. 8×32 的第二个块从偏移 256 开始, 其首个逻辑元素映到 288."
+    "扩展带 Swizzle 的布局时, 先扩展内层布局, 再对完整偏移做重排. 8x32 的第二个块从偏移 256 开始, 其首个逻辑元素映到 288."
   ],
   "prerequisites": [
     "cute.arch.layout_k_sw128",

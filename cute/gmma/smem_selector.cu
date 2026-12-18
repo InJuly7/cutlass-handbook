@@ -2,13 +2,13 @@
 {
   "id": "cute.gmma.smem_selector",
   "learned": false,
-  "title": "ss_smem_selector · 选择能整除块形状的重排布局",
+  "title": "ss_smem_selector - 选择能整除块形状的重排布局",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "ss_smem_selector": "根据连续方向、元素类型和块形状选择可铺满的共享布局. 此入口位于 CUTLASS 的 detail 命名空间."
+    "ss_smem_selector": "根据连续方向, 元素类型和块形状选择可铺满的共享布局. 此入口位于 CUTLASS 的 detail 命名空间."
   },
   "knowledge_points": [
     "对 half 类型将连续 K 从 64 缩到 32, 对应重排宽度从 128 降到 64 字节."

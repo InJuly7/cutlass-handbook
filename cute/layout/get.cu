@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.get",
   "learned": false,
-  "title": "get · 按下标取一项",
+  "title": "get - 按下标取一项",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

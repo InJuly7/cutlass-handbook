@@ -2,7 +2,7 @@
 {
   "id": "cute.algorithm.split_kv_combine",
   "learned": false,
-  "title": "组合 · 按 log-sum-exp 合并独立的 KV 分片",
+  "title": "组合 - 按 log-sum-exp 合并独立的 KV 分片",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",

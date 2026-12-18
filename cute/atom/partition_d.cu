@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_d",
   "learned": false,
-  "title": "partition_D · 线程向哪里写",
+  "title": "partition_D - 线程向哪里写",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

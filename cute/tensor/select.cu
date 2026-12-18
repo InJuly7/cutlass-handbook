@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.select",
   "learned": false,
-  "title": "select · 提取指定的轴",
+  "title": "select - 提取指定的轴",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

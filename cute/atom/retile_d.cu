@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.retile_d",
   "learned": false,
-  "title": "retile_D · 重排片段视图",
+  "title": "retile_D - 重排片段视图",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

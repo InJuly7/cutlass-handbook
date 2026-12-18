@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.layout_of",
   "learned": false,
-  "title": "cute::layout · 通过自由函数取得张量布局",
+  "title": "cute::layout - 通过自由函数取得张量布局",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cute::layout": "通过自由函数取得张量布局"
   },
   "knowledge_points": [
-    "取得整体布局以及单个轴的布局，核对同一坐标下的偏移。"
+    "取得整体布局以及单个轴的布局, 核对同一坐标下的偏移."
   ],
   "prerequisites": [
     "cute.tensor.tensor_layout",

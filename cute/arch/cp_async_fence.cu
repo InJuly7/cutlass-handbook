@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cp_async_fence",
   "learned": false,
-  "title": "cp_async_fence · 提交当前组",
+  "title": "cp_async_fence - 提交当前组",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

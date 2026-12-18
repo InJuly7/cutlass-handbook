@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.warp_size",
   "learned": false,
-  "title": "NumThreadsPerWarp · 一个 warp 的线程数",
+  "title": "NumThreadsPerWarp - 一个 warp 的线程数",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "host",

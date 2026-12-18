@@ -2,13 +2,13 @@
 {
   "id": "cute.tma.tma_descriptor",
   "learned": false,
-  "title": "TmaDescriptor · 描述一个全局张量映射",
+  "title": "TmaDescriptor - 描述一个全局张量映射",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "TmaDescriptor": "记录全局地址、形状、步长和 TMA 传输配置, 可按值作为只读 kernel 参数."
+    "TmaDescriptor": "记录全局地址, 形状, 步长和 TMA 传输配置, 可按值作为只读 kernel 参数."
   },
   "knowledge_points": [
     "从 atom 取出描述符, 按值传给 kernel 后仍能用它预取. 普通设备指针继续指向原数据."

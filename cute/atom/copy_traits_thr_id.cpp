@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.copy_traits_thr_id",
   "learned": false,
-  "title": "Copy_Traits::ThrID · 标量复制操作的参与线程数为 1",
+  "title": "Copy_Traits::ThrID - 标量复制操作的参与线程数为 1",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "Copy_Traits::ThrID": "标量复制操作的参与线程数为 1。"
+    "Copy_Traits::ThrID": "标量复制操作的参与线程数为 1."
   },
   "knowledge_points": [
-    "标量复制操作的参与线程数为 1。"
+    "标量复制操作的参与线程数为 1."
   ],
   "prerequisites": [
     "cute.atom.copy_traits"

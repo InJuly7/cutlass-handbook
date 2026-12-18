@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.mma_traits",
   "learned": false,
-  "title": "MMA_Traits · 乘加操作的 traits 类型",
+  "title": "MMA_Traits - 乘加操作的 traits 类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
@@ -11,7 +11,7 @@
     "MMA_Traits": "描述乘加指令的形状和分工"
   },
   "knowledge_points": [
-    "用操作类型实例化对应的 traits，traits 是可默认构造的类型。下一课读取其 Shape_MNK。"
+    "用操作类型实例化对应的 traits, traits 是可默认构造的类型. 下一课读取其 Shape_MNK."
   ],
   "prerequisites": [
     "cute.atom.sm80_mma",

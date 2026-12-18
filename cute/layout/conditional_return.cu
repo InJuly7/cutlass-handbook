@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.conditional_return",
   "learned": false,
-  "title": "conditional_return · 按布局条件选择不同返回类型",
+  "title": "conditional_return - 按布局条件选择不同返回类型",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

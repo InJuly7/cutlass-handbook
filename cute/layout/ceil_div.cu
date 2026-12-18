@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.ceil_div",
   "learned": false,
-  "title": "ceil_div · 计算覆盖范围所需的块数",
+  "title": "ceil_div - 计算覆盖范围所需的块数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

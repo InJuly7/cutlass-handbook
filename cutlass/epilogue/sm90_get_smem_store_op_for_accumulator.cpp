@@ -2,7 +2,7 @@
 {
   "id": "cutlass.epilogue.sm90_get_smem_store_op_for_accumulator",
   "learned": false,
-  "title": "sm90_get_smem_store_op_for_accumulator · 根据输出主序和 tile 选择 STSM 写回类型",
+  "title": "sm90_get_smem_store_op_for_accumulator - 根据输出主序和 tile 选择 STSM 写回类型",
   "standard": "c++17",
   "section": "cutlass/epilogue",
   "kind": "host",
@@ -11,7 +11,7 @@
     "sm90_get_smem_store_op_for_accumulator": "根据输出主序和 tile 选择 STSM 写回类型"
   },
   "knowledge_points": [
-    "16 位元素根据连续轴和 tile 列数选择普通或转置 STSM，32 位元素选择自动向量化写回。"
+    "16 位元素根据连续轴和 tile 列数选择普通或转置 STSM, 32 位元素选择自动向量化写回."
   ],
   "prerequisites": [
     "cute.gmma.stsm",

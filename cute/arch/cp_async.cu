@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.cp_async",
   "learned": false,
-  "title": "组合 · 跨线程读取两组异步复制的结果",
+  "title": "组合 - 跨线程读取两组异步复制的结果",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

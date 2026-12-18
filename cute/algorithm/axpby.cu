@@ -2,16 +2,16 @@
 {
   "id": "cute.algorithm.axpby",
   "learned": false,
-  "title": "axpby · 缩放相加与条件写回",
+  "title": "axpby - 缩放相加与条件写回",
   "standard": "c++17",
   "section": "cute/algorithm",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "axpby": "对每个位置计算 alpha × x + beta × y, 结果写回 y"
+    "axpby": "对每个位置计算 alpha * x + beta * y, 结果写回 y"
   },
   "knowledge_points": [
-    "beta 为 -1 时得到 2×3 - 5 = 1. beta 为 0 时直接覆盖旧值.",
+    "beta 为 -1 时得到 2x3 - 5 = 1. beta 为 0 时直接覆盖旧值.",
     "第五个参数是谓词. 中间一项为假, 目标保持 -1."
   ],
   "prerequisites": [

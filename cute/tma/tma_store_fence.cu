@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.tma_store_fence",
   "learned": false,
-  "title": "tma_store_fence · 向 TMA 发布共享内存写入",
+  "title": "tma_store_fence - 向 TMA 发布共享内存写入",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

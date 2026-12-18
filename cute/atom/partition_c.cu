@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_c",
   "learned": false,
-  "title": "partition_C · 线程持有的输出视图",
+  "title": "partition_C - 线程持有的输出视图",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.tma_empty_barriers",
   "learned": false,
-  "title": "PipelineTmaAsync::SharedStorage::empty_barrier_ · 每个槽对应一个 empty 屏障，记录消费释放",
+  "title": "PipelineTmaAsync::SharedStorage::empty_barrier_ - 每个槽对应一个 empty 屏障, 记录消费释放",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineTmaAsync::SharedStorage::empty_barrier_": "每个槽对应一个 empty 屏障，记录消费释放。"
+    "PipelineTmaAsync::SharedStorage::empty_barrier_": "每个槽对应一个 empty 屏障, 记录消费释放."
   },
   "knowledge_points": [
-    "每个槽对应一个 empty 屏障，记录消费释放。 两槽对应两个数组元素。"
+    "每个槽对应一个 empty 屏障, 记录消费释放. 两槽对应两个数组元素."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_tma_async"

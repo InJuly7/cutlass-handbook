@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.get_hier_coord",
   "learned": false,
-  "title": "Layout::get_hier_coord · 从紧凑布局的偏移反算分层坐标",
+  "title": "Layout::get_hier_coord - 从紧凑布局的偏移反算分层坐标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "Layout::get_hier_coord": "从紧凑布局的偏移反算分层坐标"
   },
   "knowledge_points": [
-    "输入连续偏移 17，恢复分层坐标 ((1,2),2)，并用原布局映射回 17。"
+    "输入连续偏移 17, 恢复分层坐标 ((1,2),2), 并用原布局映射回 17."
   ],
   "prerequisites": [
     "cute.layout.shape",

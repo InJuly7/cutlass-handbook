@@ -2,17 +2,17 @@
 {
   "id": "cute.tensor.inner_partition",
   "learned": false,
-  "title": "inner_partition · 固定块编号取块内视图",
+  "title": "inner_partition - 固定块编号取块内视图",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "inner_partition": "按 tiler 分块后固定块间坐标，返回对应块内的张量视图。"
+    "inner_partition": "按 tiler 分块后固定块间坐标, 返回对应块内的张量视图."
   },
   "knowledge_points": [
-    "长度 12 按 3 分块，取第 2 块得到索引 6、7、8；写入视图会修改原数组。",
-    "4×4 张量按 2×2 切块，固定块编号 (1,0) 后取得 m=2,3、n=0,1 四项。"
+    "长度 12 按 3 分块, 取第 2 块得到索引 6, 7, 8; 写入视图会修改原数组.",
+    "4x4 张量按 2x2 切块, 固定块编号 (1,0) 后取得 m=2,3, n=0,1 四项."
   ],
   "prerequisites": [
     "cute.tensor.make_tensor",

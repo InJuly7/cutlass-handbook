@@ -2,13 +2,13 @@
 {
   "id": "cute.atom.sm80_mma_f16_f32",
   "learned": false,
-  "title": "SM80_16x8x16_F16F16F16F16_TN · warp 级 mma.sync设备验证",
+  "title": "SM80_16x8x16_F16F16F16F16_TN - warp 级 mma.sync设备验证",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "SM80_16x8x16_F16F16F16F16_TN": "warp 级 mma.sync，通过类型选择 tile 形状及输入和累加格式。"
+    "SM80_16x8x16_F16F16F16F16_TN": "warp 级 mma.sync, 通过类型选择 tile 形状及输入和累加格式."
   },
   "knowledge_points": [
     "每项输入都为 0.25. 从 4096.25 开始, 两次 K=16 的乘加分别得到 4097.25 和 4098.25, 保留 FP32 小数."

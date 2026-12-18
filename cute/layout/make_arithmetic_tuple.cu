@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.make_arithmetic_tuple",
   "learned": false,
-  "title": "make_arithmetic_tuple · 直接构造支持逐轴运算的坐标",
+  "title": "make_arithmetic_tuple - 直接构造支持逐轴运算的坐标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

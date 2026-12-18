@@ -2,7 +2,7 @@
 {
   "id": "cutlass.gemm.status",
   "learned": false,
-  "title": "Status · 区分成功和失败",
+  "title": "Status - 区分成功和失败",
   "standard": "c++17",
   "section": "cutlass/gemm",
   "kind": "host",

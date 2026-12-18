@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.get_tma_tensor",
   "learned": false,
-  "title": "get_tma_tensor · 按全局形状生成坐标视图",
+  "title": "get_tma_tensor - 按全局形状生成坐标视图",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "get_tma_tensor": "返回用来指定搬运位置的坐标张量"
   },
   "knowledge_points": [
-    "把 32×8 TMA 坐标张量传到设备，实际 lane 访问不同坐标并核对逻辑位置，而不读取全局内存中的 float。"
+    "把 32x8 TMA 坐标张量传到设备, 实际 lane 访问不同坐标并核对逻辑位置, 而不读取全局内存中的 float."
   ],
   "prerequisites": [
     "cute.arch.make_tma_copy",

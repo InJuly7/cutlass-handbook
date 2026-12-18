@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.congruent",
   "learned": false,
-  "title": "congruent · 比较轴的嵌套结构",
+  "title": "congruent - 比较轴的嵌套结构",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

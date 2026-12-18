@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.named_barrier_arrive",
   "learned": false,
-  "title": "NamedBarrier::arrive · 让生产 warp 到达后继续",
+  "title": "NamedBarrier::arrive - 让生产 warp 到达后继续",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

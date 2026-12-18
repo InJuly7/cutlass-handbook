@@ -2,16 +2,16 @@
 {
   "id": "cutlass.pipeline.tma_is_leader",
   "learned": false,
-  "title": "PipelineTmaAsync::Params::is_leader · 一个 warp 中只有 lane 0 被标记为登记事务的 leader",
+  "title": "PipelineTmaAsync::Params::is_leader - 一个 warp 中只有 lane 0 被标记为登记事务的 leader",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "PipelineTmaAsync::Params::is_leader": "一个 warp 中只有 lane 0 被标记为登记事务的 leader。"
+    "PipelineTmaAsync::Params::is_leader": "一个 warp 中只有 lane 0 被标记为登记事务的 leader."
   },
   "knowledge_points": [
-    "一个 warp 中只有 lane 0 被标记为登记事务的 leader。"
+    "一个 warp 中只有 lane 0 被标记为登记事务的 leader."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_tma_async"

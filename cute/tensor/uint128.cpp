@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.uint128",
   "learned": false,
-  "title": "uint128_t · 128 位访问单位",
+  "title": "uint128_t - 128 位访问单位",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",

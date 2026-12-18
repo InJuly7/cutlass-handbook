@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.logical_product",
   "learned": false,
-  "title": "logical_product · 将基础布局按互补偏移复制到多个块",
+  "title": "logical_product - 将基础布局按互补偏移复制到多个块",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,8 +11,8 @@
     "logical_product": "将基础布局按互补偏移复制到多个块"
   },
   "knowledge_points": [
-    "两个块里的元素都保持步长 2。互补偏移 1 填入第一个块留下的空位。",
-    "每个轴独立乘积，两个顶层模式分别接收 (块内,块间) 坐标。 对块内 (1,3) 和块间 (2,1)，偏移为 5+3+20+30=58。"
+    "两个块里的元素都保持步长 2. 互补偏移 1 填入第一个块留下的空位.",
+    "每个轴独立乘积, 两个顶层模式分别接收 (块内,块间) 坐标. 对块内 (1,3) 和块间 (2,1), 偏移为 5+3+20+30=58."
   ],
   "prerequisites": [
     "cute.layout.make_layout",

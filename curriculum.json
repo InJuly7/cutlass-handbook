@@ -1,7 +1,7 @@
 [
   {
     "path": "cute/layout",
-    "title": "形状、步长与偏移",
+    "title": "形状, 步长与偏移",
     "summary": "形状决定坐标范围, 步长决定沿各轴移动一步增加的偏移. 坐标从 0 开始, 偏移以元素为单位.",
     "demos": [
       "int.cpp",
@@ -84,7 +84,7 @@
   {
     "path": "cutlass/numeric",
     "title": "元素与数组",
-    "summary": "先看单个元素的宽度, 再看数组、对齐和数值转换.",
+    "summary": "先看单个元素的宽度, 再看数组, 对齐和数值转换.",
     "demos": [
       "half_t.cu",
       "array.cu",
@@ -108,8 +108,8 @@
   },
   {
     "path": "cute/tensor",
-    "title": "张量、坐标与切片",
-    "summary": "先区分拥有存储的张量和借用指针的视图. 再观察切片、分块如何保留原来的坐标.",
+    "title": "张量, 坐标与切片",
+    "summary": "先区分拥有存储的张量和借用指针的视图. 再观察切片, 分块如何保留原来的坐标.",
     "demos": [
       "make_tensor.cu",
       "tensor.cu",
@@ -167,7 +167,7 @@
   },
   {
     "path": "cute/algorithm",
-    "title": "赋值、复制与乘加",
+    "title": "赋值, 复制与乘加",
     "summary": "从改变目标张量的单个操作开始. 组合实验只使用已经介绍的接口.",
     "demos": [
       "fill.cu",
@@ -188,7 +188,7 @@
   {
     "path": "cute/atom",
     "title": "复制与乘加原子",
-    "summary": "先看单次操作, 再把它组织成线程布局. 组合实验只复用已有原语.\n\nMMA 操作类型按目标架构、M×N×K、D/A/B/C 类型和输入布局命名。单 warp 示例把寄存器按操作要求打包，并核对所有 lane 的输出。XORPOPC 示例使用 sm_80 编译，检查生成的 PTX。",
+    "summary": "先看单次操作, 再把它组织成线程布局. 组合实验只复用已有原语.\n\nMMA 操作类型按目标架构, MxNxK, D/A/B/C 类型和输入布局命名. 单 warp 示例把寄存器按操作要求打包, 并核对所有 lane 的输出. XORPOPC 示例使用 sm_80 编译, 检查生成的 PTX.",
     "demos": [
       "universal_copy.cu",
       "copy_traits.cpp",
@@ -254,7 +254,7 @@
   {
     "path": "cute/arch",
     "title": "内存指令与描述符",
-    "summary": "先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.\n\nBlackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX。SM100、SM103 和 SM120 各自使用元数据中标注的 CUDA 架构。",
+    "summary": "先看操作的类型和参数, 再通过组合实验验证实际传输. 自写设备示例每个线程块使用一个 warp.\n\nBlackwell TMEM 的 ld/st/cp 与 UMMA 示例用设备入口验证参数和 PTX. SM100, SM103 和 SM120 各自使用元数据中标注的 CUDA 架构.",
     "demos": [
       "layout_k_sw128.cu",
       "layout_mn_sw128.cu",
@@ -325,7 +325,7 @@
   {
     "path": "cute/tma",
     "title": "TMA 描述符与分片",
-    "summary": "从单个静态块开始. 描述符保存全局地址和布局, 坐标指定实际访问区域. 组合实验把同一份数据送到共享内存后逐项核对.\n\nSM100 双 CTA 加载示例分开核对普通加载、多播掩码和坐标维度的 PTX 操作数。",
+    "summary": "从单个静态块开始. 描述符保存全局地址和布局, 坐标指定实际访问区域. 组合实验把同一份数据送到共享内存后逐项核对.\n\nSM100 双 CTA 加载示例分开核对普通加载, 多播掩码和坐标维度的 PTX 操作数.",
     "demos": [
       "make_tma_atom.cu",
       "get_tma_descriptor.cu",
@@ -371,7 +371,7 @@
   {
     "path": "cutlass/pipeline",
     "title": "流水线状态",
-    "summary": "先用槽号和相位定位当前缓冲区. 再用单个 warp 观察谁发起传输、谁等待、何时能复用槽位. 同步操作由实际屏障完成.",
+    "summary": "先用槽号和相位定位当前缓冲区. 再用单个 warp 观察谁发起传输, 谁等待, 何时能复用槽位. 同步操作由实际屏障完成.",
     "demos": [
       "pipeline_state.cu",
       "pipeline_state_index.cu",
@@ -431,7 +431,7 @@
   {
     "path": "cute/gmma",
     "title": "共享内存操作数与异步乘加",
-    "summary": "先在主机上核对指令和寄存器数量. 执行 WGMMA 时, 4 个 warp 必须共同发出指令.\n\nSS 的两个输入均使用共享内存描述符，RS 的 A 来自寄存器、B 使用共享内存描述符。每个指令示例核对当前线程实际持有的输出坐标；带 Major 参数的操作也验证可用的 K 和 MN 存储方向。尺寸的扩展由 CUTE_SM90_EXTENDED_MMA_SHAPES_ENABLED 启用。",
+    "summary": "先在主机上核对指令和寄存器数量. 执行 WGMMA 时, 4 个 warp 必须共同发出指令.\n\nSS 的两个输入均使用共享内存描述符, RS 的 A 来自寄存器, B 使用共享内存描述符. 每个指令示例核对当前线程实际持有的输出坐标; 带 Major 参数的操作也验证可用的 K 和 MN 存储方向. 尺寸的扩展由 CUTE_SM90_EXTENDED_MMA_SHAPES_ENABLED 启用.",
     "demos": [
       "major.cpp",
       "ss_op_selector.cpp",
@@ -505,7 +505,7 @@
   {
     "path": "cute/util",
     "title": "CuTe 转发与调试工具",
-    "summary": "验证 host 和 device 通用的参数转发，以及设备端日志的线程筛选。",
+    "summary": "验证 host 和 device 通用的参数转发, 以及设备端日志的线程筛选.",
     "demos": [
       "thread0.cu",
       "for_each.cu",

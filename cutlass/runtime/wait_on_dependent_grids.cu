@@ -2,7 +2,7 @@
 {
   "id": "cutlass.runtime.wait_on_dependent_grids",
   "learned": false,
-  "title": "wait_on_dependent_grids · 在消费数据前等待依赖网格",
+  "title": "wait_on_dependent_grids - 在消费数据前等待依赖网格",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",

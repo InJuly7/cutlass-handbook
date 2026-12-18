@@ -2,7 +2,7 @@
 {
   "id": "cute.tma.bulk_copy_auto",
   "learned": false,
-  "title": "SM90_BULK_COPY_AUTO · 根据张量地址空间选择 bulk copy 方向",
+  "title": "SM90_BULK_COPY_AUTO - 根据张量地址空间选择 bulk copy 方向",
   "standard": "c++17",
   "section": "cute/tma",
   "kind": "cuda",

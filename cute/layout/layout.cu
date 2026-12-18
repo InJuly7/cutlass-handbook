@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.layout",
   "learned": false,
-  "title": "cute::Layout · 显式指定布局类型",
+  "title": "cute::Layout - 显式指定布局类型",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",

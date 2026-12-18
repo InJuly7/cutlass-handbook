@@ -2,7 +2,7 @@
 {
   "id": "cutlass.pipeline.consumer_release",
   "learned": false,
-  "title": "consumer_release · 通知生产者允许复用槽位",
+  "title": "consumer_release - 通知生产者允许复用槽位",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",

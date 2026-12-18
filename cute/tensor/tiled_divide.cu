@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.tiled_divide",
   "learned": false,
-  "title": "tiled_divide · 块内位置与块编号",
+  "title": "tiled_divide - 块内位置与块编号",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

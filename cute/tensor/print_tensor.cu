@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.print_tensor",
   "learned": false,
-  "title": "print_tensor · 按逻辑坐标查看数值",
+  "title": "print_tensor - 按逻辑坐标查看数值",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "cuda",

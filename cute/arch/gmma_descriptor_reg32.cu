@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.gmma_descriptor_reg32",
   "learned": false,
-  "title": "GmmaDescriptor::reg32_ · 访问 GMMA 描述符的低高 32 位",
+  "title": "GmmaDescriptor::reg32_ - 访问 GMMA 描述符的低高 32 位",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "GmmaDescriptor::reg32_": "访问 GMMA 描述符的低高 32 位"
   },
   "knowledge_points": [
-    "把 64 位描述符拆成两个 32 位字，修改低字中的共享地址偏移，验证高字和布局类型保持不变。"
+    "把 64 位描述符拆成两个 32 位字, 修改低字中的共享地址偏移, 验证高字和布局类型保持不变."
   ],
   "prerequisites": [
     "cute.arch.gmma_descriptor"

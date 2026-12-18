@@ -2,17 +2,17 @@
 {
   "id": "cutlass.pipeline.pipeline_transaction_async",
   "learned": false,
-  "title": "PipelineTransactionAsync · 验证生产者到达与事务字节计数",
+  "title": "PipelineTransactionAsync - 验证生产者到达与事务字节计数",
   "standard": "c++17",
   "section": "cutlass/pipeline",
   "kind": "cuda",
   "cuda_arch": "sm_90a",
   "lesson": "primitive",
   "primitives": {
-    "PipelineTransactionAsync": "通过事务屏障管理生产者写入，等待事务字节清零后允许消费者访问共享内存。"
+    "PipelineTransactionAsync": "通过事务屏障管理生产者写入, 等待事务字节清零后允许消费者访问共享内存."
   },
   "knowledge_points": [
-    "用两个槽交接三次，模拟共享写入的事务完成，验证尚欠字节时消费者仍需等待。"
+    "用两个槽交接三次, 模拟共享写入的事务完成, 验证尚欠字节时消费者仍需等待."
   ],
   "prerequisites": [
     "cutlass.pipeline.pipeline_async",

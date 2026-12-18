@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.ceil_div",
   "learned": false,
-  "title": "cutlass::ceil_div · 向上取整计算 tile 数量",
+  "title": "cutlass::ceil_div - 向上取整计算 tile 数量",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cutlass::ceil_div": "向上取整计算 tile 数量"
   },
   "knowledge_points": [
-    "13 个元素每块 4 个需要 4 块，16 个元素也需要 4 块。"
+    "13 个元素每块 4 个需要 4 块, 16 个元素也需要 4 块."
   ],
   "prerequisites": []
 }

@@ -2,14 +2,14 @@
 {
   "id": "cute.atom.tiled_copy",
   "learned": false,
-  "title": "组合 · 按线程配对源、片段和目标",
+  "title": "组合 - 按线程配对源, 片段和目标",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",
   "lesson": "combination",
   "primitives": {},
   "knowledge_points": [
-    "一个 warp 实际合作复制共享内存的 64 个元素，每个线程通过自己的寄存器片段搬运 2 个值。"
+    "一个 warp 实际合作复制共享内存的 64 个元素, 每个线程通过自己的寄存器片段搬运 2 个值."
   ],
   "prerequisites": [
     "cute.atom.partition_s",

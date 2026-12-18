@@ -2,7 +2,7 @@
 {
   "id": "cute.atom.partition_shape_a",
   "learned": false,
-  "title": "partition_shape_A · 预先计算 A 的线程分片形状",
+  "title": "partition_shape_A - 预先计算 A 的线程分片形状",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "cuda",

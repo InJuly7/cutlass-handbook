@@ -2,7 +2,7 @@
 {
   "id": "cutlass.runtime.synclog_setup",
   "learned": false,
-  "title": "cutlass::arch::synclog_setup · 准备设备同步日志",
+  "title": "cutlass::arch::synclog_setup - 准备设备同步日志",
   "standard": "c++17",
   "section": "cutlass/runtime",
   "kind": "cuda",

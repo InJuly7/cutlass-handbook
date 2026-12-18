@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.blocked_product",
   "learned": false,
-  "title": "blocked_product · 按轴保留块内与块间坐标的层次",
+  "title": "blocked_product - 按轴保留块内与块间坐标的层次",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
@@ -11,8 +11,8 @@
     "blocked_product": "按轴保留块内与块间坐标的层次"
   },
   "knowledge_points": [
-    "重复 2×2 的块，结果仍为两个顶层轴。每个轴同时含块内和块索引，验证一处非零坐标。",
-    "二维块的每个轴先走块内坐标，再走块间编号，所得偏移为块内偏移加上块大小乘块号。"
+    "重复 2x2 的块, 结果仍为两个顶层轴. 每个轴同时含块内和块索引, 验证一处非零坐标.",
+    "二维块的每个轴先走块内坐标, 再走块间编号, 所得偏移为块内偏移加上块大小乘块号."
   ],
   "prerequisites": [
     "cute.layout.shape",

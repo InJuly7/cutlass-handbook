@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.static_v",
   "learned": false,
-  "title": "CUTE_STATIC_V · 从静态表达式读取编译期整数",
+  "title": "CUTE_STATIC_V - 从静态表达式读取编译期整数",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "host",
@@ -11,7 +11,7 @@
     "CUTE_STATIC_V": "从静态表达式读取编译期整数"
   },
   "knowledge_points": [
-    "形状中两个轴相乘得到静态大小，可作为普通 constexpr 整数使用。"
+    "形状中两个轴相乘得到静态大小, 可作为普通 constexpr 整数使用."
   ],
   "prerequisites": [
     "cute.layout.size",

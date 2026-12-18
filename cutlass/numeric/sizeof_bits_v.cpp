@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.sizeof_bits_v",
   "learned": false,
-  "title": "cute::sizeof_bits_v · 按逻辑位宽计算打包字节数",
+  "title": "cute::sizeof_bits_v - 按逻辑位宽计算打包字节数",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "host",

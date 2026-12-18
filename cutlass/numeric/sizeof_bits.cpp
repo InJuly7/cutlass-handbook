@@ -2,7 +2,7 @@
 {
   "id": "cutlass.numeric.sizeof_bits",
   "learned": false,
-  "title": "sizeof_bits · 按位计算访问宽度",
+  "title": "sizeof_bits - 按位计算访问宽度",
   "standard": "c++17",
   "section": "cutlass/numeric",
   "kind": "host",

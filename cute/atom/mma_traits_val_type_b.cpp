@@ -2,16 +2,16 @@
 {
   "id": "cute.atom.mma_traits_val_type_b",
   "learned": false,
-  "title": "MMA_Traits::ValTypeB · 读取操作 B 的逻辑元素类型",
+  "title": "MMA_Traits::ValTypeB - 读取操作 B 的逻辑元素类型",
   "standard": "c++17",
   "section": "cute/atom",
   "kind": "host",
   "lesson": "primitive",
   "primitives": {
-    "MMA_Traits::ValTypeB": "读取乘法操作的 B 元素类型。"
+    "MMA_Traits::ValTypeB": "读取乘法操作的 B 元素类型."
   },
   "knowledge_points": [
-    "比较 FP16 与 BF16 操作，B 类型分别是 half_t 与 bfloat16_t。"
+    "比较 FP16 与 BF16 操作, B 类型分别是 half_t 与 bfloat16_t."
   ],
   "prerequisites": [
     "cute.atom.mma_traits_val_type_a"

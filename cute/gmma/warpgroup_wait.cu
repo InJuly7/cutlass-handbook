@@ -2,7 +2,7 @@
 {
   "id": "cute.gmma.warpgroup_wait",
   "learned": false,
-  "title": "warpgroup_wait · 等到只剩指定数量的未完成组",
+  "title": "warpgroup_wait - 等到只剩指定数量的未完成组",
   "standard": "c++17",
   "section": "cute/gmma",
   "kind": "cuda",

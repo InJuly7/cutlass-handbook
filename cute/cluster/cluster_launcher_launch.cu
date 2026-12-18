@@ -2,13 +2,13 @@
 {
   "id": "cute.cluster.cluster_launcher_launch",
   "learned": false,
-  "title": "cutlass::ClusterLauncher::launch · 显式提交集群 kernel 参数",
+  "title": "cutlass::ClusterLauncher::launch - 显式提交集群 kernel 参数",
   "standard": "c++17",
   "section": "cute/cluster",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "cutlass::ClusterLauncher::launch": "用宿主端参数地址数组提交 CUDA kernel, 并指定 grid、block、cluster 与流."
+    "cutlass::ClusterLauncher::launch": "用宿主端参数地址数组提交 CUDA kernel, 并指定 grid, block, cluster 与流."
   },
   "knowledge_points": [
     "由包含两个 block 的集群写出参数与 block 编号, 核对传入的标量与指针."

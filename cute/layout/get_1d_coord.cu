@@ -2,17 +2,17 @@
 {
   "id": "cute.layout.get_1d_coord",
   "learned": false,
-  "title": "Layout::get_1d_coord · 偏移反算线性逻辑坐标",
+  "title": "Layout::get_1d_coord - 偏移反算线性逻辑坐标",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
   "lesson": "primitive",
   "primitives": {
-    "Layout::get_1d_coord": "从实际偏移反算按首轴连续顺序编号的逻辑坐标。"
+    "Layout::get_1d_coord": "从实际偏移反算按首轴连续顺序编号的逻辑坐标."
   },
   "knowledge_points": [
-    "行主序布局 (3,4):(4,1) 的物理偏移 6 对应坐标 (1,2)，逻辑编号为 7。",
-    "对任意合法线性逻辑坐标 i，逆映射 layout(i) 返回 i。"
+    "行主序布局 (3,4):(4,1) 的物理偏移 6 对应坐标 (1,2), 逻辑编号为 7.",
+    "对任意合法线性逻辑坐标 i, 逆映射 layout(i) 返回 i."
   ],
   "prerequisites": [
     "cute.layout.get_hier_coord",

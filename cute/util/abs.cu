@@ -2,7 +2,7 @@
 {
   "id": "cute.util.abs",
   "learned": false,
-  "title": "cute::abs · 取得标量的绝对值",
+  "title": "cute::abs - 取得标量的绝对值",
   "standard": "c++17",
   "section": "cute/util",
   "kind": "cuda",
@@ -11,7 +11,7 @@
     "cute::abs": "取得标量的绝对值"
   },
   "knowledge_points": [
-    "负数变为正数，非负值保持不变。"
+    "负数变为正数, 非负值保持不变."
   ],
   "prerequisites": []
 }

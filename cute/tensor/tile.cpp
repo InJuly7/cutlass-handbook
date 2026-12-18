@@ -2,7 +2,7 @@
 {
   "id": "cute.tensor.tile",
   "learned": false,
-  "title": "cute::Tile · 显式写出分块类型",
+  "title": "cute::Tile - 显式写出分块类型",
   "standard": "c++17",
   "section": "cute/tensor",
   "kind": "host",

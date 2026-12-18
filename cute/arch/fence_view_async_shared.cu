@@ -2,7 +2,7 @@
 {
   "id": "cute.arch.fence_view_async_shared",
   "learned": false,
-  "title": "fence_view_async_shared · 共享内存的异步可见性",
+  "title": "fence_view_async_shared - 共享内存的异步可见性",
   "standard": "c++17",
   "section": "cute/arch",
   "kind": "cuda",

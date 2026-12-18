@@ -2,7 +2,7 @@
 {
   "id": "cute.layout.logical_divide",
   "learned": false,
-  "title": "logical_divide · 拆分布局的轴",
+  "title": "logical_divide - 拆分布局的轴",
   "standard": "c++17",
   "section": "cute/layout",
   "kind": "cuda",
