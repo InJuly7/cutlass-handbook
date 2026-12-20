@@ -17,7 +17,9 @@ class Learning(unittest.TestCase):
                 shutil.copytree(name, self.root / name)
         shutil.copy("curriculum.json", self.root)
         shutil.copy("project_curriculum.json", self.root)
-        sync(self.root, "progress")
+        course = json.loads((self.root / "curriculum.json").read_text())
+        targets = [f"{section['path']}/{demo}" for section in course for demo in section["demos"]]
+        sync(self.root, "reset", targets)
 
     def test_roundtrip(self):
         for name, old, new in [

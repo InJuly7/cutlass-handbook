@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.stride_type",
-  "learned": false,
+  "learned": true,
   "title": "Stride - 显式写出步长类型",
   "standard": "c++17",
   "section": "cute/layout",

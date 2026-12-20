@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.gen_col_major",
-  "learned": false,
+  "learned": true,
   "title": "GenColMajor - 列主序",
   "standard": "c++17",
   "section": "cute/layout",
@@ -24,6 +24,8 @@
 using namespace cute;
 
 __global__ void probe() {
+    // GenColMajor --> Stride(1, s0)
+    // layout(x, y) = x + 3y
     constexpr auto layout = make_layout(make_shape(_3{}, _4{}), GenColMajor{});
     static_assert(stride<0>(layout) == 1);
     static_assert(stride<1>(layout) == 3);

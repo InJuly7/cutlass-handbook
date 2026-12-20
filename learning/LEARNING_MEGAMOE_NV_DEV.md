@@ -1,4 +1,4 @@
-# MegaMoE - nv_dev Hopper - 学习进度 0/141
+# MegaMoE - nv_dev Hopper - 学习进度 14/141
 
 Hopper FP8 MegaMoE, 覆盖 dispatch, L1/L2 计算, 调度器及共享辅助代码.
 
@@ -8,22 +8,22 @@ Hopper FP8 MegaMoE, 覆盖 dispatch, L1/L2 计算, 调度器及共享辅助代�
 按编号学习, 已学的共享 demo 可直接跳过. [x] 已学 - [ ] 未学, 完成时间格式 MM-DD HH:MM.
 修改勾选后运行 `python3 tools/learning.py progress`, 同步到 [总学习进度](../LEARNING.md).
 
-## 布局, 张量, 数值与编译期基础 (0/40)
+## 布局, 张量, 数值与编译期基础 (14/40)
 
-- [001. Int - 编译期整数 - 先修](../cute/layout/int.cpp) [ ]
-- [002. min - 限制预览范围 - 源码接口](../cute/layout/min.cu) [ ]
-- [003. max - 比较两段空间需求 - 源码接口](../cute/layout/max.cu) [ ]
-- [004. make_shape - 按轴排列长度 - 先修](../cute/layout/make_shape.cu) [ ]
-- [005. rank - 最外层有几个轴 - 先修](../cute/layout/rank.cu) [ ]
-- [006. get - 按下标取一项 - 先修](../cute/layout/get.cu) [ ]
-- [007. make_stride - 沿每个轴走一步有多远 - 先修](../cute/layout/make_stride.cu) [ ]
-- [008. make_layout - 坐标如何变成偏移 - 先修](../cute/layout/make_layout.cu) [ ]
-- [009. size - 有多少个逻辑位置 - 先修](../cute/layout/size.cu) [ ]
-- [010. cosize - 偏移覆盖多少格 - 先修](../cute/layout/cosize.cu) [ ]
-- [011. stride - 读取某一轴的步长 - 先修](../cute/layout/stride.cu) [ ]
-- [012. GenRowMajor - 行主序 - 先修](../cute/layout/gen_row_major.cu) [ ]
-- [013. GenColMajor - 列主序 - 先修](../cute/layout/gen_col_major.cu) [ ]
-- [014. composition - 组合两个布局 - 先修](../cute/layout/composition.cu) [ ]
+- [001. Int - 编译期整数 - 先修](../cute/layout/int.cpp) [x] 12-20 15:19
+- [002. min - 限制预览范围 - 源码接口](../cute/layout/min.cu) [x] 12-20 15:19
+- [003. max - 比较两段空间需求 - 源码接口](../cute/layout/max.cu) [x] 12-20 15:19
+- [004. make_shape - 按轴排列长度 - 先修](../cute/layout/make_shape.cu) [x] 12-20 15:19
+- [005. rank - 最外层有几个轴 - 先修](../cute/layout/rank.cu) [x] 12-20 15:19
+- [006. get - 按下标取一项 - 先修](../cute/layout/get.cu) [x] 12-20 15:19
+- [007. make_stride - 沿每个轴走一步有多远 - 先修](../cute/layout/make_stride.cu) [x] 12-20 15:19
+- [008. make_layout - 坐标如何变成偏移 - 先修](../cute/layout/make_layout.cu) [x] 12-20 15:19
+- [009. size - 有多少个逻辑位置 - 先修](../cute/layout/size.cu) [x] 12-20 15:19
+- [010. cosize - 偏移覆盖多少格 - 先修](../cute/layout/cosize.cu) [x] 12-20 15:19
+- [011. stride - 读取某一轴的步长 - 先修](../cute/layout/stride.cu) [x] 12-20 15:19
+- [012. GenRowMajor - 行主序 - 先修](../cute/layout/gen_row_major.cu) [x] 12-20 15:19
+- [013. GenColMajor - 列主序 - 先修](../cute/layout/gen_col_major.cu) [x] 12-20 15:19
+- [014. composition - 组合两个布局 - 先修](../cute/layout/composition.cu) [x] 12-20 15:25
 - [015. Swizzle - 按位重排偏移 - 先修](../cute/layout/swizzle.cu) [ ]
 - [016. logical_divide - 拆分布局的轴 - 先修](../cute/layout/logical_divide.cu) [ ]
 - [017. cute::index_sequence - 用类型携带编译期下标包 - 源码接口](../cute/layout/index_sequence.cpp) [ ]

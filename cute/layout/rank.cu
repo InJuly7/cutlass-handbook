@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.rank",
-  "learned": false,
+  "learned": true,
   "title": "rank - 最外层有几个轴",
   "standard": "c++17",
   "section": "cute/layout",
@@ -24,7 +24,9 @@
 using namespace cute;
 
 __global__ void probe() {
+    // Layout Shape (2, 3, 4)
     static_assert(rank(make_shape(2, 3, 4)) == 3);
+    // Layout Shape ((2, 3), 4)
     static_assert(rank(make_shape(make_shape(2, 3), 4)) == 2);
     int lanes = blockDim.x;
     assert(rank(make_shape(lanes, 2)) == 2);

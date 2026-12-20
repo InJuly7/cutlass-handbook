@@ -1,6 +1,6 @@
-# 学习进度 0/414
+# 学习进度 19/417
 
-已学习 0 / 414, 未学习 414.
+已学习 19 / 417, 未学习 398.
 
 [完整学习顺序](LEARNING_ORDER.md) - [x] 已学 - [ ] 未学
 
@@ -15,26 +15,27 @@
 - [MegaMoE - PR #323 Hopper](learning/LEARNING_MEGAMOE_PR323.md)
 - [MegaMoE - vLLM Hopper](learning/LEARNING_MEGAMOE_VLLM.md)
 
-<details><summary>cute/layout - 形状, 步长与偏移 - 0/75</summary>
+<details><summary>cute/layout - 形状, 步长与偏移 - 19/78</summary>
 
 [主题说明](cute/layout/README.md)
 
-- [Int - 编译期整数](cute/layout/int.cpp) [ ]
-- [min - 限制预览范围](cute/layout/min.cu) [ ]
-- [max - 比较两段空间需求](cute/layout/max.cu) [ ]
-- [make_shape - 按轴排列长度](cute/layout/make_shape.cu) [ ]
-- [rank - 最外层有几个轴](cute/layout/rank.cu) [ ]
-- [get - 按下标取一项](cute/layout/get.cu) [ ]
-- [Shape - 显式写出形状类型](cute/layout/shape.cu) [ ]
-- [make_stride - 沿每个轴走一步有多远](cute/layout/make_stride.cu) [ ]
-- [Stride - 显式写出步长类型](cute/layout/stride_type.cu) [ ]
-- [make_layout - 坐标如何变成偏移](cute/layout/make_layout.cu) [ ]
-- [size - 有多少个逻辑位置](cute/layout/size.cu) [ ]
-- [cosize - 偏移覆盖多少格](cute/layout/cosize.cu) [ ]
-- [stride - 读取某一轴的步长](cute/layout/stride.cu) [ ]
-- [GenRowMajor - 行主序](cute/layout/gen_row_major.cu) [ ]
-- [GenColMajor - 列主序](cute/layout/gen_col_major.cu) [ ]
-- [composition - 组合两个布局](cute/layout/composition.cu) [ ]
+- [Int - 编译期整数](cute/layout/int.cpp) [x] 12-20 15:19
+- [min - 限制预览范围](cute/layout/min.cu) [x] 12-20 15:19
+- [max - 比较两段空间需求](cute/layout/max.cu) [x] 12-20 15:19
+- [make_shape - 按轴排列长度](cute/layout/make_shape.cu) [x] 12-20 15:19
+- [rank - 最外层有几个轴](cute/layout/rank.cu) [x] 12-20 15:19
+- [get - 按下标取一项](cute/layout/get.cu) [x] 12-20 15:19
+- [Shape - 显式写出形状类型](cute/layout/shape.cu) [x] 12-20 15:19
+- [make_stride - 沿每个轴走一步有多远](cute/layout/make_stride.cu) [x] 12-20 15:19
+- [Stride - 显式写出步长类型](cute/layout/stride_type.cu) [x] 12-20 15:19
+- [make_layout - 坐标如何变成偏移](cute/layout/make_layout.cu) [x] 12-20 15:19
+- [size - 有多少个逻辑位置](cute/layout/size.cu) [x] 12-20 15:19
+- [cosize - 偏移覆盖多少格](cute/layout/cosize.cu) [x] 12-20 15:19
+- [stride - 读取某一轴的步长](cute/layout/stride.cu) [x] 12-20 15:19
+- [GenRowMajor - 行主序](cute/layout/gen_row_major.cu) [x] 12-20 15:19
+- [GenColMajor - 列主序](cute/layout/gen_col_major.cu) [x] 12-20 15:19
+- [composition - 组合两个布局](cute/layout/composition.cu) [x] 12-20 15:25
+- [组合 - Warp 搬运视图与矩阵转置](cute/layout/composition_examples.cpp) [x] 12-20 15:25
 - [Swizzle - 按位重排偏移](cute/layout/swizzle.cu) [ ]
 - [logical_divide - 拆分布局的轴](cute/layout/logical_divide.cu) [ ]
 - [cute::Layout - 显式指定布局类型](cute/layout/layout.cu) [ ]
@@ -70,6 +71,7 @@
 - [recast_layout - 按新元素宽度重解释布局](cute/layout/recast_layout.cu) [ ]
 - [cute::replace - 替换形状或步长的一个轴](cute/layout/replace.cu) [ ]
 - [right_inverse - 反求紧凑偏移对应的输入编号](cute/layout/right_inverse.cu) [ ]
+- [组合 - 左逆与右逆的四种布局](cute/layout/inverse_examples.cpp) [x] 12-20 15:25
 - [upcast - 把布局转换为宽元素单位](cute/layout/upcast.cu) [ ]
 - [cute::is_integral - 同时识别运行期整数与静态整数](cute/layout/cute_is_integral.cpp) [ ]
 - [cute::is_constant - 区分静态整数与运行时值](cute/layout/is_constant.cpp) [ ]
@@ -85,6 +87,7 @@
 - [basis_value - 取坐标基向量的系数](cute/layout/basis_value.cu) [ ]
 - [compatible - 检查形状能否细分](cute/layout/compatible.cu) [ ]
 - [complement - 补齐布局覆盖的偏移](cute/layout/complement.cu) [ ]
+- [组合 - Complement 与 Concat 的 Warp 搬运布局](cute/layout/complement_examples.cpp) [x] 12-20 15:25
 - [crd2idx - 坐标换算成线性偏移](cute/layout/crd2idx.cu) [ ]
 - [depth - 形状的嵌套层数](cute/layout/depth.cu) [ ]
 - [downcast - 用更窄元素的单位描述布局](cute/layout/downcast.cu) [ ]

@@ -1,4 +1,4 @@
-# FlashMLA - Hopper - 学习进度 0/190
+# FlashMLA - Hopper - 学习进度 16/190
 
 SM90 dense decode, sparse decode, sparse prefill 与 SplitKV 合并.
 
@@ -8,24 +8,24 @@ SM90 dense decode, sparse decode, sparse prefill 与 SplitKV 合并.
 按编号学习, 已学的共享 demo 可直接跳过. [x] 已学 - [ ] 未学, 完成时间格式 MM-DD HH:MM.
 修改勾选后运行 `python3 tools/learning.py progress`, 同步到 [总学习进度](../LEARNING.md).
 
-## 布局, 张量, 数值与编译期基础 (0/53)
+## 布局, 张量, 数值与编译期基础 (16/53)
 
-- [001. Int - 编译期整数 - 源码接口](../cute/layout/int.cpp) [ ]
-- [002. min - 限制预览范围 - 源码接口](../cute/layout/min.cu) [ ]
-- [003. max - 比较两段空间需求 - 源码接口](../cute/layout/max.cu) [ ]
-- [004. make_shape - 按轴排列长度 - 源码接口](../cute/layout/make_shape.cu) [ ]
-- [005. rank - 最外层有几个轴 - 先修](../cute/layout/rank.cu) [ ]
-- [006. get - 按下标取一项 - 先修](../cute/layout/get.cu) [ ]
-- [007. Shape - 显式写出形状类型 - 源码接口](../cute/layout/shape.cu) [ ]
-- [008. make_stride - 沿每个轴走一步有多远 - 源码接口](../cute/layout/make_stride.cu) [ ]
-- [009. Stride - 显式写出步长类型 - 源码接口](../cute/layout/stride_type.cu) [ ]
-- [010. make_layout - 坐标如何变成偏移 - 源码接口](../cute/layout/make_layout.cu) [ ]
-- [011. size - 有多少个逻辑位置 - 源码接口](../cute/layout/size.cu) [ ]
-- [012. cosize - 偏移覆盖多少格 - 先修](../cute/layout/cosize.cu) [ ]
-- [013. stride - 读取某一轴的步长 - 先修](../cute/layout/stride.cu) [ ]
-- [014. GenRowMajor - 行主序 - 源码接口](../cute/layout/gen_row_major.cu) [ ]
-- [015. GenColMajor - 列主序 - 先修](../cute/layout/gen_col_major.cu) [ ]
-- [016. composition - 组合两个布局 - 源码接口](../cute/layout/composition.cu) [ ]
+- [001. Int - 编译期整数 - 源码接口](../cute/layout/int.cpp) [x] 12-20 15:19
+- [002. min - 限制预览范围 - 源码接口](../cute/layout/min.cu) [x] 12-20 15:19
+- [003. max - 比较两段空间需求 - 源码接口](../cute/layout/max.cu) [x] 12-20 15:19
+- [004. make_shape - 按轴排列长度 - 源码接口](../cute/layout/make_shape.cu) [x] 12-20 15:19
+- [005. rank - 最外层有几个轴 - 先修](../cute/layout/rank.cu) [x] 12-20 15:19
+- [006. get - 按下标取一项 - 先修](../cute/layout/get.cu) [x] 12-20 15:19
+- [007. Shape - 显式写出形状类型 - 源码接口](../cute/layout/shape.cu) [x] 12-20 15:19
+- [008. make_stride - 沿每个轴走一步有多远 - 源码接口](../cute/layout/make_stride.cu) [x] 12-20 15:19
+- [009. Stride - 显式写出步长类型 - 源码接口](../cute/layout/stride_type.cu) [x] 12-20 15:19
+- [010. make_layout - 坐标如何变成偏移 - 源码接口](../cute/layout/make_layout.cu) [x] 12-20 15:19
+- [011. size - 有多少个逻辑位置 - 源码接口](../cute/layout/size.cu) [x] 12-20 15:19
+- [012. cosize - 偏移覆盖多少格 - 先修](../cute/layout/cosize.cu) [x] 12-20 15:19
+- [013. stride - 读取某一轴的步长 - 先修](../cute/layout/stride.cu) [x] 12-20 15:19
+- [014. GenRowMajor - 行主序 - 源码接口](../cute/layout/gen_row_major.cu) [x] 12-20 15:19
+- [015. GenColMajor - 列主序 - 先修](../cute/layout/gen_col_major.cu) [x] 12-20 15:19
+- [016. composition - 组合两个布局 - 源码接口](../cute/layout/composition.cu) [x] 12-20 15:25
 - [017. Swizzle - 按位重排偏移 - 先修](../cute/layout/swizzle.cu) [ ]
 - [018. logical_divide - 拆分布局的轴 - 先修](../cute/layout/logical_divide.cu) [ ]
 - [019. cute::Layout - 显式指定布局类型 - 源码接口](../cute/layout/layout.cu) [ ]

@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.max",
-  "learned": false,
+  "learned": true,
   "title": "max - 比较两段空间需求",
   "standard": "c++17",
   "section": "cute/layout",

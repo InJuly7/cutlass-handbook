@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.shape",
-  "learned": false,
+  "learned": true,
   "title": "Shape - 显式写出形状类型",
   "standard": "c++17",
   "section": "cute/layout",
