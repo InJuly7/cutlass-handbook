@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.make_shape",
-  "learned": false,
+  "learned": true,
   "title": "make_shape - 按轴排列长度",
   "standard": "c++17",
   "section": "cute/layout",
@@ -24,6 +24,7 @@
 using namespace cute;
 
 __global__ void probe() {
+    // using _3 = Int<3>;
     constexpr auto shape = make_shape(_3{}, _4{});
     static_assert(shape == make_shape(3, 4));
     int rows = 3;

@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.cosize",
-  "learned": false,
+  "learned": true,
   "title": "cosize - 偏移覆盖多少格",
   "standard": "c++17",
   "section": "cute/layout",
@@ -26,15 +26,23 @@ using namespace cute;
 
 __global__ void probe() {
     constexpr auto shape = make_shape(_3{}, _4{});
+    // packed (3, 4):(4, 1), packed(x, y) = 4x + y
     constexpr auto packed = make_layout(shape, make_stride(_4{}, _1{}));
+    // padded (3, 4):(5, 1), padded(x, y) = 5x + y
     constexpr auto padded = make_layout(shape, make_stride(_5{}, _1{}));
+    // shared (3, 4):(0, 1), shared(x, y) = y
     constexpr auto shared = make_layout(shape, make_stride(_0{}, _1{}));
+    // max_offset + 1 = packed(2, 3) + 1 = 12
     static_assert(size(packed) == 12 && cosize(packed) == 12);
+    // max_offset + 1 = padded(2, 3) + 1 = 14
     static_assert(size(padded) == 12 && cosize(padded) == 14);
+    // max_offset + 1 = shared(2, 3) + 1 = 4
     static_assert(size(shared) == 12 && cosize(shared) == 4);
     static_assert(padded(2, 3) + 1 == cosize(padded));
     static_assert(shared(0, 3) == shared(2, 3));
+    // dynamic (2, 32):(33, 1), dynamic(x, y) = 33x + y
     auto dynamic = make_layout(make_shape(2, int(blockDim.x)), make_stride(33, 1));
+    // max_offset + 1 = dynamic(1, 31) + 1 = 65
     assert(size(dynamic) == 64 && cosize(dynamic) == 65);
 }
 

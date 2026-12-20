@@ -1,6 +1,6 @@
 # 完整学习顺序
 
-共 414 个 demo, 按先修关系排列.
+共 417 个 demo, 按先修关系排列.
 
 从第 1 项开始, 先修编号均指向前面的实验. 纯类型, 编译期布局与主机配置可用 C++ 验证, 设备操作在 H20 执行.
 学习状态和时间记录见 [LEARNING.md](LEARNING.md).
@@ -426,10 +426,13 @@
 - 408. [Sm90 - 目标架构标签](cutlass/gemm/sm90.cpp) - C++ - 先修 无
 - 409. [cutlassGetStatusString - 把 CUTLASS 状态转换成诊断文本](cutlass/gemm/status_string.cpp) - C++ - 先修 [349](cutlass/gemm/status.cpp)
 
-## 组合实验 (5 个)
+## 组合实验 (8 个)
 
-- 410. [组合 - 分块计算注意力并重标定旧输出](cute/algorithm/online_attention.cu) - CUDA - 先修 [160](cute/algorithm/gemm.cu), [156](cute/algorithm/clear.cu), [94](cute/tensor/make_tensor.cu)
-- 411. [组合 - 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cu) - CUDA - 先修 [410](cute/algorithm/online_attention.cu), [99](cute/tensor/data.cu), [8](cute/layout/make_stride.cu)
-- 412. [组合 - 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cu) - CUDA - 先修 [410](cute/algorithm/online_attention.cu), [104](cute/tensor/local_tile.cu), [155](cute/algorithm/fill.cu)
-- 413. [组合 - 按线程配对源, 片段和目标](cute/atom/tiled_copy.cu) - CUDA - 先修 [176](cute/atom/partition_s.cu), [177](cute/atom/partition_d.cu)
-- 414. [组合 - 按事务完成信号复用两个槽位](cutlass/pipeline/tma_pipeline.cu) - CUDA - 先修 [273](cute/tma/tma_partition.cu), [246](cute/arch/with.cu), [317](cutlass/pipeline/producer_get_barrier.cu), [321](cutlass/pipeline/producer_tail.cu), [239](cute/arch/fence_view_async_shared.cu)
+- 410. [组合 - Warp 搬运视图与矩阵转置](cute/layout/composition_examples.cpp) - C++ - 先修 [16](cute/layout/composition.cu), [7](cute/layout/shape.cu), [9](cute/layout/stride_type.cu)
+- 411. [组合 - 左逆与右逆的四种布局](cute/layout/inverse_examples.cpp) - C++ - 先修 [45](cute/layout/left_inverse.cu), [51](cute/layout/right_inverse.cu)
+- 412. [组合 - Complement 与 Concat 的 Warp 搬运布局](cute/layout/complement_examples.cpp) - C++ - 先修 [66](cute/layout/complement.cu), [7](cute/layout/shape.cu), [9](cute/layout/stride_type.cu)
+- 413. [组合 - 分块计算注意力并重标定旧输出](cute/algorithm/online_attention.cu) - CUDA - 先修 [160](cute/algorithm/gemm.cu), [156](cute/algorithm/clear.cu), [94](cute/tensor/make_tensor.cu)
+- 414. [组合 - 从 log-sum-exp 重算概率并求注意力梯度](cute/algorithm/attention_backward.cu) - CUDA - 先修 [413](cute/algorithm/online_attention.cu), [99](cute/tensor/data.cu), [8](cute/layout/make_stride.cu)
+- 415. [组合 - 按 log-sum-exp 合并独立的 KV 分片](cute/algorithm/split_kv_combine.cu) - CUDA - 先修 [413](cute/algorithm/online_attention.cu), [104](cute/tensor/local_tile.cu), [155](cute/algorithm/fill.cu)
+- 416. [组合 - 按线程配对源, 片段和目标](cute/atom/tiled_copy.cu) - CUDA - 先修 [176](cute/atom/partition_s.cu), [177](cute/atom/partition_d.cu)
+- 417. [组合 - 按事务完成信号复用两个槽位](cutlass/pipeline/tma_pipeline.cu) - CUDA - 先修 [273](cute/tma/tma_partition.cu), [246](cute/arch/with.cu), [317](cutlass/pipeline/producer_get_barrier.cu), [321](cutlass/pipeline/producer_tail.cu), [239](cute/arch/fence_view_async_shared.cu)

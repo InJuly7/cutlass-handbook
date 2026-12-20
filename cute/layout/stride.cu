@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.stride",
-  "learned": false,
+  "learned": true,
   "title": "stride - 读取某一轴的步长",
   "standard": "c++17",
   "section": "cute/layout",

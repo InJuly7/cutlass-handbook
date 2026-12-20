@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.gen_row_major",
-  "learned": false,
+  "learned": true,
   "title": "GenRowMajor - 行主序",
   "standard": "c++17",
   "section": "cute/layout",
@@ -24,11 +24,14 @@
 using namespace cute;
 
 __global__ void probe() {
+    // GenRowMajor --> Stride(s1, 1)
+    // layout(x, y) = 4x + y
     constexpr auto layout = make_layout(make_shape(_3{}, _4{}), GenRowMajor{});
     static_assert(stride<0>(layout) == 4);
     static_assert(stride<1>(layout) == 1);
     static_assert(layout(1, 2) == 6);
     int lane = threadIdx.x;
+    // matrix(x, y) = 8x + y
     auto matrix = make_layout(make_shape(4, 8), GenRowMajor{});
     assert(matrix(lane / 8, lane % 8) == lane);
 }

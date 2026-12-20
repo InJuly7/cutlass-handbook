@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.int",
-  "learned": false,
+  "learned": true,
   "title": "Int - 编译期整数",
   "standard": "c++17",
   "section": "cute/layout",

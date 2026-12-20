@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.make_stride",
-  "learned": false,
+  "learned": true,
   "title": "make_stride - 沿每个轴走一步有多远",
   "standard": "c++17",
   "section": "cute/layout",
@@ -28,6 +28,7 @@ __global__ void probe() {
     static_assert(get<0>(step) == 5);
     static_assert(get<1>(step) == 1);
     static_assert(2 * get<0>(step) + 3 * get<1>(step) == 13);
+    // blockDim.x = 32
     int pitch = blockDim.x + 1;
     auto dynamic = make_stride(pitch, 1);
     assert(get<0>(dynamic) * 2 + get<1>(dynamic) == 67);

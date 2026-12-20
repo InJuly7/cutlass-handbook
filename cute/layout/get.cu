@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.get",
-  "learned": false,
+  "learned": true,
   "title": "get - 按下标取一项",
   "standard": "c++17",
   "section": "cute/layout",
@@ -24,10 +24,14 @@
 using namespace cute;
 
 __global__ void probe() {
+    // layout shape ((2, 3), 4)
     constexpr auto shape = make_shape(make_shape(2, 3), 4);
     static_assert(get<1>(shape) == 4);
     static_assert(get<0, 1>(shape) == 3);
+    static_assert(get<0, 0>(shape) == 2);
+    // layout shape ((2, threadIdx.x), 4)
     auto coord = make_shape(make_shape(2, int(threadIdx.x)), 4);
+    // threadIdx.x 的类型为 unsigned int.
     assert((get<0, 1>(coord) == int(threadIdx.x)));
 }
 

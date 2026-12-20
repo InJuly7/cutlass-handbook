@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.composition",
-  "learned": false,
+  "learned": true,
   "title": "composition - 组合两个布局",
   "standard": "c++17",
   "section": "cute/layout",
@@ -24,15 +24,12 @@
 using namespace cute;
 
 __global__ void probe() {
-    auto kv = make_layout(make_shape(_4{}, _8{}, _2{}),
-                          make_stride(_8{}, _1{}, _32{}));
-    auto trans = make_layout(make_shape(_8{}, _4{}, _2{}),
-                             make_stride(_4{}, _1{}, _32{}));
+    auto kv = make_layout(make_shape(_4{}, _8{}, _2{}), make_stride(_8{}, _1{}, _32{}));
+    auto trans = make_layout(make_shape(_8{}, _4{}, _2{}), make_stride(_4{}, _1{}, _32{}));
     auto view = composition(kv, trans);
     for (int s = 0; s < 2; ++s)
         for (int c = 0; c < 8; ++c)
-            for (int t = 0; t < 4; ++t)
-                assert(view(c,t,s) == kv(t,c,s));
+            for (int t = 0; t < 4; ++t) assert(view(c, t, s) == kv(t, c, s));
 }
 
 int main() {

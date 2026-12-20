@@ -1,7 +1,7 @@
 /* demo-meta
 {
   "id": "cute.layout.min",
-  "learned": false,
+  "learned": true,
   "title": "min - 限制预览范围",
   "standard": "c++17",
   "section": "cute/layout",
